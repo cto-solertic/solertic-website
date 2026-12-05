@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solertic: design, software and AI for growing organizations</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Brand identities, websites, apps and AI tools, planned in writing and released only after QA on staging. One team from the first brief to the handover.">
+<meta property="og:title" content="Solertic: design, software and AI for growing organizations">
+<meta property="og:description" content="Brands, websites, apps and AI tools, built by one team and checked on staging before every release.">
+<meta property="og:image" content="img/hero.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/logomark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/AlloSharp.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Allo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/dot.css">
+<script>
+// Decide before first paint whether the intro plays: once a session, never
+// with reduced motion; add ?intro to the address to see it again.
+(() => {
+  const d = document.documentElement;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seen = false;
+  try { seen = sessionStorage.getItem('solertic-intro') === '1'; } catch (e) {}
+  if (!still && (!seen || /[?&]intro\b/.test(location.search))) {
+    d.classList.add('intro-on');
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  }
+})();
+</script>
+<script src="js/site.js" defer></script>
+<script src="js/dot.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Intro: the wordmark drops in on black, then flies to the header while its dot becomes the hero. -->
+<div class="intro" aria-hidden="true">
+  <div class="intro__ground"></div>
+  <svg class="intro__mark" viewBox="0 0 3279 719"><use href="img/brand.svg#wordmark"/></svg>
+</div>
+
+<header class="site-header">
+  <div class="container site-header__bar">
+    <a class="logo" href="./dot.html" aria-label="Solertic, home"><svg aria-hidden="true"><use href="img/brand.svg#wordmark"/></svg></a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M2 14h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#branding">Branding</a>
+      <a href="#products">Products</a>
+      <a href="#ai">AI Integration</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Stop 1: the dot hosts the first screen -->
+  <section class="dot-hero" aria-label="Solertic">
+    <div class="container">
+      <div class="dot-hero__host" data-dot="hero">
+        <span class="scroll-cue">Scroll <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M2 7l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stop 2: the dot shrinks into the headline's full stop -->
+  <section class="section section--screen section--spread" id="about" aria-labelledby="about-title">
+    <div class="container grid section-head section-head--flush">
+      <div class="section-head__title">
+        <h1 class="t-display" id="about-title">Design, software and AI for growing organizations<span class="dot-anchor" data-dot="dot" aria-hidden="true"></span></h1>
+      </div>
+      <div class="section-head__aside stack stack--md">
+        <p>Solertic is one team for brand identity, websites, apps and AI tools. Qasim runs the business side, Zarghoon runs delivery and Samiullah Nazari leads design and engineering. Every project is planned in writing, built where you can see it, and released only after QA on staging.</p>
+        <a class="btn btn--text" href="#start">Start a project <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+    <div class="marquee">
+      <div class="marquee__track" aria-hidden="true">
+        <img src="img/t1.jpg" alt="" width="594" height="580"><img src="img/t2.jpg" alt="" width="594" height="580"><img src="img/t3.jpg" alt="" width="594" height="580"><img src="img/t4.jpg" alt="" width="594" height="580"><img src="img/t5.jpg" alt="" width="594" height="580"><img src="img/t6.jpg" alt="" width="594" height="580">
+        <img src="img/t1.jpg" alt="" width="594" height="580"><img src="img/t2.jpg" alt="" width="594" height="580"><img src="img/t3.jpg" alt="" width="594" height="580"><img src="img/t4.jpg" alt="" width="594" height="580"><img src="img/t5.jpg" alt="" width="594" height="580"><img src="img/t6.jpg" alt="" width="594" height="580">
+      </div>
+      <button class="icon-button marquee__toggle" type="button" aria-pressed="false" aria-label="Pause the image strip"><svg class="icon-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2v10M10 2v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="icon-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9l7.5-4.5z" fill="currentColor"/></svg></button>
+    </div>
+  </section>
+
+  <section class="section section--screens" id="branding" aria-labelledby="branding-title">
+    <!-- Stop 3: the dot drops into this title -->
+    <div class="container screen">
+      <div class="grid section-head">
+        <div class="section-head__title">
+          <h2 class="t-h1" id="branding-title">The Solertic identity<span class="dot-anchor" data-dot="dot" aria-hidden="true"></span></h2>
+        </div>
+        <p class="section-head__aside">Our own brand, drawn the way we draw a client's: one mark, one square, and rules that hold from a favicon to a slide.</p>
+      </div>
+      <div class="grid card-pair fill">
+        <article class="card">
+          <div class="media media--small"><img src="img/b2.jpg" alt="The orange S logomark tile at five sizes, from 24 to 168 pixels, on white" width="1524" height="1036" loading="lazy"></div>
+          <div class="card__body"><h3 class="card__title">Logomark and app icon</h3><p class="card__text">The S in an orange tile, drawn to hold from 24 to 168 pixels.</p></div>
+        </article>
+        <article class="card">
+          <div class="media media--large"><img src="img/b3.jpg" alt="A field of near-black squares on orange, growing from dots at the top to full tiles at the bottom" width="1524" height="1036" loading="lazy"></div>
+          <div class="card__body"><h3 class="card__title">Square pattern</h3><p class="card__text">A field of squares built from the dot, for covers and slides.</p></div>
+        </article>
+      </div>
+    </div>
+    <!-- Stop 4: no title here, so the dot becomes the ground -->
+    <div class="container screen screen--hosted">
+      <div class="dot-hosted fill">
+        <div class="dot-stage" data-dot="host"></div>
+        <div class="grid card-pair card-pair--flip fill">
+          <article class="card">
+            <div class="media media--large"><img src="img/b4.jpg" alt="Three social post templates side by side: black with the tagline, orange with the pattern, white with the logomark" width="1524" height="1036" loading="lazy"></div>
+            <div class="card__body"><h3 class="card__title">Social templates</h3><p class="card__text">Posts in black, orange and white for the Solertic launch.</p></div>
+          </article>
+          <article class="card">
+            <div class="media media--small"><img src="img/b1.jpg" alt="The Solertic wordmark in near-black on light grey, the dot over the i a small orange square" width="1524" height="1036" loading="lazy"></div>
+            <div class="card__body"><h3 class="card__title">Solertic wordmark</h3><p class="card__text">A serif wordmark with a square dot, for Solertic.</p></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stops 5–9: the title, then each step in turn while the section holds still -->
+  <section class="section dot-pin" id="process" aria-labelledby="process-title" data-dot-pin>
+    <div class="container dot-pin__frame">
+      <div class="grid section-head">
+        <div class="section-head__title">
+          <h2 class="t-h1" id="process-title">How a project runs<span class="dot-anchor" data-dot="dot" aria-hidden="true"></span></h2>
+        </div>
+        <p class="section-head__aside">The same four steps on every project, from a one-page site to an AI tool.</p>
+      </div>
+      <div class="grid card-grid card-grid--4">
+        <article class="card dot-step">
+          <div class="media media--half"><img src="img/p1.jpg" alt="A plan checklist: intake call, discovery and scope done, the plan approved by the client today" width="1412" height="1000" loading="lazy"></div>
+          <div class="card__body"><h3 class="card__title">Plan it in writing<span class="dot-anchor" data-dot="step" aria-hidden="true"></span></h3><p class="card__text">Intake, discovery and a written plan you approve before work starts.</p></div>
+        </article>
+        <article class="card dot-step">
+          <div class="media media--half"><img src="img/p2.jpg" alt="The four environments listed in order: local, preview, staging and production" width="1412" height="1000" loading="lazy"></div>
+          <div class="card__body"><h3 class="card__title">Four environments<span class="dot-anchor" data-dot="step" aria-hidden="true"></span></h3><p class="card__text">Local, preview, staging and production, so nothing reaches people untested.</p></div>
+        </article>
+        <article class="card dot-step">
+          <div class="media media--half"><img src="img/p3.jpg" alt="A QA checklist on staging, three checks passed and the release checklist waiting" width="1412" height="1000" loading="lazy"></div>
+          <div class="card__body"><h3 class="card__title">QA on staging<span class="dot-anchor" data-dot="step" aria-hidden="true"></span></h3><p class="card__text">You review every release on staging. It ships after a signed checklist.</p></div>
+        </article>
+        <article class="card dot-step">
+          <div class="media media--half"><img src="img/p4.jpg" alt="A handover checklist: release tagged, source, logins and design files moved, close call on Friday" width="1412" height="1000" loading="lazy"></div>
+          <div class="card__body"><h3 class="card__title">Hand it over<span class="dot-anchor" data-dot="step" aria-hidden="true"></span></h3><p class="card__text">Source, logins, domains and design files move to you, with written notes.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stop 10: the dot holds the services -->
+  <section class="section section--fit section--hosted" id="services" aria-labelledby="services-title">
+    <div class="container dot-hosted fill">
+      <div class="dot-stage" data-dot="host"></div>
+      <div class="grid section-head">
+        <div class="section-head__title">
+          <h2 class="t-h1" id="services-title">Branding, products and AI integration.</h2>
+        </div>
+        <p class="section-head__aside">Most projects start with the brand and end with the things people use. We take on all three, or the one you need, and keep them in one design system.</p>
+      </div>
+      <div class="grid card-grid card-grid--3">
+        <article class="tile" id="identity">
+          <div class="media media--tile media--keep-top-left"><img src="img/hero.jpg" alt="The Solertic wordmark in white on near-black, with orange squares growing toward the corner" width="2872" height="1640" loading="lazy"></div>
+          <div class="tile__label"><h3>Branding</h3><p>Name, logo, type, colour and the rules that hold them together.</p></div>
+        </article>
+        <article class="tile" id="products">
+          <div class="media media--tile"><img src="img/s2.jpg" alt="A browser window showing a website with the Solertic wordmark, a headline and an orange button" width="1198" height="1000" loading="lazy"></div>
+          <div class="tile__label"><h3>Products</h3><p>Websites, web apps and mobile apps, designed and engineered by one team.</p></div>
+        </article>
+        <article class="tile" id="ai">
+          <div class="media media--tile"><img src="img/s3.jpg" alt="A chat window where an assistant answers a question about a refund policy and names its source" width="1198" height="1000" loading="lazy"></div>
+          <div class="tile__label"><h3>AI Integration</h3><p>Assistants and automations built on your own documents and workflows.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stop 11: the dot fills the whole section; the call to action is its content -->
+  <section class="section section--screen dot-full" id="start" aria-labelledby="start-title">
+    <div class="dot-stage" data-dot="full"></div>
+    <div class="container grid section-head section-head--flush">
+      <div class="section-head__title">
+        <h2 class="t-display" id="start-title">Start a project</h2>
+      </div>
+      <div class="section-head__aside stack stack--md">
+        <p>Tell us what you need, roughly when, and who it is for. A partner reads every brief and answers with questions or a time for an intake call.</p>
+        <a class="btn" href="mailto:hello@solertic.example?subject=New%20project">Start a project <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Stop 12: the dot lands back on the wordmark -->
+<footer class="site-footer" id="contact" aria-label="Contact">
+  <div class="container site-footer__row">
+    <span>&copy; 2026 Solertic</span>
+    <nav class="nav" aria-label="Footer">
+      <a href="#about">About</a>
+      <a href="#branding">Branding</a>
+      <a href="#products">Products</a>
+      <a href="#ai">AI Integration</a>
+      <a href="#start">Contact</a>
+    </nav>
+    <a href="mailto:hello@solertic.example">hello@solertic.example</a>
+  </div>
+  <div class="site-footer__mark" aria-hidden="true" data-dot="logo"><svg><use href="img/brand.svg#wordmark"/></svg></div>
+</footer>
+</body>
+</html>

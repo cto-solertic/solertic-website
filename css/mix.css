@@ -1,0 +1,180 @@
+/* ==========================================================================
+   Mixed route, the homepage (index.html): the editorial layout with the dot travelling it.
+   Loads after editorial.css and reuses its header, about, gallery, caps,
+   footer and pill. What is new here: the dot as the hero, full stops the dot
+   lands on, two pinned "rolls" that move vertically (Services, Process), and
+   the contact section the dot fills.
+
+   html.mx-live (js/mix.js) turns the dot and the rolls on. Without it every
+   stop is drawn in place: an orange hero panel, square full stops, an orange
+   process section and contact section, and the rolls as plain lists.
+   ========================================================================== */
+
+@property --logo-dot { syntax: "<color>"; inherits: true; initial-value: #ff3f00; }
+
+:root {
+  --roll-fs: clamp(2.5rem, 0.9rem + 5.4vw, 7.25rem);
+  --roll-row: calc(var(--roll-fs) * 1.12);
+  --roll-line: 50%;
+}
+
+/* --- Layers -------------------------------------------------------------------
+   The black opening band sits under the dot; the page content sits over it
+   while the dot is large. Small, the dot travels over everything but the header. */
+.mx-band { position: absolute; inset: 0 0 auto; height: 100svh; min-height: 520px; background: var(--black); z-index: -1; }
+.mx-live .mx-band { position: fixed; inset: 0; height: auto; }
+.mx-live main, .mx-live .ed-footer { position: relative; z-index: 1; }
+.dot { position: fixed; top: 0; left: 0; z-index: 0; width: 0; height: 0; background: var(--orange); pointer-events: none; will-change: transform, width, height; contain: layout paint style; }
+
+/* --- Header on orange: the logo goes all black ------------------------------ */
+.tone-orange .ed-header { color: var(--black); }
+.ed-mark { transition: --logo-dot 0.3s ease; }
+.tone-orange .ed-mark { --logo-dot: var(--black); }
+
+/* --- Stops ------------------------------------------------------------------- */
+.mx-stop { display: inline-block; width: 0.2em; height: 0.2em; margin-left: 0.05em; border-radius: 14%; background: var(--orange); vertical-align: baseline; }
+.mx-live .mx-stop, .mx-live .mx-hero__panel, .mx-live .mx-roll__fill, .mx-live .mx-contact__fill, .mx-live .mx-roll__marker { background: transparent; }
+.mx-live .ed-footer__mark { --logo-dot: transparent; }
+
+/* --- Hero: the dot holds the title ------------------------------------------ */
+.mx-hero { position: relative; height: 100svh; min-height: 520px; }
+.mx-live .mx-hero { height: 220svh; }
+.mx-hero__stage { position: sticky; top: 0; height: 100svh; min-height: 520px; overflow: hidden; }
+.mx-hero__panel { position: absolute; top: var(--ed-band); left: var(--edge); right: var(--edge); bottom: var(--edge); border-radius: var(--ed-r); background: var(--orange); }
+.mx-hero__title {
+  position: absolute; left: calc(var(--edge) * 2); bottom: calc(var(--edge) * 1.7); z-index: 2; color: var(--black);
+  font: 500 clamp(1.75rem, 0.9rem + 2.4vw, 3.5rem) / 1.04 var(--font-title); letter-spacing: -0.02em; max-width: 20ch;
+}
+.mx-hero__cue { position: absolute; right: calc(var(--edge) * 2); bottom: calc(var(--edge) * 1.7); z-index: 2; color: var(--black); font: 400 var(--fs-label) / 1 var(--font-title); }
+.mx-intro .mx-hero__title, .mx-intro .mx-hero__cue { opacity: 0; }
+.mx-intro { overflow: hidden; }
+
+/* --- Rolls: pinned, titles move up through one line ------------------------- */
+.mx-roll { position: relative; }
+.mx-roll__stage { position: relative; padding: var(--ed-section) var(--edge); }
+.mx-roll__label { font: 500 var(--fs-h2) / 1.1 var(--font-title); letter-spacing: -0.01em; margin-bottom: var(--space-8); }
+.mx-roll__track { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-8); }
+.mx-roll__track h3 { font: 500 var(--roll-fs) / 1 var(--font-title); letter-spacing: -0.035em; white-space: nowrap; }
+.mx-roll__track p { margin-top: var(--space-4); font: 300 var(--fs-body) / 1.45 var(--font-text); max-width: 38ch; }
+.mx-roll__pics, .mx-roll__count, .mx-roll__note, .mx-roll__marker { display: none; }
+.mx-process { background: var(--orange); }
+.mx-live .mx-process { background: none; }
+.mx-roll__fill { position: absolute; inset: 0; background: var(--orange); }
+
+.mx-services { --n: 3; }
+.mx-process { --n: 4; }
+.mx-live .mx-roll { height: calc(100svh + (var(--n) - 1) * 80svh); }
+.mx-live .mx-roll__stage { position: sticky; top: 0; height: 100svh; padding: 0; overflow: hidden; }
+.mx-live .mx-roll__label { position: absolute; left: var(--edge); top: calc(var(--ed-head-h) + 24px); margin: 0; z-index: 2; }
+.mx-live .mx-roll__window {
+  position: absolute; inset: 0 auto 0 var(--roll-x, var(--edge)); width: 62%; z-index: 2;
+  -webkit-mask-image: linear-gradient(transparent 12%, #000 34%, #000 66%, transparent 88%);
+          mask-image: linear-gradient(transparent 12%, #000 34%, #000 66%, transparent 88%);
+}
+.mx-live .mx-roll__track { position: absolute; left: 0; top: var(--roll-line); display: block; will-change: transform; }
+.mx-live .mx-roll__track li { height: var(--roll-row); display: flex; align-items: center; opacity: var(--o, 0.2); }
+.mx-live .mx-roll__track h3 { line-height: 1; }
+.mx-live .mx-roll__track p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.mx-live .mx-roll__count { display: block; position: absolute; left: var(--edge); bottom: calc(var(--edge) + 4px); z-index: 2; font: 400 var(--fs-label) / 1 var(--font-title); font-variant-numeric: tabular-nums; }
+.mx-live .mx-roll__count b { font-weight: inherit; }
+.mx-live .mx-roll__note {
+  display: block; position: absolute; z-index: 2; font: 300 var(--fs-body) / 1.45 var(--font-text); max-width: 34ch;
+  transition: opacity 0.3s var(--ease-out), transform 0.45s var(--ease-out);
+}
+.mx-live .mx-roll__note.is-swapping { opacity: 0; transform: translateY(8px); transition-duration: 0.15s; }
+
+/* Services: a marker on the line (the dot) and a picture strip moving the other way. */
+.mx-live .mx-services { --roll-x: calc(var(--edge) + var(--roll-fs) * 0.42); }
+.mx-live .mx-roll__marker {
+  display: block; position: absolute; left: var(--edge); top: var(--roll-line); z-index: 2;
+  width: calc(var(--roll-fs) * 0.2); height: calc(var(--roll-fs) * 0.2); margin-top: calc(var(--roll-fs) * -0.1); border-radius: 14%;
+}
+.mx-live .mx-roll__pics {
+  display: block; position: absolute; right: var(--edge); top: var(--roll-line); width: min(34%, 540px); aspect-ratio: 4 / 3;
+  transform: translateY(-50%); overflow: hidden; border-radius: 4px; background: var(--silver);
+}
+.mx-roll__strip { will-change: transform; }
+.mx-roll__strip img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.mx-live .mx-services .mx-roll__note { right: var(--edge); width: min(34%, 540px); top: calc(var(--roll-line) + min(34vw, 540px) * 0.375 + 20px); font-size: var(--fs-small); }
+
+/* Process: the dot is the ground; notes sit on the right of the line. */
+.mx-process, .mx-contact { --text-muted: rgb(18 18 17 / 0.62); color: var(--black); }
+.mx-live .mx-process .mx-roll__note { right: var(--edge); top: var(--roll-line); width: min(30%, 420px); transform: translateY(-50%); }
+.mx-live .mx-process .mx-roll__note.is-swapping { transform: translateY(calc(-50% + 8px)); }
+
+@media (max-width: 760px) {
+  :root { --roll-fs: clamp(2rem, 1.2rem + 3.6vw, 2.75rem); --roll-line: 34%; }
+  .mx-roll__track h3 { white-space: normal; }
+  .mx-live .mx-roll__window { width: calc(100% - var(--roll-x, var(--edge)) - var(--edge)); }
+  .mx-live .mx-roll__track h3 { white-space: nowrap; }
+  .mx-live .mx-roll__pics { top: auto; bottom: calc(var(--edge) + 40px); right: var(--edge); width: calc(100% - 2 * var(--edge)); transform: none; aspect-ratio: 16 / 10; }
+  .mx-roll__strip img { aspect-ratio: 16 / 10; }
+  .mx-live .mx-services .mx-roll__note { display: none; }
+  .mx-live .mx-process .mx-roll__note { left: var(--edge); right: var(--edge); width: auto; top: auto; bottom: calc(var(--edge) + 48px); transform: none; }
+  .mx-live .mx-process .mx-roll__note.is-swapping { transform: translateY(8px); }
+}
+
+/* --- Contact: the dot fills it ---------------------------------------------- */
+.mx-contact { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding-block: calc(var(--ed-head-h) + var(--space-9)) clamp(64px, 8vw, 128px); }
+.mx-contact__fill { position: absolute; inset: 0; background: var(--orange); }
+.mx-contact__body { position: relative; z-index: 1; }
+.mx-contact__lead { font: 500 var(--ed-fs-big) / 1.05 var(--font-title); letter-spacing: -0.02em; color: rgb(18 18 17 / 0.5); }
+.mx-contact h2 { font: 500 var(--ed-fs-huge) / 1 var(--font-title); letter-spacing: -0.035em; margin-bottom: var(--space-6); }
+.mx-contact__link { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; transition: color 0.2s ease; }
+@media (hover: hover) and (pointer: fine) { .mx-contact__link:hover { color: var(--white); } }
+
+.ed-footer__contact a + a { color: var(--text-muted); }
+html:not(.mx-live) .ed-pill { display: none; }
+
+/* Phones: the pill sits where the cue and the counter would be. */
+@media (max-width: 760px) {
+  .mx-hero__cue, .mx-live .mx-roll__count { display: none; }
+}
+
+/* --- Opening (the reference's order): lines slide in, the letters rise one
+   by one from the baseline, the square lands on the i, then the wordmark
+   glides to the top while the dot-hero rises in from below. ---------------- */
+.mx-live .ed-mark svg { animation: none; }
+.mx-word path { transform-box: fill-box; will-change: transform; }
+.mx-loader { display: none; }
+.mx-intro .mx-loader {
+  display: block; position: fixed; inset: 0; z-index: 42; pointer-events: none; color: var(--white);
+  font: 400 var(--fs-label) / 1.35 var(--font-title);
+}
+.mx-loader p { position: absolute; display: flex; flex-direction: column; }
+.mx-loader__tl { left: var(--edge); top: var(--ed-pad); }
+.mx-loader__bl { left: var(--edge); bottom: var(--ed-pad); }
+.mx-loader__br { right: var(--edge); bottom: var(--ed-pad); align-items: flex-end; }
+.mx-line { display: block; overflow: hidden; }
+.mx-line > span { display: block; transform: translateY(105%); }
+.mx-count { font-variant-numeric: tabular-nums; }
+/* Before the script takes over: letters and square wait below and above their places. */
+.mx-intro .mx-word .mx-l { transform: translateY(105%); }
+.mx-intro .mx-word .mx-idot { opacity: 0; }
+.mx-intro .ed-nav { visibility: hidden; }
+
+/* --- Brand book alignment ----------------------------------------------------
+   Dark grounds are near black (#202220); #121211 is kept for the wordmark itself. */
+.mx-band, .ed-pill { background: var(--near-black); }
+.ed-footer__mark { background: var(--near-black); }
+/* Clear space: 3x the square on every side of the wordmark (x = the square on
+   the i, 141/3279 of the wordmark's width). Solving for the padding gives
+   10.25% of the footer's width; % padding is measured on width, so it holds
+   top and bottom too. */
+.ed-footer__mark { padding: 10.25%; }
+
+/* --- Header: a solid bar once past the opening -------------------------------
+   Over the content it takes the colour of the section under it, so the nav
+   never sits on top of pictures or big type. */
+.mx-live .ed-header { transition: color 0.3s ease, background-color 0.3s ease; }
+.mx-head-solid .ed-header { background: var(--white); }
+.mx-head-solid.tone-orange .ed-header { background: var(--orange); }
+.mx-head-solid.tone-dark .ed-header { background: var(--near-black); }
+
+/* --- Without motion (reduced motion, no JavaScript) ------------------------- */
+/* Content sits above the orange layer it is drawn on. */
+html:not(.mx-live) .mx-roll__stage > :not(.mx-roll__fill) { position: relative; z-index: 1; }
+/* The big wordmark sits under the header bar, so its square never meets the nav. */
+html:not(.mx-live) .ed-mark { top: var(--ed-head-h); }
+html:not(.mx-live) .mx-hero__panel { top: calc(var(--ed-band) + var(--ed-head-h) - var(--ed-pad)); }
+html:not(.mx-live) .mx-band { height: 100svh; }

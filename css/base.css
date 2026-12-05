@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Solertic base: fonts, reset, type styles and layout primitives.
+   Needs tokens.css first.
+   ========================================================================== */
+
+@font-face { font-family: "Allo"; src: url(../fonts/Allo.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Allo Sharp"; src: url(../fonts/AlloSharp.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+/* --- Reset ---------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + var(--space-5)); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--surface); color: var(--text);
+  font: var(--weight-text) var(--fs-body) / var(--lh-text) var(--font-text);
+  overflow-x: clip; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+img, svg, video { display: block; max-width: 100%; }
+h1, h2, h3, h4, p, figure, blockquote, ul, ol, dl, dd { margin: 0; }
+ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--orange); color: var(--black); }
+
+/* --- Type styles ------------------------------------------------------------
+   Use the class that matches the role, not the tag: an h2 can look like .t-h1.
+   Titles are Allo Sharp Medium; text is Allo Light. */
+h1, h2, h3, h4, .t-display, .t-h1, .t-h2, .t-h3 {
+  font-family: var(--font-title); font-weight: var(--weight-title);
+  line-height: var(--lh-title); letter-spacing: var(--tracking-title); text-wrap: balance;
+}
+.t-display { font-size: var(--fs-display); letter-spacing: -0.03em; line-height: 1; }
+.t-h1 { font-size: var(--fs-h1); }
+.t-h2 { font-size: var(--fs-h2); }
+.t-h3 { font-size: var(--fs-h3); }
+.t-body { font: var(--weight-text) var(--fs-body) / var(--lh-text) var(--font-text); }
+.t-small { font-size: var(--fs-small); line-height: 1.4; }
+.t-label { font: 400 var(--fs-label) / 1.2 var(--font-title); letter-spacing: 0; }
+.t-muted { color: var(--text-muted); }
+.t-measure { max-width: var(--measure); }
+p { text-wrap: pretty; }
+
+
+/* --- Layout primitives ---------------------------------------------------- */
+
+/* Container: the 1436px content column with fluid edges. */
+.container { width: min(100% - 2 * var(--edge), var(--page-max)); margin-inline: auto; }
+
+/* Stack: vertical rhythm. Set --stack on the element to change the gap. */
+.stack { display: flex; flex-direction: column; gap: var(--stack); }
+.stack > * { margin: 0; }
+.stack--sm { --stack: var(--space-4); }
+.stack--md { --stack: var(--space-6); }
+.stack--lg { --stack: var(--space-7); }
+
+/* Grid: 12 columns with 24px gutters, from the Figma frame.
+   Children take .span-N (1–12) and optional .start-N. Everything is one
+   column under 760px unless a child sets .span-sm-*. */
+.grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--row-gap, var(--space-8)); }
+.grid > * { grid-column: 1 / -1; }
+@media (min-width: 761px) {
+  .span-3 { grid-column: span 3; } .span-4 { grid-column: span 4; } .span-5 { grid-column: span 5; }
+  .span-6 { grid-column: span 6; } .span-7 { grid-column: span 7; } .span-8 { grid-column: span 8; }
+  .span-12 { grid-column: 1 / -1; }
+  .start-1 { grid-column-start: 1; } .start-6 { grid-column-start: 6; } .start-7 { grid-column-start: 7; }
+  .start-8 { grid-column-start: 8; } .start-9 { grid-column-start: 9; }
+}
+
+/* Section: the unit of a page. Spacing comes from here, not from children. */
+.section { padding-block: var(--section-gap); }
+.section--lg { padding-block: var(--section-gap-lg); }
+.section--flush-top { padding-top: 0; }
+.section--flush-bottom { padding-bottom: 0; }
+
+/* Screen sections: sized to the window under the sticky header, with content
+   top-aligned (never centred). Only on landscape windows at least 761px wide and
+   560px tall; elsewhere they fall back to a normal .section and media keep their ratios.
+   .section--screen    at least one screen tall
+   .section--spread    with --screen: the last child sits at the bottom of the screen
+   .section--fit       exactly one screen tall; a .fill child takes the height left
+   .section--screens   a section of several .screen blocks, one screen each (a
+                       .screen works like .section--fit); the h2 is in the first */
+@media (min-width: 761px) and (min-height: 560px) and (orientation: landscape) {
+  .section--screen { min-height: calc(100svh - var(--header-h)); display: flex; flex-direction: column; padding-block: var(--screen-pad); }
+  .section--spread { justify-content: space-between; gap: var(--space-9); }
+  .section--fit, .screen { height: calc(100svh - var(--header-h)); max-height: 1100px; display: flex; flex-direction: column; padding-block: var(--screen-pad); }
+  .section--screens { padding-block: 0; }
+  .section--screens > .screen + .screen { padding-top: var(--screen-pad); }
+  :is(.section--fit, .screen) > .fill { flex: 1 1 0; min-height: 0; }
+  .fill:not(.grid) { display: flex; flex-direction: column; }
+  .fill > .media { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
+}
+
+/* Outside screen mode, screens in a section are spaced like sections. */
+.section--screens > .screen + .screen { padding-top: var(--section-gap); }
+
+/* Utilities */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: absolute; left: var(--edge); top: -100px; z-index: 100; padding: var(--space-3) var(--space-4); background: var(--black); color: var(--white); font: 400 var(--fs-label) / 1 var(--font-title); }
+.skip-link:focus { top: var(--space-3); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}

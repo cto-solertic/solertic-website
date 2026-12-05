@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solertic design system</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logomark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/dot.css">
+<script src="js/site.js" defer></script>
+<style>
+/* Styles for this reference page only. */
+.ds-block { border-top: 1px solid var(--line); padding-top: var(--space-6); }
+.ds-note { font-size: var(--fs-small); color: var(--text-muted); }
+.ds-code { font: 400 0.8125rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text-muted); }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--gutter); }
+.swatch { display: grid; gap: var(--space-2); }
+.swatch__chip { aspect-ratio: 1; border-radius: var(--radius-square); box-shadow: inset 0 0 0 1px var(--line); }
+.surfaces { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--gutter); }
+.surfaces > div { padding: var(--space-6); display: grid; gap: var(--space-4); box-shadow: inset 0 0 0 1px var(--line); }
+.type-row { display: grid; grid-template-columns: 180px 1fr; gap: var(--gutter); align-items: baseline; padding-block: var(--space-4); border-bottom: 1px solid var(--line); }
+@media (max-width: 760px) { .type-row { grid-template-columns: 1fr; gap: var(--space-2); } }
+.space-row { display: flex; align-items: center; gap: var(--space-4); }
+.space-row i { display: block; height: 16px; background: var(--accent); }
+.space-row span { width: 160px; flex: none; }
+.ds-grid > span { height: 120px; grid-column: span 1 !important; background: rgb(255 63 0 / 0.1); border-inline: 1px solid rgb(255 63 0 / 0.3); }
+.ratio-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--gutter); align-items: end; }
+.ratio-list .media { display: grid; place-items: center; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container site-header__bar">
+    <a class="logo" href="./" aria-label="Solertic, home"><svg aria-hidden="true"><use href="img/brand.svg#wordmark"/></svg></a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M2 14h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <nav class="nav" id="site-nav" aria-label="Design system">
+      <a href="#colour">Colour</a>
+      <a href="#type">Type</a>
+      <a href="#space">Space</a>
+      <a href="#layout">Layout</a>
+      <a href="#components">Components</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section">
+    <div class="container stack stack--md">
+      <h1 class="t-display">Design system</h1>
+      <p class="t-measure">Every page on solertic.com is built from these tokens and components. If a page needs something that isn't here, add it here first, then use it. Rules in full are in <code class="ds-code">DESIGN.md</code>. Press <strong>G</strong> on any page to see the grid.</p>
+    </div>
+  </section>
+
+  <!-- Colour -->
+  <section class="section section--flush-top" id="colour" aria-labelledby="colour-title">
+    <div class="container stack stack--lg">
+      <div class="ds-block stack stack--sm"><h2 class="t-h1" id="colour-title">Colour</h2><p class="ds-note t-measure">The brand palette. Components never use these directly; they use the role tokens below, which change with the surface.</p></div>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch__chip" style="background:var(--orange)"></div><strong class="t-label">Orange</strong><span class="ds-code">--orange #FF3F00</span></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--black)"></div><strong class="t-label">Black (ink)</strong><span class="ds-code">--black #121211</span></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--near-black)"></div><strong class="t-label">Near black</strong><span class="ds-code">--near-black #202220</span></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--silver)"></div><strong class="t-label">Silver</strong><span class="ds-code">--silver #F2F2F2</span></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--stone)"></div><strong class="t-label">Stone</strong><span class="ds-code">--stone #E4E4E1</span></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--warm-gray)"></div><strong class="t-label">Warm gray</strong><span class="ds-code">--warm-gray #6F6B66</span></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--white)"></div><strong class="t-label">White</strong><span class="ds-code">--white #FFFFFF</span></div>
+      </div>
+
+      <div class="stack stack--sm"><h3 class="t-h2">Surfaces</h3><p class="ds-note t-measure">Set <code class="ds-code">data-surface</code> on a section. Text, lines, buttons and the logo follow. Orange text is never used at body size on white: it fails contrast.</p></div>
+      <div class="surfaces">
+        <div data-surface="white"><span class="logo"><svg aria-hidden="true"><use href="img/brand.svg#wordmark"/></svg></span><strong class="t-label">data-surface="white"</strong><p class="t-small">Default. Text in ink, muted in warm gray.</p><a class="btn" href="#">Primary</a></div>
+        <div data-surface="silver"><span class="logo"><svg aria-hidden="true"><use href="img/brand.svg#wordmark"/></svg></span><strong class="t-label">data-surface="silver"</strong><p class="t-small">Bands that group a section, like Services.</p><a class="btn" href="#">Primary</a></div>
+        <div data-surface="ink"><span class="logo"><svg aria-hidden="true"><use href="img/brand.svg#wordmark"/></svg></span><strong class="t-label">data-surface="ink"</strong><p class="t-small">Statements and case study heroes. White text.</p><a class="btn" href="#">Primary</a></div>
+        <div data-surface="orange"><span class="logo"><svg aria-hidden="true"><use href="img/brand.svg#wordmark"/></svg></span><strong class="t-label">data-surface="orange"</strong><p class="t-small">Rare, for one strong moment. Logo turns all black.</p><a class="btn" href="#">Primary</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Type -->
+  <section class="section section--flush-top" id="type" aria-labelledby="type-title">
+    <div class="container stack stack--lg">
+      <div class="ds-block stack stack--sm"><h2 class="t-h1" id="type-title">Type</h2><p class="ds-note t-measure">Allo Sharp Medium for titles, Allo Light for text. Sizes are fluid between a 375px phone and the 1512px frame. Pick the class by role, not by tag.</p></div>
+      <div>
+        <div class="type-row"><span class="ds-code">.t-display<br>48 → 104</span><span class="t-display">Made to a standard</span></div>
+        <div class="type-row"><span class="ds-code">.t-h1<br>36 → 48</span><span class="t-h1">Section title</span></div>
+        <div class="type-row"><span class="ds-code">.t-h2<br>26 → 32</span><span class="t-h2">Card title or lead title</span></div>
+        <div class="type-row"><span class="ds-code">.t-h3<br>20 → 24</span><span class="t-h3">Small title, tile labels</span></div>
+        <div class="type-row"><span class="ds-code">.t-body<br>18 → 24, Light</span><span class="t-body t-measure">Body text. Plain, specific and confident without hype. Keep sentences under 25 words.</span></div>
+        <div class="type-row"><span class="ds-code">.t-small<br>16 → 18</span><span class="t-small">Captions, notes and text on tiles.</span></div>
+        <div class="type-row"><span class="ds-code">.t-label<br>15, Allo Sharp</span><span class="t-label">Navigation, footer, labels</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Space -->
+  <section class="section section--flush-top" id="space" aria-labelledby="space-title">
+    <div class="container stack stack--lg">
+      <div class="ds-block stack stack--sm"><h2 class="t-h1" id="space-title">Space</h2><p class="ds-note t-measure">A 4px base. Sections take their padding from <code class="ds-code">.section</code> (64 → 128) or <code class="ds-code">.section--lg</code> (96 → 208); nothing inside a section adds outer margins.</p></div>
+      <div class="stack stack--sm">
+        <div class="space-row"><span class="ds-code">--space-1 · 4</span><i style="width:4px"></i></div>
+        <div class="space-row"><span class="ds-code">--space-2 · 8</span><i style="width:8px"></i></div>
+        <div class="space-row"><span class="ds-code">--space-3 · 12</span><i style="width:12px"></i></div>
+        <div class="space-row"><span class="ds-code">--space-4 · 16</span><i style="width:16px"></i></div>
+        <div class="space-row"><span class="ds-code">--space-5 · 24</span><i style="width:24px"></i></div>
+        <div class="space-row"><span class="ds-code">--space-6 · 32</span><i style="width:32px"></i></div>
+        <div class="space-row"><span class="ds-code">--space-7 · 40</span><i style="width:40px"></i></div>
+        <div class="space-row"><span class="ds-code">--space-8 · 48</span><i style="width:48px"></i></div>
+        <div class="space-row"><span class="ds-code">--space-9 · 64</span><i style="width:64px"></i></div>
+        <div class="space-row"><span class="ds-code">--space-10 · 96</span><i style="width:96px"></i></div>
+        <div class="space-row"><span class="ds-code">--space-11 · 128</span><i style="width:128px"></i></div>
+        <div class="space-row"><span class="ds-code">--space-12 · 160</span><i style="width:160px"></i></div>
+        <div class="space-row"><span class="ds-code">--space-13 · 208</span><i style="width:208px"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layout -->
+  <section class="section section--flush-top" id="layout" aria-labelledby="layout-title">
+    <div class="container stack stack--lg">
+      <div class="ds-block stack stack--sm"><h2 class="t-h1" id="layout-title">Layout</h2><p class="ds-note t-measure">The Figma frame: 1512px wide, 38px edges, 1436px of content, 12 columns, 24px gutters. Edges and gutters shrink on small screens. Under 760px every grid is one column.</p></div>
+      <div class="grid ds-grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="stack stack--sm"><h3 class="t-h2">Screen-sized sections</h3><p class="ds-note t-measure">On landscape windows a section reads as one screen under the header. <code class="ds-code">.section--fit</code> is exactly one screen and its <code class="ds-code">.fill</code> child (an image or carousel) takes the leftover height. <code class="ds-code">.section--screen</code> is at least one screen; add <code class="ds-code">.section--spread</code> to pin the last block to the bottom. <code class="ds-code">.section--screens</code> holds one <code class="ds-code">.screen</code> per screen for longer sections, the title in the first. Content is always top-aligned, and there are no carousels: show what fits side by side. Phones and portrait tablets fall back to normal flow. Add <code class="ds-code">.media--keep-top-left</code> when a cropped image has its subject in that corner.</p></div>
+      <div class="stack stack--sm"><h3 class="t-h2">Section head</h3><p class="ds-note">Starts most sections: the title on 8 columns, the intro on the last 4.</p></div>
+      <div class="grid section-head section-head--flush">
+        <div class="section-head__title"><h4 class="t-h1">A section title in one line</h4></div>
+        <div class="section-head__aside stack stack--md"><p>One or two sentences that say what the section shows and why it matters.</p><a class="btn btn--text" href="#">Optional link <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Components -->
+  <section class="section section--flush-top" id="components" aria-labelledby="components-title">
+    <div class="container stack stack--lg">
+      <div class="ds-block stack stack--sm"><h2 class="t-h1" id="components-title">Components</h2></div>
+
+      <div class="stack stack--sm"><h3 class="t-h2">Buttons</h3><p class="ds-note">One primary button per view. Secondary for the second action, text link for everything else. Buttons press to 97% on click; hover colours only on real pointers.</p></div>
+      <div style="display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center">
+        <a class="btn" href="#">Start a project <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn--secondary" href="#">See the work</a>
+        <a class="btn btn--text" href="#">Read the case study <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <button class="icon-button" type="button" aria-label="Next"><svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+
+      <div class="stack stack--sm"><h3 class="t-h2">Media slots</h3><p class="ds-note t-measure">Fixed ratios from the Case Study Structure brief. Export images at twice the slot size; hero and feature become 4:3 on phones.</p></div>
+      <div class="ratio-list">
+        <div class="stack stack--sm"><div class="media media--small"><span class="ds-code">578 : 393</span></div><span class="ds-code">.media--small</span></div>
+        <div class="stack stack--sm"><div class="media media--large"><span class="ds-code">762 : 518</span></div><span class="ds-code">.media--large</span></div>
+        <div class="stack stack--sm"><div class="media media--half"><span class="ds-code">706 : 500</span></div><span class="ds-code">.media--half</span></div>
+        <div class="stack stack--sm"><div class="media media--tile"><span class="ds-code">599 : 500</span></div><span class="ds-code">.media--tile</span></div>
+        <div class="stack stack--sm"><div class="media media--feature"><span class="ds-code">1436 : 799</span></div><span class="ds-code">.media--feature</span></div>
+        <div class="stack stack--sm"><div class="media media--hero"><span class="ds-code">1436 : 820</span></div><span class="ds-code">.media--hero</span></div>
+        <div class="stack stack--sm"><div class="media"><span class="ds-code">16 : 9</span></div><span class="ds-code">.media (default)</span></div>
+        <div class="stack stack--sm"><div class="media media--square"><span class="ds-code">1 : 1</span></div><span class="ds-code">.media--square</span></div>
+      </div>
+
+      <div class="stack stack--sm"><h3 class="t-h2">Cards</h3><p class="ds-note t-measure">Media, title, one line of 8 to 12 words. Arrange them with <code class="ds-code">.card-pair</code> (5 + 6 columns, add <code class="ds-code">--flip</code> on alternate rows) or <code class="ds-code">.card-grid</code> (2 × 2).</p></div>
+      <div class="grid card-pair">
+        <a class="card" href="#"><div class="media media--small"><img src="img/b1.jpg" alt="" width="1524" height="1036" loading="lazy"></div><div class="card__body"><h4 class="card__title">Small card</h4><p class="card__text">Five columns, left of a pair.</p></div></a>
+        <a class="card" href="#"><div class="media media--large"><img src="img/b2.jpg" alt="" width="1524" height="1036" loading="lazy"></div><div class="card__body"><h4 class="card__title">Large card</h4><p class="card__text">Six columns, right of a pair.</p></div></a>
+      </div>
+
+      <div class="stack stack--sm"><h3 class="t-h2">Tile</h3><p class="ds-note">An image with a white label panel. Used in carousels.</p></div>
+      <div class="grid"><div class="tile span-5"><div class="media media--tile"><img src="img/s2.jpg" alt="" width="1198" height="1000" loading="lazy"></div><div class="tile__label"><h4 class="t-h3">Products</h4><p>Websites, web apps and mobile apps.</p></div></div></div>
+    </div>
+  </section>
+  <section class="section section--flush-top" id="dot-route" aria-labelledby="dot-title">
+    <div class="container">
+      <div class="ds-block stack stack--sm"><h2 class="t-h1" id="dot-title">The dot route<span class="dot-anchor"></span></h2><p class="ds-note t-measure">The homepage's main visual: the orange square from the wordmark travels the page and stops on elements marked <code class="ds-code">data-dot</code>. Here the stops are drawn still, the way they look without motion. Markup and rules are in DESIGN.md.</p></div>
+      <div class="grid" style="row-gap: var(--space-6)">
+        <div class="span-4 stack stack--sm"><p class="t-h2">Title stop<span class="dot-anchor"></span></p><p class="t-small t-muted"><code class="ds-code">.dot-anchor[data-dot="dot"]</code>: the last thing in a heading, sized 0.26em.</p></div>
+        <div class="span-4 stack stack--sm"><div class="dot-hosted" style="min-height: 180px"><div class="dot-stage"></div><p class="t-h3">Content on the dot</p></div><p class="t-small t-muted"><code class="ds-code">.dot-hosted</code> + <code class="ds-code">.dot-stage[data-dot="host"]</code>: a panel behind content.</p></div>
+        <div class="span-4 stack stack--sm"><div class="dot-full" style="min-height: 180px; padding: var(--space-6)"><div class="dot-stage"></div><p class="t-h3">Full section</p></div><p class="t-small t-muted"><code class="ds-code">.dot-full</code> + <code class="ds-code">.dot-stage[data-dot="full"]</code>: edge to edge, square corners.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__row">
+    <span>&copy; 2026 Solertic</span>
+    <a href="./">Back to the site</a>
+  </div>
+  <div class="site-footer__mark" aria-hidden="true"><svg><use href="img/brand.svg#wordmark"/></svg></div>
+</footer>
+</body>
+</html>

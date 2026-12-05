@@ -1,0 +1,447 @@
+// Mixed route, the homepage (index.html): the editorial layout, with the orange dot travelling it.
+//
+// One smoothed scroll value (a critically damped spring) drives everything:
+//   - the wordmark shrinking into the header while the dot-hero grows to full screen
+//   - words darkening as you read
+//   - two pinned "rolls" whose titles move up through one line (Services, Process)
+//   - the drifting gallery, the opening image, the rising footer wordmark
+//   - the dot, which moves between stops ([data-dot]) and rests on each
+//
+// Each stop has a scroll position (`at`) where the dot sits on it exactly and
+// the rect it fills on screen then (`rest`). Stops inside a pinned stage are
+// "pinned": their rect is fixed to the screen while the stage is stuck.
+// Layout is measured on load and resize only; a frame is arithmetic.
+(() => {
+  const html = document.documentElement;
+  // ?static shows the page as people with reduced motion see it (for checking).
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]static\b/.test(location.search)) { html.classList.remove('mx-intro'); return; }
+  html.classList.add('ed-live', 'mx-live');
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp01 = v => Math.min(1, Math.max(0, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const inOut = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const out = t => 1 - Math.pow(1 - t, 3);
+  const bezier = (x1, y1, x2, y2) => t => {
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+    const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    let u = t;
+    for (let i = 0; i < 8; i++) {
+      const x = ((ax * u + bx) * u + cx) * u - t, d = (3 * ax * u + 2 * bx) * u + cx;
+      if (Math.abs(x) < 1e-5 || !d) break;
+      u -= x / d;
+    }
+    u = clamp01(u);
+    return ((ay * u + by) * u + cy) * u;
+  };
+  const easeX = bezier(0.3, 0, 0.15, 1), easeY = bezier(0.6, 0, 0.25, 1), easeSize = bezier(0.45, 0, 0.2, 1);
+  const easeIntro = bezier(0.77, 0, 0.175, 1);
+  const win = (t, a, b) => clamp01((t - a) / (b - a));
+
+  // A move between two rects: size and position don't move in lockstep, and
+  // x and y use different curves, so it travels on a soft arc.
+  function travel(from, to, t) {
+    const growing = to.w * to.h > from.w * from.h;
+    const ts = easeSize(growing ? win(t, 0.18, 1) : win(t, 0, 0.72));
+    const tp = growing ? win(t, 0, 0.85) : win(t, 0.08, 1);
+    const w = lerp(from.w, to.w, ts), h = lerp(from.h, to.h, ts);
+    const cx = lerp(from.x + from.w / 2, to.x + to.w / 2, easeX(tp));
+    const cy = lerp(from.y + from.h / 2, to.y + to.h / 2, easeY(tp));
+    return { x: cx - w / 2, y: cy - h / 2, w, h, r: lerp(from.r, to.r, ts) };
+  }
+  const mixRect = (a, b, t) => ({ x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), w: lerp(a.w, b.w, t), h: lerp(a.h, b.h, t), r: lerp(a.r, b.r, t) });
+
+  // The wordmark's own square (img/brand.svg).
+  const VB = { x: 30, y: -1, w: 3279 }, MARK_DOT = { x: 2644, y: 5.5, size: 141 };
+  const wordmarkDot = (left, top, width) => {
+    const k = width / VB.w, s = MARK_DOT.size * k;
+    return { x: left + (MARK_DOT.x - VB.x) * k, y: top + (MARK_DOT.y - VB.y) * k, w: s, h: s, r: s * 0.14 };
+  };
+
+  // --- Words that darken as you read --------------------------------------------
+  for (const el of $$('[data-scrub]')) {
+    const nodes = [...el.childNodes];
+    el.textContent = '';
+    for (const n of nodes) {
+      if (n.nodeType === 3) {
+        for (const part of n.textContent.split(/(\s+)/)) {
+          if (!part) continue;
+          if (/^\s+$/.test(part)) el.append(part);
+          else { const w = document.createElement('span'); w.className = 'w'; w.textContent = part; el.append(w); }
+        }
+      } else { n.classList?.add('w'); el.append(n); }
+    }
+  }
+
+  // --- Elements -----------------------------------------------------------------------
+  const dot = document.createElement('div');
+  dot.className = 'dot';
+  dot.setAttribute('aria-hidden', 'true');
+  document.body.append(dot);
+
+  const mark = $('.ed-mark'), nav = $('.ed-nav'), band = $('.mx-band');
+  const hero = $('.mx-hero'), panel = $('.mx-hero__panel');
+  const scrubs = $$('[data-scrub]').map(el => ({ el, words: $$('.w', el), last: [] }));
+  const rolls = $$('[data-roll]').map(el => {
+    const stage = $('.mx-roll__stage', el);
+    const note = document.createElement('p');
+    note.className = 'mx-roll__note';
+    note.setAttribute('aria-hidden', 'true');
+    stage.append(note);
+    const rows = $$('.mx-roll__track li', el);
+    return { el, stage, rows, track: $('.mx-roll__track', el), note, notes: rows.map(li => $('p', li)?.textContent || ''),
+      count: $('.mx-roll__count b', el), pics: $('.mx-roll__pics', el), strip: $('.mx-roll__strip', el), on: -1, lastO: [] };
+  });
+  const gallery = $('.ed-gallery');
+  const items = $$('.ed-gallery__items li').map(el => {
+    const d = parseFloat(el.style.getPropertyValue('--d')) || 1;
+    if (d < 0.75) el.dataset.deep = '';
+    if (d >= 1.1) el.dataset.near = '';
+    return { el, d, y: parseFloat(el.style.getPropertyValue('--y')) / 100 || 0 };
+  });
+  const capsImg = $('[data-reveal]');
+  const footMark = $('.ed-footer__mark');
+  const pill = $('.ed-pill'), pillLabel = $('.ed-pill__label'), pillNext = $('.ed-pill__next');
+
+  // --- Measure ---------------------------------------------------------------------------
+  let vh = innerHeight, vw = innerWidth, maxScroll = 0;
+  const L = {};
+  let stops = [];
+  const docTop = el => el.getBoundingClientRect().top + scrollY;
+  const pinOf = section => ({ start: docTop(section), end: docTop(section) + Math.max(1, section.offsetHeight - vh) });
+  const inStage = (el, stage) => {
+    const r = el.getBoundingClientRect(), s = stage.getBoundingClientRect();
+    return { x: r.left, y: r.top - s.top, w: r.width, h: r.height };
+  };
+
+  function measure() {
+    vh = innerHeight; vw = innerWidth;
+    maxScroll = Math.max(0, html.scrollHeight - vh);
+    const edge = parseFloat(getComputedStyle(mark).left) || 0;
+    const pad = parseFloat(getComputedStyle(mark).top) || 0;
+    const bigW = mark.offsetWidth, bigH = bigW * 719 / 3279;
+    const headH = parseFloat(getComputedStyle(html).getPropertyValue('--ed-head-h')) || 72;
+    const smallW = Math.min(140, Math.max(112, vw * 0.09));
+    L.mark = { s: smallW / bigW, y1: (headH - bigH * smallW / bigW) / 2 - pad, edge, pad, bigW };
+    const heroPin = { start: 0, end: Math.max(1, hero.offsetHeight - vh) };
+    L.hero = { len: heroPin.end, r: Math.min(18, Math.max(10, vw * 0.012)) };
+
+    for (const s of scrubs) { s.top = docTop(s.el); s.h = s.el.offsetHeight; }
+    for (const r of rolls) {
+      r.pin = pinOf(r.el);
+      r.n = r.rows.length;
+      r.row = r.rows[0].offsetHeight;
+      r.frameH = r.pics ? r.pics.offsetHeight : 0;
+    }
+    if (gallery) { L.gal = pinOf(gallery); for (const it of items) { it.h = it.el.offsetHeight; it.base = vh * (0.95 + it.y); } }
+    if (capsImg) L.caps = docTop(capsImg);
+    L.foot = { top: docTop(footMark), h: footMark.offsetHeight };
+    L.tones = $$('[data-tone]').map(el => ({ top: docTop(el), bottom: docTop(el) + el.offsetHeight, tone: el.dataset.tone }));
+    L.places = $$('[data-pill]').map(el => ({ top: docTop(el), label: el.dataset.pill }));
+    L.footTop = docTop($('.ed-footer'));
+
+    // The dot's stops, in page order.
+    const full = { x: 0, y: 0, w: vw, h: vh, r: 0 };
+    const free = (el, at, r = null) => {
+      const b = el.getBoundingClientRect();
+      return { el, at, pinned: false, rest: { x: b.left, y: b.top + scrollY - at, w: b.width, h: b.height, r: r ?? b.width * 0.14 } };
+    };
+    const pinned = (rect, at, pin, kind) => ({ at, pinned: true, pin, kind, rest: rect });
+    stops = [];
+    stops.push(pinned({ x: panel.offsetLeft, y: panel.offsetTop, w: panel.offsetWidth, h: panel.offsetHeight, r: L.hero.r }, 0, heroPin, 'hero'));
+    stops.push(pinned(full, L.hero.len * 0.85, heroPin, 'expand'));
+    const stopsIn = $$('.mx-stop');
+    stops.push(free(stopsIn[0], docTop(stopsIn[0]) - vh * 0.6));
+    const svc = rolls[0], marker = $('.mx-roll__marker', svc.el);
+    const mr = inStage(marker, svc.stage);
+    const mRect = { ...mr, r: mr.w * 0.14 };
+    stops.push(pinned(mRect, svc.pin.start, svc.pin), pinned(mRect, svc.pin.end, svc.pin));
+    const gStage = $('.ed-gallery__stage');
+    const gr = inStage(stopsIn[1], gStage);
+    // The gallery title is centred with a transform; at the pinned moment the stage sits at the top.
+    const gRect = { ...gr, r: gr.w * 0.14 };
+    stops.push(pinned(gRect, L.gal.start + (L.gal.end - L.gal.start) * 0.06, L.gal), pinned(gRect, L.gal.end, L.gal));
+    const pro = rolls[1];
+    stops.push(pinned(full, pro.pin.start, pro.pin), pinned(full, pro.pin.end, pro.pin));
+    stops.push(free(stopsIn[2], docTop(stopsIn[2]) - vh * 0.6));
+    const contact = $('.mx-contact');
+    // The dot holds the whole contact section until it is mostly scrolled past.
+    stops.push({ ...free(contact, docTop(contact), 0), hold: Math.max(0, contact.offsetHeight - vh * 0.45) });
+    const svg = $('svg', footMark);
+    const svgTop = docTop(footMark) + parseFloat(getComputedStyle(footMark).paddingTop) - maxScroll;
+    stops.push({ at: maxScroll, pinned: false, rest: wordmarkDot(svg.getBoundingClientRect().left, svgTop, svg.getBoundingClientRect().width) });
+
+    for (let i = 1; i < stops.length; i++) stops[i].at = Math.max(stops[i].at, stops[i - 1].at + 1);
+    stops[stops.length - 1].at = Math.max(stops[stops.length - 1].at, maxScroll);
+    for (let i = stops.length - 2; i >= 0; i--) stops[i].at = Math.min(stops[i].at, stops[i + 1].at - 1);
+  }
+
+  // Where a stop's surface has moved on screen between the smoothed scroll (sy)
+  // and the real one (y): the page moves with scroll; a stuck stage does not.
+  const offsetAt = (s, y) => s.pinned ? -(y - Math.min(Math.max(y, s.pin.start), s.pin.end)) : -y;
+  const shiftOf = (s, sy, y) => offsetAt(s, y) - offsetAt(s, sy);
+
+  function dotAt(sy, y) {
+    const first = stops[0], last = stops[stops.length - 1];
+    const follow = (s, d) => s.pinned ? s.rest : { ...s.rest, y: s.rest.y - d };
+    let rc, shift;
+    if (sy <= first.at) { rc = follow(first, sy - first.at); shift = shiftOf(first, sy, y); }
+    else if (sy >= last.at) { rc = follow(last, sy - last.at); shift = shiftOf(last, sy, y); }
+    else {
+      let i = 0;
+      while (sy >= stops[i + 1].at) i++;
+      const a = stops[i], b = stops[i + 1];
+      const len = b.at - a.at, d = sy - a.at;
+      if (b.kind === 'expand') {
+        // The opening: the dot-hero grows to the full screen with the wordmark's move.
+        rc = mixRect(a.rest, b.rest, inOut(clamp01(d / len)));
+        shift = shiftOf(a, sy, y);
+      } else {
+        const hold = a.kind === 'expand' ? 0 : a.hold != null ? Math.min(a.hold, len * 0.85) : Math.min(vh * 0.06, len * 0.1);
+        if (d <= hold) { rc = follow(a, d); shift = shiftOf(a, sy, y); }
+        else {
+          const t = clamp01((d - hold) / ((len - hold) * (a.kind === 'expand' ? 0.7 : 1)));
+          rc = travel(follow(a, hold), b.rest, t);
+          shift = lerp(shiftOf(a, sy, y), shiftOf(b, sy, y), t);
+        }
+      }
+    }
+    return { ...rc, y: rc.y + shift, base: rc.y };
+  }
+
+  const paint = rc => {
+    dot.style.transform = `translate3d(${rc.x.toFixed(2)}px, ${rc.y.toFixed(2)}px, 0)`;
+    dot.style.width = `${Math.max(0, rc.w).toFixed(2)}px`;
+    dot.style.height = `${Math.max(0, rc.h).toFixed(2)}px`;
+    // Brand: squares round at 14% of their width, to the nearest whole pixel.
+    dot.style.borderRadius = `${Math.max(0, Math.round(rc.r))}px`;
+  };
+
+  // --- One frame ---------------------------------------------------------------------------
+  const set = (el, prop, v) => { if (el._c?.[prop] !== v) { (el._c ||= {})[prop] = v; el.style.setProperty(prop, v); } };
+  let prev = null, vel = { x: 0, y: 0 }, isAbove = null;
+
+  function draw(sy, y, dt) {
+    // Opening: the wordmark shrinks into the header; its square comes back once it's there.
+    const e = inOut(clamp01(sy / (L.hero.len * 0.85)));
+    mark.style.transform = `translate3d(0, ${lerp(0, L.mark.y1, e).toFixed(2)}px, 0) scale(${lerp(1, L.mark.s, e).toFixed(4)})`;
+    // The black ground goes once the dot covers the whole screen, so the page
+    // behind it is white when the dot shrinks away.
+    band.style.visibility = e > 0.999 ? 'hidden' : '';
+    const navO = clamp01((e - 0.55) / 0.3);
+    nav.style.opacity = navO.toFixed(3);
+    nav.style.transform = `translate3d(0, ${((1 - navO) * -6).toFixed(1)}px, 0)`;
+    nav.style.visibility = navO > 0 ? '' : 'hidden';
+
+    for (const s of scrubs) {
+      const p = (vh * 0.88 - (s.top - sy)) / (s.h + vh * 0.24);
+      const n = s.words.length;
+      for (let i = 0; i < n; i++) {
+        const o = (0.16 + 0.84 * clamp01(p * n * 1.08 - i)).toFixed(2);
+        if (s.last[i] !== o) { s.last[i] = o; s.words[i].style.setProperty('--o', o); }
+      }
+    }
+
+    // Rolls: the titles move up a row at a time, resting on each.
+    for (const r of rolls) {
+      const p = clamp01((sy - r.pin.start) / (r.pin.end - r.pin.start));
+      const raw = p * (r.n - 1);
+      const i = Math.min(r.n - 2, Math.floor(raw));
+      const f = i + inOut(clamp01(raw - i));
+      r.track.style.transform = `translate3d(0, ${(-(f * r.row) - r.row / 2).toFixed(1)}px, 0)`;
+      r.rows.forEach((li, j) => {
+        const o = (1 - 0.8 * clamp01(Math.abs(j - f))).toFixed(2);
+        if (r.lastO[j] !== o) { r.lastO[j] = o; li.style.setProperty('--o', o); }
+      });
+      if (r.strip) r.strip.style.transform = `translate3d(0, ${(-(r.n - 1 - f) * r.frameH).toFixed(1)}px, 0)`;
+      const on = Math.round(f);
+      if (on !== r.on) {
+        const first = r.on < 0;
+        r.on = on;
+        r.count.textContent = on + 1;
+        if (first) r.note.textContent = r.notes[on];
+        else {
+          r.note.classList.add('is-swapping');
+          clearTimeout(r.t);
+          r.t = setTimeout(() => { r.note.textContent = r.notes[on]; r.note.classList.remove('is-swapping'); }, 150);
+        }
+      }
+    }
+
+    if (L.gal) {
+      const p = clamp01((sy - L.gal.start) / (L.gal.end - L.gal.start));
+      for (const it of items) {
+        const travelPx = p * Math.max(it.d * vh * 3.1, it.base + it.h + 40);
+        it.el.style.transform = `translate3d(0, ${(it.base - travelPx).toFixed(1)}px, 0)`;
+      }
+    }
+    if (capsImg) {
+      const p = out(clamp01((vh - (L.caps - sy)) / (vh * 0.85)));
+      set(capsImg, '--ri', `${lerp(12, 0, p).toFixed(2)}%`);
+      set(capsImg, '--rs', lerp(1.14, 1, p).toFixed(4));
+    }
+    {
+      const p = out(clamp01((vh - (L.foot.top - sy)) / L.foot.h));
+      set(footMark, '--fy', `${lerp(45, 0, p).toFixed(2)}%`);
+    }
+
+    // The dot. While small it stretches a touch along its own travel
+    // (measured against what it rides on, so plain scrolling doesn't count).
+    const rc = dotAt(sy, y);
+    const ref = { x: rc.x + rc.w / 2, y: rc.base + rc.h / 2 };
+    if (prev && dt) {
+      const k = 1 - Math.exp(-dt / 0.06);
+      vel.x += ((ref.x - prev.x) / dt - vel.x) * k;
+      vel.y += ((ref.y - prev.y) / dt - vel.y) * k;
+    }
+    prev = ref;
+    const small = rc.w < 160 && rc.h < 160;
+    const speed = Math.hypot(vel.x, vel.y);
+    if (small && speed > 40) {
+      const s = Math.min(0.2, speed / 9000);
+      const fx = 1 + s * Math.abs(vel.x) / speed, fy = 1 + s * Math.abs(vel.y) / speed, n = Math.sqrt(fx * fy);
+      const w = rc.w * fx / n, h = rc.h * fy / n;
+      rc.x -= (w - rc.w) / 2; rc.y -= (h - rc.h) / 2; rc.w = w; rc.h = h;
+    }
+    paint(rc);
+    if (small !== isAbove) { dot.style.zIndex = small ? 3 : ''; isAbove = small; }
+    return speed;
+  }
+
+  // Header colour and the pill follow the real scroll.
+  let tone = null, place = -1;
+  function chrome(y) {
+    let t;
+    if (y < L.hero.len) t = inOut(clamp01(y / (L.hero.len * 0.85))) < 0.82 ? 'dark' : 'orange';
+    else t = L.tones.findLast(r => y + 36 >= r.top && y + 36 < r.bottom)?.tone || 'light';
+    if (t !== tone) {
+      html.classList.toggle('tone-dark', t === 'dark');
+      html.classList.toggle('tone-orange', t === 'orange');
+      tone = t;
+    }
+    html.classList.toggle('mx-head-solid', y >= L.hero.len - 1);
+    let idx = 0;
+    for (let i = 0; i < L.places.length; i++) if (L.places[i].top - y <= vh * 0.5) idx = i;
+    if (idx !== place) {
+      place = idx;
+      const label = L.places[idx].label;
+      pillLabel.classList.add('is-swapping');
+      clearTimeout(pillLabel._t);
+      pillLabel._t = setTimeout(() => { pillLabel.textContent = label; pillLabel.classList.remove('is-swapping'); }, 150);
+    }
+    pill.classList.toggle('is-on', y > L.hero.len * 0.7 && y + vh * 0.85 < L.footTop);
+  }
+  pillNext.addEventListener('click', () => {
+    const next = L.places.find(p => p.top > scrollY + 8);
+    if (next) scrollTo({ top: next.top, behavior: 'smooth' });
+  });
+
+  // --- Smoothed scroll -------------------------------------------------------------------------
+  const SMOOTH = 0.15;
+  let sy = scrollY, sv = 0, last = 0, running = false;
+  function tick(now) {
+    const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000 || 0.016));
+    last = now;
+    const y = scrollY;
+    if (Math.abs(y - sy) > vh * 1.2) { sy = y - Math.sign(y - sy) * vh * 1.2; sv = 0; }
+    const omega = 2 / SMOOTH, x = omega * dt, decay = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
+    const change = sy - y, temp = (sv + omega * change) * dt;
+    sv = (sv - omega * temp) * decay;
+    sy = y + (change + temp) * decay;
+    if (Math.abs(sy - y) < 0.05 && Math.abs(sv) < 0.5) { sy = y; sv = 0; }
+    const speed = draw(sy, y, dt);
+    chrome(y);
+    running = sy !== y || speed > 1;
+    if (running) requestAnimationFrame(tick);
+  }
+  const request = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); } };
+  const remeasure = () => { measure(); sy = scrollY; sv = 0; prev = null; draw(sy, scrollY, 0); chrome(scrollY); };
+
+  function start() {
+    remeasure();
+    addEventListener('scroll', request, { passive: true });
+    addEventListener('resize', remeasure);
+    new ResizeObserver(remeasure).observe(document.body);
+    document.fonts?.ready.then(remeasure);
+    addEventListener('load', remeasure);
+  }
+
+  // --- Intro ---------------------------------------------------------------------------------
+  // The reference's order, in Solertic's materials:
+  //   0.1s   small lines slide up into place (top left, bottom corners); a counter runs
+  //   0.25s  the letters rise from the baseline one by one, left to right
+  //   ~1.2s  the orange square lands on the i, last
+  //   2.3s   the lines slide away; the wordmark glides from the middle to the top
+  //          while the dot-hero rises in from below the screen (1.1s, together)
+  //   3.4s   the headline arrives; scrolling takes over
+  // Once a session; ?intro replays; any click, key, wheel or touch skips to the end.
+  function intro() {
+    scrollTo(0, 0);
+    measure();
+    const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
+    const easeExpo = bezier(0.16, 1, 0.3, 1);
+    const svg = $('svg', mark);
+    const box = svg.getBoundingClientRect();
+    const dy = Math.round((vh - box.height) / 2 - box.top);
+    const lines = $$('.mx-loader .mx-line > span');
+    const letters = $$('.mx-l', svg), idot = $('.mx-idot', svg), count = $('.mx-count');
+    const anims = [], timers = [];
+    let raf = 0, done = false;
+    const A = (el, kf, o) => { const a = el.animate(kf, { fill: 'both', ...o }); anims.push(a); return a; };
+    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+    const rest = stops[0].rest;
+    const below = { ...rest, y: vh + 8 };
+
+    svg.style.transform = `translateY(${dy}px)`;
+    paint(below);
+
+    lines.forEach((el, i) => A(el, [{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 700, delay: 100 + i * 70, easing: EASE }));
+    letters.forEach((el, i) => A(el, [{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 1000, delay: 250 + i * 75, easing: EASE }));
+    const dotAt = 250 + (letters.length - 1) * 75 + 420;
+    A(idot, [{ opacity: 0, transform: 'translateY(-140%)' }, { opacity: 1, transform: 'none' }], { duration: 650, delay: dotAt, easing: EASE });
+
+    // The counter runs while the mark builds, then holds at 100.
+    const c0 = performance.now(), C = dotAt + 650;
+    const countUp = now => {
+      const t = clamp01((now - c0) / C);
+      count.textContent = Math.round(easeExpo(t) * 100);
+      if (t < 1 && !done) raf = requestAnimationFrame(countUp);
+    };
+    raf = requestAnimationFrame(countUp);
+
+    at(2300, () => {
+      lines.forEach((el, i) => A(el, [{ transform: 'none' }, { transform: 'translateY(-105%)' }], { duration: 500, delay: i * 40, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' }));
+      A(svg, [{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 1100, easing: EASE });
+      svg.style.transform = '';
+      const t0 = performance.now() + 100, D = 1100;
+      const rise = now => {
+        const t = clamp01((now - t0) / D);
+        paint(mixRect(below, rest, easeExpo(t)));
+        if (t < 1) raf = requestAnimationFrame(rise);
+      };
+      raf = requestAnimationFrame(rise);
+    });
+    at(3300, () => finish(false));
+
+    function finish(skipped) {
+      if (done) return;
+      done = true;
+      cancelAnimationFrame(raf);
+      timers.forEach(clearTimeout);
+      ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(t => removeEventListener(t, skip));
+      svg.style.transform = '';
+      html.classList.remove('mx-intro');
+      anims.forEach(a => a.cancel());
+      try { sessionStorage.setItem('solertic-mix-intro', '1'); } catch (e) {}
+      start();
+      if (!skipped) for (const el of $$('.mx-hero__title, .mx-hero__cue')) {
+        el.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: EASE });
+      }
+    }
+    const skip = () => finish(true);
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(t => addEventListener(t, skip, { passive: true }));
+  }
+
+  if (html.classList.contains('mx-intro')) intro(); else start();
+})();

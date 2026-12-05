@@ -1,0 +1,81 @@
+/* ==========================================================================
+   The dot route. The orange square from the wordmark is one element that
+   travels the page: it hosts the hero, sits beside titles as their full stop,
+   fills sections, walks the process steps and lands back on the footer logo.
+
+   Without JavaScript or with reduced motion, every stop is drawn in place
+   (static squares, orange panels), so the page reads the same, just still.
+   With motion, html.dot-live hides those and one fixed .dot layer travels.
+   Needs tokens.css, base.css and components.css first.
+   ========================================================================== */
+
+:root { --host-r: clamp(16px, 2.6vw, 40px); --step: 45svh; }
+
+/* --- Stops ------------------------------------------------------------------- */
+
+/* A dot beside a title, set as its full stop. */
+.dot-anchor { display: inline-block; width: 0.26em; height: 0.26em; margin-left: 0.07em; vertical-align: baseline; border-radius: 14%; background: var(--orange); }
+
+/* A panel the dot fills; content sits on it with padding. */
+.dot-hosted { position: relative; padding: clamp(var(--space-6), 4vw, var(--space-9)); isolation: isolate; }
+.dot-stage { position: absolute; inset: 0; z-index: -1; border-radius: var(--host-r); background: var(--orange); }
+.dot-full > .dot-stage { border-radius: 0; }
+
+/* Anything on the dot takes the orange surface's colours (no background of its own). */
+.dot-hosted, .dot-full, .dot-hero__host {
+  --text: var(--black); --text-muted: rgb(18 18 17 / 0.72); --line: rgb(18 18 17 / 0.22);
+  --accent: var(--black); --on-accent: var(--white); --surface-raised: #ff5a24;
+  color: var(--text);
+}
+
+/* --- Hero: the dot as host ---------------------------------------------------- */
+.dot-hero { height: calc(100svh - var(--header-h)); min-height: 420px; padding-block: var(--space-2) var(--space-5); display: flex; }
+.dot-hero > .container { display: flex; }
+.dot-hero__host { position: relative; flex: 1; border-radius: var(--host-r); background: var(--orange); display: flex; align-items: flex-end; padding: clamp(var(--space-5), 3vw, var(--space-7)); }
+.scroll-cue { display: inline-flex; align-items: center; gap: var(--space-2); font: 400 var(--fs-label) / 1 var(--font-title); }
+.scroll-cue svg { animation: cue 2.4s var(--ease-out) infinite 2.5s; }
+@keyframes cue { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(4px); } }
+
+/* --- Start a project: the dot fills the whole section ------------------------ */
+.dot-full { position: relative; isolation: isolate; }
+.dot-full > .dot-stage { position: absolute; inset: 0; }
+
+/* --- Process: pinned while the dot walks the steps --------------------------- */
+@media (min-width: 761px) and (min-height: 560px) and (orientation: landscape) {
+  .dot-pin { height: calc(100svh - var(--header-h) + 4.5 * var(--step)); padding: 0; }
+  .dot-pin__frame { position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); display: flex; flex-direction: column; padding-block: var(--screen-pad); }
+}
+
+/* Hosted sections sit closer to the screen edge, like the hero. */
+@media (min-width: 761px) and (min-height: 560px) and (orientation: landscape) {
+  .section--fit.section--hosted { padding-block: var(--space-2) var(--space-5); }
+  .screen.screen--hosted { padding-block: var(--space-2) var(--space-5); }
+  .fill > .fill { flex: 1 1 0; min-height: 0; }
+}
+.section--hosted .section-head, .screen--hosted .section-head { margin-bottom: clamp(var(--space-6), 3vw, var(--space-8)); }
+.dot-hosted.fill { justify-content: space-between; gap: var(--space-6); }
+
+/* --- Live mode: one travelling layer instead of static stops ------------------ */
+.dot { position: fixed; top: 0; left: 0; z-index: 0; width: 0; height: 0; background: var(--orange); pointer-events: none; will-change: transform, width, height; contain: layout paint style; }
+.dot-live main, .dot-live .site-footer { position: relative; z-index: 1; }
+.dot-live .dot-anchor, .dot-live .dot-stage { background: transparent; }
+.dot-live .dot-hero__host { background: transparent; }
+.dot-live .site-footer__mark { --logo-dot: transparent; }
+
+/* Process steps: the step the dot is on reads at full strength. */
+.dot-live .dot-step { transition: opacity var(--dur-med) var(--ease-out); }
+.dot-live .is-stepping .dot-step:not(.is-active) { opacity: 0.38; }
+
+/* --- Intro (plays once a session; html.intro-on is set before first paint) -- */
+.intro { display: none; }
+.intro-on { overflow: hidden; }
+.intro-on .intro { display: block; position: fixed; inset: 0; z-index: 50; cursor: pointer; }
+.intro__ground { position: absolute; inset: 0; background: var(--black); }
+.intro__mark { position: absolute; left: var(--edge); width: calc(100vw - 2 * var(--edge)); height: auto; aspect-ratio: 3279 / 719; color: var(--white); --logo-dot: var(--orange); transform-origin: 0 0; will-change: transform; }
+.intro-on .site-header .logo { opacity: 0; }
+.intro-on .site-header .nav a, .intro-on .site-header .menu-button { opacity: 0; }
+.intro-on .scroll-cue { opacity: 0; }
+/* The header logo's dot fades in once the travelling dot has left it. */
+@property --logo-dot { syntax: "<color>"; inherits: true; initial-value: #ff3f00; }
+.site-header .logo { transition: --logo-dot 0.3s ease, opacity 0s; }
+.logo--dotless { --logo-dot: transparent; }

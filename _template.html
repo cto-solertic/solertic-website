@@ -1,0 +1,89 @@
+<!doctype html>
+<!-- Starting point for a new page. Copy to a new file, then:
+     1. Set the title, description and og tags.
+     2. Mark the current nav link with aria-current="page".
+     3. Build the page from sections. Each section: .section > .container, usually opening with a .section-head.
+     See system.html and DESIGN.md. -->
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page title · Solertic</title>
+<meta name="description" content="One sentence on what this page is for.">
+<meta property="og:title" content="Page title · Solertic">
+<meta property="og:description" content="One sentence on what this page is for.">
+<meta property="og:image" content="img/hero.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/logomark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/AlloSharp.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Allo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<script src="js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container site-header__bar">
+    <a class="logo" href="./" aria-label="Solertic, home"><svg aria-hidden="true"><use href="img/brand.svg#wordmark"/></svg></a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M2 14h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="./#about">About</a>
+      <a href="./#branding">Branding</a>
+      <a href="./#products">Products</a>
+      <a href="./#ai">AI Integration</a>
+      <a href="./#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Page title -->
+  <section class="section">
+    <div class="container grid section-head section-head--flush">
+      <div class="section-head__title">
+        <h1 class="t-display">Page title</h1>
+      </div>
+      <p class="section-head__aside">One or two sentences under the title.</p>
+    </div>
+  </section>
+
+  <!-- A content section -->
+  <section class="section" aria-labelledby="s1-title">
+    <div class="container grid section-head">
+      <div class="section-head__title">
+        <h2 class="t-h1" id="s1-title">Section title</h2>
+      </div>
+      <p class="section-head__aside">What this section shows.</p>
+    </div>
+    <div class="container grid card-grid">
+      <article class="card">
+        <div class="media media--half"><img src="img/p1.jpg" alt="Describe the image" width="1412" height="1000" loading="lazy"></div>
+        <div class="card__body"><h3 class="card__title">Card title</h3><p class="card__text">One line of 8 to 12 words.</p></div>
+      </article>
+      <article class="card">
+        <div class="media media--half"><img src="img/p2.jpg" alt="Describe the image" width="1412" height="1000" loading="lazy"></div>
+        <div class="card__body"><h3 class="card__title">Card title</h3><p class="card__text">One line of 8 to 12 words.</p></div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact" aria-label="Contact">
+  <div class="container site-footer__row">
+    <span>&copy; 2026 Solertic</span>
+    <nav class="nav" aria-label="Footer">
+      <a href="./#about">About</a>
+      <a href="./#branding">Branding</a>
+      <a href="./#products">Products</a>
+      <a href="./#ai">AI Integration</a>
+      <a href="./#start">Contact</a>
+    </nav>
+    <a href="mailto:hello@solertic.example">hello@solertic.example</a>
+  </div>
+  <div class="site-footer__mark" aria-hidden="true"><svg><use href="img/brand.svg#wordmark"/></svg></div>
+</footer>
+</body>
+</html>

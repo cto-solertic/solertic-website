@@ -1,0 +1,173 @@
+/* ==========================================================================
+   Solertic components. Each block is self-contained and uses role tokens,
+   so it works on any data-surface. Needs tokens.css and base.css first.
+   ========================================================================== */
+
+/* --- Logo -------------------------------------------------------------------
+   <a class="logo"><svg><use href="img/brand.svg#wordmark"/></svg></a>
+   Letters follow the text colour; the dot follows the accent, so on an orange
+   surface the whole mark turns black (brand rule). Minimum 80px wide. */
+.logo { display: inline-block; color: var(--text); --logo-dot: var(--accent); line-height: 0; }
+.logo svg { width: 122px; height: auto; aspect-ratio: 3279 / 719; }
+
+/* --- Site header ------------------------------------------------------------ */
+.site-header { position: sticky; top: 0; z-index: 20; background: var(--surface); transition: box-shadow var(--dur-fast); }
+.site-header.is-scrolled { box-shadow: 0 1px 0 var(--line); }
+.site-header__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); min-height: var(--header-h); padding-block: var(--space-4); }
+.nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); font: 400 var(--fs-label) / 1.2 var(--font-title); }
+.nav a { position: relative; padding-block: var(--space-1); text-decoration: none; }
+.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--dur-fast) var(--ease-out); }
+.nav a[aria-current="page"]::after { transform: none; }
+@media (hover: hover) and (pointer: fine) { .nav a:hover::after { transform: none; } }
+.menu-button { display: none; width: 44px; height: 44px; margin-right: -10px; align-items: center; justify-content: center; border: 0; background: none; cursor: pointer; }
+.menu-button svg path { transition: transform var(--dur-fast) var(--ease-out); transform-origin: center; }
+.site-header.is-open .menu-button path:first-child { transform: translateY(4px) rotate(45deg); }
+.site-header.is-open .menu-button path:last-child { transform: translateY(-4px) rotate(-45deg); }
+@media (max-width: 760px) {
+  .site-header__bar { flex-wrap: wrap; }
+  .menu-button { display: inline-flex; }
+  .site-header .nav { display: none; width: 100%; flex-direction: column; gap: var(--space-1); padding-block: var(--space-2) var(--space-4); font-size: 1.375rem; }
+  .site-header.is-open .nav { display: flex; }
+}
+
+/* --- Button ------------------------------------------------------------------
+   .btn            orange fill (primary; one per view)
+   .btn--secondary outline in the text colour
+   .btn--text      a text link with an arrow */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; justify-self: start; align-self: start;
+  min-height: 48px; padding: 14px 22px; border: 1px solid transparent; border-radius: var(--radius-control);
+  background: var(--accent); color: var(--on-accent);
+  font: 400 1.0625rem / 1 var(--font-text); text-decoration: none; cursor: pointer;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-press) var(--ease-out);
+}
+.btn--secondary { background: transparent; color: var(--text); border-color: var(--text); }
+.btn--text { min-height: 44px; padding: 0; background: none; color: var(--text); border: 0; border-radius: 0; font-family: var(--font-title); font-size: var(--fs-label); }
+.btn .arrow { flex: none; transition: transform var(--dur-fast) var(--ease-out); }
+.btn:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover, .btn--secondary:hover { background: var(--text); color: var(--surface); border-color: var(--text); }
+  .btn--text:hover { background: none; color: var(--text); text-decoration: underline; }
+  .btn:hover .arrow { transform: translateX(3px); }
+}
+
+/* --- Section head ------------------------------------------------------------
+   The title on the left (7 columns), one empty column of air, then the intro and
+   an optional link (4), top-aligned. Under 1100px the intro drops below the title. */
+.section-head { align-items: start; --row-gap: var(--space-5); margin-bottom: clamp(var(--space-8), 5vw, 72px); }
+.section-head--flush { margin-bottom: 0; }
+.section-head__title { grid-column: 1 / span 7; }
+.section-head__aside { grid-column: 9 / -1; }
+@media (max-width: 1100px) {
+  .section-head__title { grid-column: 1 / -1; }
+  .section-head__aside { grid-column: 1 / span 8; }
+}
+@media (max-width: 760px) { .section-head__aside { grid-column: 1 / -1; } }
+
+/* --- Media frame -------------------------------------------------------------
+   A fixed-ratio frame on the raised surface. The ratios are the website slots
+   from the Case Study Structure brief; export images at 2x. */
+.media { position: relative; overflow: hidden; background: var(--surface-raised); aspect-ratio: var(--ratio, 16 / 9); }
+.media > img, .media > video { width: 100%; height: 100%; object-fit: cover; }
+.media--hero { --ratio: 1436 / 820; }
+.media--feature { --ratio: 1436 / 799; }
+.media--small { --ratio: 578 / 393; }
+.media--large { --ratio: 762 / 518; }
+.media--half { --ratio: 706 / 500; }
+.media--tile { --ratio: 599 / 500; }
+.media--square { --ratio: 1; }
+/* When a frame crops its image (fit sections, phones), keep this corner in view. */
+.media--keep-top-left > img { object-position: 0 0; }
+@media (max-width: 760px) { .media--hero, .media--feature { --ratio: 4 / 3; } }
+
+/* --- Card --------------------------------------------------------------------
+   Media, then title and one line. The whole card is the link when it has one. */
+.card { display: grid; gap: clamp(var(--space-5), 2vw, var(--space-6)); align-content: start; text-decoration: none; color: inherit; }
+.card__body { display: grid; gap: var(--space-2); }
+.card__title { font-size: var(--fs-h2); }
+.card__text { color: var(--text); max-width: var(--measure); }
+.card .media { max-height: calc(100svh - var(--header-h) - 12rem); }
+.card .media img { transition: transform var(--dur-med) var(--ease-out); }
+a.card { transition: transform var(--dur-fast) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  a.card:hover { transform: translateY(-2px); }
+  a.card:hover .media img { transform: scale(1.025); }
+  a.card:hover .card__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+}
+/* In a .fill row the cards stretch to the height left and their images crop. */
+@media (min-width: 761px) and (min-height: 560px) and (orientation: landscape) {
+  .fill.card-pair, .fill.card-grid { align-items: stretch; }
+  .fill > .card { min-height: 0; grid-template-rows: minmax(0, 1fr) auto; }
+  .fill > .card > .media { height: 100%; max-height: none; aspect-ratio: auto; }
+}
+
+/* Card rows that follow the 12-column grid:
+   .card-pair          small (5 cols) left, large (6 cols) right
+   .card-pair--flip    large left, small right */
+.card-pair { --row-gap: var(--space-9); align-items: start; }
+.card-pair > :first-child { grid-column: 1 / span 5; }
+.card-pair > :last-child { grid-column: 7 / -1; }
+.card-pair--flip > :first-child { grid-column: 1 / span 6; }
+.card-pair--flip > :last-child { grid-column: 8 / -1; }
+.card-grid { --row-gap: clamp(var(--space-8), 5vw, var(--space-9)); }
+.card-grid > * { grid-column: span 6; }
+/* .card-grid--3: three in a row from 1000px, two from 761px.
+   .card-grid--4: four in a row from 1000px, two from 761px. */
+@media (min-width: 1000px) { .card-grid--3 > * { grid-column: span 4; } }
+@media (min-width: 1000px) { .card-grid--4 > * { grid-column: span 3; } .card-grid--4 .card__title { font-size: var(--fs-h3); } .card-grid--4 .card__text { font-size: var(--fs-small); } }
+@media (max-width: 760px) { .card-pair > *, .card-pair--flip > *, .card-grid > * { grid-column: 1 / -1 !important; } }
+
+/* --- Marquee -----------------------------------------------------------------
+   A looping strip of images. Repeat the set twice in the markup. Pauses on
+   hover and with its pause button (anything moving past 5s needs one); stops
+   for reduced motion. */
+.marquee { position: relative; overflow: hidden; }
+.marquee__track { display: flex; gap: var(--space-2); width: max-content; animation: marquee 70s linear infinite; }
+.marquee:hover .marquee__track, .marquee.is-paused .marquee__track { animation-play-state: paused; }
+.marquee__track img { width: clamp(160px, 15vw, 240px); aspect-ratio: 297 / 290; height: auto; object-fit: cover; flex: none; }
+.marquee__toggle { position: absolute; right: var(--edge); bottom: var(--space-3); background: var(--surface); }
+.marquee__toggle .icon-play { display: none; }
+.marquee.is-paused .marquee__toggle .icon-play { display: block; }
+.marquee.is-paused .marquee__toggle .icon-pause { display: none; }
+@keyframes marquee { to { transform: translateX(calc(-50% - var(--space-1))); } }
+
+/* --- Carousel ----------------------------------------------------------------
+   Tiles that start on the container edge and bleed off the right of the page. */
+.carousel { display: flex; gap: 15px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding-inline: max(var(--edge), (100% - var(--page-max)) / 2); scroll-padding-inline: max(var(--edge), (100% - var(--page-max)) / 2); }
+.carousel::-webkit-scrollbar { display: none; }
+.carousel > * { flex: none; width: min(599px, 86vw); scroll-snap-align: start; }
+@media (min-width: 761px) and (min-height: 560px) and (orientation: landscape) {
+  /* In a .section--fit, tiles take the height left and keep their ratio. */
+  .carousel.fill { flex-direction: row; }
+  .carousel.fill > * { height: 100%; width: auto; aspect-ratio: 599 / 500; max-width: 86vw; }
+  .carousel.fill .media { height: 100%; aspect-ratio: auto; }
+}
+.carousel__controls { display: flex; gap: var(--space-2); margin-top: var(--space-5); }
+.icon-button { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: var(--radius-control); background: var(--surface-raised); color: var(--text); cursor: pointer; transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-press) var(--ease-out); }
+.icon-button:active { transform: scale(0.95); }
+@media (hover: hover) and (pointer: fine) { .icon-button:hover { background: var(--text); color: var(--surface); } }
+.icon-button:disabled { opacity: 0.35; cursor: default; background: var(--surface-raised); color: var(--text); }
+
+/* --- Tile: an image with a label panel on it -------------------------------- */
+.tile { position: relative; }
+.tile__label { position: absolute; left: var(--space-4); right: var(--space-4); bottom: var(--space-4); max-width: 360px; display: grid; gap: 6px; padding: 20px 22px; background: var(--white); color: var(--black); }
+.tile__label h3 { font-size: var(--fs-h3); }
+.tile__label p { font-size: var(--fs-small); line-height: 1.35; }
+@media (max-width: 760px) { .tile__label { left: var(--space-3); right: var(--space-3); bottom: var(--space-3); } }
+
+/* --- Site footer --------------------------------------------------------------- */
+.site-footer { padding-top: var(--section-gap-lg); overflow: hidden; }
+.site-footer__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); flex-wrap: wrap; font: 400 var(--fs-label) / 1.2 var(--font-title); }
+.site-footer__row a { text-decoration: none; }
+.site-footer__row a:hover { text-decoration: underline; }
+.site-footer__mark { margin-top: clamp(var(--space-10), 10vw, var(--space-12)); color: var(--text); --logo-dot: var(--accent); }
+.site-footer__mark svg { width: 100%; height: auto; aspect-ratio: 3279 / 719; transform: translateY(4%); }
+@media (max-width: 760px) { .site-footer__row { flex-direction: column; align-items: flex-start; } }
+
+/* --- Grid overlay (press G on any page; for design checks only) ------------- */
+.grid-overlay { position: fixed; inset: 0; z-index: 99; pointer-events: none; display: none; }
+.grid-overlay.is-on { display: block; }
+.grid-overlay .container { height: 100%; }
+.grid-overlay .grid { height: 100%; }
+.grid-overlay .grid > span { grid-column: span 1; background: rgb(255 63 0 / 0.08); border-inline: 1px solid rgb(255 63 0 / 0.25); }

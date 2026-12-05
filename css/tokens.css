@@ -1,0 +1,115 @@
+/* ==========================================================================
+   Solertic design tokens
+   The single source for colour, type, space, layout and motion.
+   Pages and components use the role tokens (--surface, --text, --accent…),
+   never the raw palette, so a section can change surface and stay correct.
+   ========================================================================== */
+
+:root {
+  /* --- Brand palette (from the Brand Package, Dec 2026) ------------------ */
+  --orange: #ff3f00;
+  --black: #121211;       /* logo black, used as "ink" */
+  --near-black: #202220;
+  --silver: #f2f2f2;
+  --stone: #e4e4e1;       /* second grey, used inside images and as a hairline on silver */
+  --warm-gray: #6f6b66;
+  --white: #ffffff;
+
+  /* --- Roles (the default surface is white) ------------------------------ */
+  --surface: var(--white);
+  --surface-raised: var(--silver);   /* image grounds, quiet panels */
+  --text: var(--black);
+  --text-muted: var(--warm-gray);
+  --line: rgb(18 18 17 / 0.14);
+  --accent: var(--orange);           /* fills and large marks; never small text on white */
+  --on-accent: var(--black);
+
+  /* --- Type ---------------------------------------------------------------- */
+  --font-title: "Allo Sharp", "Allo", system-ui, sans-serif;
+  --font-text: "Allo", system-ui, sans-serif;
+
+  /* Fluid scale: mobile value → desktop value (at the 1512 frame). */
+  --fs-display: clamp(2.75rem, 1.8rem + 3.9vw, 5.5rem); /* 44 → 88   page titles */
+  --fs-h1: clamp(2.25rem, 1.85rem + 1.4vw, 3rem);      /* 36 → 48   section titles */
+  --fs-h2: clamp(1.625rem, 1.4rem + 0.75vw, 2rem);     /* 26 → 32   card and lead titles */
+  --fs-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);    /* 20 → 24   small titles */
+  --fs-body: clamp(1.0625rem, 0.95rem + 0.45vw, 1.375rem); /* 17 → 22 text, Light */
+  --fs-small: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);  /* 16 → 18   captions, labels on tiles */
+  --fs-label: 0.9375rem;                               /* 15        nav, footer, labels */
+
+  --lh-title: 1.1;
+  --lh-text: 1.45;
+  --tracking-title: -0.015em;
+  --weight-title: 500;
+  --weight-text: 300;
+  --measure: 32em;   /* longest comfortable line of body text */
+
+  /* --- Space (4px base) ---------------------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 96px;
+  --space-11: 128px;
+  --space-12: 160px;
+  --space-13: 208px;
+
+  /* Rhythm between page sections, fluid. */
+  --section-gap: clamp(var(--space-10), 10vw, var(--space-12));    /* 96 → 160 */
+  --section-gap-lg: clamp(120px, 14vw, 240px);                      /* 120 → 240 */
+  --screen-pad: clamp(var(--space-8), 12svh, var(--space-11));   /* 48 → 128, top and bottom of a screen */
+  --stack: var(--space-5);  /* default gap inside a .stack */
+
+  /* --- Layout: the Figma frame (1512 wide, 38px edges, 1436 content) ------ */
+  --page-max: 1436px;
+  --edge: clamp(20px, 4vw, 64px);
+  --gutter: clamp(16px, 2vw, 32px);
+  --cols: 12;
+  --header-h: 88px;
+
+  /* --- Shape --------------------------------------------------------------- */
+  --radius-control: 6px;  /* buttons, inputs */
+  --radius-square: 14%;   /* brand rule: squares round at 14% of their width */
+
+  /* --- Motion -------------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);   /* strong ease-out for anything entering or answering the pointer */
+  --dur-press: 0.16s;
+  --dur-fast: 0.2s;
+  --dur-med: 0.6s;
+  --dur-slow: 0.8s;
+
+  color-scheme: light;
+}
+
+/* --- Surfaces ------------------------------------------------------------
+   Put data-surface on any section to switch its colours. Everything inside
+   (text, lines, buttons, logo) follows the role tokens. */
+[data-surface] { background: var(--surface); color: var(--text); }
+
+[data-surface="white"] {
+  --surface: var(--white); --surface-raised: var(--silver);
+  --text: var(--black); --text-muted: var(--warm-gray);
+  --line: rgb(18 18 17 / 0.14); --accent: var(--orange); --on-accent: var(--black);
+}
+[data-surface="silver"] {
+  --surface: var(--silver); --surface-raised: var(--white);
+  --text: var(--black); --text-muted: var(--warm-gray);
+  --line: var(--stone); --accent: var(--orange); --on-accent: var(--black);
+}
+[data-surface="ink"] {
+  --surface: var(--black); --surface-raised: var(--near-black);
+  --text: var(--white); --text-muted: #a9a59f;
+  --line: rgb(255 255 255 / 0.16); --accent: var(--orange); --on-accent: var(--black);
+  color-scheme: dark;
+}
+[data-surface="orange"] {
+  /* Brand rule: no orange-dot logo on orange, so the accent becomes black. */
+  --surface: var(--orange); --surface-raised: #ff5a24;
+  --text: var(--black); --text-muted: rgb(18 18 17 / 0.72);
+  --line: rgb(18 18 17 / 0.22); --accent: var(--black); --on-accent: var(--white);
+}
