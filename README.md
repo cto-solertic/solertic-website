@@ -6,7 +6,7 @@ A static site: `index.html`, plus `css/`, `js/`, `img/` and `fonts/`. No build s
 
 The live site: https://cto-solertic.github.io/solertic-website/
 
-All homepage text is in `index.html`. To change it on github.com:
+Homepage text is in `index.html`, the About page in `about.html` and the Contact page in `contact.html`. To change it on github.com:
 
 1. Open `index.html` in this repo and click the pencil icon (Edit this file).
 2. Use Cmd+F (Ctrl+F on Windows) to find the sentence you want to change, and edit only the words between the tags, for example the text between `<p ...>` and `</p>`.
@@ -21,7 +21,9 @@ Where things are on the homepage, top to bottom:
 - **How a project runs**: one `<li>` per step, title and paragraph.
 - **What we make**: the long line of capabilities, then a paragraph.
 - **Start a project**: the call to action and its paragraph.
-- **Email**: `hello@solertic.example` is a placeholder; replace every copy with the real address.
+- **Email**: `hello@solertic.example` is a placeholder; replace every copy with the real address (homepage, About, Contact, and the `data-mailto` and `action` on the Contact form).
+
+On the About page, the partner descriptions and the "Why one team" paragraph are draft copy written from the homepage; please check them. On the Contact page, the form writes the brief as an email in the visitor's own email app (the site has no server), so it needs the real address to be useful.
 
 Keep each title short enough to sit on one line: the big rolling titles do not wrap. If a change looks wrong, the page's **History** button shows every edit, and any one can be undone.
 

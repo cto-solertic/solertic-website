@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" class="no-js pg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Solertic: start a project</title>
+<meta name="description" content="Tell us what you need, roughly when, and who it is for. A partner reads every brief and answers with questions or a time for an intake call.">
+<meta property="og:title" content="Start a project with Solertic">
+<meta property="og:description" content="A partner reads every brief and answers with questions or a time for an intake call.">
+<meta property="og:image" content="img/hero.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/logomark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/AlloSharp.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/editorial.css">
+<link rel="stylesheet" href="css/mix.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/site.js" defer></script>
+<script src="js/page.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="ed-header">
+  <a class="ed-mark" href="./" aria-label="Solertic, home">
+    <svg viewBox="0 0 3279 719" aria-hidden="true"><use href="img/brand.svg#wordmark"/></svg>
+  </a>
+  <nav class="ed-nav" aria-label="Main">
+    <a href="about.html">About</a>
+    <a href="./#services">Services</a>
+    <a href="./#process">Process</a>
+    <a href="contact.html" aria-current="page">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- Opening -->
+  <section class="pg-hero" data-tone="light" aria-labelledby="page-title">
+    <div class="ed-wrap">
+      <h1 class="pg-title" id="page-title">Start a project<span class="mx-stop"></span></h1>
+      <div class="pg-lead">
+        <p>Tell us what you need, roughly when, and who it is for. A partner reads every brief and answers with questions or a time for an intake call.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ed-section pg-tight" data-tone="light" aria-label="How to reach us">
+    <div class="ed-wrap pg-contact">
+
+      <!-- Left: write to us directly, what to include, what happens next -->
+      <div class="pg-contact__info">
+        <div>
+          <h2 class="pg-label">Write to us</h2>
+          <a class="pg-email" href="mailto:hello@solertic.example">hello@<wbr>solertic.example</a>
+        </div>
+        <div>
+          <h2 class="pg-label">What to include</h2>
+          <ul class="pg-list" role="list">
+            <li><i class="sq" aria-hidden="true"></i>What you need: a brand, a product, AI tools, or all three</li>
+            <li><i class="sq" aria-hidden="true"></i>Roughly when you need it</li>
+            <li><i class="sq" aria-hidden="true"></i>Who it is for, and what they should be able to do</li>
+            <li><i class="sq" aria-hidden="true"></i>A budget range, if you have one</li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="pg-label">What happens next</h2>
+          <ol class="pg-list pg-steps" role="list">
+            <li>A partner reads your brief.</li>
+            <li>We reply with questions or a time for an intake call.</li>
+            <li>After the call you get a written plan to approve before any work starts.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Right: the brief, on an orange panel. There is no server: the form writes
+           the email in the visitor's own email app (without JavaScript, the browser's
+           mailto form does the same). -->
+      <div class="pg-contact__form">
+        <form class="pg-form" data-mailto="hello@solertic.example" action="mailto:hello@solertic.example" method="post" enctype="text/plain" aria-labelledby="form-title">
+          <h2 id="form-title">Send a brief</h2>
+          <div class="pg-field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="pg-field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="pg-field">
+            <label for="f-org">Organization <span aria-hidden="true">(optional)</span></label>
+            <input id="f-org" name="org" type="text" autocomplete="organization">
+          </div>
+          <div class="pg-field">
+            <fieldset>
+              <legend>What do you need?</legend>
+              <div class="pg-chips">
+                <label class="pg-chip"><input type="checkbox" name="need" value="Branding"><span>Branding</span></label>
+                <label class="pg-chip"><input type="checkbox" name="need" value="Products"><span>Products</span></label>
+                <label class="pg-chip"><input type="checkbox" name="need" value="AI Integration"><span>AI Integration</span></label>
+                <label class="pg-chip"><input type="checkbox" name="need" value="Not sure yet"><span>Not sure yet</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="pg-field">
+            <label for="f-when">When do you need it?</label>
+            <select id="f-when" name="when">
+              <option>As soon as possible</option>
+              <option>In the next three months</option>
+              <option>Later this year</option>
+              <option>Just exploring for now</option>
+            </select>
+          </div>
+          <div class="pg-field">
+            <label for="f-brief">Tell us about it</label>
+            <textarea id="f-brief" name="brief" placeholder="What you want to make, who it is for, and anything we should know." required></textarea>
+          </div>
+          <p class="pg-form__note">This opens a draft in your email app, addressed to hello@solertic.example. Nothing is sent until you press send there.</p>
+          <button class="pg-btn" type="submit">Write the email <span aria-hidden="true">→</span></button>
+          <p class="pg-form__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ed-footer" data-tone="light">
+  <div class="ed-wrap ed-footer__cols">
+    <nav aria-label="Footer">
+      <a href="about.html">About</a><a href="./#services">Services</a><a href="./#process">Process</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="ed-footer__contact">
+      <a href="mailto:hello@solertic.example">hello@solertic.example</a>
+    </div>
+    <div class="ed-footer__legal">
+      <p>© Solertic 2026</p>
+      <a href="#main" class="ed-top">Back to top ↑</a>
+    </div>
+  </div>
+  <div class="ed-footer__mark" data-tone="dark">
+    <svg viewBox="0 0 3279 719" role="img" aria-label="Solertic"><use href="img/brand.svg#wordmark"/></svg>
+  </div>
+</footer>
+</body>
+</html>

@@ -178,3 +178,8 @@ html:not(.mx-live) .mx-roll__stage > :not(.mx-roll__fill) { position: relative; 
 html:not(.mx-live) .ed-mark { top: var(--ed-head-h); }
 html:not(.mx-live) .mx-hero__panel { top: calc(var(--ed-band) + var(--ed-head-h) - var(--ed-pad)); }
 html:not(.mx-live) .mx-band { height: 100svh; }
+
+/* A quiet link under a paragraph, to the page that says more. */
+.mx-more { grid-column: 5 / span 6; justify-self: start; margin-top: var(--space-5); font: 400 var(--fs-small) / 1.3 var(--font-title); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; transition: text-decoration-color 0.2s ease; }
+@media (hover: hover) and (pointer: fine) { .mx-more:hover { text-decoration-color: var(--orange); } }
+@media (max-width: 760px) { .mx-more { grid-column: 1; } }

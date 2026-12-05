@@ -66,6 +66,16 @@ Rules for the route:
 14. **Logo files in markup.** When a page uses `<use href="img/brand.svg#wordmark"/>`, the outer `<svg>` takes `viewBox="0 0 3279 719"`: the symbol carries its own `30 -1` offset, so repeating it shifts the logo and clips the S. Only an inline copy of the paths uses `30 -1 3279 719`.
 15. **Brand book (Visual Identity, Dec 2026):** the square is 141 units with a 20-unit radius (14% of its width), rounded to a whole pixel on screen. Keep 3x the square clear around the wordmark (10.25% padding on the homepage footer). Dark grounds are near black `#202220`; `#121211` is for the wordmark.
 
+## Inner pages (about.html, contact.html)
+
+Inner pages load `tokens.css`, `base.css`, `editorial.css`, `mix.css`, then `css/pages.css`, and `js/page.js` instead of `js/mix.js`. Put `class="pg"` on `<html>`.
+
+- Header: the same `.ed-header`, with the wordmark at header size and the current page marked `aria-current="page"`. It is solid and takes the colour of the section under it (`data-tone`).
+- Opening: `.pg-hero` with one `.pg-title` ending in `<span class="mx-stop"></span>` (the square as its full stop), then `.pg-lead`. The words rise once on load and the square lands last.
+- Blocks: `.ed-statement` with `data-scrub`, `.pg-figure` with `data-reveal`, `.pg-rows` (title left, content right), `.pg-grid` (two by two), `.pg-links`, `.pg-band` (an orange section, the dot as a section), `.pg-btn`.
+- Squares as bullets or markers: `<i class="sq"></i>` (14% corners, like every brand square).
+- The travelling dot stays on the homepage; inner pages use the square as a full stop, bullets and the orange band.
+
 ## Adding a page
 
 1. Copy `_template.html` to the new page.
