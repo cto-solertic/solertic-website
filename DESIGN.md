@@ -68,13 +68,14 @@ Rules for the route:
 
 ## Inner pages (about.html, contact.html)
 
-Inner pages load `tokens.css`, `base.css`, `editorial.css`, `mix.css`, then `css/pages.css`, and `js/page.js` instead of `js/mix.js`. Put `class="pg"` on `<html>`.
+Inner pages load `tokens.css`, `base.css`, `editorial.css`, `mix.css`, then `css/pages.css`, and `js/page.js` instead of `js/mix.js`. Put `class="pg"` on `<html>`. The motion is declared in the markup; `js/page.js` lists every attribute at its top. In short:
 
-- Header: the same `.ed-header`, with the wordmark at header size and the current page marked `aria-current="page"`. It is solid and takes the colour of the section under it (`data-tone`).
-- Opening: `.pg-hero` with one `.pg-title` ending in `<span class="mx-stop"></span>` (the square as its full stop), then `.pg-lead`. The words rise once on load and the square lands last.
-- Blocks: `.ed-statement` with `data-scrub`, `.pg-figure` with `data-reveal`, `.pg-rows` (title left, content right), `.pg-grid` (two by two), `.pg-links`, `.pg-band` (an orange section, the dot as a section), `.pg-btn`.
-- Squares as bullets or markers: `<i class="sq"></i>` (14% corners, like every brand square).
-- The travelling dot stays on the homepage; inner pages use the square as a full stop, bullets and the orange band.
+- **The travelling square:** every `[data-dot]` is a stop, in page order. With no value it is a small square (a title's full stop, a bullet). `data-dot="section"` fills a section, `"panel"` fills a panel such as the contact form, and `"logo"` is the square on the footer wordmark (always last).
+- **Pinned stages:** `[data-pin]` holds the screen while its content moves. Stops inside it are held for the whole pin. `[data-roll]` is the vertical roll from the homepage (titles move up through one line, pictures or tiles move down). `data-scrub="pin"` darkens a statement as the pin runs.
+- **Stacked cards:** `.pg-stack > .pg-card` cards stick and pile up. A covered card steps back from its bullet. A bullet with `data-dot-sticky` holds the square while its card is stuck.
+- **Smaller pieces:** `.pg-odo` (digits roll up to a number), `.pg-do [data-peek]` (a picture under the cursor, real pointers only), `[data-reveal]` (a picture opens from the middle), `.pg-band` (an orange section).
+- **Opening:** `.pg-hero--full` with one `.pg-title` ending in its square. The words rise once and the square drops in last.
+- **Without motion:** reduced motion or `?static` draws every stop in place (orange squares, orange band and form) and lays rolls out as lists. The form works either way.
 
 ## Adding a page
 

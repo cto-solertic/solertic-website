@@ -1,19 +1,46 @@
-// Inner pages (about.html, contact.html): the homepage's motion language, lighter.
-//   - the header takes the colour of the section under it
-//   - the title's words rise into place once, then its orange square lands
-//   - statements darken as you read, the wide picture opens from the middle,
-//     the footer wordmark rises out of its band
-//   - the contact form writes a ready email in the visitor's own email app
-// Under reduced motion (or ?static) the effects are skipped; the form still works.
+// Inner pages (about.html, contact.html): the homepage's motion system, declared in markup.
+//
+//   [data-dot]              a stop for the travelling orange square, in page order:
+//                           (none)    a small square (a title's full stop, a bullet)
+//                           "section" fills the section, held while it is on screen
+//                           "panel"   fills a panel (the contact form), held while in view
+//                           "logo"    the square on the footer wordmark (the last stop)
+//                           data-dot-at="0.55" where on screen a small stop sits when the dot lands
+//                           data-dot-sticky   a bullet on a sticky card (held while the card is stuck)
+//   [data-pin]              a section whose stage (.pin-stage or .mx-roll__stage) sticks;
+//                           stops inside it are held for the whole pin
+//   [data-roll]             a pinned list whose titles roll up through one line (see mix.css)
+//   [data-scrub]            words darken as the block passes; data-scrub="pin" follows the pin
+//   [data-reveal]           a picture that opens from the middle
+//   .pg-stack .pg-card      sticky cards that pile up; the covered ones step back
+//   .pg-odo                 a number whose digits roll up as the row comes in
+//   .pg-do [data-peek]      rows that show a picture under the cursor (real pointers only)
+//
+// One smoothed scroll value (a critically damped spring) drives everything. Layout is
+// measured on load and resize only. Under reduced motion (or ?static) nothing moves:
+// every stop is drawn in place by the CSS, and the contact form still works.
 (() => {
   const html = document.documentElement;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const clamp01 = v => Math.min(1, Math.max(0, v));
   const lerp = (a, b, t) => a + (b - a) * t;
+  const inOut = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const out = t => 1 - Math.pow(1 - t, 3);
+  const bezier = (x1, y1, x2, y2) => t => {
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+    const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    let u = t;
+    for (let i = 0; i < 8; i++) {
+      const x = ((ax * u + bx) * u + cx) * u - t, d = (3 * ax * u + 2 * bx) * u + cx;
+      if (Math.abs(x) < 1e-5 || !d) break;
+      u -= x / d;
+    }
+    u = clamp01(u);
+    return ((ay * u + by) * u + cy) * u;
+  };
 
-  // --- Contact form: compose the brief as an email -----------------------------
+  // --- Contact form: compose the brief as an email (works with or without motion) ----
   const form = $('[data-mailto]');
   if (form) {
     const status = $('.pg-form__status', form);
@@ -43,109 +70,372 @@
     });
   }
 
-  // --- Header colour: follows the section under it ----------------------------------
-  const toned = $$('[data-tone]');
+  // --- Header colour: follows the section under it ------------------------------------
   let tones = [], tone = null;
-  const measureTones = () => { tones = toned.map(el => { const r = el.getBoundingClientRect(); return { top: r.top + scrollY, bottom: r.bottom + scrollY, tone: el.dataset.tone }; }); };
-  const chrome = () => {
-    const probe = scrollY + 36;
-    const t = tones.findLast(r => probe >= r.top && probe < r.bottom)?.tone || 'light';
+  const docTop = el => el.getBoundingClientRect().top + scrollY;
+  const measureTones = () => { tones = $$('[data-tone]').map(el => ({ top: docTop(el), bottom: docTop(el) + el.offsetHeight, tone: el.dataset.tone })); };
+  const chrome = y => {
+    const t = tones.findLast(r => y + 36 >= r.top && y + 36 < r.bottom)?.tone || 'light';
     if (t !== tone) { html.classList.toggle('tone-dark', t === 'dark'); html.classList.toggle('tone-orange', t === 'orange'); tone = t; }
   };
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]static\b/.test(location.search);
   if (reduce) {
-    measureTones(); chrome();
-    addEventListener('scroll', chrome, { passive: true });
-    addEventListener('resize', () => { measureTones(); chrome(); });
+    const run = () => { measureTones(); chrome(scrollY); };
+    run();
+    addEventListener('scroll', () => chrome(scrollY), { passive: true });
+    addEventListener('resize', run);
     return;
   }
-  html.classList.add('pg-live');
+  html.classList.add('pg-live', 'mx-live');
 
-  // --- Title: words rise, then the square lands ---------------------------------------
+  // --- Easing and the dot's travel --------------------------------------------------------
   const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
-  const title = $('.pg-title');
-  if (title) {
-    const stop = $('.mx-stop', title);
-    const nodes = [...title.childNodes];
-    title.textContent = '';
-    const words = [];
-    for (const n of nodes) {
-      if (n.nodeType === 3) {
-        for (const part of n.textContent.split(/(\s+)/)) {
-          if (!part) continue;
-          if (/^\s+$/.test(part)) { title.append(' '); continue; }
-          const w = document.createElement('span'); w.className = 'rw';
-          const inner = document.createElement('span'); inner.textContent = part;
-          w.append(inner); title.append(w); words.push(inner);
-        }
-      } else title.append(n);
-    }
-    // Keep the square with the last word, so it never wraps alone.
-    if (stop && words.length) {
-      const lastWord = words[words.length - 1].parentElement;
-      const keep = document.createElement('span');
-      keep.style.whiteSpace = 'nowrap';
-      lastWord.before(keep);
-      keep.append(lastWord, stop);
-    }
-    words.forEach((w, i) => w.animate([{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 1000, delay: 120 + i * 60, easing: EASE, fill: 'both' }));
-    stop?.animate([{ opacity: 0, transform: 'translateY(-140%)' }, { opacity: 1, transform: 'none' }], { duration: 650, delay: 120 + words.length * 60 + 380, easing: EASE, fill: 'both' });
+  const easeX = bezier(0.3, 0, 0.15, 1), easeY = bezier(0.6, 0, 0.25, 1), easeSize = bezier(0.45, 0, 0.2, 1);
+  const win = (t, a, b) => clamp01((t - a) / (b - a));
+  // Size and position don't move in lockstep, and x and y use different curves, so
+  // it travels on a soft arc (the same move as on the homepage).
+  function travel(from, to, t) {
+    const growing = to.w * to.h > from.w * from.h;
+    const ts = easeSize(growing ? win(t, 0.18, 1) : win(t, 0, 0.72));
+    const tp = growing ? win(t, 0, 0.85) : win(t, 0.08, 1);
+    const w = lerp(from.w, to.w, ts), h = lerp(from.h, to.h, ts);
+    const cx = lerp(from.x + from.w / 2, to.x + to.w / 2, easeX(tp));
+    const cy = lerp(from.y + from.h / 2, to.y + to.h / 2, easeY(tp));
+    return { x: cx - w / 2, y: cy - h / 2, w, h, r: lerp(from.r, to.r, ts) };
   }
+  const VB = { x: 30, y: -1, w: 3279 }, MARK_DOT = { x: 2644, y: 5.5, size: 141 };
+  const wordmarkDot = (left, top, width) => {
+    const k = width / VB.w, s = MARK_DOT.size * k;
+    return { x: left + (MARK_DOT.x - VB.x) * k, y: top + (MARK_DOT.y - VB.y) * k, w: s, h: s, r: s * 0.14 };
+  };
 
-  // --- Words that darken as you read -------------------------------------------------
-  for (const el of $$('[data-scrub]')) {
-    const nodes = [...el.childNodes];
+  // --- Split text into words ---------------------------------------------------------------
+  const splitWords = (el, cls, wrap) => {
+    const nodes = [...el.childNodes], words = [];
     el.textContent = '';
     for (const n of nodes) {
       if (n.nodeType === 3) {
         for (const part of n.textContent.split(/(\s+)/)) {
           if (!part) continue;
-          if (/^\s+$/.test(part)) el.append(part);
-          else { const w = document.createElement('span'); w.className = 'w'; w.textContent = part; el.append(w); }
+          if (/^\s+$/.test(part)) { el.append(' '); continue; }
+          const w = document.createElement('span'); w.className = cls;
+          if (wrap) { const inner = document.createElement('span'); inner.textContent = part; w.append(inner); words.push(inner); }
+          else { w.textContent = part; words.push(w); }
+          el.append(w);
         }
-      } else { n.classList?.add('w'); el.append(n); }
+      } else { if (!wrap && n.classList && !n.hasAttribute('data-dot')) n.classList.add(cls); el.append(n); }
     }
+    return words;
+  };
+
+  // Title: the words rise once on load (the square then drops in, below).
+  const title = $('.pg-title');
+  let titleDone = 0;
+  if (title) {
+    const stop = $('[data-dot]', title);
+    const words = splitWords(title, 'rw', true);
+    if (stop && words.length) {
+      // Keep the square with the last word, so it never wraps alone.
+      const lastWord = words[words.length - 1].parentElement, keep = document.createElement('span');
+      keep.style.whiteSpace = 'nowrap';
+      lastWord.before(keep);
+      keep.append(lastWord, stop);
+    }
+    words.forEach((w, i) => w.animate([{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 1000, delay: 120 + i * 60, easing: EASE, fill: 'both' }));
+    titleDone = 120 + words.length * 60 + 380;
   }
-  const scrubs = $$('[data-scrub]').map(el => ({ el, words: $$('.w', el), last: [] }));
+
+  const scrubs = $$('[data-scrub]').map(el => ({ el, pinned: el.dataset.scrub === 'pin', words: splitWords(el, 'w', false), last: [] }));
+
+  // --- The dot -------------------------------------------------------------------------------
+  const dot = document.createElement('div');
+  dot.className = 'dot';
+  dot.setAttribute('aria-hidden', 'true');
+  document.body.append(dot);
+  dot.stops = () => stops.map(s => ({ at: Math.round(s.at), pinned: !!s.pinned, x: Math.round(s.rest.x), y: Math.round(s.rest.y), w: Math.round(s.rest.w) })); // for checking in devtools
+  // It drops in after the title's words have risen.
+  dot.animate([{ opacity: 0, translate: '0 -120px' }, { opacity: 1, translate: '0 0' }], { duration: 650, delay: titleDone, easing: EASE, fill: 'both' });
+
+  // --- Rolls (pinned lists whose titles roll up through one line) -------------------------------
+  const rolls = $$('[data-roll]').map(el => {
+    const stage = $('.mx-roll__stage', el);
+    const note = document.createElement('p');
+    note.className = 'mx-roll__note';
+    note.setAttribute('aria-hidden', 'true');
+    stage.append(note);
+    const rows = $$('.mx-roll__track li', el);
+    return { el, stage, rows, track: $('.mx-roll__track', el), note, notes: rows.map(li => $('p', li)?.innerHTML || ''),
+      count: $('.mx-roll__count b', el), pics: $('.mx-roll__pics', el), strip: $('.mx-roll__strip', el), on: -1, lastO: [] };
+  });
+
+  const cards = $$('.pg-card');
+  const odos = $$('.pg-odo').map(el => ({ el, strip: $('.pg-odo__strip', el), n: +el.dataset.n || 0 }));
   const reveals = $$('[data-reveal]');
   const footMark = $('.ed-footer__mark');
-  let vh = innerHeight;
+
+  // --- Measure ---------------------------------------------------------------------------------------
+  let vh = innerHeight, vw = innerWidth, maxScroll = 0, pins = [], stops = [], odoRow = null;
+  const radiusOf = (el, w, h) => {
+    const v = getComputedStyle(el).borderTopLeftRadius;
+    return v.endsWith('%') ? parseFloat(v) / 100 * Math.min(w, h) : parseFloat(v) || 0;
+  };
 
   function measure() {
-    vh = innerHeight;
-    for (const s of scrubs) { const r = s.el.getBoundingClientRect(); s.top = r.top + scrollY; s.h = r.height; }
-    for (const el of reveals) el._top = el.getBoundingClientRect().top + scrollY;
-    if (footMark) { footMark._top = footMark.getBoundingClientRect().top + scrollY; footMark._h = footMark.offsetHeight; }
+    vh = innerHeight; vw = innerWidth;
+    maxScroll = Math.max(0, html.scrollHeight - vh);
     measureTones();
+    pins = $$('[data-pin]').map(el => ({ el, start: docTop(el), end: docTop(el) + Math.max(1, el.offsetHeight - vh), stage: $('.pin-stage, .mx-roll__stage', el) }));
+    for (const s of scrubs) { s.top = docTop(s.el); s.h = s.el.offsetHeight; s.pin = pins.find(p => p.el.contains(s.el)); }
+    for (const r of rolls) { r.pin = pins.find(p => p.el === r.el); r.n = r.rows.length; r.row = r.rows[0].offsetHeight; r.frameH = r.pics ? r.pics.offsetHeight : 0; }
+    for (const el of reveals) el._top = docTop(el);
+    if (footMark) { footMark._top = docTop(footMark); footMark._h = footMark.offsetHeight; }
+
+    // Sticky cards: the scroll range in which each one is stuck.
+    const stack = $('.pg-stack');
+    const stackEnd = stack ? docTop(stack) + stack.offsetHeight : 0;
+    // Measure the cards where they sit in the flow (not where they are stuck right now).
+    cards.forEach(c => { c.style.transform = ''; c.style.position = 'relative'; c.style.top = '0px'; });
+    cards.forEach((c, i) => {
+      // Step back from the bullet, so the bullet (and the dot on it) stays put.
+      const bullet = $('[data-dot-sticky]', c);
+      if (bullet) {
+        const cb = c.getBoundingClientRect(), bb = bullet.getBoundingClientRect();
+        c.style.transformOrigin = `${(bb.left - cb.left + bb.width / 2).toFixed(1)}px ${(bb.top - cb.top + bb.height / 2).toFixed(1)}px`;
+      }
+      c.style.top = ''; c._stick = parseFloat(getComputedStyle(c).top) || 0; c.style.top = '0px';
+      c._start = docTop(c) - c._stick;
+      c._end = stackEnd - c._stick - c.offsetHeight;
+      c._i = i;
+    });
+    cards.forEach((c, i) => { c._next = cards[i + 1]?._start ?? c._end; });
+    odoRow = $('.pg-odos'); if (odoRow) { odoRow._top = docTop(odoRow); odoRow._h = odoRow.offsetHeight; }
+
+    // The dot's stops, in page order.
+    stops = [];
+    for (const el of $$('[data-dot]')) {
+      const kind = el.dataset.dot || 'stop';
+      const b = el.getBoundingClientRect();
+      if (kind === 'logo') {
+        const svg = $('svg', el), sb = svg.getBoundingClientRect();
+        const top = docTop(el) + parseFloat(getComputedStyle(el).paddingTop) - maxScroll;
+        stops.push({ at: maxScroll, pinned: false, rest: wordmarkDot(sb.left, top, sb.width) });
+        continue;
+      }
+      const pin = pins.find(p => p.el.contains(el));
+      if (pin) {
+        const s = pin.stage.getBoundingClientRect();
+        const rect = { x: b.left, y: b.top - s.top, w: b.width, h: b.height, r: b.width * 0.14 };
+        const from = +(el.dataset.dotFrom || 0);
+        stops.push({ at: pin.start + from * (pin.end - pin.start), pinned: true, pin, rest: rect }, { at: pin.end, pinned: true, pin, rest: rect });
+        continue;
+      }
+      if (el.hasAttribute('data-dot-sticky')) {
+        const card = el.closest('.pg-card'), cb = card.getBoundingClientRect();
+        const rect = { x: b.left, y: card._stick + (b.top - cb.top), w: b.width, h: b.height, r: b.width * 0.14 };
+        const pinR = { start: card._start, end: card._end };
+        stops.push({ at: card._start, pinned: true, pin: pinR, rest: rect }, { at: Math.max(card._start + 1, card._next - 1), pinned: true, pin: pinR, rest: rect });
+        continue;
+      }
+      if (kind === 'section') {
+        const at = docTop(el);
+        stops.push({ at, pinned: false, rest: { x: b.left, y: 0, w: b.width, h: b.height, r: 0 }, hold: Math.max(0, b.height - vh * 0.45) });
+        continue;
+      }
+      if (kind === 'panel') {
+        const at = docTop(el) - vh * 0.14;
+        stops.push({ at, pinned: false, rest: { x: b.left, y: vh * 0.14, w: b.width, h: b.height, r: radiusOf(el, b.width, b.height) }, hold: Math.max(0, b.height - vh * 0.6) });
+        continue;
+      }
+      const at = docTop(el) - vh * +(el.dataset.dotAt || 0.55);
+      stops.push({ at, pinned: false, rest: { x: b.left, y: b.top + scrollY - at, w: b.width, h: b.height, r: b.width * 0.14 } });
+    }
+    cards.forEach(c => { c.style.position = ''; c.style.top = ''; });
+    for (let i = 1; i < stops.length; i++) stops[i].at = Math.max(stops[i].at, stops[i - 1].at + 1);
+    if (stops.length) stops[stops.length - 1].at = Math.max(stops[stops.length - 1].at, maxScroll);
+    for (let i = stops.length - 2; i >= 0; i--) stops[i].at = Math.min(stops[i].at, stops[i + 1].at - 1);
   }
 
-  function draw() {
-    const y = scrollY;
+  // Where a stop's surface has moved on screen between the smoothed scroll (sy) and the
+  // real one (y): the page moves with scroll; a stuck stage or card does not.
+  const offsetAt = (s, y) => s.pinned ? -(y - Math.min(Math.max(y, s.pin.start), s.pin.end)) : -y;
+  const shiftOf = (s, sy, y) => offsetAt(s, y) - offsetAt(s, sy);
+
+  function dotAt(sy, y) {
+    const first = stops[0], last = stops[stops.length - 1];
+    // A pinned stop stays put while its stage is stuck, and moves with the page outside that range.
+    const follow = (s, d) => {
+      if (!s.pinned) return { ...s.rest, y: s.rest.y - d };
+      const p = s.at + d;
+      return { ...s.rest, y: s.rest.y - (p - Math.min(Math.max(p, s.pin.start), s.pin.end)) };
+    };
+    let rc, shift;
+    if (sy <= first.at) { rc = follow(first, sy - first.at); shift = shiftOf(first, sy, y); }
+    else if (sy >= last.at) { rc = follow(last, sy - last.at); shift = shiftOf(last, sy, y); }
+    else {
+      let i = 0;
+      while (sy >= stops[i + 1].at) i++;
+      const a = stops[i], b = stops[i + 1];
+      const len = b.at - a.at, d = sy - a.at;
+      const hold = a.hold != null ? Math.min(a.hold, len * 0.85) : Math.min(vh * 0.06, len * 0.1);
+      if (d <= hold) { rc = follow(a, d); shift = shiftOf(a, sy, y); }
+      else {
+        const t = clamp01((d - hold) / (len - hold));
+        rc = travel(follow(a, hold), b.rest, t);
+        shift = lerp(shiftOf(a, sy, y), shiftOf(b, sy, y), t);
+      }
+    }
+    return { ...rc, y: rc.y + shift, base: rc.y };
+  }
+
+  const paint = rc => {
+    dot.style.transform = `translate3d(${rc.x.toFixed(2)}px, ${rc.y.toFixed(2)}px, 0)`;
+    dot.style.width = `${Math.max(0, rc.w).toFixed(2)}px`;
+    dot.style.height = `${Math.max(0, rc.h).toFixed(2)}px`;
+    // Brand: squares round at 14% of their width, to the nearest whole pixel.
+    dot.style.borderRadius = `${Math.max(0, Math.round(rc.r))}px`;
+  };
+
+  // --- One frame -------------------------------------------------------------------------------------
+  let prev = null, vel = { x: 0, y: 0 }, isAbove = null;
+  function draw(sy, y, dt) {
     for (const s of scrubs) {
-      const p = (vh * 0.88 - (s.top - y)) / (s.h + vh * 0.3);
+      let p;
+      if (s.pinned && s.pin) p = clamp01((sy - s.pin.start) / ((s.pin.end - s.pin.start) * 0.8));
+      else p = (vh * 0.88 - (s.top - sy)) / (s.h + vh * 0.3);
       const n = s.words.length;
       for (let i = 0; i < n; i++) {
-        const o = (0.16 + 0.84 * clamp01(p * n * 1.08 - i)).toFixed(2);
+        const o = (0.16 + 0.84 * clamp01(p * n * 1.04 - i)).toFixed(2);
         if (s.last[i] !== o) { s.last[i] = o; s.words[i].style.setProperty('--o', o); }
       }
     }
+
+    // Rolls: the titles move up a row at a time, resting on each; pictures move down.
+    for (const r of rolls) {
+      const p = clamp01((sy - r.pin.start) / (r.pin.end - r.pin.start));
+      const raw = p * (r.n - 1);
+      const i = Math.min(r.n - 2, Math.floor(raw));
+      const f = i + inOut(clamp01(raw - i));
+      r.track.style.transform = `translate3d(0, ${(-(f * r.row) - r.row / 2).toFixed(1)}px, 0)`;
+      r.rows.forEach((li, j) => {
+        const o = (1 - 0.8 * clamp01(Math.abs(j - f))).toFixed(2);
+        if (r.lastO[j] !== o) { r.lastO[j] = o; li.style.setProperty('--o', o); }
+      });
+      if (r.strip) r.strip.style.transform = `translate3d(0, ${(-(r.n - 1 - f) * r.frameH).toFixed(1)}px, 0)`;
+      const on = Math.round(f);
+      if (on !== r.on) {
+        const first = r.on < 0;
+        r.on = on;
+        if (r.count) r.count.textContent = on + 1;
+        if (first) r.note.innerHTML = r.notes[on];
+        else {
+          r.note.classList.add('is-swapping');
+          clearTimeout(r.t);
+          r.t = setTimeout(() => { r.note.innerHTML = r.notes[on]; r.note.classList.remove('is-swapping'); }, 150);
+        }
+      }
+    }
+
+    // Stacked cards: as the next card comes up over one, it steps back (scaling from its
+    // bullet, so the bullet, and the dot on it, stay put).
+    cards.forEach((c, i) => {
+      const next = cards[i + 1];
+      const k = next ? clamp01((sy - (next._start - vh * 0.8)) / (vh * 0.8)) : 0;
+      c.style.transform = k ? `scale(${(1 - 0.05 * k).toFixed(4)})` : '';
+      c.style.setProperty('--c', k.toFixed(3));
+    });
+
+    // Numbers: each column's digits roll up to their value as the row comes in.
+    if (odoRow) {
+      const p = clamp01((vh * 0.95 - (odoRow._top - sy)) / (vh * 0.55));
+      odos.forEach((o, i) => {
+        const t = inOut(clamp01(p * 1.35 - i * 0.12));
+        o.strip.style.transform = `translate3d(0, ${(-t * o.n).toFixed(3)}em, 0)`;
+      });
+    }
+
     for (const el of reveals) {
-      const p = out(clamp01((vh - (el._top - y)) / (vh * 0.85)));
+      const p = out(clamp01((vh - (el._top - sy)) / (vh * 0.85)));
       el.style.setProperty('--ri', `${lerp(12, 0, p).toFixed(2)}%`);
       el.style.setProperty('--rs', lerp(1.14, 1, p).toFixed(4));
     }
     if (footMark) {
-      const p = out(clamp01((vh - (footMark._top - y)) / footMark._h));
+      const p = out(clamp01((vh - (footMark._top - sy)) / footMark._h));
       footMark.style.setProperty('--fy', `${lerp(45, 0, p).toFixed(2)}%`);
     }
-    chrome();
+
+    // The dot. While small it stretches a touch along its own travel.
+    if (!stops.length) return 0;
+    const rc = dotAt(sy, y);
+    const ref = { x: rc.x + rc.w / 2, y: rc.base + rc.h / 2 };
+    if (prev && dt) {
+      const k = 1 - Math.exp(-dt / 0.06);
+      vel.x += ((ref.x - prev.x) / dt - vel.x) * k;
+      vel.y += ((ref.y - prev.y) / dt - vel.y) * k;
+    }
+    prev = ref;
+    const small = rc.w < 160 && rc.h < 160;
+    const speed = Math.hypot(vel.x, vel.y);
+    if (small && speed > 40) {
+      const s = Math.min(0.2, speed / 9000);
+      const fx = 1 + s * Math.abs(vel.x) / speed, fy = 1 + s * Math.abs(vel.y) / speed, n = Math.sqrt(fx * fy);
+      const w = rc.w * fx / n, h = rc.h * fy / n;
+      rc.x -= (w - rc.w) / 2; rc.y -= (h - rc.h) / 2; rc.w = w; rc.h = h;
+    }
+    paint(rc);
+    if (small !== isAbove) { dot.style.zIndex = small ? 3 : ''; isAbove = small; }
+    return speed;
   }
 
-  let queued = false;
-  const frame = () => { queued = false; draw(); };
-  const request = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
-  const remeasure = () => { measure(); draw(); };
+  // --- A picture under the cursor (What we do), on real pointers only -----------------------------------
+  const peekList = $('.pg-do');
+  if (peekList && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const peek = document.createElement('figure');
+    peek.className = 'pg-peek';
+    peek.setAttribute('aria-hidden', 'true');
+    const img = document.createElement('img');
+    img.alt = '';
+    peek.append(img);
+    document.body.append(peek);
+    let px = 0, py = 0, tx = 0, ty = 0, raf = 0, shown = false;
+    const follow = () => {
+      px += (tx - px) * 0.18; py += (ty - py) * 0.18;
+      peek.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
+      if (shown || Math.abs(tx - px) > 0.5 || Math.abs(ty - py) > 0.5) raf = requestAnimationFrame(follow); else raf = 0;
+    };
+    for (const row of $$('[data-peek]', peekList)) {
+      row.addEventListener('pointerenter', e => {
+        if (!shown) { px = tx = e.clientX; py = ty = e.clientY; }
+        if (img.getAttribute('src') !== row.dataset.peek) img.src = row.dataset.peek;
+        shown = true; peek.classList.add('is-on');
+        if (!raf) raf = requestAnimationFrame(follow);
+      });
+      row.addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; });
+    }
+    peekList.addEventListener('pointerleave', () => { shown = false; peek.classList.remove('is-on'); });
+  }
+
+  // --- Smoothed scroll ---------------------------------------------------------------------------------
+  const SMOOTH = 0.15;
+  let sy = scrollY, sv = 0, last = 0, running = false;
+  function tick(now) {
+    const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000 || 0.016));
+    last = now;
+    const y = scrollY;
+    if (Math.abs(y - sy) > vh * 1.2) { sy = y - Math.sign(y - sy) * vh * 1.2; sv = 0; }
+    const omega = 2 / SMOOTH, x = omega * dt, decay = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
+    const change = sy - y, temp = (sv + omega * change) * dt;
+    sv = (sv - omega * temp) * decay;
+    sy = y + (change + temp) * decay;
+    if (Math.abs(sy - y) < 0.05 && Math.abs(sv) < 0.5) { sy = y; sv = 0; }
+    const speed = draw(sy, y, dt);
+    chrome(y);
+    running = sy !== y || speed > 1;
+    if (running) requestAnimationFrame(tick);
+  }
+  const request = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); } };
+  const remeasure = () => { measure(); sy = scrollY; sv = 0; prev = null; vel = { x: 0, y: 0 }; draw(sy, scrollY, 0); chrome(scrollY); };
+
   remeasure();
   addEventListener('scroll', request, { passive: true });
   addEventListener('resize', remeasure);

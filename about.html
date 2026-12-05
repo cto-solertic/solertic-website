@@ -36,12 +36,27 @@
 
 <main id="main">
 
-  <!-- Opening -->
-  <section class="pg-hero" data-tone="light" aria-labelledby="page-title">
+  <!-- Opening: a full screen title; the travelling square is its full stop. -->
+  <section class="pg-hero pg-hero--full" data-tone="light" aria-labelledby="page-title">
     <div class="ed-wrap">
-      <h1 class="pg-title" id="page-title">One team from the first brief to the handover<span class="mx-stop"></span></h1>
-      <div class="pg-lead">
-        <p>Solertic is a design, software and AI studio for growing organizations. We plan every project in writing, build it across four environments and hand over everything we make.</p>
+      <h1 class="pg-title" id="page-title">One team from the first brief to the handover<span class="mx-stop" data-dot data-dot-at="0.5"></span></h1>
+      <div class="pg-hero__foot">
+        <div class="pg-lead"><p>Solertic is a design, software and AI studio for growing organizations. We plan every project in writing, build it across four environments and hand over everything we make.</p></div>
+        <p class="pg-cue" aria-hidden="true">Scroll <i>↓</i></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Manifesto: the screen holds while the statement darkens; the square waits at its end. -->
+  <section class="pg-pin pg-manifesto" data-pin data-tone="light" aria-labelledby="why-title">
+    <div class="pin-stage">
+      <div class="ed-wrap">
+        <h2 class="visually-hidden" id="why-title">Why one team</h2>
+        <p class="ed-statement"><span data-scrub="pin">Brand, product and AI under one roof, so the logo, the site and the app are designed and built by the same people, in one design system, and never drift apart</span><span class="mx-stop" data-dot></span></p>
+        <div class="ed-split">
+          <p class="ed-split__side">Why one team</p>
+          <p class="ed-body">Most organizations hire one studio for the brand, another for the website and a third for anything with AI in it. Each hand-off loses something. We take on all three, or the one you need, and you talk to the people doing the work.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -53,71 +68,92 @@
     </div>
   </section>
 
-  <!-- What we believe: one statement that darkens as you read -->
-  <section class="ed-section" data-tone="light" aria-labelledby="why-title">
+  <!-- Numbers: the digits roll up as the row comes in -->
+  <section class="ed-section" data-tone="light" aria-labelledby="numbers-title">
     <div class="ed-wrap">
-      <h2 class="visually-hidden" id="why-title">Why one team</h2>
-      <p class="ed-statement" data-scrub>Brand, product and AI under one roof, so the logo, the site and the app are designed and built by the same people, in one design system, and never drift apart.</p>
-      <div class="ed-split">
-        <p class="ed-split__side">Why one team</p>
-        <p class="ed-body">Most organizations hire one studio for the brand, another for the website and a third for anything with AI in it. Each hand-off loses something. We take on all three, or the one you need, and you talk to the people doing the work.</p>
+      <h2 class="visually-hidden" id="numbers-title">Solertic in numbers</h2>
+      <div class="pg-odos">
+        <div><span class="pg-odo" data-n="3" style="--n:3" aria-hidden="true"><span class="pg-odo__strip"><span>0</span><span>1</span><span>2</span><span>3</span></span></span><p><i class="sq" aria-hidden="true"></i><span>3 partners, one team</span></p></div>
+        <div><span class="pg-odo" data-n="3" style="--n:3" aria-hidden="true"><span class="pg-odo__strip"><span>0</span><span>1</span><span>2</span><span>3</span></span></span><p><i class="sq" aria-hidden="true"></i><span>3 disciplines: brand, product and AI</span></p></div>
+        <div><span class="pg-odo" data-n="4" style="--n:4" aria-hidden="true"><span class="pg-odo__strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span></span></span><p><i class="sq" aria-hidden="true"></i><span>4 environments every release passes through</span></p></div>
+        <div><span class="pg-odo" data-n="1" style="--n:1" aria-hidden="true"><span class="pg-odo__strip"><span>0</span><span>1</span></span></span><p><i class="sq" aria-hidden="true"></i><span>1 design system for everything we make</span></p></div>
       </div>
     </div>
   </section>
 
-  <!-- The partners -->
-  <section class="ed-section" data-tone="light" aria-labelledby="team-title">
-    <div class="ed-wrap">
-      <h2 class="pg-h2" id="team-title">The partners</h2>
-      <div class="pg-rows">
-        <article class="pg-row pg-person">
-          <h3 class="pg-person__name">Qasim</h3>
-          <div>
-            <p class="pg-person__role"><i class="sq" aria-hidden="true"></i>Business</p>
-            <p>Runs the business side of Solertic: proposals, agreements and the relationship with every client.</p>
-          </div>
-        </article>
-        <article class="pg-row pg-person">
-          <h3 class="pg-person__name">Zarghoon</h3>
-          <div>
-            <p class="pg-person__role"><i class="sq" aria-hidden="true"></i>Delivery</p>
-            <p>Runs delivery: the written plan, the schedule and every release, from the intake call to the handover.</p>
-          </div>
-        </article>
-        <article class="pg-row pg-person">
-          <h3 class="pg-person__name">Samiullah Nazari</h3>
-          <div>
-            <p class="pg-person__role"><i class="sq" aria-hidden="true"></i>Chief Technology Officer</p>
-            <p>Leads design and engineering: the brand systems, the products and the AI tools we build.</p>
-          </div>
-        </article>
+  <!-- The partners: the names roll up through one line; the square is the marker on it,
+       and their initials roll the other way. -->
+  <section class="mx-roll mx-services pg-partners" data-pin data-roll data-tone="light" aria-labelledby="team-title">
+    <div class="mx-roll__stage">
+      <h2 class="mx-roll__label" id="team-title">The partners</h2>
+      <span class="mx-roll__marker" data-dot></span>
+      <div class="mx-roll__window">
+        <ol class="mx-roll__track" role="list">
+          <li><h3>Qasim</h3><p><small>Business</small>Runs the business side of Solertic: proposals, agreements and the relationship with every client.</p></li>
+          <li><h3>Zarghoon</h3><p><small>Delivery</small>Runs delivery: the written plan, the schedule and every release, from the intake call to the handover.</p></li>
+          <li><h3>Samiullah</h3><p><small>Chief Technology Officer</small>Samiullah Nazari leads design and engineering: the brand systems, the products and the AI tools we build.</p></li>
+        </ol>
       </div>
+      <div class="mx-roll__pics" aria-hidden="true">
+        <div class="mx-roll__strip"><!-- in reverse: the strip moves down while the names move up -->
+          <div class="pg-tile">S</div><div class="pg-tile">Z</div><div class="pg-tile">Q</div>
+        </div>
+      </div>
+      <p class="mx-roll__count" aria-hidden="true"><b>1</b> / 3</p>
     </div>
   </section>
 
-  <!-- How we work -->
+  <!-- How we work: cards pile up as you scroll; the square hops from card to card. -->
   <section class="ed-section" data-tone="light" aria-labelledby="work-title">
     <div class="ed-wrap">
-      <h2 class="pg-h2" id="work-title">How we work</h2>
-      <div class="pg-grid">
-        <div><h3><i class="sq" aria-hidden="true"></i>Planned in writing</h3><p>Intake, discovery and a written plan you approve before work starts. Scope, budget and dates are agreed on paper.</p></div>
-        <div><h3><i class="sq" aria-hidden="true"></i>Four environments</h3><p>Local, preview, staging and production. You can open the preview at any point and see exactly where things are.</p></div>
-        <div><h3><i class="sq" aria-hidden="true"></i>Checked on staging</h3><p>You review every release on staging. It ships only after a signed checklist, on the devices your customers use.</p></div>
-        <div><h3><i class="sq" aria-hidden="true"></i>Yours at the end</h3><p>Source, logins, domains and design files move to you, with written notes. Keep working with us or take it in-house.</p></div>
+      <h2 class="pg-h2" id="work-title">How we work<span class="mx-stop" data-dot></span></h2>
+      <div class="pg-stack">
+        <article class="pg-card" style="--i:0">
+          <div class="pg-card__text">
+            <p class="pg-card__count">1 / 4</p>
+            <div><h3><i class="sq" data-dot data-dot-sticky aria-hidden="true"></i>Planned in writing</h3><p>Intake, discovery and a written plan you approve before work starts. Scope, budget and dates are agreed on paper, so nobody is guessing later.</p></div>
+          </div>
+          <figure><img src="img/p1.jpg" alt="A written plan with its approval steps" loading="lazy"></figure>
+        </article>
+        <article class="pg-card" style="--i:1">
+          <div class="pg-card__text">
+            <p class="pg-card__count">2 / 4</p>
+            <div><h3><i class="sq" data-dot data-dot-sticky aria-hidden="true"></i>Four environments</h3><p>Local, preview, staging and production, so nothing reaches people untested. You can open the preview at any point and see exactly where things are.</p></div>
+          </div>
+          <figure><img src="img/p2.jpg" alt="The four environments: local, preview, staging and production" loading="lazy"></figure>
+        </article>
+        <article class="pg-card" style="--i:2">
+          <div class="pg-card__text">
+            <p class="pg-card__count">3 / 4</p>
+            <div><h3><i class="sq" data-dot data-dot-sticky aria-hidden="true"></i>Checked on staging</h3><p>You review every release on staging. It ships only after a signed checklist, on the devices and browsers your customers use.</p></div>
+          </div>
+          <figure><img src="img/p3.jpg" alt="A staging checklist" loading="lazy"></figure>
+        </article>
+        <article class="pg-card" style="--i:3">
+          <div class="pg-card__text">
+            <p class="pg-card__count">4 / 4</p>
+            <div><h3><i class="sq" data-dot data-dot-sticky aria-hidden="true"></i>Yours at the end</h3><p>Source, logins, domains and design files move to you, with written notes. Keep working with us or take it in-house; either way you own it.</p></div>
+          </div>
+          <figure><img src="img/p4.jpg" alt="A handover list: source, logins, domains, design files" loading="lazy"></figure>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- What we do: three links back to the services -->
+  <!-- What we do: big rows; a picture follows the cursor -->
   <section class="ed-section" data-tone="light" aria-labelledby="do-title">
     <div class="ed-wrap">
-      <h2 class="pg-h2" id="do-title">What we do</h2>
-      <p class="pg-links"><a href="./#services">Branding</a><span aria-hidden="true">/</span><a href="./#services">Products</a><span aria-hidden="true">/</span><a href="./#services">AI Integration</a></p>
+      <h2 class="pg-h2" id="do-title">What we do<span class="mx-stop" data-dot></span></h2>
+      <ul class="pg-do" role="list">
+        <li><a href="./#services" data-peek="img/b1.jpg"><b>Branding</b><span>Name, logo, type, colour and the rules that hold them together.</span></a></li>
+        <li><a href="./#services" data-peek="img/s2.jpg"><b>Products</b><span>Websites, web apps and mobile apps, designed and engineered by one team.</span></a></li>
+        <li><a href="./#services" data-peek="img/s3.jpg"><b>AI Integration</b><span>Assistants and automations built on your own documents and workflows.</span></a></li>
+      </ul>
     </div>
   </section>
 
-  <!-- Next step: the dot as a section -->
-  <section class="pg-band" data-tone="orange" aria-labelledby="next-title">
+  <!-- Next step: the dot fills the section -->
+  <section class="pg-band" data-dot="section" data-tone="orange" aria-labelledby="next-title">
     <div class="ed-wrap">
       <h2 id="next-title">Tell us about your project<span class="mx-stop"></span></h2>
       <p>What you need, roughly when, and who it is for. A partner reads every brief and answers with questions or a time for an intake call.</p>
@@ -139,7 +175,7 @@
       <a href="#main" class="ed-top">Back to top ↑</a>
     </div>
   </div>
-  <div class="ed-footer__mark" data-tone="dark">
+  <div class="ed-footer__mark" data-tone="dark" data-dot="logo">
     <svg viewBox="0 0 3279 719" role="img" aria-label="Solertic"><use href="img/brand.svg#wordmark"/></svg>
   </div>
 </footer>
