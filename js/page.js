@@ -76,7 +76,7 @@
   const measureTones = () => { tones = $$('[data-tone]').map(el => ({ top: docTop(el), bottom: docTop(el) + el.offsetHeight, tone: el.dataset.tone })); };
   const chrome = y => {
     const t = tones.findLast(r => y + 36 >= r.top && y + 36 < r.bottom)?.tone || 'light';
-    if (t !== tone) { html.classList.toggle('tone-dark', t === 'dark'); html.classList.toggle('tone-orange', t === 'orange'); tone = t; }
+    if (t !== tone) { html.classList.toggle('tone-dark', t === 'dark' || t === 'black'); html.classList.toggle('tone-black', t === 'black'); html.classList.toggle('tone-orange', t === 'orange'); tone = t; }
   };
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]static\b/.test(location.search);

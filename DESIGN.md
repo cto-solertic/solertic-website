@@ -64,7 +64,7 @@ Rules for the route:
 - Other pages don't load `dot.css` or `dot.js` unless they get their own route. `classic.html` keeps the first homepage and `dot.html` the dot route, both for reference.
 
 14. **Logo files in markup.** When a page uses `<use href="img/brand.svg#wordmark"/>`, the outer `<svg>` takes `viewBox="0 0 3279 719"`: the symbol carries its own `30 -1` offset, so repeating it shifts the logo and clips the S. Only an inline copy of the paths uses `30 -1 3279 719`.
-15. **Brand book (Visual Identity, Dec 2026):** the square is 141 units with a 20-unit radius (14% of its width), rounded to a whole pixel on screen. Keep 3x the square clear around the wordmark (10.25% padding on the homepage footer). Dark grounds are near black `#202220`; `#121211` is for the wordmark.
+15. **Brand book (Visual Identity, Dec 2026):** the square is 141 units with a 20-unit radius (14% of its width), rounded to a whole pixel on screen. Keep 3x the square clear around the wordmark, except in the footer: there, by design, the wordmark runs edge to edge on pure black (#000), sitting on the bottom edge, as in the Idea Board footer. Dark grounds are near black `#202220`; `#121211` is for the wordmark.
 
 ## Inner pages (about.html, contact.html)
 

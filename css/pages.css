@@ -240,3 +240,5 @@ html:not(.mx-live) .pg-partners .mx-roll__pics { display: none; }
     bottom: calc((100vw - 2 * var(--edge)) * 0.625 + var(--edge) + 56px);
   }
 }
+
+html.pg.tone-black .ed-header { background: #000; }

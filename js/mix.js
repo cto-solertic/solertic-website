@@ -316,7 +316,7 @@
     if (y < L.hero.len) t = inOut(clamp01(y / (L.hero.len * 0.85))) < 0.82 ? 'dark' : 'orange';
     else t = L.tones.findLast(r => y + 36 >= r.top && y + 36 < r.bottom)?.tone || 'light';
     if (t !== tone) {
-      html.classList.toggle('tone-dark', t === 'dark');
+      html.classList.toggle('tone-dark', t === 'dark' || t === 'black'); html.classList.toggle('tone-black', t === 'black');
       html.classList.toggle('tone-orange', t === 'orange');
       tone = t;
     }
@@ -356,7 +356,7 @@
     if (running) requestAnimationFrame(tick);
   }
   const request = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); } };
-  const remeasure = () => { measure(); sy = scrollY; sv = 0; prev = null; draw(sy, scrollY, 0); chrome(scrollY); };
+  const remeasure = () => { measure(); sy = scrollY; sv = 0; prev = null; vel = { x: 0, y: 0 }; draw(sy, scrollY, 0); chrome(scrollY); };
 
   function start() {
     remeasure();

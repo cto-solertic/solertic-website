@@ -123,7 +123,6 @@
 .mx-contact__link { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; transition: color 0.2s ease; }
 @media (hover: hover) and (pointer: fine) { .mx-contact__link:hover { color: var(--white); } }
 
-.ed-footer__contact a + a { color: var(--text-muted); }
 html:not(.mx-live) .ed-pill { display: none; }
 
 /* Phones: the pill sits where the cue and the counter would be. */
@@ -156,12 +155,6 @@ html:not(.mx-live) .ed-pill { display: none; }
 /* --- Brand book alignment ----------------------------------------------------
    Dark grounds are near black (#202220); #121211 is kept for the wordmark itself. */
 .mx-band, .ed-pill { background: var(--near-black); }
-.ed-footer__mark { background: var(--near-black); }
-/* Clear space: 3x the square on every side of the wordmark (x = the square on
-   the i, 141/3279 of the wordmark's width). Solving for the padding gives
-   10.25% of the footer's width; % padding is measured on width, so it holds
-   top and bottom too. */
-.ed-footer__mark { padding: 10.25%; }
 
 /* --- Header: a solid bar once past the opening -------------------------------
    Over the content it takes the colour of the section under it, so the nav
@@ -183,3 +176,31 @@ html:not(.mx-live) .mx-band { height: 100svh; }
 .mx-more { grid-column: 5 / span 6; justify-self: start; margin-top: var(--space-5); font: 400 var(--fs-small) / 1.3 var(--font-title); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; transition: text-decoration-color 0.2s ease; }
 @media (hover: hover) and (pointer: fine) { .mx-more:hover { text-decoration-color: var(--orange); } }
 @media (max-width: 760px) { .mx-more { grid-column: 1; } }
+
+/* --- Footer (the Idea Board footer design) -----------------------------------
+   Pure black. One row of links, then the wordmark at full width, edge to edge,
+   sitting on the bottom edge. The travelling square lands on its i. */
+.ed-footer.ft { background: #000; color: var(--white); }
+.ft__row {
+  display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-4) var(--gutter); align-items: baseline;
+  padding: clamp(80px, 10vw, 152px) var(--edge) clamp(72px, 9.5vw, 144px);
+  font: 400 var(--fs-label) / 1.4 var(--font-text);
+}
+.ft__copy { grid-column: 1 / span 2; }
+.ft__nav { grid-column: 3 / span 6; display: flex; flex-wrap: wrap; gap: 8px clamp(16px, 1.7vw, 26px); }
+.ft__more { grid-column: 9 / span 3; }
+.ft__end { grid-column: 12; justify-self: end; white-space: nowrap; }
+.ft a { min-height: 0; text-decoration: none; transition: color 0.2s ease; }
+@media (hover: hover) and (pointer: fine) { .ft a:hover { color: var(--orange); } }
+.ed-footer__mark.ft__mark { background: #000; padding: 0; overflow: hidden; }
+.ft__mark svg { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) {
+  .ft__row { grid-template-columns: 1fr auto; row-gap: var(--space-6); }
+  .ft__nav { grid-column: 1 / -1; grid-row: 1; flex-direction: column; gap: 10px; font-size: var(--fs-small); }
+  .ft__more { grid-column: 1 / -1; grid-row: 2; }
+  .ft__copy { grid-column: 1; grid-row: 3; }
+  .ft__end { grid-column: 2; grid-row: 3; }
+}
+
+/* The header over the footer goes pure black with it. */
+.mx-head-solid.tone-black .ed-header { background: #000; }
