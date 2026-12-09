@@ -15,6 +15,8 @@
 //   .pg-stack .pg-card      sticky cards that pile up; the covered ones step back
 //   .pg-odo                 a number whose digits roll up as the row comes in
 //   .pg-do [data-peek]      rows that show a picture under the cursor (real pointers only)
+//   [data-draw]             a rule (::before / ::after scaled by --d) that draws in as it comes up
+//   [data-decode]           letters scramble, then resolve into the text, once, as it comes into view
 //
 // One smoothed scroll value (a critically damped spring) drives everything. Layout is
 // measured on load and resize only. Under reduced motion (or ?static) nothing moves:
@@ -172,6 +174,7 @@
   const cards = $$('.pg-card');
   const odos = $$('.pg-odo').map(el => ({ el, strip: $('.pg-odo__strip', el), n: +el.dataset.n || 0 }));
   const reveals = $$('[data-reveal]');
+  const draws = $$('[data-draw]');
   const footMark = $('.ed-footer__mark');
 
   // --- Measure ---------------------------------------------------------------------------------------
@@ -189,6 +192,7 @@
     for (const s of scrubs) { s.top = docTop(s.el); s.h = s.el.offsetHeight; s.pin = pins.find(p => p.el.contains(s.el)); }
     for (const r of rolls) { r.pin = pins.find(p => p.el === r.el); r.n = r.rows.length; r.row = r.rows[0].offsetHeight; r.frameH = r.pics ? r.pics.offsetHeight : 0; }
     for (const el of reveals) el._top = docTop(el);
+    for (const el of draws) el._top = docTop(el);
     if (footMark) { footMark._top = docTop(footMark); footMark._h = footMark.offsetHeight; }
 
     // Sticky cards: the scroll range in which each one is stuck.
@@ -247,7 +251,8 @@
         stops.push({ at, pinned: false, rest: { x: b.left, y: vh * 0.14, w: b.width, h: b.height, r: radiusOf(el, b.width, b.height) }, hold: Math.max(0, b.height - vh * 0.6) });
         continue;
       }
-      const at = docTop(el) - vh * +(el.dataset.dotAt || 0.55);
+      // Never before the top of the page, so the dot starts on a title that is already on screen.
+      const at = Math.max(0, docTop(el) - vh * +(el.dataset.dotAt || 0.55));
       stops.push({ at, pinned: false, rest: { x: b.left, y: b.top + scrollY - at, w: b.width, h: b.height, r: b.width * 0.14 } });
     }
     cards.forEach(c => { c.style.position = ''; c.style.top = ''; });
@@ -359,6 +364,10 @@
       el.style.setProperty('--ri', `${lerp(12, 0, p).toFixed(2)}%`);
       el.style.setProperty('--rs', lerp(1.14, 1, p).toFixed(4));
     }
+    for (const el of draws) {
+      const p = out(clamp01((vh * 0.96 - (el._top - sy)) / (vh * 0.3)));
+      el.style.setProperty('--d', p.toFixed(3));
+    }
     if (footMark) {
       const p = out(clamp01((vh - (footMark._top - sy)) / footMark._h));
       footMark.style.setProperty('--fy', `${lerp(45, 0, p).toFixed(2)}%`);
@@ -385,6 +394,34 @@
     paint(rc);
     if (small !== isAbove) { dot.style.zIndex = small ? 3 : ''; isAbove = small; }
     return speed;
+  }
+
+  // --- Letters that resolve (data-decode), once, as the text comes into view -------------------
+  const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/+';
+  const decode = el => {
+    const final = el.textContent;
+    el.setAttribute('aria-label', final);
+    const t0 = performance.now(), D = 700 + final.length * 14;
+    const step = now => {
+      const t = clamp01((now - t0) / D);
+      let outText = '';
+      for (let i = 0; i < final.length; i++) {
+        const ch = final[i];
+        // Each letter settles in reading order; until then it flickers.
+        const settle = (i / Math.max(1, final.length)) * 0.7 + 0.3;
+        outText += ch === ' ' || t >= settle ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+      }
+      el.textContent = outText;
+      if (t < 1) requestAnimationFrame(step); else { el.textContent = final; el.removeAttribute('aria-label'); }
+    };
+    requestAnimationFrame(step);
+  };
+  const decoders = $$('[data-decode]');
+  if (decoders.length) {
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); decode(e.target); }
+    }, { rootMargin: '0px 0px -12% 0px' });
+    decoders.forEach(el => io.observe(el));
   }
 
   // --- A picture under the cursor (What we do), on real pointers only -----------------------------------
