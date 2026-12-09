@@ -362,47 +362,10 @@ html:not(.mx-live) .pg-principles .mx-roll__pics { display: none; }
 .pg-options--4 { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 900px) { .pg-options--4 { grid-template-columns: 1fr; } }
 
-/* --- The People: a staggered zig-zag of cards ------------------------------------
-   After "From the studio" on the homepage, but steadier and larger: the cards sit at
-   different heights and drift gently at their own speed (js: data-float). Hover or
-   keyboard focus lifts a card and slides its links up on an orange bar; on touch
-   screens the bar is always shown. */
-.pg-zig { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter); align-items: start; margin-top: clamp(48px, 6vw, 96px); padding-bottom: clamp(48px, 7vw, 120px); }
-.pg-zig__card { display: grid; gap: var(--space-3); align-content: start; will-change: translate; }
-.pg-zig__card--1 { grid-column: 1 / span 4; }
-.pg-zig__card--2 { grid-column: 5 / span 4; margin-top: clamp(96px, 15vw, 260px); }
-.pg-zig__card--3 { grid-column: 10 / span 3; margin-top: clamp(32px, 5vw, 80px); }
-.pg-zig__media { position: relative; overflow: hidden; border-radius: 4px; margin-bottom: var(--space-3); transition: translate 0.5s var(--ease-out); }
-.pg-zig__media .pg-tile { aspect-ratio: 4 / 5; transition: scale 0.7s var(--ease-out); }
-.pg-zig__card h3 { font: 500 var(--fs-h2) / 1.1 var(--font-title); letter-spacing: -0.01em; }
-.pg-zig__card .pg-role { display: flex; align-items: center; gap: 10px; font: 400 var(--fs-small) / 1.3 var(--font-title); }
-.pg-zig__card .pg-role .sq { width: 9px; height: 9px; }
-.pg-zig__card > p:last-child { font: 300 var(--fs-body) / 1.45 var(--font-text); color: var(--text-muted); max-width: 34ch; }
-
-.pg-zig__social {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; list-style: none; margin: 0;
-  display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 12px clamp(14px, 1.6vw, 22px);
-  background: var(--orange); color: var(--black);
-  transform: translateY(101%); transition: transform 0.45s var(--ease-out);
-}
-.pg-zig__social a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font: 400 var(--fs-small) / 1 var(--font-title); text-decoration: none; }
-.pg-zig__social a span { transition: translate 0.25s var(--ease-out); }
-.pg-zig__card:hover .pg-zig__social, .pg-zig__card:focus-within .pg-zig__social { transform: none; }
-.pg-zig__card:focus-within .pg-zig__media { translate: 0 -8px; }
-.pg-zig__social a:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
-@media (hover: hover) and (pointer: fine) {
-  .pg-zig__card:hover .pg-zig__media { translate: 0 -8px; }
-  .pg-zig__card:hover .pg-tile { scale: 1.04; }
-  .pg-zig__social a:hover span { translate: 2px -2px; }
-}
-@media (hover: none) { .pg-zig__social { transform: none; } }
-
-@media (max-width: 900px) {
-  .pg-zig { grid-template-columns: 1fr; row-gap: clamp(56px, 12vw, 96px); }
-  .pg-zig__card { grid-column: 1 !important; margin-top: 0 !important; width: 82%; }
-  .pg-zig__card--2 { justify-self: end; }
-  .pg-zig__card--3 { justify-self: center; }
-  .pg-zig__media .pg-tile { aspect-ratio: 4 / 4.4; }
-}
-/* On the People cards the tile's square sits top right, clear of the links bar. */
-.pg-zig .pg-tile::after { top: 10%; bottom: auto; }
+/* The People, compact: a card each with a small name and title under it. */
+.pg-people--compact .pg-person-card { gap: 4px; }
+.pg-people--compact .pg-tile { margin-bottom: var(--space-4); }
+.pg-people--compact h3 { font: 500 var(--fs-small) / 1.3 var(--font-title); letter-spacing: 0; }
+.pg-people--compact .pg-role { font: 400 var(--fs-label) / 1.3 var(--font-text); color: var(--text-muted); gap: 8px; }
+.pg-people--compact .pg-role .sq { width: 7px; height: 7px; }
+@media (max-width: 900px) { .pg-people--compact { row-gap: var(--space-8); } }
