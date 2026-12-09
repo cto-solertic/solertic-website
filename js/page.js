@@ -18,6 +18,7 @@
 //   .pg-do [data-peek]      rows that show a picture under the cursor (real pointers only)
 //   [data-draw]             a rule (::before / ::after scaled by --d) that draws in as it comes up
 //   [data-decode]           letters scramble, then resolve into the text, once, as it comes into view
+//   a[data-placeholder]     a link still waiting for its real address: clicking it does nothing
 //
 // One smoothed scroll value (a critically damped spring) drives everything. Layout is
 // measured on load and resize only. Under reduced motion (or ?static) nothing moves:
@@ -72,6 +73,12 @@
       if (status) status.textContent = 'Your email app should open with the brief written out. Press send there.';
     });
   }
+
+  // Links still waiting for a real address (href="#") do nothing when clicked.
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-placeholder]');
+    if (a && a.getAttribute('href') === '#') e.preventDefault();
+  });
 
   // --- Header colour: follows the section under it ------------------------------------
   let tones = [], tone = null;
