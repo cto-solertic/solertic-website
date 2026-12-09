@@ -18,6 +18,8 @@
 //   .pg-do [data-peek]      rows that show a picture under the cursor (real pointers only)
 //   [data-draw]             a rule (::before / ::after scaled by --d) that draws in as it comes up
 //   [data-decode]           letters scramble, then resolve into the text, once, as it comes into view
+//   [data-float="0.05"]      drifts gently against the scroll at its own speed (the People cards)
+//   a[data-placeholder]     a link still waiting for its real address: clicking it does nothing
 //
 // One smoothed scroll value (a critically damped spring) drives everything. Layout is
 // measured on load and resize only. Under reduced motion (or ?static) nothing moves:
@@ -72,6 +74,12 @@
       if (status) status.textContent = 'Your email app should open with the brief written out. Press send there.';
     });
   }
+
+  // Links still waiting for a real address (href="#") do nothing when clicked.
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-placeholder]');
+    if (a && a.getAttribute('href') === '#') e.preventDefault();
+  });
 
   // --- Header colour: follows the section under it ------------------------------------
   let tones = [], tone = null;
@@ -176,6 +184,7 @@
   const odos = $$('.pg-odo').map(el => ({ el, strip: $('.pg-odo__strip', el), n: +el.dataset.n || 0 }));
   const reveals = $$('[data-reveal]');
   const draws = $$('[data-draw]');
+  const floats = $$('[data-float]');
   const footMark = $('.ed-footer__mark');
 
   // --- Measure ---------------------------------------------------------------------------------------
@@ -194,6 +203,7 @@
     for (const r of rolls) { r.pin = pins.find(p => p.el === r.el); r.n = r.rows.length; r.row = r.rows[0].offsetHeight; r.frameH = r.pics ? r.pics.offsetHeight : 0; }
     for (const el of reveals) el._top = docTop(el);
     for (const el of draws) el._top = docTop(el);
+    for (const el of floats) { el.style.translate = ''; el._top = docTop(el); el._h = el.offsetHeight; el._f = +el.dataset.float || 0; }
     if (footMark) { footMark._top = docTop(footMark); footMark._h = footMark.offsetHeight; }
 
     // Sticky cards: the scroll range in which each one is stuck.
@@ -365,6 +375,11 @@
       const p = out(clamp01((vh - (el._top - sy)) / (vh * 0.85)));
       el.style.setProperty('--ri', `${lerp(12, 0, p).toFixed(2)}%`);
       el.style.setProperty('--rs', lerp(1.14, 1, p).toFixed(4));
+    }
+    // Floating cards: each moves a little against the scroll, at its own speed.
+    for (const el of floats) {
+      const off = (el._top - sy + el._h / 2) - vh / 2;
+      el.style.translate = `0 ${(off * el._f).toFixed(1)}px`;
     }
     for (const el of draws) {
       const p = out(clamp01((vh * 0.96 - (el._top - sy)) / (vh * 0.3)));

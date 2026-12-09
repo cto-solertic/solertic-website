@@ -103,25 +103,48 @@
     </div>
   </section>
 
-  <!-- The partners: the people come first. Tiles hold the place of portraits. -->
-  <section class="ed-section" data-tone="light" aria-labelledby="team-title">
+  <!-- The People: cards in a staggered zig-zag (after "From the studio" on the homepage,
+       steadier and larger). Each drifts gently at its own speed; hovering or focusing a
+       card lifts it and slides up its links. -->
+  <section class="ed-section pg-people-sec" data-tone="light" aria-labelledby="team-title">
     <div class="ed-wrap">
-      <h2 class="pg-h2" id="team-title">The partners<span class="mx-stop" data-dot></span></h2>
-      <div class="pg-people">
-        <article class="pg-person-card">
-          <div class="pg-tile pg-clip" data-reveal aria-hidden="true">Q</div>
+      <h2 class="pg-h2" id="team-title">The People<span class="mx-stop" data-dot></span></h2>
+      <div class="pg-zig">
+        <article class="pg-zig__card pg-zig__card--1" data-float="0.05">
+          <div class="pg-zig__media">
+            <div class="pg-tile" aria-hidden="true">Q</div>
+            <!-- Socials: replace the placeholder LinkedIn link with Qasim's profile URL. -->
+            <ul class="pg-zig__social" role="list" aria-label="Qasim online">
+              <li><a href="#" data-placeholder="linkedin-q" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+              <li><a href="mailto:hello@solertic.example">Email <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
           <h3>Qasim</h3>
           <p class="pg-role"><i class="sq" aria-hidden="true"></i>Business</p>
           <p>Runs the business side of Solertic: proposals, agreements and the relationship with every client.</p>
         </article>
-        <article class="pg-person-card">
-          <div class="pg-tile pg-clip" data-reveal aria-hidden="true">Z</div>
+        <article class="pg-zig__card pg-zig__card--2" data-float="-0.04">
+          <div class="pg-zig__media">
+            <div class="pg-tile" aria-hidden="true">Z</div>
+            <!-- Socials: replace the placeholder LinkedIn link with Zarghoon's profile URL. -->
+            <ul class="pg-zig__social" role="list" aria-label="Zarghoon online">
+              <li><a href="#" data-placeholder="linkedin-z" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+              <li><a href="mailto:hello@solertic.example">Email <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
           <h3>Zarghoon</h3>
           <p class="pg-role"><i class="sq" aria-hidden="true"></i>Delivery</p>
           <p>Runs delivery: the written plan, the schedule and every release, from the intake call to the handover.</p>
         </article>
-        <article class="pg-person-card">
-          <div class="pg-tile pg-clip" data-reveal aria-hidden="true">S</div>
+        <article class="pg-zig__card pg-zig__card--3" data-float="0.08">
+          <div class="pg-zig__media">
+            <div class="pg-tile" aria-hidden="true">S</div>
+            <!-- Socials: replace the placeholder LinkedIn link with Samiullah's profile URL. -->
+            <ul class="pg-zig__social" role="list" aria-label="Samiullah online">
+              <li><a href="#" data-placeholder="linkedin-s" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+              <li><a href="mailto:hello@solertic.example">Email <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
           <h3>Samiullah Nazari</h3>
           <p class="pg-role"><i class="sq" aria-hidden="true"></i>Chief Technology Officer</p>
           <p>Leads design and engineering: the brand systems, the products and the AI tools we build.</p>
