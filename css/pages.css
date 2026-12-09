@@ -357,3 +357,7 @@ html:not(.mx-live) .pg-principles .mx-roll__pics { display: none; }
 .pg-title--spaced { margin-top: var(--space-6); }
 .pg-h2--spaced { margin-bottom: clamp(40px, 5vw, 72px); }
 .ed-statement.pg-statement-sm { font-size: var(--ed-fs-big); margin-top: 0; text-indent: 0; }
+
+/* Four options: two by two. */
+.pg-options--4 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 900px) { .pg-options--4 { grid-template-columns: 1fr; } }

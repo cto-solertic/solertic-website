@@ -5,6 +5,7 @@
 //                           "section" fills the section, held while it is on screen
 //                           "panel"   fills a panel (the contact form), held while in view
 //                           "logo"    the square on the footer wordmark (the last stop)
+//                           "fill"    inside a pinned stage: fills the whole screen while it is held
 //                           data-dot-at="0.55" where on screen a small stop sits when the dot lands
 //                           data-dot-sticky   a bullet on a sticky card (held while the card is stuck)
 //   [data-pin]              a section whose stage (.pin-stage or .mx-roll__stage) sticks;
@@ -229,7 +230,8 @@
       const pin = pins.find(p => p.el.contains(el));
       if (pin) {
         const s = pin.stage.getBoundingClientRect();
-        const rect = { x: b.left, y: b.top - s.top, w: b.width, h: b.height, r: b.width * 0.14 };
+        // "fill" covers the whole stage (square corners); anything else is a brand square.
+        const rect = { x: b.left, y: b.top - s.top, w: b.width, h: b.height, r: kind === 'fill' ? 0 : b.width * 0.14 };
         const from = +(el.dataset.dotFrom || 0);
         stops.push({ at: pin.start + from * (pin.end - pin.start), pinned: true, pin, rest: rect }, { at: pin.end, pinned: true, pin, rest: rect });
         continue;
