@@ -204,3 +204,7 @@ html:not(.mx-live) .mx-band { height: 100svh; }
 
 /* The header over the footer goes pure black with it. */
 .mx-head-solid.tone-black .ed-header { background: #000; }
+
+/* From the studio: the link to the work page sits under the title, centred. */
+.ed-gallery__more { display: table; margin: var(--space-6) auto 0; position: relative; z-index: 3; }
+.ed-live .ed-gallery__more { position: absolute; left: 50%; top: calc(50% + var(--ed-fs-huge) * 0.7); margin: 0; translate: -50% 0; }

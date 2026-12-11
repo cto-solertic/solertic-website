@@ -1,0 +1,326 @@
+#!/usr/bin/env python3
+"""Builds work.html and work/<slug>.html from source/projects.json.
+
+projects.json holds each case study's text, taken from the case-study docs in
+Drive (Website Docs / Website Projects and Case Studies). Images live in
+img/work/<slug>/. Edit the JSON (or the docs, then re-extract) and run:
+
+    python3 source/build_work.py
+"""
+import json, os, re, html, subprocess
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+P = json.load(open(os.path.join(ROOT, 'source', 'projects.json')))
+E = lambda s: html.escape(s, quote=True)
+
+# Work page order: the feature project first.
+ORDER = ['cei-brand', 'kebabco-brand', 'zaytoun-brand', 'adroit-templates', 'ohw-dashboard',
+         'snapsolutions-platform', 'purplebird-brand', 'ohw-brand', 'ipas-booklet']
+BY = {p['slug']: p for p in P}
+
+# Alt text per image, from what each picture shows.
+ALT = {
+  'ipas-booklet': {'cover': 'The Ipas Ethiopia booklet open on a spread', 'ch01_01': 'The booklet front cover', 'ch02_01': 'A study spread, one page per chapter', 'ch02_02': 'A second study spread', 'ch03_01': 'A chapter divider pairing women\'s voices with the findings'},
+  'cei-brand': {'cover': 'The CEI Impact identity', 'ch03_01': 'A CEI office poster', 'ch03_02': 'The CEI company profile', 'ch04_01': 'The CEI website on desktop', 'ch04_02': 'The CEI website on a phone beside social posts'},
+  'adroit-templates': {'cover': 'Adroit Associates stationery', 'ch01_01': 'Adroit document templates', 'ch02_01': 'An Adroit proposal with visuals', 'ch02_02': 'Proposal pages with workflow diagrams', 'ch03_01': 'An Adroit roll-up banner', 'ch04_01': 'Adroit social media posts'},
+  'kebabco-brand': {'cover': 'Kebab&Co posters on a street wall', 'ch01_01': 'The Kebab&Co sign', 'ch02_01': 'A Kebab&Co menu', 'ch02_02': 'A Kebab&Co menu, second design', 'ch02_03': 'A Kebab&Co digital menu', 'ch02_04': 'The Kebab&Co tri-fold menu', 'ch03_01': 'A Kebab&Co roll-up banner', 'ch03_02': 'A Kebab&Co mug', 'ch03_03': 'Kebab&Co business cards', 'ch03_04': 'Kebab&Co cups', 'ch04_01': 'The Kebab&Co website'},
+  'zaytoun-brand': {'cover': 'Zaytoun store signage', 'ch01_01': 'Zaytoun stationery', 'ch01_02': 'Zaytoun letterhead and cards', 'ch01_03': 'Zaytoun staff badges', 'ch01_04': 'Zaytoun identity on office items', 'ch01_05': 'Zaytoun identity, detail', 'ch01_06': 'A Zaytoun mug', 'ch01_07': 'A Zaytoun pen', 'ch02_01': 'The Zaytoun storefront', 'ch02_02': 'A Zaytoun bus shelter poster', 'ch02_03': 'A Zaytoun staff cap', 'ch02_04': 'A Zaytoun staff polo', 'ch03_01': 'Zaytoun dried fruit pouches', 'ch03_02': 'Zaytoun pouches, second range', 'ch03_03': 'Zaytoun pouches, detail', 'ch03_04': 'Zaytoun pouches in a row', 'ch03_05': 'Zaytoun pouch, front', 'ch03_06': 'Zaytoun pouch, back', 'ch03_07': 'Zaytoun stickers', 'ch03_08': 'Zaytoun stickers, detail', 'ch03_09': 'A Zaytoun tote bag', 'ch04_01': 'Zaytoun social media posts'},
+  'ohw-dashboard': {'cover': 'The OHW MEAL dashboard on a laptop', 'ch02_01': 'The dashboard: summary cards, charts and map', 'ch03_01': 'The analysis module', 'ch03_02': 'Analysis results with charts', 'ch04_01': 'The dashboard on a tablet', 'ch04_03': 'The branded login and dashboard screens'},
+  'purplebird-brand': {'cover': 'The PurpleBird website on a tablet', 'ch01_01': 'The PurpleBird logo on a purple tile', 'ch02_01': 'PurpleBird stationery', 'ch02_02': 'PurpleBird letterhead and cards', 'ch03_01': 'The PurpleBird website on phones'},
+  'ohw-brand': {'cover': 'The OHW brand guideline booklet', 'ch04_01': 'An OHW business card', 'ch04_02': 'OHW letterhead', 'ch04_03': 'An OHW pen', 'ch04_04': 'An OHW roll-up banner', 'ch04_05': 'OHW social media posts'},
+  'snapsolutions-platform': {'cover': 'The SnapSolutions platform on a laptop', 'ch03_01': 'The three buying routes on phones', 'ch04_01': 'A SnapSolutions brochure', 'ch04_02': 'SnapSolutions brochures, open', 'ch04_03': 'A SnapSolutions brochure, detail'},
+}
+# Credits rows that are internal notes rather than credits.
+DROP_CREDIT = re.compile(r'(?i)stock|derived from client|in charge of|developed by solertic|screenshots of')
+
+def dims(path):
+    out = subprocess.run(['sips', '-g', 'pixelWidth', '-g', 'pixelHeight', path], capture_output=True, text=True).stdout
+    w = int(re.search(r'pixelWidth: (\d+)', out).group(1)); h = int(re.search(r'pixelHeight: (\d+)', out).group(1))
+    return w, h
+
+def short_year(y):
+    ys = re.findall(r'(20\d\d)', y)
+    if 'present' in y: return f'{ys[0]} to now'
+    return ys[0] if len(set(ys)) == 1 else f'{ys[0]} to {ys[-1]}'
+
+def sector(p):
+    s = dict(p['facts']).get('Sector', '')
+    return re.sub(r'\s*\(.*\)', '', s)
+
+CUR = ' aria-current="page"'
+def header(base, current):
+    links = [('about.html', 'About'), ('work.html', 'Work'), ('./#services', 'Services'), ('contact.html', 'Contact')]
+    nav = ''.join(f'<a href="{base}{h}"{CUR if t == current else ""}>{t}</a>' for h, t in links)
+    return f'''<header class="ed-header">
+  <a class="ed-mark" href="{base}./" aria-label="Solertic, home">
+    <svg viewBox="0 0 3279 719" aria-hidden="true"><use href="{base}img/brand.svg#wordmark"/></svg>
+  </a>
+  <nav class="ed-nav" aria-label="Main">
+    {nav}
+  </nav>
+</header>'''
+
+def footer(base):
+    return f'''<footer class="ed-footer ft" data-tone="black">
+  <div class="ft__row">
+    <p class="ft__copy">© Solertic</p>
+    <nav class="ft__nav" aria-label="Footer">
+      <a href="{base}about.html">About</a><a href="{base}work.html">Work</a><a href="{base}./#services">Branding</a><a href="{base}./#services">Products</a><a href="{base}./#services">AI Integration</a><a href="{base}contact.html">Contact</a>
+    </nav>
+    <p class="ft__more"><a href="mailto:hello@solertic.example">hello@solertic.example</a></p>
+    <a class="ft__end" href="#main">Back to top <span aria-hidden="true">↑</span></a>
+  </div>
+  <div class="ed-footer__mark ft__mark" data-tone="black" data-dot="logo">
+    <svg viewBox="0 0 3279 719" role="img" aria-label="Solertic"><use href="{base}img/brand.svg#wordmark"/></svg>
+  </div>
+</footer>'''
+
+def head(base, title, desc, image, extra_js=''):
+    return f'''<!doctype html>
+<html lang="en" class="no-js pg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:image" content="{base}{image}">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="{base}img/logomark.svg" type="image/svg+xml">
+<link rel="preload" href="{base}fonts/AlloSharp.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{base}css/tokens.css">
+<link rel="stylesheet" href="{base}css/base.css">
+<link rel="stylesheet" href="{base}css/editorial.css">
+<link rel="stylesheet" href="{base}css/mix.css">
+<link rel="stylesheet" href="{base}css/pages.css">
+<link rel="stylesheet" href="{base}css/work.css">
+<script src="{base}js/site.js" defer></script>
+<script src="{base}js/page.js" defer></script>{extra_js}
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+'''
+
+def img(base, slug, key, cls='', sizes='100vw', eager=False):
+    path = f'img/work/{slug}/{slug}_{key}.jpg'
+    w, h = dims(os.path.join(ROOT, path))
+    alt = ALT.get(slug, {}).get(key, '')
+    load = 'eager' if eager else 'lazy'
+    return f'<img src="{base}{path}" alt="{E(alt)}" width="{w}" height="{h}" loading="{load}" decoding="async"{(' class="' + cls + '"') if cls else ""}>', w, h
+
+# ---------------------------------------------------------------------------------- case pages
+def chapter_media(base, slug, keys):
+    """First picture full width; the rest in pairs, or threes when there are four or more."""
+    if not keys: return ''
+    out = []
+    first, rest = keys[0], keys[1:]
+    tag, w, h = img(base, slug, first)
+    portrait = h > w
+    out.append(f'<figure class="cs-fig {"cs-fig--portrait" if portrait else "cs-fig--wide"}" data-reveal>{tag}</figure>')
+    if rest:
+        cols = 3 if len(rest) >= 4 else 2
+        if len(rest) == 1: cols = 1
+        figs = ''.join(f'<figure class="cs-fig" data-reveal>{img(base, slug, k, sizes="50vw")[0]}</figure>' for k in rest)
+        out.append(f'<div class="cs-grid cs-grid--{cols}">{figs}</div>')
+    return '\n        '.join(out)
+
+def facts_html(p):
+    rows = []
+    for lab, val in p['facts']:
+        if lab == 'Live link':
+            if re.match(r'^[a-z0-9.-]+\.[a-z]{2,}$', val):
+                val_html = f'<a href="https://{E(val)}" target="_blank" rel="noopener">{E(val)} <span aria-hidden="true">↗</span></a>'
+            else:
+                lab, val_html = 'Access', E(re.sub(r'\s*\(.*\)', '', val))
+        else:
+            val_html = E(val)
+        wide = ' class="cs-facts__wide"' if lab == 'Scope' else ''
+        rows.append(f'<div{wide} data-draw><dt>{E(lab)}</dt><dd>{val_html}</dd></div>')
+    return '\n          '.join(rows)
+
+def case_page(p, nxt):
+    base = '../'
+    slug = p['slug']
+    keys = [os.path.splitext(f)[0].split('_', 1)[1] for f in sorted(os.listdir(os.path.join(ROOT, 'img/work', slug))) if f.endswith('.jpg')]
+    hero, _, _ = img(base, slug, 'cover', sizes='100vw', eager=True)
+    chapters = []
+    for c in p['chapters']:
+        ck = [k for k in keys if k.startswith(f"ch0{c['n']}_")]
+        media = chapter_media(base, slug, ck)
+        chapters.append(f'''
+      <article class="cs-chapter" aria-labelledby="ch{c['n']}-title">
+        <div class="cs-row">
+          <h3 id="ch{c['n']}-title"><small><i class="sq" data-dot aria-hidden="true"></i>0{c['n']}</small>{E(c['title'])}</h3>
+          <p>{E(c['text'])}</p>
+        </div>
+        {media}
+      </article>''')
+    credits = [(l, v) for l, v in p['credits'] if not DROP_CREDIT.search(v)]
+    credits_html = ''.join(f'<div><dt>{E(l)}</dt><dd>{E(v)}</dd></div>' for l, v in credits)
+    labels = ' · '.join([sector(p), ' and '.join(p['discipline']), short_year(dict(p['facts'])['Year'])])
+    nk = f'img/work/{nxt["slug"]}/{nxt["slug"]}_card.jpg'
+    nw, nh = dims(os.path.join(ROOT, nk))
+    title = f"{p['title']}: {p['descriptor'].rstrip('.')}"
+    return head(base, f"{p['title']}, a Solertic case study", p['descriptor'], f'img/work/{slug}/{slug}_card.jpg') + header(base, 'Work') + f'''
+
+<main id="main">
+  <section class="pg-hero cs-hero" data-tone="light" aria-labelledby="page-title">
+    <div class="ed-wrap">
+      <h1 class="pg-title cs-title" id="page-title">{E(p['title'])}<span class="mx-stop" data-dot data-dot-at="0.42"></span></h1>
+      <div class="cs-hero__foot">
+        <p class="cs-lead">{E(p['descriptor'])}</p>
+        <p class="cs-labels">{E(labels)}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-cover" data-tone="light" aria-label="Cover">
+    <div class="ed-wrap"><figure class="cs-fig cs-fig--hero" data-reveal>{hero}</figure></div>
+  </section>
+
+  <section class="ed-section cs-facts-sec" data-tone="light" aria-labelledby="facts-title">
+    <div class="ed-wrap">
+      <h2 class="visually-hidden" id="facts-title">Project facts</h2>
+      <dl class="cs-facts">
+          {facts_html(p)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="ed-section pg-tight" data-tone="light" aria-labelledby="brief-title">
+    <div class="ed-wrap cs-row">
+      <h2 class="cs-h2" id="brief-title">The brief</h2>
+      <p class="cs-body">{E(p['brief'])}</p>
+    </div>
+  </section>
+
+  <section class="ed-section cs-idea" data-tone="light" aria-labelledby="idea-title">
+    <div class="ed-wrap">
+      <h2 class="visually-hidden" id="idea-title">The idea</h2>
+      <p class="ed-statement cs-statement" data-scrub>{E(p['idea_line'])}</p>
+      <div class="cs-row cs-row--after">
+        <span aria-hidden="true"></span>
+        <p class="cs-body">{E(p['idea_text'])}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ed-section cs-chapters" data-tone="light" aria-labelledby="work-title">
+    <div class="ed-wrap">
+      <h2 class="pg-h2" id="work-title">The work<span class="mx-stop" data-dot></span></h2>{''.join(chapters)}
+    </div>
+  </section>
+
+  <section class="ed-section pg-tight" data-tone="light" aria-labelledby="how-title">
+    <div class="ed-wrap cs-row">
+      <h2 class="cs-h2" id="how-title">How we built it</h2>
+      <p class="cs-body">{E(p['how'])}</p>
+    </div>
+  </section>
+
+  <section class="ed-section cs-outcome" data-tone="dark" aria-labelledby="outcome-title">
+    <div class="ed-wrap">
+      <h2 class="cs-h2" id="outcome-title">Outcome<span class="mx-stop" data-dot></span></h2>
+      <p class="cs-outcome__text" data-scrub>{E(p['outcome'])}</p>
+    </div>
+  </section>
+
+  <section class="ed-section" data-tone="light" aria-labelledby="credits-title">
+    <div class="ed-wrap cs-row">
+      <h2 class="cs-h2" id="credits-title">Credits</h2>
+      <dl class="cs-credits">{credits_html}</dl>
+    </div>
+  </section>
+
+  <section class="cs-next" data-tone="light" aria-labelledby="next-title">
+    <div class="ed-wrap">
+      <a class="cs-next__link" href="{nxt['slug']}.html">
+        <span class="cs-next__label" id="next-title">Next project</span>
+        <span class="cs-next__name">{E(nxt['title'])} <span aria-hidden="true">→</span></span>
+        <span class="cs-next__img" aria-hidden="true"><img src="{base}{nk}" alt="" width="{nw}" height="{nh}" loading="lazy"></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="pg-band" data-dot="section" data-tone="orange" aria-labelledby="band-title">
+    <div class="ed-wrap">
+      <h2 id="band-title">Tell us about your project<span class="mx-stop"></span></h2>
+      <p>What you need, roughly when, and who it is for. A partner reads every brief and answers with questions or a time for an intake call.</p>
+      <a class="pg-btn" href="{base}contact.html">Start a project <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>
+
+{footer(base)}
+</body>
+</html>
+'''
+
+# ---------------------------------------------------------------------------------- work index
+def card(p, kind, base=''):
+    slug = p['slug']
+    key = 'cover' if kind == 'feature' else 'card'
+    tag, _, _ = img(base, slug, key, sizes='(max-width: 760px) 100vw, 50vw')
+    disc = ' '.join(d.lower().replace(' ', '-') for d in p['discipline'])
+    labels = [sector(p), ' and '.join(p['discipline']), short_year(dict(p['facts'])['Year'])]
+    return f'''
+        <li class="wk-card wk-card--{kind}" data-disc="{disc}">
+          <a href="work/{slug}.html">
+            <figure class="wk-card__img" data-reveal>{tag}</figure>
+            <h2 class="wk-card__title">{E(p['title'])}<span class="wk-card__arrow" aria-hidden="true">→</span></h2>
+            <p class="wk-card__desc">{E(p['descriptor'])}</p>
+            <p class="wk-card__labels"><i class="sq" data-dot aria-hidden="true"></i>{''.join(f'<span>{E(l)}</span>' for l in labels)}</p>
+          </a>
+        </li>'''
+
+def work_page():
+    cards = []
+    for i, slug in enumerate(ORDER):
+        kind = 'feature' if i == 0 else ('small' if i % 2 == 1 else 'large')
+        cards.append(card(BY[slug], kind))
+    filters = ['Brand', 'Website', 'App', 'Document kit']
+    chips = ''.join(f'<button type="button" class="wk-filter" data-filter="{f.lower().replace(" ", "-")}" aria-pressed="false">{f}</button>' for f in filters)
+    return head('', 'Work: Solertic case studies', 'Brand identities, websites, apps and document systems Solertic has designed and built.', 'img/work/cei-brand/cei-brand_card.jpg', '\n<script src="js/work.js" defer></script>') + header('', 'Work') + f'''
+
+<main id="main">
+  <section class="pg-hero wk-hero" data-tone="light" aria-labelledby="page-title">
+    <div class="ed-wrap">
+      <h1 class="pg-title" id="page-title">Selected work<span class="mx-stop" data-dot data-dot-at="0.42"></span></h1>
+      <div class="cs-hero__foot">
+        <p class="cs-lead">Brand identities, websites, apps and document systems, designed and built by the same team.</p>
+        <div class="wk-filters" role="group" aria-label="Filter by discipline">
+          <button type="button" class="wk-filter" data-filter="all" aria-pressed="true">All</button>{chips}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wk-list-sec" data-tone="light" aria-label="Projects">
+    <div class="ed-wrap">
+      <ul class="wk-list" role="list">{''.join(cards)}
+      </ul>
+      <p class="wk-count" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="pg-band" data-dot="section" data-tone="orange" aria-labelledby="band-title">
+    <div class="ed-wrap">
+      <h2 id="band-title">Tell us about your project<span class="mx-stop"></span></h2>
+      <p>What you need, roughly when, and who it is for. A partner reads every brief and answers with questions or a time for an intake call.</p>
+      <a class="pg-btn" href="contact.html">Start a project <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>
+
+{footer('')}
+</body>
+</html>
+'''
+
+os.makedirs(os.path.join(ROOT, 'work'), exist_ok=True)
+open(os.path.join(ROOT, 'work.html'), 'w').write(work_page())
+for i, slug in enumerate(ORDER):
+    nxt = BY[ORDER[(i + 1) % len(ORDER)]]
+    open(os.path.join(ROOT, 'work', f'{slug}.html'), 'w').write(case_page(BY[slug], nxt))
+print('built work.html and', len(ORDER), 'case pages')

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" class="no-js pg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OHW MEAL Dashboard, a Solertic case study</title>
+<meta name="description" content="Field data from KOBO, turned into live answers for program teams.">
+<meta property="og:title" content="OHW MEAL Dashboard, a Solertic case study">
+<meta property="og:description" content="Field data from KOBO, turned into live answers for program teams.">
+<meta property="og:image" content="../img/work/ohw-dashboard/ohw-dashboard_card.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../img/logomark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/AlloSharp.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/editorial.css">
+<link rel="stylesheet" href="../css/mix.css">
+<link rel="stylesheet" href="../css/pages.css">
+<link rel="stylesheet" href="../css/work.css">
+<script src="../js/site.js" defer></script>
+<script src="../js/page.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="ed-header">
+  <a class="ed-mark" href=".././" aria-label="Solertic, home">
+    <svg viewBox="0 0 3279 719" aria-hidden="true"><use href="../img/brand.svg#wordmark"/></svg>
+  </a>
+  <nav class="ed-nav" aria-label="Main">
+    <a href="../about.html">About</a><a href="../work.html" aria-current="page">Work</a><a href=".././#services">Services</a><a href="../contact.html">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="pg-hero cs-hero" data-tone="light" aria-labelledby="page-title">
+    <div class="ed-wrap">
+      <h1 class="pg-title cs-title" id="page-title">OHW MEAL Dashboard<span class="mx-stop" data-dot data-dot-at="0.42"></span></h1>
+      <div class="cs-hero__foot">
+        <p class="cs-lead">Field data from KOBO, turned into live answers for program teams.</p>
+        <p class="cs-labels">Humanitarian and development · App · 2026</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-cover" data-tone="light" aria-label="Cover">
+    <div class="ed-wrap"><figure class="cs-fig cs-fig--hero" data-reveal><img src="../img/work/ohw-dashboard/ohw-dashboard_cover.jpg" alt="The OHW MEAL dashboard on a laptop" width="2000" height="1600" loading="eager" decoding="async"></figure></div>
+  </section>
+
+  <section class="ed-section cs-facts-sec" data-tone="light" aria-labelledby="facts-title">
+    <div class="ed-wrap">
+      <h2 class="visually-hidden" id="facts-title">Project facts</h2>
+      <dl class="cs-facts">
+          <div data-draw><dt>Client</dt><dd>Organization of Human Welfare (OHW)</dd></div>
+          <div data-draw><dt>Year</dt><dd>January to February 2026</dd></div>
+          <div data-draw><dt>Sector</dt><dd>Humanitarian and development</dd></div>
+          <div class="cs-facts__wide" data-draw><dt>Scope</dt><dd>MEAL system design, KOBO Toolbox API integration, Python data backend, React dashboard, statistical analysis modules, user and access management, branding settings, user manual and guideline (written by Solertic)</dd></div>
+          <div data-draw><dt>Team</dt><dd>Solertic (Mirwais Farahi)</dd></div>
+          <div data-draw><dt>Access</dt><dd>Internal system</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="ed-section pg-tight" data-tone="light" aria-labelledby="brief-title">
+    <div class="ed-wrap cs-row">
+      <h2 class="cs-h2" id="brief-title">The brief</h2>
+      <p class="cs-body">The Organization of Human Welfare (OHW) collects field data from enumerators through KOBO Toolbox across its projects. Before this project, its MEAL work depended on manual downloads, scattered Excel files and slow reporting. That made it hard to track progress, verify field activity and produce reliable evidence on time, and data quality varied from file to file. OHW asked us to build one digital system that would carry data from the field to analysis automatically, and that program teams could use without coding skills.</p>
+    </div>
+  </section>
+
+  <section class="ed-section cs-idea" data-tone="light" aria-labelledby="idea-title">
+    <div class="ed-wrap">
+      <h2 class="visually-hidden" id="idea-title">The idea</h2>
+      <p class="ed-statement cs-statement" data-scrub>Pick a form, and the analysis is ready.</p>
+      <div class="cs-row cs-row--after">
+        <span aria-hidden="true"></span>
+        <p class="cs-body">We organized the whole system around the KOBO form, the unit OHW&#x27;s teams already work in. Choosing a survey, assessment or monitoring checklist loads its latest submissions, detects which questions are numeric, categorical or multi-select, and switches on the analysis that fits. Staff with no statistical background can move from raw submissions to disaggregated tables and charts in a few clicks, and several KOBO projects can run on the same platform.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ed-section cs-chapters" data-tone="light" aria-labelledby="work-title">
+    <div class="ed-wrap">
+      <h2 class="pg-h2" id="work-title">The work<span class="mx-stop" data-dot></span></h2>
+      <article class="cs-chapter" aria-labelledby="ch1-title">
+        <div class="cs-row">
+          <h3 id="ch1-title"><small><i class="sq" data-dot aria-hidden="true"></i>01</small>From the field to the screen, automatically</h3>
+          <p>Enumerators fill forms on KOBO Collect, offline if needed, and upload them to the KOBO server. The MEAL system then pulls the data through the KOBO REST API, with no manual Excel downloads. A Python backend cleans and structures each submission before the dashboard displays it. Staff choose an incremental sync for daily use or a full sync when a form or its data has changed, and a sync log records every update, the records processed and any errors.</p>
+        </div>
+        
+      </article>
+      <article class="cs-chapter" aria-labelledby="ch2-title">
+        <div class="cs-row">
+          <h3 id="ch2-title"><small><i class="sq" data-dot aria-hidden="true"></i>02</small>A live view of every project</h3>
+          <p>The main dashboard opens on four summary cards: total surveys, today&#x27;s submissions, provinces covered and gender ratio. Below them, a box plot flags unusual values, a bar chart compares locations, a time series tracks the pace of data collection, and a map plots every GPS-tagged submission so teams can confirm enumerators reached the intended areas. A recent submissions table supports quick spot checks.</p>
+        </div>
+        <figure class="cs-fig cs-fig--wide" data-reveal><img src="../img/work/ohw-dashboard/ohw-dashboard_ch02_01.jpg" alt="The dashboard: summary cards, charts and map" width="2000" height="1125" loading="lazy" decoding="async"></figure>
+      </article>
+      <article class="cs-chapter" aria-labelledby="ch3-title">
+        <div class="cs-row">
+          <h3 id="ch3-title"><small><i class="sq" data-dot aria-hidden="true"></i>03</small>Analysis without statistical software</h3>
+          <p>Six analysis modules cover the questions MEAL teams ask most: frequency distribution, numeric summary statistics, numeric distribution, multi-select analysis, cross-tabulation and time-based analysis. They calculate means, medians, quartiles and interquartile ranges, remove outliers on request and add plain-language notes on how the data is distributed. Cross-tabs with color highlighting support disaggregated donor reporting, and every result exports to Excel or CSV.</p>
+        </div>
+        <figure class="cs-fig cs-fig--wide" data-reveal><img src="../img/work/ohw-dashboard/ohw-dashboard_ch03_01.jpg" alt="The analysis module" width="2000" height="1126" loading="lazy" decoding="async"></figure>
+        <div class="cs-grid cs-grid--1"><figure class="cs-fig" data-reveal><img src="../img/work/ohw-dashboard/ohw-dashboard_ch03_02.jpg" alt="Analysis results with charts" width="2000" height="1125" loading="lazy" decoding="async"></figure></div>
+      </article>
+      <article class="cs-chapter" aria-labelledby="ch4-title">
+        <div class="cs-row">
+          <h3 id="ch4-title"><small><i class="sq" data-dot aria-hidden="true"></i>04</small>Secure, branded and documented</h3>
+          <p>Three user roles, admin, editor and visitor, control who sees what, and administrators grant access form by form and can activate or deactivate accounts. A branding module lets OHW set its own logo, name, description and colors, so staff recognize the platform as their own. We also wrote the user manual, which guides MEAL officers, project managers and administrators through each module, from designing dashboard-ready KOBO forms to keeping data clean.</p>
+        </div>
+        <figure class="cs-fig cs-fig--wide" data-reveal><img src="../img/work/ohw-dashboard/ohw-dashboard_ch04_01.jpg" alt="The dashboard on a tablet" width="2000" height="1333" loading="lazy" decoding="async"></figure>
+        <div class="cs-grid cs-grid--1"><figure class="cs-fig" data-reveal><img src="../img/work/ohw-dashboard/ohw-dashboard_ch04_03.jpg" alt="The branded login and dashboard screens" width="2000" height="931" loading="lazy" decoding="async"></figure></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="ed-section pg-tight" data-tone="light" aria-labelledby="how-title">
+    <div class="ed-wrap cs-row">
+      <h2 class="cs-h2" id="how-title">How we built it</h2>
+      <p class="cs-body">We delivered the system between January and February 2026. It has three connected parts: KOBO Toolbox for questionnaire design and offline data capture, a Python backend that connects to the KOBO REST API, downloads new submissions and prepares the data, and a React dashboard where users select a form, explore results and export them. To make sure data arrives ready for analysis, we set rules for building KOBO forms: clear variable names, correct data types, and validation through required fields, range limits, skip logic and constraints. The work closed with a user manual we wrote for OHW, which sets out each module, common data issues and who is responsible for data quality, from enumerators who sync daily to MEAL officers who review and validate.</p>
+    </div>
+  </section>
+
+  <section class="ed-section cs-outcome" data-tone="dark" aria-labelledby="outcome-title">
+    <div class="ed-wrap">
+      <h2 class="cs-h2" id="outcome-title">Outcome<span class="mx-stop" data-dot></span></h2>
+      <p class="cs-outcome__text" data-scrub>OHW&#x27;s teams now see field data as soon as it is synced, not weeks later in a spreadsheet. MEAL officers can check daily progress, confirm geographic coverage and catch outliers before they reach a report, while project managers get disaggregated results ready for donor reporting. One platform now covers the MEAL cycle, from field capture to learning. Evidence now arrives in time to change what happens next.</p>
+    </div>
+  </section>
+
+  <section class="ed-section" data-tone="light" aria-labelledby="credits-title">
+    <div class="ed-wrap cs-row">
+      <h2 class="cs-h2" id="credits-title">Credits</h2>
+      <dl class="cs-credits"><div><dt>Technology</dt><dd>KOBO Toolbox and KOBO REST API, Python, React</dd></div></dl>
+    </div>
+  </section>
+
+  <section class="cs-next" data-tone="light" aria-labelledby="next-title">
+    <div class="ed-wrap">
+      <a class="cs-next__link" href="snapsolutions-platform.html">
+        <span class="cs-next__label" id="next-title">Next project</span>
+        <span class="cs-next__name">SnapSolutions <span aria-hidden="true">→</span></span>
+        <span class="cs-next__img" aria-hidden="true"><img src="../img/work/snapsolutions-platform/snapsolutions-platform_card.jpg" alt="" width="1400" height="1050" loading="lazy"></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="pg-band" data-dot="section" data-tone="orange" aria-labelledby="band-title">
+    <div class="ed-wrap">
+      <h2 id="band-title">Tell us about your project<span class="mx-stop"></span></h2>
+      <p>What you need, roughly when, and who it is for. A partner reads every brief and answers with questions or a time for an intake call.</p>
+      <a class="pg-btn" href="../contact.html">Start a project <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="ed-footer ft" data-tone="black">
+  <div class="ft__row">
+    <p class="ft__copy">© Solertic</p>
+    <nav class="ft__nav" aria-label="Footer">
+      <a href="../about.html">About</a><a href="../work.html">Work</a><a href=".././#services">Branding</a><a href=".././#services">Products</a><a href=".././#services">AI Integration</a><a href="../contact.html">Contact</a>
+    </nav>
+    <p class="ft__more"><a href="mailto:hello@solertic.example">hello@solertic.example</a></p>
+    <a class="ft__end" href="#main">Back to top <span aria-hidden="true">↑</span></a>
+  </div>
+  <div class="ed-footer__mark ft__mark" data-tone="black" data-dot="logo">
+    <svg viewBox="0 0 3279 719" role="img" aria-label="Solertic"><use href="../img/brand.svg#wordmark"/></svg>
+  </div>
+</footer>
+</body>
+</html>

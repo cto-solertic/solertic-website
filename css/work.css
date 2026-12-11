@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Work: the index (work.html) and the case-study pages (work/*.html).
+   Loads after pages.css and uses its pieces: pg-hero, pg-title, pg-band,
+   data-reveal, data-draw, data-scrub and the travelling square.
+   ========================================================================== */
+
+/* --- Shared: the opening's lead and labels -------------------------------------- */
+.cs-hero__foot { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-5) var(--gutter); margin-top: clamp(40px, 5vw, 80px); align-items: end; }
+.cs-lead { grid-column: 1 / span 6; font: 500 var(--fs-h2) / 1.2 var(--font-title); letter-spacing: -0.01em; max-width: 26ch; text-wrap: balance; }
+.cs-labels { grid-column: 8 / -1; justify-self: end; font: 400 var(--fs-small) / 1.3 var(--font-title); color: var(--text-muted); text-align: right; }
+@media (max-width: 900px) { .cs-lead, .cs-labels { grid-column: 1 / -1; justify-self: start; text-align: left; } }
+
+/* ==========================================================================
+   Work index
+   ========================================================================== */
+.wk-hero { padding-bottom: clamp(48px, 6vw, 96px); }
+.wk-filters { grid-column: 8 / -1; justify-self: end; display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 900px) { .wk-filters { grid-column: 1 / -1; justify-self: start; } }
+.wk-filter {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--black); border-radius: var(--radius-control);
+  background: transparent; color: var(--black); font: 400 var(--fs-label) / 1 var(--font-title); cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform var(--dur-press) var(--ease-out);
+}
+.wk-filter[aria-pressed="true"] { background: var(--black); color: var(--white); }
+.wk-filter:active { transform: scale(0.97); }
+.wk-filter:focus-visible { outline: 2px solid var(--black); outline-offset: 3px; }
+
+.wk-list-sec { padding-bottom: var(--ed-section); }
+/* The brief's rhythm: the feature full width, then pairs of a small card beside a large one. */
+.wk-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 578fr 762fr; gap: clamp(56px, 7vw, 112px) var(--gutter); align-items: start; }
+.wk-card { min-width: 0; }
+.wk-card--feature { grid-column: 1 / -1; }
+.wk-card--small { padding-top: clamp(0px, 8vw, 140px); }
+.wk-card a { display: grid; gap: var(--space-3); color: inherit; text-decoration: none; }
+.wk-card__img { margin: 0 0 var(--space-3); overflow: hidden; border-radius: 4px; background: var(--silver); aspect-ratio: 762 / 518; }
+.wk-card--small .wk-card__img { aspect-ratio: 578 / 393; }
+.wk-card--feature .wk-card__img { aspect-ratio: 1436 / 799; }
+.wk-card__img img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.8s var(--ease-out); }
+.wk-card__title { display: flex; align-items: baseline; gap: 0.4em; font: 500 var(--fs-h2) / 1.1 var(--font-title); letter-spacing: -0.01em; }
+.wk-card--feature .wk-card__title { font-size: var(--ed-fs-big); letter-spacing: -0.02em; }
+.wk-card__arrow { display: inline-block; opacity: 0; translate: -0.3em 0; transition: opacity 0.25s ease, translate 0.35s var(--ease-out); }
+.wk-card__desc { font: 300 var(--fs-body) / 1.45 var(--font-text); max-width: 46ch; }
+.wk-card__labels { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 400 var(--fs-label) / 1.3 var(--font-title); color: var(--text-muted); }
+.wk-card__labels span { display: inline-flex; align-items: center; gap: 8px; }
+.wk-card__labels { align-items: center; }
+.wk-card__labels .sq { width: 7px; height: 7px; margin-right: -10px; }
+.wk-card a:focus-visible { outline: 2px solid var(--black); outline-offset: 6px; border-radius: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .wk-card a:hover .wk-card__img img { scale: 1.035; }
+  .wk-card a:hover .wk-card__arrow { opacity: 1; translate: 0 0; }
+}
+/* Filtered: every card the same size, two across, in page order. */
+.wk-list.is-filtered { grid-template-columns: 1fr 1fr; }
+.wk-list.is-filtered .wk-card { grid-column: auto; padding-top: 0; }
+.wk-list.is-filtered .wk-card__img { aspect-ratio: 706 / 500; }
+.wk-list.is-filtered .wk-card__title { font-size: var(--fs-h2); }
+.wk-card[hidden] { display: none; }
+.wk-count { margin-top: var(--space-8); font: 400 var(--fs-small) / 1.3 var(--font-title); color: var(--text-muted); }
+@media (max-width: 760px) {
+  .wk-list, .wk-list.is-filtered { grid-template-columns: 1fr; }
+  .wk-card--small { padding-top: 0; }
+  .wk-card .wk-card__img, .wk-list.is-filtered .wk-card__img { aspect-ratio: 706 / 500; }
+  .wk-card__arrow { opacity: 1; translate: 0 0; }
+}
+
+/* ==========================================================================
+   Case study
+   ========================================================================== */
+.cs-title { max-width: 16ch; }
+.cs-cover { padding-bottom: var(--ed-section); }
+
+/* Pictures: open from the middle as they come up (js: data-reveal). */
+.cs-fig { margin: 0; overflow: hidden; border-radius: 4px; background: var(--silver); }
+.cs-fig img { width: 100%; height: 100%; object-fit: cover; }
+.cs-fig--hero { aspect-ratio: 16 / 9; }
+.cs-fig--wide { aspect-ratio: 3 / 2; }
+.cs-fig--portrait { width: min(100%, 720px); margin-inline: auto; }
+.cs-fig--portrait img { height: auto; }
+.pg-live .cs-fig { clip-path: inset(0 var(--ri, 0%) round 4px); }
+
+/* Facts: a ruled grid that draws in. */
+.cs-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-8) var(--gutter); margin: 0; }
+.cs-facts > div { position: relative; display: grid; gap: var(--space-2); align-content: start; padding-top: var(--space-4); }
+.cs-facts > div::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: rgb(18 18 17 / 0.16); transform-origin: 0 0; transform: scaleX(var(--d, 1)); }
+.cs-facts__wide { grid-column: 1 / -1; }
+.cs-facts dt { font: 400 var(--fs-label) / 1.3 var(--font-title); color: var(--text-muted); }
+.cs-facts dd { margin: 0; font: 400 var(--fs-small) / 1.45 var(--font-title); }
+.cs-facts__wide dd { font: 300 var(--fs-body) / 1.5 var(--font-text); max-width: 70ch; }
+.cs-facts a { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; transition: text-decoration-color 0.2s ease; }
+@media (hover: hover) and (pointer: fine) { .cs-facts a:hover { text-decoration-color: var(--orange); } }
+@media (max-width: 900px) { .cs-facts { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .cs-facts { grid-template-columns: 1fr; } }
+
+/* Rows: a heading in the left four columns, the text on the right. */
+.cs-row { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-4) var(--gutter); align-items: baseline; }
+.cs-row > :first-child { grid-column: 1 / span 4; }
+.cs-row > :last-child { grid-column: 5 / span 7; }
+.cs-row--after { margin-top: clamp(40px, 5vw, 72px); }
+@media (max-width: 900px) { .cs-row > * { grid-column: 1 / -1 !important; } .cs-row--after > :first-child { display: none; } }
+.cs-h2 { display: flex; align-items: baseline; font: 500 var(--fs-h2) / 1.1 var(--font-title); letter-spacing: -0.01em; }
+.cs-body { font: 300 var(--fs-body) / 1.55 var(--font-text); max-width: 60ch; }
+
+.cs-idea .cs-statement { margin-top: 0; max-width: 20ch; }
+
+/* Chapters: number and title, the text, then the pictures. */
+.cs-chapters .pg-h2 { margin-bottom: clamp(48px, 6vw, 96px); }
+.cs-chapter { display: grid; gap: var(--gutter); }
+.cs-chapter + .cs-chapter { margin-top: clamp(80px, 10vw, 160px); }
+.cs-chapter .cs-row { margin-bottom: clamp(16px, 2vw, 32px); }
+.cs-chapter h3 { display: grid; gap: var(--space-3); font: 500 var(--fs-h2) / 1.1 var(--font-title); letter-spacing: -0.01em; max-width: 16ch; }
+.cs-chapter h3 small { display: inline-flex; align-items: center; gap: 10px; font: 400 var(--fs-label) / 1 var(--font-title); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.cs-chapter h3 small .sq { width: 9px; height: 9px; }
+.cs-chapter .cs-row p { font: 300 var(--fs-body) / 1.55 var(--font-text); max-width: 60ch; }
+.cs-grid { display: grid; gap: var(--gutter); }
+.cs-grid--1 .cs-fig { aspect-ratio: 3 / 2; }
+.cs-grid--2 { grid-template-columns: 1fr 1fr; }
+.cs-grid--3 { grid-template-columns: repeat(3, 1fr); }
+.cs-grid--2 .cs-fig, .cs-grid--3 .cs-fig { aspect-ratio: 4 / 3; }
+@media (max-width: 760px) { .cs-grid--2, .cs-grid--3 { grid-template-columns: 1fr 1fr; } }
+
+/* Outcome: a dark section, the words darken in as it passes. */
+.cs-outcome { background: var(--near-black); color: var(--white); }
+.cs-outcome .mx-stop { margin-left: 0.08em; }
+.cs-outcome__text { margin-top: clamp(32px, 4vw, 64px); font: 500 clamp(1.75rem, 1rem + 2.4vw, 3.5rem) / 1.15 var(--font-title); letter-spacing: -0.02em; max-width: 30ch; text-wrap: pretty; }
+
+/* Credits */
+.cs-credits { margin: 0; display: grid; gap: var(--space-5); }
+.cs-credits > div { display: grid; grid-template-columns: minmax(8em, 1fr) 3fr; gap: var(--gutter); }
+.cs-credits dt { font: 400 var(--fs-small) / 1.45 var(--font-title); color: var(--text-muted); }
+.cs-credits dd { margin: 0; font: 400 var(--fs-small) / 1.45 var(--font-title); }
+@media (max-width: 520px) { .cs-credits > div { grid-template-columns: 1fr; gap: 2px; } }
+
+/* Next project: one big link, its picture slides in on hover. */
+.cs-next { padding-bottom: var(--ed-section); }
+.cs-next__link { position: relative; display: grid; gap: var(--space-3); padding-top: var(--space-6); border-top: 1px solid rgb(18 18 17 / 0.16); color: inherit; text-decoration: none; }
+.cs-next__label { font: 400 var(--fs-small) / 1.3 var(--font-title); color: var(--text-muted); }
+.cs-next__name { font: 500 var(--ed-fs-huge) / 1 var(--font-title); letter-spacing: -0.035em; max-width: 14ch; }
+.cs-next__name span { display: inline-block; transition: translate 0.4s var(--ease-out); }
+.cs-next__img { position: absolute; right: 0; top: var(--space-6); width: clamp(200px, 24vw, 360px); aspect-ratio: 762 / 518; border-radius: 4px; overflow: hidden; opacity: 0; scale: 0.94; transition: opacity 0.3s ease, scale 0.45s var(--ease-out); }
+.cs-next__img img { width: 100%; height: 100%; object-fit: cover; }
+.cs-next__link:focus-visible { outline: 2px solid var(--black); outline-offset: 6px; }
+@media (hover: hover) and (pointer: fine) {
+  .cs-next__link:hover .cs-next__name span { translate: 0.2em 0; }
+  .cs-next__link:hover .cs-next__img { opacity: 1; scale: 1; }
+}
+@media (max-width: 760px) { .cs-next__img { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wk-card__img img, .wk-card__arrow, .cs-next__img, .cs-next__name span { transition: none; }
+}
+.pg-live .wk-card__img { clip-path: inset(0 var(--ri, 0%) round 4px); }
+.cs-facts-sec { padding-top: 0; }
