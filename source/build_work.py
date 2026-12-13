@@ -48,15 +48,22 @@ def sector(p):
     return re.sub(r'\s*\(.*\)', '', s)
 
 CUR = ' aria-current="page"'
+# The main menu, shared by every page (index.html, about.html and contact.html carry
+# the same links by hand). The two audience links carry data-side, so the side a
+# visitor chose is marked (js/site.js); "Request a quote" is the one button.
+NAV = [('about.html', 'About', ''), ('work.html', 'Work', ''), ('business/', 'Business', 'business'),
+       ('development/', 'NGOs and development', 'development'), ('contact.html', 'Contact', '')]
+def nav_html(base, current):
+    links = ''.join(f'<a href="{base}{h}"{CUR if t == current else ""}{f' data-side="{sd}"' if sd else ''}>{t}</a>' for h, t, sd in NAV)
+    return links + f'<a class="ed-nav__cta" href="{base}contact.html#brief">Request a quote</a>'
+
 def header(base, current):
-    links = [('about.html', 'About'), ('work.html', 'Work'), ('./#services', 'Services'), ('contact.html', 'Contact')]
-    nav = ''.join(f'<a href="{base}{h}"{CUR if t == current else ""}>{t}</a>' for h, t in links)
     return f'''<header class="ed-header">
   <a class="ed-mark" href="{base}./" aria-label="Solertic, home">
     <svg viewBox="0 0 3279 719" aria-hidden="true"><use href="{base}img/brand.svg#wordmark"/></svg>
   </a>
   <nav class="ed-nav" aria-label="Main">
-    {nav}
+    {nav_html(base, current)}
   </nav>
 </header>'''
 
@@ -65,7 +72,7 @@ def footer(base):
   <div class="ft__row">
     <p class="ft__copy">© Solertic</p>
     <nav class="ft__nav" aria-label="Footer">
-      <a href="{base}about.html">About</a><a href="{base}work.html">Work</a><a href="{base}./#services">Branding</a><a href="{base}./#services">Products</a><a href="{base}./#services">AI Integration</a><a href="{base}contact.html">Contact</a>
+      <a href="{base}about.html">About</a><a href="{base}work.html">Work</a><a href="{base}business/">Business</a><a href="{base}development/">NGOs and development</a><a href="{base}./#services">Services</a><a href="{base}contact.html">Contact</a>
     </nav>
     <p class="ft__more"><a href="mailto:hello@solertic.example">hello@solertic.example</a></p>
     <a class="ft__end" href="#main">Back to top <span aria-hidden="true">↑</span></a>
@@ -318,9 +325,10 @@ def work_page():
 </html>
 '''
 
-os.makedirs(os.path.join(ROOT, 'work'), exist_ok=True)
-open(os.path.join(ROOT, 'work.html'), 'w').write(work_page())
-for i, slug in enumerate(ORDER):
+if __name__ == '__main__':
+  os.makedirs(os.path.join(ROOT, 'work'), exist_ok=True)
+  open(os.path.join(ROOT, 'work.html'), 'w').write(work_page())
+  for i, slug in enumerate(ORDER):
     nxt = BY[ORDER[(i + 1) % len(ORDER)]]
     open(os.path.join(ROOT, 'work', f'{slug}.html'), 'w').write(case_page(BY[slug], nxt))
-print('built work.html and', len(ORDER), 'case pages')
+  print('built work.html and', len(ORDER), 'case pages')

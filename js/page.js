@@ -58,6 +58,7 @@
         `Name: ${get('name')}`,
         `Email: ${get('email')}`,
         `Organization: ${get('org') || '-'}`,
+        `For: ${form.querySelector('#f-for')?.selectedOptions[0]?.textContent || 'Not sure yet'}`,
         `What we need: ${needs}`,
         `When: ${get('when')}`,
         '',

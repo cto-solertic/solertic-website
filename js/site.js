@@ -62,3 +62,27 @@ for (const marquee of document.querySelectorAll('.marquee')) {
     overlay.classList.toggle('is-on');
   });
 }
+
+// Two doors: remember which side a visitor chose (Business and public sector, or
+// International development), mark it in the menu and fill it in on the brief form.
+// It never redirects: the homepage always loads as it is.
+(() => {
+  const KEY = 'solertic-side', SIDES = ['business', 'development'];
+  const save = v => { try { localStorage.setItem(KEY, v); } catch {} };
+  let side = null;
+  try { side = localStorage.getItem(KEY); } catch {}
+  const pageSide = document.documentElement.dataset.side;
+  if (SIDES.includes(pageSide)) { side = pageSide; save(side); }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-side-pick]');
+    if (a && SIDES.includes(a.dataset.sidePick)) save(a.dataset.sidePick);
+  });
+  if (SIDES.includes(side)) for (const a of document.querySelectorAll(`.ed-nav a[data-side="${side}"]`)) a.classList.add('is-side');
+  const field = document.getElementById('f-for');
+  if (field) {
+    const asked = new URLSearchParams(location.search).get('for');
+    const pick = SIDES.includes(asked) ? asked : side;
+    if (SIDES.includes(pick)) field.value = pick;
+    field.addEventListener('change', () => { if (SIDES.includes(field.value)) save(field.value); });
+  }
+})();

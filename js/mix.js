@@ -93,6 +93,9 @@
     return { el, stage, rows, track: $('.mx-roll__track', el), note, notes: rows.map(li => $('p', li)?.textContent || ''),
       count: $('.mx-roll__count b', el), pics: $('.mx-roll__pics', el), strip: $('.mx-roll__strip', el), on: -1, lastO: [] };
   });
+  // The two doors: the dot rests as their title's full stop and fills the door under the pointer.
+  const doorStop = $('.mx-doors__stop'), doors = $$('.mx-door');
+  let doorOn = null, doorLast = null, doorK = 0;
   const gallery = $('.ed-gallery');
   const items = $$('.ed-gallery__items li').map(el => {
     const d = parseFloat(el.style.getPropertyValue('--d')) || 1;
@@ -151,7 +154,10 @@
     stops = [];
     stops.push(pinned({ x: panel.offsetLeft, y: panel.offsetTop, w: panel.offsetWidth, h: panel.offsetHeight, r: L.hero.r }, 0, heroPin, 'hero'));
     stops.push(pinned(full, L.hero.len * 0.85, heroPin, 'expand'));
-    const stopsIn = $$('.mx-stop');
+    const stopsIn = $$('.mx-stop').filter(el => el !== doorStop);
+    // It reaches the title as the doors come into view and stays there while they pass.
+    if (doorStop) stops.push({ ...free(doorStop, docTop(doorStop) - vh * 0.3), hold: $('.mx-doors__grid').offsetHeight * 0.9 });
+    L.doors = doors.map(el => ({ el, x: el.getBoundingClientRect().left, top: docTop(el), w: el.offsetWidth, h: el.offsetHeight, r: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0 }));
     stops.push(free(stopsIn[0], docTop(stopsIn[0]) - vh * 0.6));
     const svc = rolls[0], marker = $('.mx-roll__marker', svc.el);
     const mr = inStage(marker, svc.stage);
@@ -304,9 +310,22 @@
       const w = rc.w * fx / n, h = rc.h * fy / n;
       rc.x -= (w - rc.w) / 2; rc.y -= (h - rc.h) / 2; rc.w = w; rc.h = h;
     }
+    // A door under the pointer: the dot leaves its path and fills it (and comes back after).
+    const goal = doorOn ? 1 : 0;
+    doorK = dt ? doorK + (goal - doorK) * (1 - Math.exp(-dt / 0.1)) : goal;
+    if (Math.abs(goal - doorK) < 0.001) doorK = goal;
+    const dk = doorK;
+    const dd = L.doors && L.doors.find(d => d.el === (doorOn || doorLast));
+    if (dd && dk > 0) {
+      const e = inOut(dk);
+      const target = { x: dd.x, y: dd.top - y, w: dd.w, h: dd.h, r: dd.r };
+      Object.assign(rc, mixRect(rc, target, e));
+    }
     paint(rc);
-    if (small !== isAbove) { dot.style.zIndex = small ? 3 : ''; isAbove = small; }
-    return speed;
+    const settling = goal !== doorK;
+    const above = small && !(dd && dk > 0.02);
+    if (above !== isAbove) { dot.style.zIndex = above ? 3 : ''; isAbove = above; }
+    return settling ? Math.max(speed, 2) : speed;
   }
 
   // Header colour and the pill follow the real scroll.
@@ -360,6 +379,14 @@
 
   function start() {
     remeasure();
+    for (const d of doors) {
+      const on = () => { doorOn = d; doorLast = d; request(); };
+      const off = () => { if (doorOn === d) doorOn = null; request(); };
+      d.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') on(); });
+      d.addEventListener('pointerleave', off);
+      d.addEventListener('focus', on);
+      d.addEventListener('blur', off);
+    }
     addEventListener('scroll', request, { passive: true });
     addEventListener('resize', remeasure);
     new ResizeObserver(remeasure).observe(document.body);

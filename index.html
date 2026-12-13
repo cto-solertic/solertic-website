@@ -50,9 +50,10 @@
   <nav class="ed-nav" aria-label="Main">
     <a href="about.html">About</a>
     <a href="work.html">Work</a>
-    <a href="#services">Services</a>
-    <a href="#process">Process</a>
+    <a href="business/" data-side="business">Business</a>
+    <a href="development/" data-side="development">NGOs and development</a>
     <a href="contact.html">Contact</a>
+    <a class="ed-nav__cta" href="contact.html#brief">Request a quote</a>
   </nav>
 </header>
 
@@ -65,6 +66,27 @@
       <div class="mx-hero__panel" data-dot="hero"></div>
       <h1 class="mx-hero__title" id="hero-title">Design, software and AI<br>for growing organizations</h1>
       <p class="mx-hero__cue" aria-hidden="true">Scroll</p>
+    </div>
+  </section>
+
+  <!-- Two doors: who the work is for. The dot rests as the title's full stop, then
+       moves onto the door under the pointer and fills it. The site remembers the
+       door a visitor picks (js/site.js) but never redirects. -->
+  <section class="mx-doors ed-section" data-tone="light" data-pill="Who we work for" aria-labelledby="doors-title">
+    <div class="ed-wrap">
+      <h2 class="mx-doors__title" id="doors-title">Who we work for<span class="mx-stop mx-doors__stop"></span></h2>
+      <div class="mx-doors__grid">
+        <a class="mx-door" href="business/" data-side-pick="business">
+          <h3 class="mx-door__name">Business and public sector</h3>
+          <p class="mx-door__text">Small and mid-sized organizations, municipalities and public agencies in Ontario and Ohio.</p>
+          <p class="mx-door__meta"><span>Prices in CAD and USD</span><span class="mx-door__arrow" aria-hidden="true">→</span></p>
+        </a>
+        <a class="mx-door" href="development/" data-side-pick="development">
+          <h3 class="mx-door__name">International development</h3>
+          <p class="mx-door__text">UN agencies, international and local NGOs, foundations and donor-funded projects.</p>
+          <p class="mx-door__meta"><span>Prices in USD</span><span class="mx-door__arrow" aria-hidden="true">→</span></p>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -173,7 +195,7 @@
   <div class="ft__row">
     <p class="ft__copy">© Solertic</p>
     <nav class="ft__nav" aria-label="Footer">
-      <a href="about.html">About</a><a href="work.html">Work</a><a href="#services">Branding</a><a href="#services">Products</a><a href="#services">AI Integration</a><a href="contact.html">Contact</a>
+      <a href="about.html">About</a><a href="work.html">Work</a><a href="business/">Business</a><a href="development/">NGOs and development</a><a href="#services">Services</a><a href="contact.html">Contact</a>
     </nav>
     <p class="ft__more"><a href="mailto:hello@solertic.example">hello@solertic.example</a></p>
     <a class="ft__end" href="#main">Back to top <span aria-hidden="true">↑</span></a>
