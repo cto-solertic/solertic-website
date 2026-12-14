@@ -284,3 +284,87 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
   .ed-live .ed-gallery__items li[data-col="2"] { left: auto; right: 3%; }
   .ed-live .ed-gallery__items li[data-col="0"] { left: 3%; }
 }
+
+/* ==========================================================================
+   Phones (760px and narrower)
+   ========================================================================== */
+
+/* Phone-only pieces are hidden on larger screens. */
+.ed-menu, .ed-sheet, .ed-gallery__flip, .ed-gallery__now { display: none; }
+
+@media (max-width: 760px) {
+  /* The floating section label covered the text: phones go without it. */
+  .ed-pill { display: none !important; }
+
+  /* Header: the quote button and a Menu button. */
+  .ed-nav { gap: 8px; }
+  .ed-nav a:not(.ed-nav__cta) { display: none !important; }
+  .ed-nav a.ed-nav__cta { display: inline-flex !important; min-height: 38px; padding: 0 12px; }
+  .ed-menu {
+    display: inline-flex; align-items: center; min-height: 38px; padding: 0 12px; pointer-events: auto;
+    border: 1.5px solid currentColor; border-radius: var(--radius-control); background: transparent; color: inherit;
+    font: 400 var(--fs-label) / 1 var(--font-title); cursor: pointer; transition: transform var(--dur-press) var(--ease-out);
+  }
+  .ed-menu:active { transform: scale(0.97); }
+  .ed-menu:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .mx-intro .ed-menu { visibility: hidden; }
+
+  /* The menu sheet: white, full screen under the header, big links. */
+  .ed-sheet:not([hidden]) {
+    display: block; position: fixed; inset: 0; z-index: 39; overflow-y: auto;
+    padding: calc(var(--ed-head-h) + 32px) var(--edge) 40px; background: var(--white); color: var(--black);
+    animation: ed-sheet-in 0.22s var(--ease-out) both;
+  }
+  @keyframes ed-sheet-in { from { opacity: 0; transform: translateY(-8px); } }
+  .ed-sheet nav { display: grid; gap: 6px; }
+  .ed-sheet a { justify-self: start; padding-block: 6px; font: 500 clamp(2rem, 1.4rem + 3vw, 2.75rem) / 1.1 var(--font-title); letter-spacing: -0.02em; text-decoration: none;
+    background: linear-gradient(var(--orange) 0 0) 0 100% / 0 2px no-repeat; }
+  .ed-sheet a[aria-current="page"], .ed-sheet a:active { background-size: 100% 2px; }
+  .ed-sheet a.ed-nav__cta { margin-top: 28px; display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: var(--radius-control);
+    background: var(--black); color: var(--white); font: 400 var(--fs-small) / 1 var(--font-title); letter-spacing: 0; }
+  html.menu-open, html.menu-open body { overflow: hidden; }
+  html.menu-open .ed-header { background: var(--white) !important; color: var(--black) !important; }
+  html.menu-open .ed-header .ed-mark { color: var(--black) !important; }
+  html.menu-open .ed-nav a.ed-nav__cta { background: var(--black); color: var(--white); }
+
+  /* Rolls with pictures (What we do, What we stand for): the picture fills the
+     stage behind the words, and both change together as you scroll. */
+  .mx-live .mx-roll__pics {
+    inset: 0; top: 0; bottom: auto; right: auto; width: 100%; height: 100%; aspect-ratio: auto;
+    transform: none; border-radius: 0; z-index: 1; background: var(--near-black);
+  }
+  .mx-live .mx-roll__pics::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.38) 45%, rgb(0 0 0 / 0.72)); }
+  /* The About pictures carry their own text: a darker veil keeps the words readable. */
+  .mx-live .pg-principles .mx-roll__pics::after { background: rgb(18 18 17 / 0.72); }
+  .mx-live .mx-roll__strip img, .mx-live .pg-principles .mx-roll__strip img { display: block; width: 100%; height: 100svh; aspect-ratio: auto; object-fit: cover; }
+  .mx-live .mx-roll:has(.mx-roll__pics) { color: var(--white); --text-muted: rgb(255 255 255 / 0.75); }
+  .mx-live .mx-roll:has(.mx-roll__pics) .mx-roll__label,
+  .mx-live .mx-roll:has(.mx-roll__pics) .mx-roll__window,
+  .mx-live .mx-roll:has(.mx-roll__pics) .mx-roll__count,
+  .mx-live .mx-roll:has(.mx-roll__pics) .mx-roll__marker { z-index: 2; }
+  .mx-live .mx-roll:has(.mx-roll__pics) .mx-roll__label { top: calc(var(--ed-head-h) + 24px); }
+  .mx-live .mx-roll:has(.mx-roll__pics) .mx-roll__note,
+  .mx-live .mx-services .mx-roll__note,
+  .mx-live .pg-principles .mx-roll__note {
+    display: block; z-index: 2; left: var(--edge); right: var(--edge); top: auto; bottom: calc(var(--edge) + 36px); width: auto;
+    transform: none; color: var(--white); font-size: var(--fs-body); max-width: 34ch;
+  }
+  .mx-live .mx-roll:has(.mx-roll__pics) .mx-roll__note small { color: rgb(255 255 255 / 0.75); }
+  .mx-live .mx-roll:has(.mx-roll__pics) .mx-roll__count { bottom: var(--edge); }
+
+  /* From the studio: one picture fills the stage behind the title and changes fast
+     as you scroll; the current project's name links to it. */
+  .ed-live .ed-gallery { height: 400svh; }
+  .ed-live .ed-gallery__items { display: none; }
+  .ed-live .ed-gallery__flip { display: block; position: absolute; inset: 0; z-index: 1; background: var(--near-black); }
+  .ed-gallery__flip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  .ed-gallery__flip img.is-on { opacity: 1; }
+  .ed-gallery__flip::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.3) 50%, rgb(0 0 0 / 0.55)); }
+  .ed-live .ed-gallery__title { color: var(--white); z-index: 2; }
+  .ed-live .ed-gallery__more { z-index: 3; }
+  .ed-live .ed-gallery__now {
+    display: inline-flex; gap: 8px; align-items: center; position: absolute; left: var(--edge); bottom: calc(var(--edge) + 8px); z-index: 3;
+    font: 400 var(--fs-small) / 1.2 var(--font-title); color: var(--white); text-decoration: none;
+  }
+  .ed-live .ed-gallery__now::before { content: ""; width: 9px; height: 9px; border-radius: 14%; background: var(--orange); }
+}

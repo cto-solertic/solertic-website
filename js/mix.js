@@ -103,6 +103,22 @@
     if (d >= 1.1) el.dataset.near = '';
     return { el, d, y: parseFloat(el.style.getPropertyValue('--y')) / 100 || 0 };
   });
+  // Phones: the gallery becomes one picture behind the title that changes as you scroll.
+  const phone = matchMedia('(max-width: 760px)');
+  const flip = $('.ed-gallery__flip'), now = $('.ed-gallery__now');
+  let flips = [], flipOn = -1;
+  const buildFlip = () => {
+    if (!flip || flips.length || !phone.matches) return;
+    flips = items.map(it => {
+      const a = $('a', it.el), src = $('img', it.el).getAttribute('src');
+      const im = document.createElement('img');
+      im.src = src.replace(/\.jpg$/, '_m.jpg'); im.alt = ''; im.decoding = 'async';
+      flip.append(im);
+      return { im, href: a.getAttribute('href'), name: $('.ed-gallery__cap', it.el)?.textContent || '' };
+    });
+  };
+  phone.addEventListener?.('change', () => { buildFlip(); flipOn = -1; });
+  buildFlip();
   const capsImg = $('[data-reveal]');
   const footMark = $('.ed-footer__mark');
   const pill = $('.ed-pill'), pillLabel = $('.ed-pill__label'), pillNext = $('.ed-pill__next');
@@ -284,6 +300,15 @@
 
     if (L.gal) {
       const p = clamp01((sy - L.gal.start) / (L.gal.end - L.gal.start));
+      if (flips.length && phone.matches) {
+        const i = Math.min(flips.length - 1, Math.floor(p * flips.length));
+        if (i !== flipOn) {
+          if (flipOn >= 0) flips[flipOn].im.classList.remove('is-on');
+          flips[i].im.classList.add('is-on');
+          flipOn = i;
+          if (now) { now.href = flips[i].href; now.firstElementChild.textContent = flips[i].name; }
+        }
+      }
       for (const it of items) {
         const travelPx = p * L.galSpan * it.d / L.galD;
         it.el.style.transform = `translate3d(0, ${(it.base - travelPx).toFixed(1)}px, 0)`;

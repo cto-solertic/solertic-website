@@ -86,3 +86,31 @@ for (const marquee of document.querySelectorAll('.marquee')) {
     field.addEventListener('change', () => { if (SIDES.includes(field.value)) save(field.value); });
   }
 })();
+
+// Phones: a Menu button opens the main links in a full-screen sheet.
+(() => {
+  const nav = document.querySelector('.ed-nav');
+  if (!nav) return;
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'ed-menu'; btn.textContent = 'Menu';
+  btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'ed-sheet');
+  nav.append(btn);
+  const sheet = document.createElement('div');
+  sheet.className = 'ed-sheet'; sheet.id = 'ed-sheet'; sheet.hidden = true;
+  const list = document.createElement('nav');
+  list.setAttribute('aria-label', 'Menu');
+  for (const a of nav.querySelectorAll('a')) list.append(a.cloneNode(true));
+  sheet.append(list);
+  document.body.append(sheet);
+  const set = open => {
+    sheet.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? 'Close' : 'Menu';
+    document.documentElement.classList.toggle('menu-open', open);
+    if (open) list.querySelector('a')?.focus();
+  };
+  btn.addEventListener('click', () => set(sheet.hidden));
+  list.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) { set(false); btn.focus(); } });
+  matchMedia('(min-width: 761px)').addEventListener?.('change', e => { if (e.matches) set(false); });
+})();
