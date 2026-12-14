@@ -221,8 +221,20 @@ html:not(.mx-live) .mx-band { height: 100svh; }
 .ed-nav a.ed-nav__cta:active { transform: scale(0.97); }
 .tone-dark .ed-nav a.ed-nav__cta, .tone-black .ed-nav a.ed-nav__cta { background: var(--white); color: var(--black); }
 @media (hover: hover) and (pointer: fine) { .ed-nav a.ed-nav__cta:hover { background: var(--near-black); } .tone-dark .ed-nav a.ed-nav__cta:hover, .tone-black .ed-nav a.ed-nav__cta:hover { background: var(--silver); } }
-/* The side a visitor chose (js/site.js) is underlined like the current page. */
-.ed-nav a.is-side { background-size: 100% 1px; }
+/* Menu links: no underline at rest; a black one draws in on hover; the page you are on
+   is underlined in orange. A pressed link turns orange at once, since that is where
+   you are going. (On dark grounds the hover line is white; on orange the page line is black.) */
+html .ed-nav a:not(.ed-nav__cta) {
+  text-decoration: none;
+  background: linear-gradient(var(--black) 0 0) 0 calc(100% - 8px) / 0 1.5px no-repeat;
+  transition: background-size 0.25s var(--ease-out);
+}
+html.tone-dark .ed-nav a:not(.ed-nav__cta), html.tone-black .ed-nav a:not(.ed-nav__cta) { background-image: linear-gradient(var(--white) 0 0); }
+@media (hover: hover) and (pointer: fine) { html .ed-nav a:not(.ed-nav__cta):hover { background-size: 100% 1.5px; } }
+html .ed-nav a[aria-current="page"]:not(.ed-nav__cta), html .ed-nav a:not(.ed-nav__cta):active {
+  background-image: linear-gradient(var(--orange) 0 0); background-size: 100% 2px;
+}
+html.tone-orange .ed-nav a[aria-current="page"]:not(.ed-nav__cta), html.tone-orange .ed-nav a:not(.ed-nav__cta):active { background-image: linear-gradient(var(--black) 0 0); }
 /* Narrower screens: Contact goes (the button covers it), then the gaps tighten. */
 @media (max-width: 1180px) { .ed-nav a[href$="contact.html"]:not(.ed-nav__cta) { display: none; } }
 @media (max-width: 1000px) { .ed-nav { gap: 14px; } .ed-nav a.ed-nav__cta { padding: 0 12px; } }

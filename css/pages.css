@@ -12,7 +12,6 @@ html.pg.tone-orange .ed-header { background: var(--orange); color: var(--black);
 html.pg.tone-dark .ed-header { background: var(--near-black); color: var(--white); }
 html.pg .ed-mark { position: absolute; left: var(--edge); top: 50%; width: var(--ed-mark-w); transform: translateY(-50%); color: inherit; }
 html.pg .ed-mark svg { animation: none; }
-html.pg .ed-nav a[aria-current="page"] { background-size: 100% 1px; }
 
 /* --- Page opening: one big title, the square as its full stop ---------------- */
 .pg-hero { padding: calc(var(--ed-head-h) + clamp(72px, 11vw, 176px)) 0 clamp(64px, 8vw, 128px); }
