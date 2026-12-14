@@ -137,7 +137,14 @@
       r.row = r.rows[0].offsetHeight;
       r.frameH = r.pics ? r.pics.offsetHeight : 0;
     }
-    if (gallery) { L.gal = pinOf(gallery); for (const it of items) { it.h = it.el.offsetHeight; it.base = vh * (0.95 + it.y); } }
+    if (gallery) {
+      L.gal = pinOf(gallery);
+      for (const it of items) { it.h = it.el.offsetHeight; it.base = vh * (0.95 + it.y); }
+      // One shared pace, scaled by depth: the slowest card just leaves the top as the stage ends,
+      // so cards keep their order and spacing instead of bunching up at the end.
+      L.galSpan = Math.max(...items.map(it => it.base + it.h + 40));
+      L.galD = Math.min(...items.map(it => it.d));
+    }
     if (capsImg) L.caps = docTop(capsImg);
     L.foot = { top: docTop(footMark), h: footMark.offsetHeight };
     L.tones = $$('[data-tone]').map(el => ({ top: docTop(el), bottom: docTop(el) + el.offsetHeight, tone: el.dataset.tone }));
@@ -278,7 +285,7 @@
     if (L.gal) {
       const p = clamp01((sy - L.gal.start) / (L.gal.end - L.gal.start));
       for (const it of items) {
-        const travelPx = p * Math.max(it.d * vh * 3.1, it.base + it.h + 40);
+        const travelPx = p * L.galSpan * it.d / L.galD;
         it.el.style.transform = `translate3d(0, ${(it.base - travelPx).toFixed(1)}px, 0)`;
       }
     }

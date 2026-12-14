@@ -208,6 +208,8 @@ html:not(.mx-live) .mx-band { height: 100svh; }
 /* From the studio: the link to the work page sits under the title, centred. */
 .ed-gallery__more { display: table; margin: var(--space-6) auto 0; position: relative; z-index: 3; }
 .ed-live .ed-gallery__more { position: absolute; left: 50%; top: calc(50% + var(--ed-fs-huge) * 0.7); margin: 0; translate: -50% 0; }
+/* The link sits on a white chip, so it reads over the cards passing behind it. */
+.ed-live .ed-gallery__more { padding: 6px 12px; border-radius: var(--radius-control); background: var(--white); }
 
 /* --- Header: the one button, "Request a quote" ------------------------------------ */
 .ed-nav { align-items: center; }
@@ -249,3 +251,24 @@ html:not(.mx-live) .mx-band { height: 100svh; }
 html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
 .mx-live .mx-door:focus-visible { background: transparent; }
 @media (max-width: 760px) { .mx-doors__grid { grid-template-columns: 1fr; } .mx-door { min-height: 260px; } }
+
+/* From the studio: each card links to its case study, with the project's name under it. */
+.ed-gallery__items a { display: block; color: inherit; text-decoration: none; border-radius: 4px; }
+.ed-gallery__items img { transition: translate 0.4s var(--ease-out); }
+.ed-gallery__cap { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font: 400 var(--fs-label) / 1.2 var(--font-title); }
+.ed-gallery__cap::before { content: ""; width: 7px; height: 7px; border-radius: 14%; background: var(--orange); flex: none; }
+.ed-gallery__cap::after { content: "→"; opacity: 0; translate: -4px 0; transition: opacity 0.2s ease, translate 0.3s var(--ease-out); }
+.ed-gallery__items a:focus-visible { outline: 2px solid var(--black); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .ed-gallery__items a:hover img { translate: 0 -6px; }
+  .ed-gallery__items a:hover .ed-gallery__cap::after { opacity: 1; translate: 0 0; }
+}
+/* Far cards stay readable: a lighter fade than before, and they still take the pointer. */
+.ed-live .ed-gallery__items li[data-deep] { opacity: 0.7; }
+/* Phones: two lanes. The middle lane's cards are left out so the two never overlap. */
+@media (max-width: 760px) {
+  .ed-gallery__items li[data-col="1"] { display: none; }
+  .ed-live .ed-gallery__items li { width: calc(var(--w) * 1.75); }
+  .ed-live .ed-gallery__items li[data-col="2"] { left: auto; right: 3%; }
+  .ed-live .ed-gallery__items li[data-col="0"] { left: 3%; }
+}

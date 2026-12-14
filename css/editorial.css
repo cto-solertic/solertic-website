@@ -124,7 +124,7 @@ img { display: block; }
 .ed-gallery__items img { width: 100%; height: auto; border-radius: 4px; }
 @media (max-width: 760px) { .ed-gallery__items { grid-template-columns: repeat(2, 1fr); } }
 
-.ed-live .ed-gallery { height: 340svh; padding: 0; }
+.ed-live .ed-gallery { height: 520svh; padding: 0; }
 .ed-live .ed-gallery__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .ed-live .ed-gallery__title { position: absolute; inset: 50% 0 auto; transform: translateY(-50%); padding: 0; z-index: 2; pointer-events: none; }
 .ed-live .ed-gallery__items { display: block; padding: 0; height: 100%; }
