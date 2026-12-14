@@ -53,17 +53,17 @@
       const f = new FormData(form);
       const get = k => (f.get(k) || '').toString().trim();
       const needs = f.getAll('need').join(', ') || 'Not sure yet';
-      const subject = `Project brief from ${get('name')}${get('org') ? ` (${get('org')})` : ''}`;
+      const subject = `Quote request from ${get('name')}${get('org') ? ` (${get('org')})` : ''}`;
       const body = [
         `Name: ${get('name')}`,
         `Email: ${get('email')}`,
         `Organization: ${get('org') || '-'}`,
         `For: ${form.querySelector('#f-for')?.selectedOptions[0]?.textContent || 'Not sure yet'}`,
-        `What we need: ${needs}`,
-        `When: ${get('when')}`,
+        form.querySelector('[name="need"]') && `What we need: ${needs}`,
+        form.querySelector('[name="when"]') && `When: ${get('when')}`,
         '',
         get('brief'),
-      ].join('\n');
+      ].filter(l => l !== false && l !== null).join('\n');
       return `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     };
     form.buildHref = buildHref;

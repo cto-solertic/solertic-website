@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Contact (contact.html): the quote form first, on white; the rest plain.
+   Uses pages.css for the header, title, fields and button.
+   ========================================================================== */
+
+.ct-hero { padding-bottom: clamp(56px, 7vw, 112px); }
+.ct-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(40px, 5vw, 72px) var(--gutter); align-items: start; }
+.ct-intro { grid-column: 1 / span 5; display: grid; gap: var(--space-6); }
+.ct-title { max-width: 8ch; }
+.ct-lead { font: 300 var(--fs-body) / 1.5 var(--font-text); max-width: 38ch; }
+.ct-form { grid-column: 7 / -1; display: grid; gap: var(--space-6); padding-top: 0.6em; }
+@media (max-width: 1000px) { .ct-intro, .ct-form { grid-column: 1 / -1; } .ct-title { max-width: none; } }
+
+/* Fields on white: a dark rule under each, the orange square marks focus. */
+.ct-form .pg-field input, .ct-form .pg-field select, .ct-form .pg-field textarea { border-bottom-color: rgb(18 18 17 / 0.22); }
+.ct-form .pg-field input:focus, .ct-form .pg-field select:focus, .ct-form .pg-field textarea:focus { border-bottom-color: var(--black); outline: none; }
+.ct-form .pg-field input:focus-visible, .ct-form .pg-field select:focus-visible, .ct-form .pg-field textarea:focus-visible { outline: none; box-shadow: 0 1.5px 0 var(--orange); }
+.ct-form .pg-field label { color: var(--text-muted); }
+.ct-opt { color: #b9b6b1; }
+.ct-form .pg-field textarea { min-height: 120px; }
+.ct-send { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); }
+.ct-send .pg-btn { margin-top: 0; }
+.ct-send .pg-btn:focus-visible { outline: 2px solid var(--black); outline-offset: 3px; }
+.ct-note { flex: 1 1 24ch; font: 300 var(--fs-label) / 1.45 var(--font-text); color: var(--text-muted); max-width: 44ch; }
+.ct-form .pg-form__status:empty { display: none; }
+
+/* The rest: three plain columns under one rule. No motion. */
+.ct-info { padding-top: 0; }
+.ct-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8) var(--gutter); padding-top: var(--space-6); border-top: 1px solid rgb(18 18 17 / 0.14); }
+.ct-h { font: 400 var(--fs-small) / 1.3 var(--font-title); color: var(--text-muted); margin-bottom: var(--space-4); }
+.ct-email { font: 500 var(--fs-h2) / 1.2 var(--font-title); letter-spacing: -0.01em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; overflow-wrap: anywhere; transition: text-decoration-color 0.2s ease; }
+@media (hover: hover) and (pointer: fine) { .ct-email:hover { text-decoration-color: var(--orange); } }
+.ct-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); font: 300 var(--fs-body) / 1.45 var(--font-text); }
+.ct-list li { display: flex; gap: 12px; align-items: baseline; }
+.ct-list li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 14%; background: var(--orange); transform: translateY(-0.1em); }
+.ct-list--num { counter-reset: n; }
+.ct-list--num li::before { counter-increment: n; content: counter(n); width: auto; height: auto; border-radius: 0; background: none; transform: none; font: 400 var(--fs-label) / 1 var(--font-title); color: var(--text-muted); min-width: 1em; }
+@media (max-width: 900px) { .ct-cols { grid-template-columns: 1fr; } }
+
+/* The square stays put as the title's full stop here: on this page the dot does not travel. */
+.ct-title .mx-stop.ct-stop { opacity: 1 !important; background: var(--orange) !important; }

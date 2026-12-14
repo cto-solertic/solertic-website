@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contact Solertic: start a project</title>
+<title>Request a quote: Solertic</title>
 <meta name="description" content="Tell us what you need, roughly when, and who it is for. A partner reads every brief and answers with questions or a time for an intake call.">
 <meta property="og:title" content="Start a project with Solertic">
 <meta property="og:description" content="A partner reads every brief and answers with questions or a time for an intake call.">
@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="css/editorial.css">
 <link rel="stylesheet" href="css/mix.css">
 <link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/contact.css">
 <script src="js/site.js" defer></script>
 <script src="js/page.js" defer></script>
 </head>
@@ -38,110 +39,74 @@
 
 <main id="main">
 
-  <!-- Opening: a full screen title; the travelling square is its full stop. -->
-  <section class="pg-hero pg-hero--full" data-tone="light" aria-labelledby="page-title">
-    <div class="ed-wrap">
-      <h1 class="pg-title" id="page-title">Start a project<span class="mx-stop" data-dot data-dot-at="0.5"></span></h1>
-      <div class="pg-hero__foot">
-        <div class="pg-lead"><p>Tell us what you need, roughly when, and who it is for. A partner reads every brief and answers with questions or a time for an intake call.</p></div>
-        <p class="pg-cue" aria-hidden="true">Scroll <i>↓</i></p>
+  <!-- Request a quote: the title and a short note on the left, the form on the right.
+       The form stays white and plain; there is no server, so it writes the email in
+       the visitor's own email app (without JavaScript, the browser's mailto form does). -->
+  <section class="pg-hero ct-hero" data-tone="light" aria-labelledby="page-title">
+    <div class="ed-wrap ct-grid">
+      <div class="ct-intro">
+        <h1 class="pg-title ct-title" id="page-title">Request a quote<span class="mx-stop ct-stop"></span></h1>
+        <p class="ct-lead">Tell us what you need, roughly when, and who it is for. A partner reads every request and replies with questions or a time for a call.</p>
       </div>
-      <div class="pg-quick">
-        <a class="pg-email" href="mailto:hello@solertic.example">hello@<wbr>solertic.example</a>
-        <a href="#brief">Or send a brief below <span aria-hidden="true">↓</span></a>
-      </div>
+
+      <form class="ct-form" id="brief" data-mailto="hello@solertic.example" action="mailto:hello@solertic.example" method="post" enctype="text/plain" aria-label="Request a quote">
+        <div class="pg-field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="pg-field">
+          <label for="f-email">Work email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="pg-field">
+          <label for="f-org">Organization <span class="ct-opt">(optional)</span></label>
+          <input id="f-org" name="org" type="text" autocomplete="organization">
+        </div>
+        <div class="pg-field">
+          <label for="f-for">Who is it for?</label>
+          <select id="f-for" name="for">
+            <option value="">Not sure yet</option>
+            <option value="business">Business and public sector</option>
+            <option value="development">International development</option>
+          </select>
+        </div>
+        <div class="pg-field">
+          <label for="f-brief">What do you need?</label>
+          <textarea id="f-brief" name="brief" placeholder="What you need, your deadline if there is one, and anything we should know." required></textarea>
+        </div>
+        <div class="ct-send">
+          <button class="pg-btn" type="submit">Request a quote <span aria-hidden="true">→</span></button>
+          <p class="ct-note">This opens a draft in your email app. Nothing is sent until you press send there. Please do not include passwords or confidential files.</p>
+        </div>
+        <p class="pg-form__status" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 
-  <!-- What happens next: the steps roll up through one line; the square marks it. -->
-  <section class="mx-roll mx-process pg-steps-roll" data-pin data-roll data-tone="light" aria-labelledby="steps-title">
-    <div class="mx-roll__stage">
-      <h2 class="mx-roll__label" id="steps-title">What happens next</h2>
-      <span class="mx-roll__marker" data-dot></span>
-      <div class="mx-roll__window">
-        <ol class="mx-roll__track" role="list">
-          <li><h3>You send a brief</h3><p>By email or with the form below. A few lines is enough: what you need, roughly when, and who it is for.</p></li>
-          <li><h3>A partner reads it</h3><p>Not an assistant or a sales team. One of the three partners reads every brief that comes in.</p></li>
-          <li><h3>We talk</h3><p>We reply with questions, or a time for an intake call to understand the work properly.</p></li>
-          <li><h3>You approve a plan</h3><p>After the call you get a written plan, with scope, budget and dates, to approve before any work starts.</p></li>
+  <!-- The rest, plain: no motion, just the facts in three columns. -->
+  <section class="ed-section ct-info" data-tone="light" aria-label="More ways to reach us">
+    <div class="ed-wrap ct-cols">
+      <div>
+        <h2 class="ct-h">Write to us directly</h2>
+        <a class="ct-email" href="mailto:hello@solertic.example">hello@<wbr>solertic.example</a>
+      </div>
+      <div>
+        <h2 class="ct-h">What happens next</h2>
+        <ol class="ct-list ct-list--num" role="list">
+          <li>A partner reads your request.</li>
+          <li>We reply with questions, or a time for a short call.</li>
+          <li>You get a written plan with scope, price and dates to approve before work starts.</li>
         </ol>
       </div>
-      <p class="mx-roll__count" aria-hidden="true"><b>1</b> / 4</p>
-    </div>
-  </section>
-
-  <!-- The brief: what to include on the left (it stays in view); the form on the
-       right, on an orange panel the dot grows into. -->
-  <section class="ed-section" data-tone="light" aria-label="Send a brief">
-    <div class="ed-wrap pg-brief">
-      <div class="pg-brief__info">
-        <div>
-          <h2 class="pg-label">What to include</h2>
-          <ul class="pg-list" role="list">
-            <li><i class="sq" aria-hidden="true"></i>What you need: a brand, a product, AI tools, or all three</li>
-            <li><i class="sq" aria-hidden="true"></i>Roughly when you need it</li>
-            <li><i class="sq" aria-hidden="true"></i>Who it is for, and what they should be able to do</li>
-            <li><i class="sq" aria-hidden="true"></i>A budget range, if you have one</li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="pg-label">Rather write directly?</h2>
-          <a class="pg-email" href="mailto:hello@solertic.example">hello@<wbr>solertic.example</a>
-        </div>
+      <div>
+        <h2 class="ct-h">Helpful to include</h2>
+        <ul class="ct-list" role="list">
+          <li>What you need: brand, website, dashboard or AI</li>
+          <li>Your deadline, if there is one</li>
+          <li>Who it is for</li>
+          <li>A budget range, if you have one</li>
+        </ul>
       </div>
-
-      <!-- There is no server: the form writes the email in the visitor's own email app
-           (without JavaScript, the browser's mailto form does the same). -->
-      <form class="pg-form" data-dot="panel" id="brief" data-mailto="hello@solertic.example" action="mailto:hello@solertic.example" method="post" enctype="text/plain" aria-labelledby="form-title">
-          <h2 id="form-title">Send a brief</h2>
-          <div class="pg-field">
-            <label for="f-name">Your name</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required>
-          </div>
-          <div class="pg-field">
-            <label for="f-email">Email</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" required>
-          </div>
-          <div class="pg-field">
-            <label for="f-org">Organization <span aria-hidden="true">(optional)</span></label>
-            <input id="f-org" name="org" type="text" autocomplete="organization">
-          </div>
-          <div class="pg-field">
-            <label for="f-for">Who is it for?</label>
-            <select id="f-for" name="for">
-              <option value="">Not sure yet</option>
-              <option value="business">Business and public sector</option>
-              <option value="development">International development</option>
-            </select>
-          </div>
-          <div class="pg-field">
-            <fieldset>
-              <legend>What do you need?</legend>
-              <div class="pg-chips">
-                <label class="pg-chip"><input type="checkbox" name="need" value="Branding"><span>Branding</span></label>
-                <label class="pg-chip"><input type="checkbox" name="need" value="Products"><span>Products</span></label>
-                <label class="pg-chip"><input type="checkbox" name="need" value="AI Integration"><span>AI Integration</span></label>
-                <label class="pg-chip"><input type="checkbox" name="need" value="Not sure yet"><span>Not sure yet</span></label>
-              </div>
-            </fieldset>
-          </div>
-          <div class="pg-field">
-            <label for="f-when">When do you need it?</label>
-            <select id="f-when" name="when">
-              <option>As soon as possible</option>
-              <option>In the next three months</option>
-              <option>Later this year</option>
-              <option>Just exploring for now</option>
-            </select>
-          </div>
-          <div class="pg-field">
-            <label for="f-brief">Tell us about it</label>
-            <textarea id="f-brief" name="brief" placeholder="What you want to make, who it is for, and anything we should know." required></textarea>
-          </div>
-          <p class="pg-form__note">This opens a draft in your email app, addressed to hello@solertic.example. Nothing is sent until you press send there.</p>
-          <button class="pg-btn" type="submit">Write the email <span aria-hidden="true">→</span></button>
-          <p class="pg-form__status" role="status" aria-live="polite"></p>
-        </form>
     </div>
   </section>
 </main>
