@@ -61,7 +61,7 @@
     vh = innerHeight; vw = innerWidth;
     const css = getComputedStyle(html);
     const edge = parseFloat(getComputedStyle(mark).left) || 0;
-    const bigW = mark.offsetWidth, bigH = bigW * 719 / 3279;
+    const bigW = mark.offsetWidth, bigH = bigW * 702 / 3310;
     const pad = parseFloat(getComputedStyle(mark).top) || 0;
     const headH = parseFloat(css.getPropertyValue('--ed-head-h')) || 72;
     const smallW = Math.min(140, Math.max(112, vw * 0.09));

@@ -53,7 +53,7 @@
   const mixRect = (a, b, t) => ({ x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), w: lerp(a.w, b.w, t), h: lerp(a.h, b.h, t), r: lerp(a.r, b.r, t) });
 
   // The wordmark's own square (img/brand.svg).
-  const VB = { x: 30, y: -1, w: 3279 }, MARK_DOT = { x: 2644, y: 5.5, size: 141 };
+  const VB = { x: 0, y: 14, w: 3310 }, MARK_DOT = { x: 2639.4, y: 19.4, size: 145.3 };
   const wordmarkDot = (left, top, width) => {
     const k = width / VB.w, s = MARK_DOT.size * k;
     return { x: left + (MARK_DOT.x - VB.x) * k, y: top + (MARK_DOT.y - VB.y) * k, w: s, h: s, r: s * 0.14 };
@@ -230,7 +230,7 @@
     maxScroll = Math.max(0, html.scrollHeight - vh);
     const edge = parseFloat(getComputedStyle(mark).left) || 0;
     const pad = parseFloat(getComputedStyle(mark).top) || 0;
-    const bigW = mark.offsetWidth, bigH = bigW * 719 / 3279;
+    const bigW = mark.offsetWidth, bigH = bigW * 702 / 3310;
     const headH = parseFloat(getComputedStyle(html).getPropertyValue('--ed-head-h')) || 72;
     const smallW = Math.min(140, Math.max(112, vw * 0.09));
     L.mark = { s: smallW / bigW, y1: (headH - bigH * smallW / bigW) / 2 - pad, edge, pad, bigW };

@@ -60,7 +60,7 @@ def nav_html(base, current):
 def header(base, current):
     return f'''<header class="ed-header">
   <a class="ed-mark" href="{base}./" aria-label="Solertic, home">
-    <svg viewBox="0 0 3279 719" aria-hidden="true"><use href="{base}img/brand.svg#wordmark"/></svg>
+    <svg viewBox="0 0 3310 702" aria-hidden="true"><use href="{base}img/brand.svg#wordmark"/></svg>
   </a>
   <nav class="ed-nav" aria-label="Main">
     {nav_html(base, current)}
@@ -78,7 +78,7 @@ def footer(base):
     <a class="ft__end" href="#main">Back to top <span aria-hidden="true">↑</span></a>
   </div>
   <div class="ed-footer__mark ft__mark" data-tone="black" data-dot="logo">
-    <svg viewBox="0 0 3279 719" role="img" aria-label="Solertic"><use href="{base}img/brand.svg#wordmark"/></svg>
+    <svg viewBox="0 0 3310 702" role="img" aria-label="Solertic"><use href="{base}img/brand.svg#wordmark"/></svg>
   </div>
 </footer>'''
 

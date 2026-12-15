@@ -71,7 +71,7 @@
 .intro-on { overflow: hidden; }
 .intro-on .intro { display: block; position: fixed; inset: 0; z-index: 50; cursor: pointer; }
 .intro__ground { position: absolute; inset: 0; background: var(--black); }
-.intro__mark { position: absolute; left: var(--edge); width: calc(100vw - 2 * var(--edge)); height: auto; aspect-ratio: 3279 / 719; color: var(--white); --logo-dot: var(--orange); transform-origin: 0 0; will-change: transform; }
+.intro__mark { position: absolute; left: var(--edge); width: calc(100vw - 2 * var(--edge)); height: auto; aspect-ratio: 3310 / 702; color: var(--white); --logo-dot: var(--orange); transform-origin: 0 0; will-change: transform; }
 .intro-on .site-header .logo { opacity: 0; }
 .intro-on .site-header .nav a, .intro-on .site-header .menu-button { opacity: 0; }
 .intro-on .scroll-cue { opacity: 0; }

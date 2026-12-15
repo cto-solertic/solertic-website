@@ -19,8 +19,8 @@
   dot.stops = () => stops.map(s => ({ kind: s.kind, at: s.at })); // for checking stops in devtools
 
   // --- Geometry of the wordmark's dot (img/brand.svg) ------------------------
-  const VB = { x: 30, y: -1, w: 3279 };
-  const MARK_DOT = { x: 2644, y: 5.5, size: 141 };
+  const VB = { x: 0, y: 14, w: 3310 };
+  const MARK_DOT = { x: 2639.4, y: 19.4, size: 145.3 };
   const wordmarkDot = (r, top = r.top) => {
     const k = r.width / VB.w, s = MARK_DOT.size * k;
     return { x: r.left + (MARK_DOT.x - VB.x) * k, y: top + (MARK_DOT.y - VB.y) * k, w: s, h: s, r: s * 0.14 };

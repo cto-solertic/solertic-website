@@ -14,7 +14,7 @@
   --ed-head-h: 72px;
   --ed-pad: clamp(14px, 1.6vw, 24px);           /* around the big wordmark */
   --ed-big-w: calc(100vw - 2 * var(--edge));    /* the wordmark at full width */
-  --ed-band: calc(var(--ed-big-w) * 719 / 3279 + 2 * var(--ed-pad));
+  --ed-band: calc(var(--ed-big-w) * 702 / 3310 + 2 * var(--ed-pad));
   --ed-r: clamp(10px, 1.2vw, 18px);
   --ed-fs-statement: clamp(2.1rem, 0.9rem + 4.3vw, 6.25rem);
   --ed-fs-huge: clamp(3rem, 0.6rem + 6.6vw, 8.5rem);
@@ -48,7 +48,7 @@ img { display: block; }
   position: absolute; left: var(--edge); top: var(--ed-pad); width: var(--ed-big-w); color: var(--white);
   transform-origin: 0 0; z-index: 41; --logo-dot: var(--orange);
 }
-.ed-mark svg { display: block; width: 100%; height: auto; aspect-ratio: 3279 / 719; }
+.ed-mark svg { display: block; width: 100%; height: auto; aspect-ratio: 3310 / 702; }
 .ed-live .ed-mark { position: fixed; will-change: transform; color: inherit; }
 .ed-live .ed-header .ed-mark { color: var(--black); transition: color 0.3s ease; }
 .ed-live.tone-dark .ed-header .ed-mark { color: var(--white); }

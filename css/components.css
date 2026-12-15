@@ -8,7 +8,7 @@
    Letters follow the text colour; the dot follows the accent, so on an orange
    surface the whole mark turns black (brand rule). Minimum 80px wide. */
 .logo { display: inline-block; color: var(--text); --logo-dot: var(--accent); line-height: 0; }
-.logo svg { width: 122px; height: auto; aspect-ratio: 3279 / 719; }
+.logo svg { width: 122px; height: auto; aspect-ratio: 3310 / 702; }
 
 /* --- Site header ------------------------------------------------------------ */
 .site-header { position: sticky; top: 0; z-index: 20; background: var(--surface); transition: box-shadow var(--dur-fast); }
@@ -162,7 +162,7 @@ a.card { transition: transform var(--dur-fast) var(--ease-out); }
 .site-footer__row a { text-decoration: none; }
 .site-footer__row a:hover { text-decoration: underline; }
 .site-footer__mark { margin-top: clamp(var(--space-10), 10vw, var(--space-12)); color: var(--text); --logo-dot: var(--accent); }
-.site-footer__mark svg { width: 100%; height: auto; aspect-ratio: 3279 / 719; transform: translateY(4%); }
+.site-footer__mark svg { width: 100%; height: auto; aspect-ratio: 3310 / 702; transform: translateY(4%); }
 @media (max-width: 760px) { .site-footer__row { flex-direction: column; align-items: flex-start; } }
 
 /* --- Grid overlay (press G on any page; for design checks only) ------------- */

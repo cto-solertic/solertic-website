@@ -115,7 +115,7 @@
     const cy = lerp(from.y + from.h / 2, to.y + to.h / 2, easeY(tp));
     return { x: cx - w / 2, y: cy - h / 2, w, h, r: lerp(from.r, to.r, ts) };
   }
-  const VB = { x: 30, y: -1, w: 3279 }, MARK_DOT = { x: 2644, y: 5.5, size: 141 };
+  const VB = { x: 0, y: 14, w: 3310 }, MARK_DOT = { x: 2639.4, y: 19.4, size: 145.3 };
   const wordmarkDot = (left, top, width) => {
     const k = width / VB.w, s = MARK_DOT.size * k;
     return { x: left + (MARK_DOT.x - VB.x) * k, y: top + (MARK_DOT.y - VB.y) * k, w: s, h: s, r: s * 0.14 };
