@@ -80,6 +80,36 @@
   dot.setAttribute('aria-hidden', 'true');
   document.body.append(dot);
 
+  // The landing reel: while the dot is the hero it is filled with the work, one picture after
+  // another, fast, under a dark veil. Two images take turns so only the one in view is decoded,
+  // and the next picture is shown only once it is ready (no blank frames on a slow line).
+  const reelN = +($('.mx-hero__panel')?.dataset.reel || 0);
+  const reel = reelN ? document.createElement('div') : null;
+  let reelOn = false, reelK = -1;
+  if (reel) {
+    reel.className = 'dot__reel';
+    const dir = matchMedia('(max-width: 760px)').matches ? 'img/reel/m/' : 'img/reel/';
+    const url = i => `${dir}${String(i + 1).padStart(2, '0')}.jpg`;
+    const imgs = [new Image(), new Image()];
+    imgs.forEach(im => { im.alt = ''; im.decoding = 'async'; reel.append(im); });
+    dot.append(reel);
+    let i = 0, front = 0, busy = false;
+    const show = async () => {
+      if (busy) return;
+      busy = true;
+      const back = imgs[1 - front];
+      back.src = url(i);
+      try { await back.decode(); } catch (e) { i = (i + 1) % reelN; busy = false; return; }
+      back.classList.add('is-on'); imgs[front].classList.remove('is-on');
+      front = 1 - front;
+      i = (i + 1) % reelN;
+      new Image().src = url(i); // fetch the one after while this one shows
+      busy = false;
+    };
+    show();
+    setInterval(() => { if (reelOn && !document.hidden) show(); }, 170);
+  }
+
   const mark = $('.ed-mark'), nav = $('.ed-nav'), band = $('.mx-band');
   const hero = $('.mx-hero'), panel = $('.mx-hero__panel');
   const scrubs = $$('[data-scrub]').map(el => ({ el, words: $$('.w', el), last: [] }));
@@ -242,6 +272,12 @@
     // The black ground goes once the dot covers the whole screen, so the page
     // behind it is white when the dot shrinks away.
     band.style.visibility = e > 0.999 ? 'hidden' : '';
+    // The reel holds through the hero, then gives way to the orange as the dot shrinks away.
+    if (reel) {
+      const k = +(1 - clamp01((sy - L.hero.len) / (vh * 0.35))).toFixed(3);
+      if (k !== reelK) { reelK = k; reel.style.opacity = k; reel.style.visibility = k > 0 ? '' : 'hidden'; }
+      reelOn = k > 0;
+    }
     const navO = clamp01((e - 0.55) / 0.3);
     nav.style.opacity = navO.toFixed(3);
     nav.style.transform = `translate3d(0, ${((1 - navO) * -6).toFixed(1)}px, 0)`;
@@ -339,7 +375,7 @@
   let tone = null, place = -1;
   function chrome(y) {
     let t;
-    if (y < L.hero.len) t = inOut(clamp01(y / (L.hero.len * 0.85))) < 0.82 ? 'dark' : 'orange';
+    if (y < L.hero.len) t = reel ? 'dark' : inOut(clamp01(y / (L.hero.len * 0.85))) < 0.82 ? 'dark' : 'orange';
     else t = L.tones.findLast(r => y + 36 >= r.top && y + 36 < r.bottom)?.tone || 'light';
     if (t !== tone) {
       html.classList.toggle('tone-dark', t === 'dark' || t === 'black'); html.classList.toggle('tone-black', t === 'black');

@@ -42,11 +42,19 @@
 .mx-hero__stage { position: sticky; top: 0; height: 100svh; min-height: 520px; overflow: hidden; }
 .mx-hero__panel { position: absolute; top: var(--ed-band); left: var(--edge); right: var(--edge); bottom: var(--edge); border-radius: var(--ed-r); background: var(--orange); }
 .mx-hero__title {
-  position: absolute; left: calc(var(--edge) * 2); bottom: calc(var(--edge) * 1.7); z-index: 2; color: var(--black);
+  position: absolute; left: calc(var(--edge) * 2); bottom: calc(var(--edge) * 1.7); z-index: 2; color: var(--white);
   font: 500 clamp(1.75rem, 0.9rem + 2.4vw, 3.5rem) / 1.04 var(--font-title); letter-spacing: -0.02em; max-width: 20ch;
 }
-.mx-hero__cue { position: absolute; right: calc(var(--edge) * 2); bottom: calc(var(--edge) * 1.7); z-index: 2; color: var(--black); font: 400 var(--fs-label) / 1 var(--font-title); }
+.mx-hero__cue { position: absolute; right: calc(var(--edge) * 2); bottom: calc(var(--edge) * 1.7); z-index: 2; color: var(--white); font: 400 var(--fs-label) / 1 var(--font-title); }
 .mx-intro .mx-hero__title, .mx-intro .mx-hero__cue { opacity: 0; }
+
+/* The landing reel: the work, fast, under a dark veil, inside the dot while it is the hero. */
+.dot__reel { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: var(--near-black); }
+.dot__reel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; }
+.dot__reel img.is-on { visibility: visible; }
+.dot__reel::after, html:not(.mx-live) .mx-hero__panel::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgb(0 0 0 / 0.42); }
+/* Without motion: one picture, still. */
+html:not(.mx-live) .mx-hero__panel { background: var(--near-black) url(../img/reel/01.jpg) center / cover; }
 .mx-intro { overflow: hidden; }
 
 /* --- Rolls: pinned, titles move up through one line ------------------------- */
