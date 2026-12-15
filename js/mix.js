@@ -560,6 +560,10 @@
     new ResizeObserver(remeasure).observe(document.body);
     document.fonts?.ready.then(remeasure);
     addEventListener('load', remeasure);
+    // Gallery cards are stacked by their heights (phones), so measure again as each picture arrives
+    // (lazy pictures load late; before that a card is only as tall as its caption).
+    let galT = 0;
+    for (const it of items) it.el.querySelector('img')?.addEventListener('load', () => { clearTimeout(galT); galT = setTimeout(remeasure, 60); });
   }
 
   // --- Intro ---------------------------------------------------------------------------------
