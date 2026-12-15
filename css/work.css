@@ -116,7 +116,14 @@
 .cs-grid--2 { grid-template-columns: 1fr 1fr; }
 .cs-grid--3 { grid-template-columns: repeat(3, 1fr); }
 .cs-grid--2 .cs-fig, .cs-grid--3 .cs-fig { aspect-ratio: 4 / 3; }
-@media (max-width: 760px) { .cs-grid--2, .cs-grid--3 { grid-template-columns: 1fr 1fr; } }
+/* A picture left alone on the last row fills it rather than leaving a hole. */
+.cs-grid--3 .cs-fig:last-child:nth-child(3n+1),
+.cs-grid--2 .cs-fig:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+@media (max-width: 760px) {
+  .cs-grid--2, .cs-grid--3 { grid-template-columns: 1fr 1fr; }
+  .cs-grid--3 .cs-fig:last-child:nth-child(3n+1) { grid-column: auto; aspect-ratio: 4 / 3; }
+  .cs-grid .cs-fig:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+}
 
 /* Outcome: a dark section, the words darken in as it passes. */
 .cs-outcome { background: var(--near-black); color: var(--white); }

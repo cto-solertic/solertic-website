@@ -76,6 +76,8 @@
    "ipas-booklet_ch01_01.jpg",
    "ipas-booklet_ch02_01.jpg",
    "ipas-booklet_ch02_02.jpg",
+   "ipas-booklet_ch02_03.jpg",
+   "ipas-booklet_ch02_04.jpg",
    "ipas-booklet_ch03_01.jpg",
    "ipas-booklet_cover.jpg"
   ]
@@ -151,8 +153,11 @@
    ]
   ],
   "images": [
+   "cei-brand_ch02_01.jpg",
    "cei-brand_ch03_01.jpg",
    "cei-brand_ch03_02.jpg",
+   "cei-brand_ch03_03.jpg",
+   "cei-brand_ch03_04.jpg",
    "cei-brand_ch04_01.jpg",
    "cei-brand_ch04_02.jpg",
    "cei-brand_cover.jpg"
@@ -234,9 +239,12 @@
   ],
   "images": [
    "adroit-templates_ch01_01.jpg",
+   "adroit-templates_ch01_02.jpg",
    "adroit-templates_ch02_01.jpg",
    "adroit-templates_ch02_02.jpg",
    "adroit-templates_ch03_01.jpg",
+   "adroit-templates_ch03_02.jpg",
+   "adroit-templates_ch03_03.jpg",
    "adroit-templates_ch04_01.jpg",
    "adroit-templates_cover.jpg"
   ]
@@ -321,6 +329,10 @@
    "kebabco-brand_ch03_02.jpg",
    "kebabco-brand_ch03_03.jpg",
    "kebabco-brand_ch03_04.jpg",
+   "kebabco-brand_ch03_05.jpg",
+   "kebabco-brand_ch03_06.jpg",
+   "kebabco-brand_ch03_07.jpg",
+   "kebabco-brand_ch03_08.jpg",
    "kebabco-brand_ch04_01.jpg",
    "kebabco-brand_cover.jpg"
   ]
@@ -407,6 +419,7 @@
    "zaytoun-brand_ch02_02.jpg",
    "zaytoun-brand_ch02_03.jpg",
    "zaytoun-brand_ch02_04.jpg",
+   "zaytoun-brand_ch02_05.jpg",
    "zaytoun-brand_ch03_01.jpg",
    "zaytoun-brand_ch03_02.jpg",
    "zaytoun-brand_ch03_03.jpg",
@@ -417,6 +430,8 @@
    "zaytoun-brand_ch03_08.jpg",
    "zaytoun-brand_ch03_09.jpg",
    "zaytoun-brand_ch04_01.jpg",
+   "zaytoun-brand_ch04_02.jpg",
+   "zaytoun-brand_ch04_03.jpg",
    "zaytoun-brand_cover.jpg"
   ]
  },
@@ -502,6 +517,7 @@
    "ohw-dashboard_ch04_01.jpg",
    "ohw-dashboard_ch04_02.png",
    "ohw-dashboard_ch04_03.jpg",
+   "ohw-dashboard_ch04_04.jpg",
    "ohw-dashboard_cover.png"
   ]
  },
@@ -575,7 +591,9 @@
    "purplebird-brand_ch01_01.jpg",
    "purplebird-brand_ch02_01.jpg",
    "purplebird-brand_ch02_02.jpg",
+   "purplebird-brand_ch02_03.jpg",
    "purplebird-brand_ch03_01.jpg",
+   "purplebird-brand_ch03_02.jpg",
    "purplebird-brand_cover.jpg"
   ]
  },
@@ -650,6 +668,9 @@
    ]
   ],
   "images": [
+   "ohw-brand_ch01_01.jpg",
+   "ohw-brand_ch02_01.jpg",
+   "ohw-brand_ch03_01.jpg",
    "ohw-brand_ch04_01.jpg",
    "ohw-brand_ch04_02.jpg",
    "ohw-brand_ch04_03.jpg",
@@ -729,6 +750,9 @@
    "snapsolutions-platform_ch04_01.jpg",
    "snapsolutions-platform_ch04_02.jpg",
    "snapsolutions-platform_ch04_03.jpg",
+   "snapsolutions-platform_ch04_04.jpg",
+   "snapsolutions-platform_ch04_05.jpg",
+   "snapsolutions-platform_ch04_06.jpg",
    "snapsolutions-platform_cover.jpg"
   ]
  }

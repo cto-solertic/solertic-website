@@ -20,15 +20,15 @@ BY = {p['slug']: p for p in P}
 
 # Alt text per image, from what each picture shows.
 ALT = {
-  'ipas-booklet': {'cover': 'The Ipas Ethiopia booklet open on a spread', 'ch01_01': 'The booklet front cover', 'ch02_01': 'A study spread, one page per chapter', 'ch02_02': 'A second study spread', 'ch03_01': 'A chapter divider pairing women\'s voices with the findings'},
-  'cei-brand': {'cover': 'The CEI Impact identity', 'ch03_01': 'A CEI office poster', 'ch03_02': 'The CEI company profile', 'ch04_01': 'The CEI website on desktop', 'ch04_02': 'The CEI website on a phone beside social posts'},
-  'adroit-templates': {'cover': 'Adroit Associates stationery', 'ch01_01': 'Adroit document templates', 'ch02_01': 'An Adroit proposal with visuals', 'ch02_02': 'Proposal pages with workflow diagrams', 'ch03_01': 'An Adroit roll-up banner', 'ch04_01': 'Adroit social media posts'},
-  'kebabco-brand': {'cover': 'Kebab&Co posters on a street wall', 'ch01_01': 'The Kebab&Co sign', 'ch02_01': 'A Kebab&Co menu', 'ch02_02': 'A Kebab&Co menu, second design', 'ch02_03': 'A Kebab&Co digital menu', 'ch02_04': 'The Kebab&Co tri-fold menu', 'ch03_01': 'A Kebab&Co roll-up banner', 'ch03_02': 'A Kebab&Co mug', 'ch03_03': 'Kebab&Co business cards', 'ch03_04': 'Kebab&Co cups', 'ch04_01': 'The Kebab&Co website'},
-  'zaytoun-brand': {'cover': 'Zaytoun store signage', 'ch01_01': 'Zaytoun stationery', 'ch01_02': 'Zaytoun letterhead and cards', 'ch01_03': 'Zaytoun staff badges', 'ch01_04': 'Zaytoun identity on office items', 'ch01_05': 'Zaytoun identity, detail', 'ch01_06': 'A Zaytoun mug', 'ch01_07': 'A Zaytoun pen', 'ch02_01': 'The Zaytoun storefront', 'ch02_02': 'A Zaytoun bus shelter poster', 'ch02_03': 'A Zaytoun staff cap', 'ch02_04': 'A Zaytoun staff polo', 'ch03_01': 'Zaytoun dried fruit pouches', 'ch03_02': 'Zaytoun pouches, second range', 'ch03_03': 'Zaytoun pouches, detail', 'ch03_04': 'Zaytoun pouches in a row', 'ch03_05': 'Zaytoun pouch, front', 'ch03_06': 'Zaytoun pouch, back', 'ch03_07': 'Zaytoun stickers', 'ch03_08': 'Zaytoun stickers, detail', 'ch03_09': 'A Zaytoun tote bag', 'ch04_01': 'Zaytoun social media posts'},
-  'ohw-dashboard': {'cover': 'The OHW MEAL dashboard on a laptop', 'ch02_01': 'The dashboard: summary cards, charts and map', 'ch03_01': 'The analysis module', 'ch03_02': 'Analysis results with charts', 'ch04_01': 'The dashboard on a tablet', 'ch04_03': 'The branded login and dashboard screens'},
-  'purplebird-brand': {'cover': 'The PurpleBird website on a tablet', 'ch01_01': 'The PurpleBird logo on a purple tile', 'ch02_01': 'PurpleBird stationery', 'ch02_02': 'PurpleBird letterhead and cards', 'ch03_01': 'The PurpleBird website on phones'},
-  'ohw-brand': {'cover': 'The OHW brand guideline booklet', 'ch04_01': 'An OHW business card', 'ch04_02': 'OHW letterhead', 'ch04_03': 'An OHW pen', 'ch04_04': 'An OHW roll-up banner', 'ch04_05': 'OHW social media posts'},
-  'snapsolutions-platform': {'cover': 'The SnapSolutions platform on a laptop', 'ch03_01': 'The three buying routes on phones', 'ch04_01': 'A SnapSolutions brochure', 'ch04_02': 'SnapSolutions brochures, open', 'ch04_03': 'A SnapSolutions brochure, detail'},
+  'ipas-booklet': {'cover': 'The Ipas Ethiopia booklet open on a spread', 'ch01_01': 'The booklet front cover', 'ch02_01': 'A study spread, one page per chapter', 'ch02_02': 'A second study spread', 'ch02_03': 'The booklet open on a study spread', 'ch02_04': 'A study spread, close up', 'ch03_01': 'A chapter divider pairing women\'s voices with the findings'},
+  'cei-brand': {'cover': 'The CEI Impact identity', 'ch02_01': 'The CEI brand guidelines book', 'ch03_01': 'A CEI office poster', 'ch03_02': 'The CEI company profile', 'ch03_03': 'CEI business cards', 'ch03_04': 'CEI staff ID badges', 'ch04_01': 'The CEI website on desktop', 'ch04_02': 'The CEI website on a phone beside social posts'},
+  'adroit-templates': {'cover': 'Adroit Associates stationery', 'ch01_01': 'Adroit document templates', 'ch01_02': 'An Adroit certificate template', 'ch02_01': 'An Adroit proposal with visuals', 'ch02_02': 'Proposal pages with workflow diagrams', 'ch03_01': 'An Adroit roll-up banner', 'ch03_02': 'An Adroit table tent for a conference', 'ch03_03': 'An Adroit flyer held in hand', 'ch04_01': 'Adroit social media posts'},
+  'kebabco-brand': {'cover': 'Kebab&Co posters on a street wall', 'ch01_01': 'The Kebab&Co sign', 'ch02_01': 'The Kebab&Co tri-fold menu', 'ch02_02': 'Kebab&Co menu boards', 'ch02_03': 'Two Kebab&Co flyers', 'ch02_04': 'A Kebab&Co activity placemat for children', 'ch03_01': 'A Kebab&Co roll-up banner', 'ch03_02': 'A Kebab&Co mug', 'ch03_03': 'Kebab&Co staff ID badges', 'ch03_04': 'Kebab&Co cups', 'ch03_05': 'A Kebab&Co cap', 'ch03_06': 'A Kebab&Co hexagon takeaway box', 'ch03_07': 'Kebab&Co business cards', 'ch03_08': 'The Kebab&Co catering van wrap', 'ch04_01': 'The Kebab&Co website'},
+  'zaytoun-brand': {'cover': 'Zaytoun store signage', 'ch01_01': 'Zaytoun business cards', 'ch01_02': 'Zaytoun letterhead and cards', 'ch01_03': 'Zaytoun staff badges', 'ch01_04': 'A Zaytoun staff name badge', 'ch01_05': 'A Zaytoun name badge with the wordmark', 'ch01_06': 'A Zaytoun mug', 'ch01_07': 'A Zaytoun pen', 'ch02_01': 'The Zaytoun storefront', 'ch02_02': 'A Zaytoun bus shelter poster', 'ch02_03': 'A Zaytoun staff cap', 'ch02_04': 'A Zaytoun staff polo', 'ch02_05': 'The Zaytoun sign on the building', 'ch03_01': 'A Zaytoun almonds pouch', 'ch03_02': 'A Zaytoun chickpeas pouch', 'ch03_03': 'A Zaytoun black mulberries pouch', 'ch03_04': 'A Zaytoun dried apricot pouch', 'ch03_05': 'A Zaytoun dried figs pouch', 'ch03_06': 'A Zaytoun green raisins pouch', 'ch03_07': 'A Zaytoun pistachio pouch', 'ch03_08': 'Zaytoun thank-you stickers', 'ch03_09': 'A Zaytoun tote bag', 'ch04_01': 'A Zaytoun social media post', 'ch04_02': 'The Zaytoun online store on a laptop', 'ch04_03': 'The Zaytoun online store on a phone'},
+  'ohw-dashboard': {'cover': 'The dashboard branding settings on a laptop', 'ch02_01': 'User management on a laptop', 'ch03_01': 'The Monitoring and Evaluation home screen', 'ch03_02': 'Adding a user, on a laptop', 'ch03_03': 'Multi-select analysis with a chart and table', 'ch04_01': 'The dashboard sign-in screen on a tablet', 'ch04_03': 'Creating a user with a role', 'ch04_04': 'User management on a laptop, side view'},
+  'purplebird-brand': {'cover': 'The PurpleBird website on a tablet', 'ch01_01': 'The PurpleBird logo on a purple tile', 'ch02_01': 'PurpleBird stationery', 'ch02_02': 'PurpleBird letterhead and cards', 'ch02_03': 'PurpleBird business cards', 'ch03_01': 'The PurpleBird website on phones', 'ch03_02': 'The PurpleBird website on a laptop'},
+  'ohw-brand': {'cover': 'The OHW brand guideline booklet', 'ch01_01': 'The guideline spread on mission and values', 'ch02_01': 'The guideline spread on gradient colors', 'ch03_01': 'The guideline page on photography', 'ch04_01': 'An OHW business card', 'ch04_02': 'OHW letterhead', 'ch04_03': 'An OHW pen', 'ch04_04': 'An OHW roll-up banner', 'ch04_05': 'OHW social media posts'},
+  'snapsolutions-platform': {'cover': 'The SnapSolutions platform on a laptop', 'ch03_01': 'The three buying routes on phones', 'ch04_01': 'A SnapSolutions brochure', 'ch04_02': 'SnapSolutions brochures, open', 'ch04_03': 'A SnapSolutions brochure, detail', 'ch04_04': 'A SnapSolutions brochure spread', 'ch04_05': 'The SnapSolutions MEL brochure cover', 'ch04_06': 'A SnapSolutions services post'},
 }
 # Credits rows that are internal notes rather than credits.
 DROP_CREDIT = re.compile(r'(?i)stock|derived from client|in charge of|developed by solertic|screenshots of')
@@ -118,7 +118,7 @@ def img(base, slug, key, cls='', sizes='100vw', eager=False):
 
 # ---------------------------------------------------------------------------------- case pages
 def chapter_media(base, slug, keys):
-    """First picture full width; the rest in pairs, or threes when there are four or more."""
+    """First picture full width; the rest in pairs or threes. A lone last picture fills its row (css/work.css)."""
     if not keys: return ''
     out = []
     first, rest = keys[0], keys[1:]
@@ -126,8 +126,10 @@ def chapter_media(base, slug, keys):
     portrait = h > w
     out.append(f'<figure class="cs-fig {"cs-fig--portrait" if portrait else "cs-fig--wide"}" data-reveal>{tag}</figure>')
     if rest:
-        cols = 3 if len(rest) >= 4 else 2
-        if len(rest) == 1: cols = 1
+        # Three across when the count splits into threes or leaves one over, else two across;
+        # a lone last picture then fills its row (css/work.css).
+        n = len(rest)
+        cols = 1 if n == 1 else 3 if n % 3 in (0, 1) else 2
         figs = ''.join(f'<figure class="cs-fig" data-reveal>{img(base, slug, k, sizes="50vw")[0]}</figure>' for k in rest)
         out.append(f'<div class="cs-grid cs-grid--{cols}">{figs}</div>')
     return '\n        '.join(out)
