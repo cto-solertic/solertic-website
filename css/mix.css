@@ -95,7 +95,12 @@
 }
 .mx-roll__strip { will-change: transform; }
 .mx-roll__strip img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+/* Shared by About's principles roll. */
 .mx-live .mx-services .mx-roll__note { right: var(--edge); width: min(34%, 540px); top: calc(var(--roll-line) + min(34vw, 540px) * 0.375 + 20px); font-size: var(--fs-small); }
+/* The services picture is the big one: as wide as the screen allows without crowding the titles or the note. */
+#services { --pic-w: min(46vw, 820px, calc((100svh - 300px) * 4 / 3)); }
+.mx-live #services .mx-roll__pics { width: var(--pic-w); }
+.mx-live #services .mx-roll__note { right: var(--edge); width: var(--pic-w); max-width: 52ch; top: calc(var(--roll-line) + var(--pic-w) * 0.375 + 20px); font-size: var(--fs-small); }
 
 /* Process: the dot is the ground; notes sit on the right of the line. */
 .mx-process, .mx-contact { --text-muted: rgb(18 18 17 / 0.62); color: var(--black); }
@@ -110,6 +115,21 @@
   .mx-live .mx-roll__pics { top: auto; bottom: calc(var(--edge) + 40px); right: var(--edge); width: calc(100% - 2 * var(--edge)); transform: none; aspect-ratio: 16 / 10; }
   .mx-roll__strip img { aspect-ratio: 16 / 10; }
   .mx-live .mx-services .mx-roll__note { display: none; }
+  /* Services on phones: the titles sit high, three rows in a short window; the picture comes
+     straight under them, then the line about the service in view. */
+  #services {
+    --roll-line: calc(var(--ed-head-h) + 64px + var(--roll-row) * 1.6);
+    --pic-w: min(calc(100vw - 2 * var(--edge)), calc((100svh - var(--roll-line) - var(--roll-row) * 1.5 - 190px) * 4 / 3));
+  }
+  .mx-live #services .mx-roll__window {
+    top: calc(var(--roll-line) - var(--roll-row) * 1.5); bottom: auto; height: calc(var(--roll-row) * 3);
+    -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
+            mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
+  }
+  .mx-live #services .mx-roll__track { top: calc(var(--roll-row) * 1.5); }
+  .mx-live #services .mx-roll__pics { left: var(--edge); right: auto; bottom: auto; top: calc(var(--roll-line) + var(--roll-row) * 1.5 + 20px); width: var(--pic-w); aspect-ratio: 4 / 3; }
+  #services .mx-roll__strip img { aspect-ratio: 4 / 3; }
+  .mx-live #services .mx-roll__note { display: block; left: var(--edge); right: var(--edge); width: auto; max-width: 40ch; top: calc(var(--roll-line) + var(--roll-row) * 1.5 + 36px + var(--pic-w) * 0.75); }
   .mx-live .mx-process .mx-roll__note { left: var(--edge); right: var(--edge); width: auto; top: auto; bottom: calc(var(--edge) + 48px); transform: none; }
   .mx-live .mx-process .mx-roll__note.is-swapping { transform: translateY(8px); }
 }
