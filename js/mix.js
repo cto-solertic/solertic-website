@@ -80,67 +80,77 @@
   dot.setAttribute('aria-hidden', 'true');
   document.body.append(dot);
 
+  // --- Project grids: every picture of a project, edge to edge in rows (the landing reel and the
+  // pictures beside "What we do"). Sizes come from img/reel/reel.json, made by source/build_reel.py.
+  const phone = matchMedia('(max-width: 760px)').matches;
+  const workData = fetch('img/reel/reel.json').then(r => r.json());
+  const picUrl = (slug, i) => `img/reel/${slug}/${phone ? 'm/' : ''}${String(i + 1).padStart(2, '0')}.jpg`;
+  // Rows of pictures, edge to edge. For each row count, split the pictures in order into rows of
+  // about equal total width; keep the split whose natural shape is closest to the slide's, so
+  // filling the slide trims as little as possible off any picture.
+  const layout = (pics, W, H) => {
+    const ar = pics.map(([w, h]) => w / h);
+    let best = null;
+    for (let k = 1; k <= ar.length; k++) {
+      const target = ar.reduce((a, b) => a + b, 0) / k, rows = [];
+      let row = [], sum = 0;
+      ar.forEach((a, i) => {
+        const left = ar.length - i, need = k - rows.length - 1;
+        if (row.length && (sum + a / 2 > target || left <= need) && rows.length < k - 1) { rows.push(row); row = []; sum = 0; }
+        row.push(i); sum += a;
+      });
+      rows.push(row);
+      // Height of the stack of rows at the slide's width, against the slide's height.
+      const A = rows.map(r => r.reduce((s, i) => s + ar[i], 0));
+      const off = Math.abs(Math.log(W * A.reduce((s, a) => s + 1 / a, 0) / H))
+        // and rows of about even height (a thin strip of tiny pictures reads badly)
+        + 0.35 * Math.max(...A.map(a => Math.abs(Math.log(A.reduce((s, x) => s + x, 0) / A.length / a))));
+      if (!best || off < best.off) best = { rows, A, off, S: A.reduce((s, a) => s + 1 / a, 0) };
+    }
+    return best;
+  };
+
+  // A grid for a box of W x H (its shape is what matters; the rows stretch with the box).
+  const projectGrid = (p, W, H) => {
+    const L = layout(p.pics, W, H);
+    const grid = document.createElement('div');
+    grid.className = 'dot__grid';
+    const imgs = [];
+    L.rows.forEach((row, j) => {
+      const line = document.createElement('div');
+      line.className = 'dot__row';
+      // Rows share the height as their pictures would (weights scaled to sum to 1: below 1, flex leaves space empty).
+      line.style.flex = `${(1 / L.A[j] / L.S).toFixed(5)} 1 0`;
+      for (const i of row) {
+        const [w, h] = p.pics[i], im = new Image();
+        im.alt = ''; im.decoding = 'async';
+        im.src = picUrl(p.slug, i);
+        im.style.flex = `${(w / h / L.A[j]).toFixed(5)} 1 0`;
+        line.append(im); imgs.push(im);
+      }
+      grid.append(line);
+    });
+    return { grid, imgs };
+  };
+
   // The landing reel: while the dot is the hero it is filled with the work, one project at a time,
-  // every picture of the project on one slide, laid out as a grid of whole pictures (never cropped).
+  // every picture of the project on one slide, as a project grid filling the slide.
   // Two slides take turns; the next one comes in only once all its pictures are ready.
   const reel = $('.mx-hero__panel')?.hasAttribute('data-reel') ? document.createElement('div') : null;
   let reelOn = false, reelK = -1;
   if (reel) {
     reel.className = 'dot__reel';
-    const phone = matchMedia('(max-width: 760px)').matches;
     const slides = [document.createElement('div'), document.createElement('div')];
     slides.forEach(s => { s.className = 'dot__slide'; reel.append(s); });
     dot.append(reel);
     const WIPE = { duration: 700, easing: 'cubic-bezier(0.77, 0, 0.175, 1)', fill: 'forwards' };
     const SETTLE = { duration: 700, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' };
 
-    // Rows of pictures, edge to edge. For each row count, split the pictures in order into rows of
-    // about equal total width; keep the split whose natural shape is closest to the slide's, so
-    // filling the slide trims as little as possible off any picture.
-    const layout = (pics, W, H) => {
-      const ar = pics.map(([w, h]) => w / h);
-      let best = null;
-      for (let k = 1; k <= ar.length; k++) {
-        const target = ar.reduce((a, b) => a + b, 0) / k, rows = [];
-        let row = [], sum = 0;
-        ar.forEach((a, i) => {
-          const left = ar.length - i, need = k - rows.length - 1;
-          if (row.length && (sum + a / 2 > target || left <= need) && rows.length < k - 1) { rows.push(row); row = []; sum = 0; }
-          row.push(i); sum += a;
-        });
-        rows.push(row);
-        // Height of the stack of rows at the slide's width, against the slide's height.
-        const A = rows.map(r => r.reduce((s, i) => s + ar[i], 0));
-        const off = Math.abs(Math.log(W * A.reduce((s, a) => s + 1 / a, 0) / H))
-          // and rows of about even height (a thin strip of tiny pictures reads badly)
-          + 0.35 * Math.max(...A.map(a => Math.abs(Math.log(A.reduce((s, x) => s + x, 0) / A.length / a))));
-        if (!best || off < best.off) best = { rows, A, off, S: A.reduce((s, a) => s + 1 / a, 0) };
-      }
-      return best;
-    };
-
     let data = null, at = 0, front = 0, busy = false;
     const build = async slide => {
       const p = data[at];
       const r = reel.getBoundingClientRect();
-      const L = layout(p.pics, Math.max(200, r.width), Math.max(200, r.height));
-      const grid = document.createElement('div');
-      grid.className = 'dot__grid';
-      const imgs = [];
-      L.rows.forEach((row, j) => {
-        const line = document.createElement('div');
-        line.className = 'dot__row';
-        // Rows share the height as their pictures would (weights scaled to sum to 1: below 1, flex leaves space empty).
-        line.style.flex = `${(1 / L.A[j] / L.S).toFixed(5)} 1 0`;
-        for (const i of row) {
-          const [w, h] = p.pics[i], im = new Image();
-          im.alt = ''; im.decoding = 'async';
-          im.src = `img/reel/${p.slug}/${phone ? 'm/' : ''}${String(i + 1).padStart(2, '0')}.jpg`;
-          im.style.flex = `${(w / h / L.A[j]).toFixed(5)} 1 0`;
-          line.append(im); imgs.push(im);
-        }
-        grid.append(line);
-      });
+      const { grid, imgs } = projectGrid(p, Math.max(200, r.width), Math.max(200, r.height));
       await Promise.all(imgs.map(im => im.decode()));
       slide.replaceChildren(grid);
     };
@@ -159,12 +169,21 @@
       front = 1 - front;
       at = (at + 1) % data.length;
       // Fetch the next project's pictures while this one shows.
-      data[at].pics.forEach((_, i) => { new Image().src = `img/reel/${data[at].slug}/${phone ? 'm/' : ''}${String(i + 1).padStart(2, '0')}.jpg`; });
+      data[at].pics.forEach((_, i) => { new Image().src = picUrl(data[at].slug, i); });
       busy = false;
     };
-    fetch('img/reel/reel.json').then(r => r.json()).then(d => { data = d; show(); });
+    workData.then(d => { data = d; show(); });
     setInterval(() => { if (reelOn && !document.hidden) show(); }, 1400);
   }
+
+  // The pictures beside "What we do": one card per service, each the grid of a project.
+  const gridCards = $$('[data-grid]');
+  if (gridCards.length) workData.then(d => {
+    for (const card of gridCards) {
+      const p = d.find(x => x.slug === card.dataset.grid);
+      if (p) card.replaceChildren(projectGrid(p, 4, 3).grid);
+    }
+  });
 
   const mark = $('.ed-mark'), nav = $('.ed-nav'), band = $('.mx-band');
   const hero = $('.mx-hero'), panel = $('.mx-hero__panel');
