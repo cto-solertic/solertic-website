@@ -107,7 +107,7 @@
       busy = false;
     };
     show();
-    setInterval(() => { if (reelOn && !document.hidden) show(); }, 260);
+    setInterval(() => { if (reelOn && !document.hidden) show(); }, 400);
   }
 
   const mark = $('.ed-mark'), nav = $('.ed-nav'), band = $('.mx-band');
