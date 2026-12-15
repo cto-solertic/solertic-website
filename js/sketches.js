@@ -1,53 +1,49 @@
-// Hand-drawn sketches for "How a project runs": one per step, drawn above the step's paragraph.
-// Each sketch draws itself in fast when its step arrives (strokes one after another), then the
-// lines "boil" a little (the wobble of hand-drawn animation) while the section is on screen.
+// Line illustrations for "How a project runs": one per step, above the step's paragraph.
+// Drawn in the site's icon style: sharp outline, one thin weight, flat line ends, mitred corners,
+// square geometry (after the brand's square dot). Each one draws itself in fast when its step arrives.
 // Used by js/mix.js: window.SolerticSketches.attach(sectionEl, noteEl) returns { show(i) }.
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
 
-  // Line art on a 240 x 160 board, slightly uneven on purpose. One array of paths per step.
+  // Paths on a 240 x 160 board, in the order they draw. One array per step.
   const ART = [
-    // 1. Plan it in writing: a sheet with lines, a signature, a tick, and a pen.
+    // 1. Plan it in writing: a sheet with lines, a signature and a tick; the pen beside it.
     [
-      'M62 22 L174 17 L181 141 L67 145 Z',
-      'M80 44 Q112 39 160 43',
-      'M80 61 Q116 57 158 60',
-      'M80 78 Q104 75 142 78',
-      'M84 120 c7 -15 13 5 19 -5 s10 -13 14 1 s12 -7 22 -2',
-      'M146 104 l9 11 l19 -24',
-      'M198 30 L152 104', 'M206 36 L160 110', 'M198 30 Q204 28 206 36', 'M152 104 L153 117 L160 110',
+      'M64 20 H172 V140 H64 Z',
+      'M84 44 H152', 'M84 60 H152', 'M84 76 H132',
+      'M84 116 L93 104 L100 116 L108 104 L115 116 L124 110',
+      'M138 110 L146 118 L162 100',
+      'M186 26 L200 40 L164 76 L150 62 Z', 'M150 62 L144 82 L164 76',
     ],
-    // 2. Four environments: four windows climbing a step at a time, with arrows between.
+    // 2. Four environments: local, preview, staging, production, each a step up from the last.
     [
-      'M14 102 L58 100 L59 134 L15 135 Z', 'M15 110 L58 109',
-      'M70 82 L114 80 L115 114 L71 115 Z', 'M71 90 L114 89',
-      'M126 62 L170 60 L171 94 L127 95 Z', 'M127 70 L170 69',
-      'M182 40 L226 38 L227 72 L183 73 Z', 'M183 48 L226 47',
-      'M50 96 Q58 84 68 86', 'M62 82 L68 86 L63 92',
-      'M106 76 Q114 64 124 66', 'M118 62 L124 66 L119 72',
-      'M162 56 Q170 44 180 46', 'M174 42 L180 46 L175 52',
+      'M16 100 H60 V132 H16 Z', 'M16 108 H60',
+      'M38 96 V88 H66', 'M62 84 L66 88 L62 92',
+      'M72 80 H116 V112 H72 Z', 'M72 88 H116',
+      'M94 76 V68 H122', 'M118 64 L122 68 L118 72',
+      'M128 60 H172 V92 H128 Z', 'M128 68 H172',
+      'M150 56 V48 H178', 'M174 44 L178 48 L174 52',
+      'M184 40 H228 V72 H184 Z', 'M184 48 H228',
     ],
-    // 3. QA on staging: a clipboard checklist, all ticked, and a magnifying glass.
+    // 3. QA on staging: a clipboard checklist, every box ticked, and a magnifying glass.
     [
-      'M40 22 L150 20 L149 146 L42 147 Z', 'M76 15 L114 14 L115 29 L77 30 Z',
-      'M56 50 L68 49 L69 61 L57 62 Z', 'M58 55 l5 5 l9 -12', 'M80 56 Q104 53 132 55',
-      'M56 80 L68 79 L69 91 L57 92 Z', 'M58 85 l5 5 l9 -12', 'M80 86 Q102 83 128 85',
-      'M56 110 L68 109 L69 121 L57 122 Z', 'M58 115 l5 5 l9 -12', 'M80 116 Q100 113 122 115',
-      'M156 106 a26 25 0 1 0 52 1 a26 25 0 1 0 -52 -1', 'M200 126 L222 148',
+      'M44 22 H148 V146 H44 Z', 'M78 14 H114 V30 H78 Z',
+      'M58 48 H70 V60 H58 Z', 'M60 53 L64 57 L74 44', 'M82 54 H130',
+      'M58 78 H70 V90 H58 Z', 'M60 83 L64 87 L74 74', 'M82 84 H130',
+      'M58 108 H70 V120 H58 Z', 'M60 113 L64 117 L74 104', 'M82 114 H122',
+      'M156 106 A26 26 0 1 0 208 106 A26 26 0 1 0 156 106', 'M200 125 L222 147',
     ],
-    // 4. Hand it over: an open box, and the key leaving it for its new owner.
+    // 4. Hand it over: an open box, and a square-headed key leaving it for its new owner.
     [
-      'M42 82 L120 68 L198 82 L120 97 Z',
-      'M42 82 L44 131 L120 146 L196 131 L198 82', 'M120 97 L120 146',
-      'M42 82 L28 64', 'M198 82 L212 64',
-      'M108 38 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0', 'M132 38 L176 36', 'M164 37 l1 10', 'M174 36 l1 8',
-      'M150 62 Q178 30 214 34', 'M206 28 L214 34 L207 41',
+      'M44 82 L120 68 L196 82 L120 96 Z',
+      'M44 82 V130 L120 146 L196 130 V82', 'M120 96 V146',
+      'M44 82 L30 66', 'M196 82 L210 66',
+      'M96 26 H120 V50 H96 Z', 'M104 34 H112 V42 H104 Z', 'M120 38 H168', 'M156 38 V48', 'M166 38 V46',
+      'M170 72 L206 36', 'M194 36 H206 V48',
     ],
   ];
 
-  let uid = 0;
   const attach = (section, note) => {
-    const id = `sketch-wobble-${++uid}`;
     const side = document.createElement('div');
     side.className = 'mx-roll__side';
     note.replaceWith(side);
@@ -55,14 +51,8 @@
     svg.setAttribute('class', 'mx-roll__art');
     svg.setAttribute('viewBox', '0 0 240 160');
     svg.setAttribute('aria-hidden', 'true');
-    // The boil: a little turbulence pushes the lines around; changing its seed makes them wobble.
-    svg.innerHTML = `<defs><filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1"/>
-      <feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter></defs>`;
-    const turb = svg.querySelector('feTurbulence');
     const groups = ART.map(paths => {
       const g = document.createElementNS(NS, 'g');
-      g.setAttribute('filter', `url(#${id})`);
       for (const d of paths) {
         const p = document.createElementNS(NS, 'path');
         p.setAttribute('d', d);
@@ -74,20 +64,16 @@
     });
     side.append(svg, note);
 
-    let current = -1, seed = 1, boil = null;
-    const startBoil = () => { if (!boil) boil = setInterval(() => turb.setAttribute('seed', (seed = seed % 6 + 1)), 130); };
-    const stopBoil = () => { clearInterval(boil); boil = null; };
-    new IntersectionObserver(([e]) => (e.isIntersecting ? startBoil() : stopBoil())).observe(section);
-
+    let current = -1;
     const show = i => {
       if (i === current) return;
       current = i;
       groups.forEach((g, j) => g.classList.toggle('is-on', j === i));
-      // Fast: each stroke draws in 320ms, the next one starting 55ms later (about 0.8s for a sketch).
+      // Fast: each line draws in 300ms, the next one starting 50ms later (well under a second in all).
       [...groups[i].children].forEach((p, k) => {
         p.getAnimations().forEach(a => a.cancel());
         p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
-          { duration: 320, delay: k * 55, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' });
+          { duration: 300, delay: k * 50, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' });
       });
     };
     return { show };
