@@ -98,16 +98,19 @@
       if (busy) return;
       busy = true;
       const back = imgs[1 - front];
+      back.classList.remove('is-prev'); // hidden at once, ready to fade in
       back.src = url(i);
       try { await back.decode(); } catch (e) { i = (i + 1) % reelN; busy = false; return; }
-      back.classList.add('is-on'); imgs[front].classList.remove('is-on');
+      // The old picture stays put underneath while the new one fades and settles in over it.
+      imgs[front].classList.replace('is-on', 'is-prev');
+      back.classList.add('is-on');
       front = 1 - front;
       i = (i + 1) % reelN;
       new Image().src = url(i); // fetch the one after while this one shows
       busy = false;
     };
     show();
-    setInterval(() => { if (reelOn && !document.hidden) show(); }, 400);
+    setInterval(() => { if (reelOn && !document.hidden) show(); }, 667);
   }
 
   const mark = $('.ed-mark'), nav = $('.ed-nav'), band = $('.mx-band');
