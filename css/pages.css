@@ -374,7 +374,8 @@ html:not(.mx-live) .pg-principles .mx-roll__pics { display: none; }
 .pg-card-media { position: relative; overflow: hidden; border-radius: 4px; margin-bottom: var(--space-4); transition: translate 0.5s var(--ease-out); }
 .pg-people--compact .pg-card-media .pg-tile { margin-bottom: 0; transition: scale 0.7s var(--ease-out); }
 .pg-card-media .pg-tile::after { top: 10%; bottom: auto; }
-.pg-card-social {
+/* ul.… so it outranks the list reset (ul[role=list] { padding: 0 }), which clipped the links. */
+ul.pg-card-social {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; list-style: none; margin: 0;
   display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 10px clamp(14px, 1.6vw, 20px);
   background: var(--orange); color: var(--black);

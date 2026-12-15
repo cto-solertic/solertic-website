@@ -341,3 +341,60 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
   .ed-live .ed-gallery__items li[data-col="2"] { left: auto; right: 3%; }
   .ed-live .ed-gallery__items li[data-col="0"] { left: 3%; }
 }
+
+/* --- Phones and small tablets ------------------------------------------------
+   The header keeps the quote button and gains a Menu button; the links open in a
+   full-screen sheet. */
+.ed-menu, .ed-sheet { display: none; }
+@media (max-width: 900px) {
+  .ed-nav { gap: 8px; }
+  .ed-nav a:not(.ed-nav__cta) { display: none !important; }
+  .ed-nav a.ed-nav__cta { display: inline-flex !important; align-items: center; min-height: 40px; padding: 0 14px; }
+  .ed-menu {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; pointer-events: auto;
+    border: 1.5px solid currentColor; border-radius: var(--radius-control); background: transparent; color: inherit;
+    font: 400 var(--fs-label) / 1 var(--font-title); cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: transform 0.16s var(--ease-out);
+  }
+  .ed-menu:active { transform: scale(0.97); }
+  .ed-menu:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .mx-intro .ed-menu { visibility: hidden; }
+  .ed-sheet:not([hidden]) {
+    display: block; position: fixed; inset: 0; z-index: 39; overflow-y: auto; overscroll-behavior: contain;
+    padding: calc(var(--ed-head-h) + 32px) var(--edge) calc(40px + env(safe-area-inset-bottom)); background: var(--white); color: var(--black);
+    animation: ed-sheet-in 0.22s var(--ease-out) both;
+  }
+  @keyframes ed-sheet-in { from { opacity: 0; transform: translateY(-8px); } }
+  .ed-sheet nav { display: grid; gap: 6px; }
+  .ed-sheet a { justify-self: start; padding-block: 6px; font: 500 clamp(2rem, 1.4rem + 3vw, 2.75rem) / 1.1 var(--font-title); letter-spacing: -0.02em; text-decoration: none;
+    background: linear-gradient(var(--orange) 0 0) 0 100% / 0 2px no-repeat; }
+  .ed-sheet a[aria-current="page"], .ed-sheet a:active { background-size: 100% 2px; }
+  .ed-sheet a.ed-nav__cta { margin-top: 28px; display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: var(--radius-control);
+    background: var(--black); color: var(--white); font: 400 var(--fs-small) / 1 var(--font-title); letter-spacing: 0; }
+  html.menu-open, html.menu-open body { overflow: hidden; }
+  html.menu-open .ed-header { background: var(--white) !important; color: var(--black) !important; }
+  html.menu-open .ed-header .ed-mark { color: var(--black) !important; --logo-dot: var(--orange); }
+  html.menu-open .ed-nav a.ed-nav__cta { background: var(--black); color: var(--white); }
+  html.menu-open .ed-pill { visibility: hidden; }
+}
+
+/* The floating section label stays on one line. */
+.ed-pill, .ed-pill__where, .ed-pill__next { white-space: nowrap; }
+
+/* Phones: "From the studio" is a row of cards to swipe through, under the title (no drifting cards). */
+@media (max-width: 760px) {
+  .ed-live .ed-gallery { height: auto; padding-block: var(--ed-section); }
+  .ed-live .ed-gallery__stage { position: static; height: auto; overflow: visible; }
+  .ed-live .ed-gallery__title { position: static; inset: auto; transform: none; padding: 0 var(--edge); pointer-events: auto; }
+  .ed-live .ed-gallery__more { position: static; translate: none; display: table; margin: var(--space-5) auto 0; padding: 0; background: none; }
+  .ed-live .ed-gallery__items {
+    display: flex; gap: 12px; height: auto; margin-top: var(--space-8); padding: 0 var(--edge) 4px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); overscroll-behavior-x: contain;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .ed-live .ed-gallery__items::-webkit-scrollbar { display: none; }
+  .ed-live .ed-gallery__items li, .ed-live .ed-gallery__items li[data-col] {
+    display: block; position: static; flex: 0 0 72%; width: auto; left: auto; transform: none !important; opacity: 1 !important; scroll-snap-align: start;
+  }
+  .ed-live .ed-gallery__items img { aspect-ratio: 4 / 5; object-fit: cover; }
+}

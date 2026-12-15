@@ -256,7 +256,10 @@
       r.row = r.rows[0].offsetHeight;
       r.frameH = r.pics ? r.pics.offsetHeight : 0;
     }
-    if (gallery) {
+    // Phones: the gallery is a row of cards to swipe (css/mix.css), so nothing drifts or pins there.
+    L.galStill = matchMedia('(max-width: 760px)').matches;
+    if (L.galStill) { L.gal = null; for (const it of items) it.el.style.transform = ''; }
+    if (gallery && !L.galStill) {
       L.gal = pinOf(gallery);
       for (const it of items) { it.h = it.el.offsetHeight; it.base = vh * (0.95 + it.y); }
       // One shared pace, scaled by depth: the slowest card just leaves the top as the stage ends,
@@ -293,7 +296,9 @@
     const gr = inStage(stopsIn[1], gStage);
     // The gallery title is centred with a transform; at the pinned moment the stage sits at the top.
     const gRect = { ...gr, r: gr.w * 0.14 };
-    stops.push(pinned(gRect, L.gal.start + (L.gal.end - L.gal.start) * 0.06, L.gal), pinned(gRect, L.gal.end, L.gal));
+    if (L.gal) stops.push(pinned(gRect, L.gal.start + (L.gal.end - L.gal.start) * 0.06, L.gal), pinned(gRect, L.gal.end, L.gal));
+    // Phones: it reaches the title's full stop as the title comes up and stays while the cards pass.
+    else stops.push({ ...free(stopsIn[1], docTop(stopsIn[1]) - vh * 0.3), hold: gallery.offsetHeight * 0.8 });
     const pro = rolls[1];
     stops.push(pinned(full, pro.pin.start, pro.pin), pinned(full, pro.pin.end, pro.pin));
     stops.push(free(stopsIn[2], docTop(stopsIn[2]) - vh * 0.6));
@@ -465,7 +470,13 @@
   let tone = null, place = -1;
   function chrome(y) {
     let t;
-    if (y < L.hero.len) t = reel ? 'dark' : inOut(clamp01(y / (L.hero.len * 0.85))) < 0.82 ? 'dark' : 'orange';
+    if (y < L.hero.len) {
+      // Over the reel the header is white; once the panel shrinks off the top of the screen the
+      // page behind the header is white again, so the header goes dark with it.
+      const d = dot.getBoundingClientRect();
+      const covered = d.top < 8 && d.left < 8 && d.right > vw - 8;
+      t = reel ? (y < L.hero.len * 0.85 || covered ? 'dark' : 'light') : inOut(clamp01(y / (L.hero.len * 0.85))) < 0.82 ? 'dark' : 'orange';
+    }
     else t = L.tones.findLast(r => y + 36 >= r.top && y + 36 < r.bottom)?.tone || 'light';
     if (t !== tone) {
       html.classList.toggle('tone-dark', t === 'dark' || t === 'black'); html.classList.toggle('tone-black', t === 'black');
