@@ -80,44 +80,91 @@
   dot.setAttribute('aria-hidden', 'true');
   document.body.append(dot);
 
-  // The landing reel: while the dot is the hero it is filled with the work, one picture after
-  // another, fast, under a dark veil. Two images take turns so only the one in view is decoded,
-  // and the next picture is shown only once it is ready (no blank frames on a slow line).
-  const reelN = +($('.mx-hero__panel')?.dataset.reel || 0);
-  const reel = reelN ? document.createElement('div') : null;
+  // The landing reel: while the dot is the hero it is filled with the work, one project at a time,
+  // every picture of the project on one slide, laid out as a grid of whole pictures (never cropped).
+  // Two slides take turns; the next one comes in only once all its pictures are ready.
+  const reel = $('.mx-hero__panel')?.hasAttribute('data-reel') ? document.createElement('div') : null;
   let reelOn = false, reelK = -1;
   if (reel) {
     reel.className = 'dot__reel';
-    const dir = matchMedia('(max-width: 760px)').matches ? 'img/reel/m/' : 'img/reel/';
-    const url = i => `${dir}${String(i + 1).padStart(2, '0')}.jpg`;
-    const imgs = [new Image(), new Image()];
-    imgs.forEach(im => { im.alt = ''; im.decoding = 'async'; reel.append(im); });
+    const phone = matchMedia('(max-width: 760px)').matches;
+    const slides = [document.createElement('div'), document.createElement('div')];
+    slides.forEach(s => { s.className = 'dot__slide'; reel.append(s); });
     dot.append(reel);
-    // A soft-edged wipe: no line, a feathered edge that eases in and out across the picture.
-    const WIPE = { duration: 600, easing: 'cubic-bezier(0.77, 0, 0.175, 1)', fill: 'forwards' };
-    const DRIFT = { duration: 600, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' };
-    let i = 0, front = 0, busy = false;
+    const WIPE = { duration: 700, easing: 'cubic-bezier(0.77, 0, 0.175, 1)', fill: 'forwards' };
+    const SETTLE = { duration: 700, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' };
+    const GAP = phone ? 4 : 8, PAD = phone ? 12 : 24;
+
+    // Rows of pictures at their own shapes. For each row count, split the pictures in order into
+    // rows of about equal total width; keep the split that fills the slide best.
+    const layout = (pics, W, H) => {
+      const ar = pics.map(([w, h]) => w / h);
+      let best = null;
+      for (let k = 1; k <= ar.length; k++) {
+        const target = ar.reduce((a, b) => a + b, 0) / k, rows = [];
+        let row = [], sum = 0;
+        ar.forEach((a, i) => {
+          const left = ar.length - i, need = k - rows.length - 1;
+          if (row.length && (sum + a / 2 > target || left <= need) && rows.length < k - 1) { rows.push(row); row = []; sum = 0; }
+          row.push(i); sum += a;
+        });
+        rows.push(row);
+        // Width that makes the stack of rows exactly as tall as the slide allows.
+        const A = rows.map(r => r.reduce((s, i) => s + ar[i], 0));
+        const S = A.reduce((s, a) => s + 1 / a, 0);
+        const c0 = (GAP * rows.reduce((s, r, j) => s + (r.length - 1) / A[j], 0) - GAP * (rows.length - 1)) / S;
+        const w = Math.min(W, H / S + c0), fill = w * (w - c0) * S / (W * H);
+        if (!best || fill > best.fill) best = { rows, A, S, c0, fill };
+      }
+      return best;
+    };
+
+    let data = null, at = 0, front = 0, busy = false;
+    const build = async slide => {
+      const p = data[at];
+      const r = reel.getBoundingClientRect();
+      const L = layout(p.pics, Math.max(200, r.width - 2 * PAD), Math.max(200, r.height - 2 * PAD));
+      const grid = document.createElement('div');
+      grid.className = 'dot__grid';
+      // Sized from the slide itself, so it keeps fitting while the dot grows to the full screen.
+      grid.style.width = `min(100cqw - ${2 * PAD}px, (100cqh - ${2 * PAD}px) / ${L.S.toFixed(5)} + ${L.c0.toFixed(2)}px)`;
+      const imgs = [];
+      for (const row of L.rows) {
+        const line = document.createElement('div');
+        line.className = 'dot__row';
+        for (const i of row) {
+          const [w, h] = p.pics[i], im = new Image();
+          im.alt = ''; im.decoding = 'async';
+          im.src = `img/reel/${p.slug}/${phone ? 'm/' : ''}${String(i + 1).padStart(2, '0')}.jpg`;
+          im.style.flex = `${(w / h).toFixed(4)} 1 0`;
+          im.style.aspectRatio = `${w} / ${h}`;
+          line.append(im); imgs.push(im);
+        }
+        grid.append(line);
+      }
+      await Promise.all(imgs.map(im => im.decode()));
+      slide.replaceChildren(grid);
+    };
     const show = async () => {
-      if (busy) return;
+      if (busy || !data) return;
       busy = true;
-      const back = imgs[1 - front];
+      const back = slides[1 - front];
       back.classList.remove('is-prev'); // hidden at once, ready to be uncovered
-      back.src = url(i);
-      try { await back.decode(); } catch (e) { i = (i + 1) % reelN; busy = false; return; }
-      // The old picture stays put underneath; the new one is wiped in over it, left to right.
-      imgs[front].classList.replace('is-on', 'is-prev');
+      try { await build(back); } catch (e) { at = (at + 1) % data.length; busy = false; return; }
+      // The old slide stays put underneath; the new one is wiped in over it, left to right, settling a touch.
+      slides[front].classList.replace('is-on', 'is-prev');
       back.getAnimations().forEach(a => a.cancel());
       back.classList.add('is-on');
       back.animate([{ maskPosition: '100% 0', webkitMaskPosition: '100% 0' }, { maskPosition: '0% 0', webkitMaskPosition: '0% 0' }], WIPE);
-      // The new picture settles a touch as it is uncovered (from slightly larger, so it always covers the old one).
-      back.animate([{ transform: 'scale(1.03)' }, { transform: 'none' }], DRIFT);
+      back.firstChild.animate([{ transform: 'scale(1.03)' }, { transform: 'none' }], SETTLE);
       front = 1 - front;
-      i = (i + 1) % reelN;
-      new Image().src = url(i); // fetch the one after while this one shows
+      at = (at + 1) % data.length;
+      // Fetch the next project's pictures while this one shows.
+      data[at].pics.forEach((_, i) => { new Image().src = `img/reel/${data[at].slug}/${phone ? 'm/' : ''}${String(i + 1).padStart(2, '0')}.jpg`; });
       busy = false;
     };
-    show();
-    setInterval(() => { if (reelOn && !document.hidden) show(); }, 667);
+    fetch('img/reel/reel.json').then(r => r.json()).then(d => { data = d; show(); });
+    setInterval(() => { if (reelOn && !document.hidden) show(); }, 1400);
   }
 
   const mark = $('.ed-mark'), nav = $('.ed-nav'), band = $('.mx-band');

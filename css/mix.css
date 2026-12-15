@@ -50,21 +50,25 @@
 
 /* The landing reel: the work, fast, under a dark veil, inside the dot while it is the hero. */
 .dot__reel { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: var(--white); }
-/* Whole pictures, never stretched or cropped: a picture that doesn't match the panel's shape sits on white. */
-.dot__reel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--white); opacity: 0; }
-/* The new picture is wiped in over the old one through a mask three times its width: a soft
-   edge about a quarter of the picture wide, moved across by the script. */
-.dot__reel img.is-on {
+/* One slide per project: every picture whole, in rows at their own shapes, centred on white. */
+.dot__slide { position: absolute; inset: 0; display: grid; place-items: center; background: var(--white); container-type: size; opacity: 0; }
+.dot__grid { display: grid; gap: 8px; }
+.dot__row { display: flex; gap: 8px; }
+.dot__row img { display: block; min-width: 0; width: 0; height: auto; }
+@media (max-width: 760px) { .dot__grid, .dot__row { gap: 4px; } }
+/* The new slide is wiped in over the old one through a mask three times its width: a soft
+   edge about a quarter of the slide wide, moved across by the script. */
+.dot__slide.is-on {
   z-index: 1; opacity: 1;
   -webkit-mask-image: linear-gradient(to right, #000 46%, transparent 54%); -webkit-mask-size: 300% 100%; -webkit-mask-repeat: no-repeat; -webkit-mask-position: 0% 0;
           mask-image: linear-gradient(to right, #000 46%, transparent 54%);         mask-size: 300% 100%;         mask-repeat: no-repeat;         mask-position: 0% 0;
 }
-.dot__reel img.is-prev { opacity: 1; }
+.dot__slide.is-prev { opacity: 1; }
 /* A light veil, deeper at the bottom (and a touch at the top) so the white headline and menu still read over white. */
 .dot__reel::after, html:not(.mx-live) .mx-hero__panel::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 2;
   background: linear-gradient(to top, rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.2) 50%, rgb(0 0 0 / 0.16) 80%, rgb(0 0 0 / 0.3)); }
 /* Without motion: one picture, still. */
-html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/01.jpg) center / contain no-repeat; }
+html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/cei-brand/01.jpg) center / contain no-repeat; }
 .mx-intro { overflow: hidden; }
 
 /* --- Rolls: pinned, titles move up through one line ------------------------- */
