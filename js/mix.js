@@ -93,10 +93,10 @@
     dot.append(reel);
     const WIPE = { duration: 700, easing: 'cubic-bezier(0.77, 0, 0.175, 1)', fill: 'forwards' };
     const SETTLE = { duration: 700, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' };
-    const GAP = phone ? 4 : 8, PAD = phone ? 12 : 24;
 
-    // Rows of pictures at their own shapes. For each row count, split the pictures in order into
-    // rows of about equal total width; keep the split that fills the slide best.
+    // Rows of pictures, edge to edge. For each row count, split the pictures in order into rows of
+    // about equal total width; keep the split whose natural shape is closest to the slide's, so
+    // filling the slide trims as little as possible off any picture.
     const layout = (pics, W, H) => {
       const ar = pics.map(([w, h]) => w / h);
       let best = null;
@@ -109,12 +109,12 @@
           row.push(i); sum += a;
         });
         rows.push(row);
-        // Width that makes the stack of rows exactly as tall as the slide allows.
+        // Height of the stack of rows at the slide's width, against the slide's height.
         const A = rows.map(r => r.reduce((s, i) => s + ar[i], 0));
-        const S = A.reduce((s, a) => s + 1 / a, 0);
-        const c0 = (GAP * rows.reduce((s, r, j) => s + (r.length - 1) / A[j], 0) - GAP * (rows.length - 1)) / S;
-        const w = Math.min(W, H / S + c0), fill = w * (w - c0) * S / (W * H);
-        if (!best || fill > best.fill) best = { rows, A, S, c0, fill };
+        const off = Math.abs(Math.log(W * A.reduce((s, a) => s + 1 / a, 0) / H))
+          // and rows of about even height (a thin strip of tiny pictures reads badly)
+          + 0.35 * Math.max(...A.map(a => Math.abs(Math.log(A.reduce((s, x) => s + x, 0) / A.length / a))));
+        if (!best || off < best.off) best = { rows, A, off, S: A.reduce((s, a) => s + 1 / a, 0) };
       }
       return best;
     };
@@ -123,25 +123,24 @@
     const build = async slide => {
       const p = data[at];
       const r = reel.getBoundingClientRect();
-      const L = layout(p.pics, Math.max(200, r.width - 2 * PAD), Math.max(200, r.height - 2 * PAD));
+      const L = layout(p.pics, Math.max(200, r.width), Math.max(200, r.height));
       const grid = document.createElement('div');
       grid.className = 'dot__grid';
-      // Sized from the slide itself, so it keeps fitting while the dot grows to the full screen.
-      grid.style.width = `min(100cqw - ${2 * PAD}px, (100cqh - ${2 * PAD}px) / ${L.S.toFixed(5)} + ${L.c0.toFixed(2)}px)`;
       const imgs = [];
-      for (const row of L.rows) {
+      L.rows.forEach((row, j) => {
         const line = document.createElement('div');
         line.className = 'dot__row';
+        // Rows share the height as their pictures would (weights scaled to sum to 1: below 1, flex leaves space empty).
+        line.style.flex = `${(1 / L.A[j] / L.S).toFixed(5)} 1 0`;
         for (const i of row) {
           const [w, h] = p.pics[i], im = new Image();
           im.alt = ''; im.decoding = 'async';
           im.src = `img/reel/${p.slug}/${phone ? 'm/' : ''}${String(i + 1).padStart(2, '0')}.jpg`;
-          im.style.flex = `${(w / h).toFixed(4)} 1 0`;
-          im.style.aspectRatio = `${w} / ${h}`;
+          im.style.flex = `${(w / h / L.A[j]).toFixed(5)} 1 0`;
           line.append(im); imgs.push(im);
         }
         grid.append(line);
-      }
+      });
       await Promise.all(imgs.map(im => im.decode()));
       slide.replaceChildren(grid);
     };

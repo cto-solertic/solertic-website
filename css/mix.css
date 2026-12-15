@@ -50,12 +50,12 @@
 
 /* The landing reel: the work, fast, under a dark veil, inside the dot while it is the hero. */
 .dot__reel { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: var(--white); }
-/* One slide per project: every picture whole, in rows at their own shapes, centred on white. */
-.dot__slide { position: absolute; inset: 0; display: grid; place-items: center; background: var(--white); container-type: size; opacity: 0; }
-.dot__grid { display: grid; gap: 8px; }
-.dot__row { display: flex; gap: 8px; }
-.dot__row img { display: block; min-width: 0; width: 0; height: auto; }
-@media (max-width: 760px) { .dot__grid, .dot__row { gap: 4px; } }
+/* One slide per project: its pictures fill the whole slide edge to edge, in rows, with thin white seams. */
+.dot__slide { position: absolute; inset: 0; background: var(--white); opacity: 0; }
+.dot__grid { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 4px; }
+.dot__row { display: flex; gap: 4px; min-height: 0; }
+.dot__row img { display: block; min-width: 0; width: 0; height: 100%; object-fit: cover; }
+@media (max-width: 760px) { .dot__grid, .dot__row { gap: 3px; } }
 /* The new slide is wiped in over the old one through a mask three times its width: a soft
    edge about a quarter of the slide wide, moved across by the script. */
 .dot__slide.is-on {
