@@ -92,13 +92,10 @@
     const url = i => `${dir}${String(i + 1).padStart(2, '0')}.jpg`;
     const imgs = [new Image(), new Image()];
     imgs.forEach(im => { im.alt = ''; im.decoding = 'async'; reel.append(im); });
-    // A before/after line sweeps across, uncovering the next picture behind it.
-    const line = document.createElement('span');
-    line.className = 'dot__reel-line';
-    reel.append(line);
     dot.append(reel);
-    // Quick off the mark, a beat in the middle (both pictures side by side), quick to the end.
-    const WIPE = { duration: 560, easing: 'cubic-bezier(0.2, 0.75, 0.8, 0.25)', fill: 'forwards' };
+    // A soft-edged wipe: no line, a feathered edge that eases in and out across the picture.
+    const WIPE = { duration: 600, easing: 'cubic-bezier(0.77, 0, 0.175, 1)', fill: 'forwards' };
+    const DRIFT = { duration: 600, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' };
     let i = 0, front = 0, busy = false;
     const show = async () => {
       if (busy) return;
@@ -107,12 +104,13 @@
       back.classList.remove('is-prev'); // hidden at once, ready to be uncovered
       back.src = url(i);
       try { await back.decode(); } catch (e) { i = (i + 1) % reelN; busy = false; return; }
-      // The old picture stays put underneath; the line wipes the new one in over it, left to right.
+      // The old picture stays put underneath; the new one is wiped in over it, left to right.
       imgs[front].classList.replace('is-on', 'is-prev');
       back.getAnimations().forEach(a => a.cancel());
       back.classList.add('is-on');
-      back.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], WIPE);
-      line.animate([{ left: '0%', opacity: 1 }, { left: 'calc(100% + 2px)', opacity: 1 }], WIPE);
+      back.animate([{ maskPosition: '100% 0', webkitMaskPosition: '100% 0' }, { maskPosition: '0% 0', webkitMaskPosition: '0% 0' }], WIPE);
+      // The new picture drifts a touch toward its place as it is uncovered, so the change reads as one motion.
+      back.animate([{ transform: 'translateX(2.5%) scale(1.04)' }, { transform: 'translateX(0) scale(1.04)' }], DRIFT);
       front = 1 - front;
       i = (i + 1) % reelN;
       new Image().src = url(i); // fetch the one after while this one shows
