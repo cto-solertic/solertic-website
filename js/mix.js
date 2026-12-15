@@ -109,8 +109,8 @@
       back.getAnimations().forEach(a => a.cancel());
       back.classList.add('is-on');
       back.animate([{ maskPosition: '100% 0', webkitMaskPosition: '100% 0' }, { maskPosition: '0% 0', webkitMaskPosition: '0% 0' }], WIPE);
-      // The new picture drifts a touch toward its place as it is uncovered, so the change reads as one motion.
-      back.animate([{ transform: 'translateX(2.5%) scale(1.04)' }, { transform: 'translateX(0) scale(1.04)' }], DRIFT);
+      // The new picture settles a touch as it is uncovered (from slightly larger, so it always covers the old one).
+      back.animate([{ transform: 'scale(1.03)' }, { transform: 'none' }], DRIFT);
       front = 1 - front;
       i = (i + 1) % reelN;
       new Image().src = url(i); // fetch the one after while this one shows

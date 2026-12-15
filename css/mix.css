@@ -49,19 +49,22 @@
 .mx-intro .mx-hero__title, .mx-intro .mx-hero__cue { opacity: 0; }
 
 /* The landing reel: the work, fast, under a dark veil, inside the dot while it is the hero. */
-.dot__reel { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: var(--near-black); }
-.dot__reel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.dot__reel { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: var(--white); }
+/* Whole pictures, never stretched or cropped: a picture that doesn't match the panel's shape sits on white. */
+.dot__reel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--white); opacity: 0; }
 /* The new picture is wiped in over the old one through a mask three times its width: a soft
    edge about a quarter of the picture wide, moved across by the script. */
 .dot__reel img.is-on {
-  z-index: 1; opacity: 1; transform: scale(1.04);
+  z-index: 1; opacity: 1;
   -webkit-mask-image: linear-gradient(to right, #000 46%, transparent 54%); -webkit-mask-size: 300% 100%; -webkit-mask-repeat: no-repeat; -webkit-mask-position: 0% 0;
           mask-image: linear-gradient(to right, #000 46%, transparent 54%);         mask-size: 300% 100%;         mask-repeat: no-repeat;         mask-position: 0% 0;
 }
-.dot__reel img.is-prev { opacity: 1; transform: scale(1.04); }
-.dot__reel::after, html:not(.mx-live) .mx-hero__panel::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgb(0 0 0 / 0.42); z-index: 2; }
+.dot__reel img.is-prev { opacity: 1; }
+/* A light veil, deeper at the bottom (and a touch at the top) so the white headline and menu still read over white. */
+.dot__reel::after, html:not(.mx-live) .mx-hero__panel::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 2;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.2) 50%, rgb(0 0 0 / 0.16) 80%, rgb(0 0 0 / 0.3)); }
 /* Without motion: one picture, still. */
-html:not(.mx-live) .mx-hero__panel { background: var(--near-black) url(../img/reel/01.jpg) center / cover; }
+html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/01.jpg) center / contain no-repeat; }
 .mx-intro { overflow: hidden; }
 
 /* --- Rolls: pinned, titles move up through one line ------------------------- */
