@@ -196,7 +196,9 @@
     stage.append(note);
     const rows = $$('.mx-roll__track li', el);
     return { el, stage, rows, track: $('.mx-roll__track', el), note, notes: rows.map(li => $('p', li)?.textContent || ''),
-      count: $('.mx-roll__count b', el), pics: $('.mx-roll__pics', el), strip: $('.mx-roll__strip', el), on: -1, lastO: [] };
+      count: $('.mx-roll__count b', el), pics: $('.mx-roll__pics', el), strip: $('.mx-roll__strip', el), on: -1, lastO: [],
+      // How a project runs: a hand-drawn sketch above each step's paragraph (js/sketches.js).
+      art: el.matches('.mx-process') && window.SolerticSketches ? window.SolerticSketches.attach(el, note) : null };
   });
   // The two doors: the dot rests as their title's full stop and fills the door under the pointer.
   const doorStop = $('.mx-doors__stop'), doors = $$('.mx-door');
@@ -384,6 +386,7 @@
         const first = r.on < 0;
         r.on = on;
         r.count.textContent = on + 1;
+        r.art?.show(on);
         if (first) r.note.textContent = r.notes[on];
         else {
           r.note.classList.add('is-swapping');
