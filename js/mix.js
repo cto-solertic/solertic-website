@@ -84,7 +84,14 @@
   // pictures beside "What we do"). Sizes come from img/reel/reel.json, made by source/build_reel.py.
   const phone = matchMedia('(max-width: 760px)').matches;
   const workData = fetch('img/reel/reel.json').then(r => r.json());
-  const picUrl = (slug, i) => `img/reel/${slug}/${phone ? 'm/' : ''}${String(i + 1).padStart(2, '0')}.jpg`;
+  // Three copies of each picture (480, 960 and 1600px on the long side): take the smallest one that
+  // is still sharp at the width the picture is drawn, in device pixels. Phones stop at 960 to stay light.
+  const SIZES = [[480, 'm/'], [960, ''], [1600, 'l/']];
+  const picUrl = (p, i, need) => {
+    const [w, h] = p.pics[i], long = Math.max(w, h);
+    const pick = SIZES.find(([px]) => (w * px / long) >= need * 0.95 || (phone && px >= 960)) || SIZES[SIZES.length - 1];
+    return `img/reel/${p.slug}/${pick[1]}${String(i + 1).padStart(2, '0')}.jpg`;
+  };
   // Rows of pictures, edge to edge. For each row count, split the pictures in order into rows of
   // about equal total width; keep the split whose natural shape is closest to the slide's, so
   // filling the slide trims as little as possible off any picture.
@@ -110,9 +117,11 @@
     return best;
   };
 
-  // A grid for a box of W x H (its shape is what matters; the rows stretch with the box).
-  const projectGrid = (p, W, H) => {
+  // A grid for a box of W x H px (its shape sets the rows; the rows stretch with the box). The box can
+  // grow (the landing panel opens to the full screen), so pictures are chosen for the largest size, big.
+  const projectGrid = (p, W, H, big = { w: W, h: H }) => {
     const L = layout(p.pics, W, H);
+    const dpr = Math.min(2, devicePixelRatio || 1);
     const grid = document.createElement('div');
     grid.className = 'dot__grid';
     const imgs = [];
@@ -124,7 +133,9 @@
       for (const i of row) {
         const [w, h] = p.pics[i], im = new Image();
         im.alt = ''; im.decoding = 'async';
-        im.src = picUrl(p.slug, i);
+        // Drawn width: the cell's width, or wider when the cell is taller than the picture (it fills by cropping).
+        const cellW = big.w * (w / h) / L.A[j], rowH = big.h / (L.A[j] * L.S);
+        im.src = picUrl(p, i, Math.max(cellW, rowH * w / h) * dpr);
         im.style.flex = `${(w / h / L.A[j]).toFixed(5)} 1 0`;
         line.append(im); imgs.push(im);
       }
@@ -150,7 +161,7 @@
     const build = async slide => {
       const p = data[at];
       const r = reel.getBoundingClientRect();
-      const { grid, imgs } = projectGrid(p, Math.max(200, r.width), Math.max(200, r.height));
+      const { grid, imgs } = projectGrid(p, Math.max(200, r.width), Math.max(200, r.height), { w: Math.max(r.width, innerWidth), h: Math.max(r.height, innerHeight) });
       await Promise.all(imgs.map(im => im.decode()));
       slide.replaceChildren(grid);
     };
@@ -168,8 +179,8 @@
       back.firstChild.animate([{ transform: 'scale(1.03)' }, { transform: 'none' }], SETTLE);
       front = 1 - front;
       at = (at + 1) % data.length;
-      // Fetch the next project's pictures while this one shows.
-      data[at].pics.forEach((_, i) => { new Image().src = picUrl(data[at].slug, i); });
+      // Fetch the next project's pictures while this one shows (the same sizes the slide will ask for).
+      { const r = reel.getBoundingClientRect(); projectGrid(data[at], Math.max(200, r.width), Math.max(200, r.height), { w: Math.max(r.width, innerWidth), h: Math.max(r.height, innerHeight) }); }
       busy = false;
     };
     workData.then(d => { data = d; show(); });
@@ -181,7 +192,8 @@
   if (gridCards.length) workData.then(d => {
     for (const card of gridCards) {
       const p = d.find(x => x.slug === card.dataset.grid);
-      if (p) card.replaceChildren(projectGrid(p, 4, 3).grid);
+      const r = card.getBoundingClientRect();
+      if (p) card.replaceChildren(projectGrid(p, r.width || 4, r.height || 3).grid);
     }
   });
 
