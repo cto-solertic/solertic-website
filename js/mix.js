@@ -212,6 +212,11 @@
       // How a project runs: a hand-drawn sketch above each step's paragraph (js/sketches.js).
       art: el.matches('.mx-process') && window.SolerticSketches ? window.SolerticSketches.attach(el, note) : null };
   });
+  // Phones: the What we do titles sit in a line; tapping one goes to it.
+  for (const r of rolls) r.rows.forEach((li, j) => li.addEventListener('click', () => {
+    if (!r.flat || !r.pin) return;
+    scrollTo({ top: r.pin.start + (r.pin.end - r.pin.start) * j / Math.max(1, r.n - 1) + 2, behavior: 'smooth' });
+  }));
   // The two doors: the dot rests as their title's full stop and fills the door under the pointer.
   const doorStop = $('.mx-doors__stop'), doors = $$('.mx-door');
   let doorOn = null, doorLast = null, doorK = 0;
@@ -255,17 +260,33 @@
       r.n = r.rows.length;
       r.row = r.rows[0].offsetHeight;
       r.frameH = r.pics ? r.pics.offsetHeight : 0;
+      // What we do on phones: titles in a line, pictures that cross-fade (css/mix.css), nothing slides.
+      r.flat = r.el.id === 'services' && matchMedia('(max-width: 760px)').matches;
+      if (r.flat) { r.track.style.transform = ''; if (r.strip) r.strip.style.transform = ''; }
     }
-    // Phones: the gallery is a row of cards to swipe (css/mix.css), so nothing drifts or pins there.
-    L.galStill = matchMedia('(max-width: 760px)').matches;
-    if (L.galStill) { L.gal = null; for (const it of items) it.el.style.transform = ''; }
-    if (gallery && !L.galStill) {
+    if (gallery) {
       L.gal = pinOf(gallery);
-      for (const it of items) { it.h = it.el.offsetHeight; it.base = vh * (0.95 + it.y); }
-      // One shared pace, scaled by depth: the slowest card just leaves the top as the stage ends,
-      // so cards keep their order and spacing instead of bunching up at the end.
+      if (matchMedia('(max-width: 760px)').matches) {
+        // Phones: two lanes, filled in order like a masonry wall (each card goes under the shorter
+        // lane), all moving at one pace. Cards keep a gap, so neither cards nor captions collide,
+        // and there is always a card coming, so no long empty stretches.
+        const lanes = [0, vh * 0.2], GAP = 40;
+        for (const it of items) {
+          const k = lanes[0] <= lanes[1] ? 0 : 1;
+          it.el.dataset.lane = k;
+          it.h = it.el.offsetHeight;
+          it.base = vh * 0.8 + lanes[k];
+          lanes[k] += it.h + GAP;
+          it.k = 1;
+        }
+      } else {
+        for (const it of items) { delete it.el.dataset.lane; it.h = it.el.offsetHeight; it.base = vh * (0.95 + it.y); }
+        // One shared pace, scaled by depth: the slowest card just leaves the top as the stage ends,
+        // so cards keep their order and spacing instead of bunching up at the end.
+        const dMin = Math.min(...items.map(it => it.d));
+        for (const it of items) it.k = it.d / dMin;
+      }
       L.galSpan = Math.max(...items.map(it => it.base + it.h + 40));
-      L.galD = Math.min(...items.map(it => it.d));
     }
     if (capsImg) L.caps = docTop(capsImg);
     L.foot = { top: docTop(footMark), h: footMark.offsetHeight };
@@ -296,9 +317,7 @@
     const gr = inStage(stopsIn[1], gStage);
     // The gallery title is centred with a transform; at the pinned moment the stage sits at the top.
     const gRect = { ...gr, r: gr.w * 0.14 };
-    if (L.gal) stops.push(pinned(gRect, L.gal.start + (L.gal.end - L.gal.start) * 0.06, L.gal), pinned(gRect, L.gal.end, L.gal));
-    // Phones: it reaches the title's full stop as the title comes up and stays while the cards pass.
-    else stops.push({ ...free(stopsIn[1], docTop(stopsIn[1]) - vh * 0.3), hold: gallery.offsetHeight * 0.8 });
+    stops.push(pinned(gRect, L.gal.start + (L.gal.end - L.gal.start) * 0.06, L.gal), pinned(gRect, L.gal.end, L.gal));
     const pro = rolls[1];
     stops.push(pinned(full, pro.pin.start, pro.pin), pinned(full, pro.pin.end, pro.pin));
     stops.push(free(stopsIn[2], docTop(stopsIn[2]) - vh * 0.6));
@@ -392,16 +411,21 @@
       const raw = p * (r.n - 1);
       const i = Math.min(r.n - 2, Math.floor(raw));
       const f = i + inOut(clamp01(raw - i));
-      r.track.style.transform = `translate3d(0, ${(-(f * r.row) - r.row / 2).toFixed(1)}px, 0)`;
-      r.rows.forEach((li, j) => {
-        const o = (1 - 0.8 * clamp01(Math.abs(j - f))).toFixed(2);
-        if (r.lastO[j] !== o) { r.lastO[j] = o; li.style.setProperty('--o', o); }
-      });
-      if (r.strip) r.strip.style.transform = `translate3d(0, ${(-(r.n - 1 - f) * r.frameH).toFixed(1)}px, 0)`;
+      if (!r.flat) {
+        r.track.style.transform = `translate3d(0, ${(-(f * r.row) - r.row / 2).toFixed(1)}px, 0)`;
+        r.rows.forEach((li, j) => {
+          const o = (1 - 0.8 * clamp01(Math.abs(j - f))).toFixed(2);
+          if (r.lastO[j] !== o) { r.lastO[j] = o; li.style.setProperty('--o', o); }
+        });
+        if (r.strip) r.strip.style.transform = `translate3d(0, ${(-(r.n - 1 - f) * r.frameH).toFixed(1)}px, 0)`;
+      }
       const on = Math.round(f);
       if (on !== r.on) {
         const first = r.on < 0;
         r.on = on;
+        // The title in view, and its picture (the strip runs in reverse order).
+        r.rows.forEach((li, j) => li.classList.toggle('is-on', j === on));
+        if (r.strip) [...r.strip.children].forEach((c, j) => c.classList.toggle('is-on', j === r.n - 1 - on));
         r.count.textContent = on + 1;
         r.art?.show(on);
         if (first) r.note.textContent = r.notes[on];
@@ -416,7 +440,7 @@
     if (L.gal) {
       const p = clamp01((sy - L.gal.start) / (L.gal.end - L.gal.start));
       for (const it of items) {
-        const travelPx = p * L.galSpan * it.d / L.galD;
+        const travelPx = p * L.galSpan * it.k;
         it.el.style.transform = `translate3d(0, ${(it.base - travelPx).toFixed(1)}px, 0)`;
       }
     }

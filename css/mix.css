@@ -150,21 +150,25 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/ce
   .mx-live .mx-roll__pics { top: auto; bottom: calc(var(--edge) + 40px); right: var(--edge); width: calc(100% - 2 * var(--edge)); transform: none; aspect-ratio: 16 / 10; }
   .mx-roll__strip img { aspect-ratio: 16 / 10; }
   .mx-live .mx-services .mx-roll__note { display: none; }
-  /* Services on phones: the titles sit high, three rows in a short window; the picture comes
-     straight under them, then the line about the service in view. */
+  /* What we do on phones: the three titles in one line across the top, the picture of the service
+     in view under them, then its line of text. Scrolling, or tapping a title, changes all three. */
   #services {
-    --roll-line: calc(var(--ed-head-h) + 64px + var(--roll-row) * 1.6);
-    --pic-w: min(calc(100vw - 2 * var(--edge)), calc((100svh - var(--roll-line) - var(--roll-row) * 1.5 - 190px) * 4 / 3));
+    --svc-top: calc(var(--ed-head-h) + 84px);
+    --svc-fs: min(1.5rem, 5.2vw);
+    --svc-pic: calc(var(--svc-top) + var(--svc-fs) * 1.3 + 22px);
+    --svc-pic-h: min(calc((100vw - 2 * var(--edge)) * 0.75), calc(100svh - var(--svc-pic) - 150px));
   }
-  .mx-live #services .mx-roll__window {
-    top: calc(var(--roll-line) - var(--roll-row) * 1.5); bottom: auto; height: calc(var(--roll-row) * 3);
-    -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
-            mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
-  }
-  .mx-live #services .mx-roll__track { top: calc(var(--roll-row) * 1.5); }
-  .mx-live #services .mx-roll__pics { left: var(--edge); right: auto; bottom: auto; top: calc(var(--roll-line) + var(--roll-row) * 1.5 + 20px); width: var(--pic-w); aspect-ratio: 4 / 3; }
-  #services .mx-roll__strip img { aspect-ratio: 4 / 3; }
-  .mx-live #services .mx-roll__note { display: block; left: var(--edge); right: var(--edge); width: auto; max-width: 40ch; top: calc(var(--roll-line) + var(--roll-row) * 1.5 + 36px + var(--pic-w) * 0.75); }
+  .mx-live #services .mx-roll__window { top: var(--svc-top); bottom: auto; left: calc(var(--edge) + 18px); right: var(--edge); width: auto; height: auto; -webkit-mask-image: none; mask-image: none; }
+  .mx-live #services .mx-roll__track { position: static; display: flex; gap: 0 calc(var(--svc-fs) * 0.75); transform: none !important; }
+  .mx-live #services .mx-roll__track li { display: block; height: auto; opacity: 0.3; transition: opacity 0.25s ease; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .mx-live #services .mx-roll__track li.is-on { opacity: 1; }
+  .mx-live #services .mx-roll__track h3 { font-size: var(--svc-fs); line-height: 1.3; letter-spacing: -0.02em; white-space: nowrap; }
+  .mx-live #services .mx-roll__marker { top: calc(var(--svc-top) + var(--svc-fs) * 0.68); width: 9px; height: 9px; margin-top: -4.5px; }
+  .mx-live #services .mx-roll__pics { left: var(--edge); right: var(--edge); top: var(--svc-pic); bottom: auto; width: auto; height: var(--svc-pic-h); aspect-ratio: auto; transform: none; }
+  .mx-live #services .mx-roll__strip { position: absolute; inset: 0; transform: none !important; }
+  .mx-live #services .mx-roll__strip > * { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; opacity: 0; transition: opacity 0.35s ease; }
+  .mx-live #services .mx-roll__strip > .is-on { opacity: 1; }
+  .mx-live #services .mx-roll__note { display: block; left: var(--edge); right: var(--edge); width: auto; max-width: 44ch; top: calc(var(--svc-pic) + var(--svc-pic-h) + 18px); font-size: var(--fs-small); }
   .mx-live .mx-process .mx-roll__note { left: var(--edge); right: var(--edge); width: auto; top: auto; bottom: calc(var(--edge) + 48px); transform: none; }
   .mx-live .mx-process .mx-roll__note.is-swapping { transform: translateY(8px); }
   .mx-live .mx-process .mx-roll__side { left: var(--edge); right: var(--edge); width: auto; top: auto; bottom: calc(var(--edge) + 48px); transform: none; gap: 12px; }
@@ -334,12 +338,20 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
 }
 /* Far cards stay readable: a lighter fade than before, and they still take the pointer. */
 .ed-live .ed-gallery__items li[data-deep] { opacity: 0.7; }
-/* Phones: two lanes. The middle lane's cards are left out so the two never overlap. */
+/* Phones: all 30 cards in two lanes (js/mix.js stacks them so they never overlap), at one depth,
+   always behind the title and its "See the work" link. */
 @media (max-width: 760px) {
-  .ed-gallery__items li[data-col="1"] { display: none; }
-  .ed-live .ed-gallery__items li { width: calc(var(--w) * 1.75); }
-  .ed-live .ed-gallery__items li[data-col="2"] { left: auto; right: 3%; }
-  .ed-live .ed-gallery__items li[data-col="0"] { left: 3%; }
+  .ed-live .ed-gallery__items li { width: 44%; left: auto; right: auto; opacity: 1; z-index: 1; }
+  .ed-live .ed-gallery__items li[data-lane="0"] { left: 4%; }
+  .ed-live .ed-gallery__items li[data-lane="1"] { right: 4%; }
+  .ed-live .ed-gallery__items li[data-deep], .ed-live .ed-gallery__items li[data-near] { opacity: 1; z-index: 1; }
+  .ed-live .ed-gallery__more { z-index: 4; }
+  /* Cards fade out as they pass behind the title and its link, and back in after, so the title
+     always reads clean on a narrow screen. */
+  .ed-live .ed-gallery__items {
+    -webkit-mask-image: linear-gradient(#000 0 33%, transparent 41% 61%, #000 69%);
+            mask-image: linear-gradient(#000 0 33%, transparent 41% 61%, #000 69%);
+  }
 }
 
 /* --- Phones and small tablets ------------------------------------------------
@@ -381,20 +393,4 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
 /* The floating section label stays on one line. */
 .ed-pill, .ed-pill__where, .ed-pill__next { white-space: nowrap; }
 
-/* Phones: "From the studio" is a row of cards to swipe through, under the title (no drifting cards). */
-@media (max-width: 760px) {
-  .ed-live .ed-gallery { height: auto; padding-block: var(--ed-section); }
-  .ed-live .ed-gallery__stage { position: static; height: auto; overflow: visible; }
-  .ed-live .ed-gallery__title { position: static; inset: auto; transform: none; padding: 0 var(--edge); pointer-events: auto; }
-  .ed-live .ed-gallery__more { position: static; translate: none; display: table; margin: var(--space-5) auto 0; padding: 0; background: none; }
-  .ed-live .ed-gallery__items {
-    display: flex; gap: 12px; height: auto; margin-top: var(--space-8); padding: 0 var(--edge) 4px;
-    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); overscroll-behavior-x: contain;
-    scrollbar-width: none; -webkit-overflow-scrolling: touch;
-  }
-  .ed-live .ed-gallery__items::-webkit-scrollbar { display: none; }
-  .ed-live .ed-gallery__items li, .ed-live .ed-gallery__items li[data-col] {
-    display: block; position: static; flex: 0 0 72%; width: auto; left: auto; transform: none !important; opacity: 1 !important; scroll-snap-align: start;
-  }
-  .ed-live .ed-gallery__items img { aspect-ratio: 4 / 5; object-fit: cover; }
 }
