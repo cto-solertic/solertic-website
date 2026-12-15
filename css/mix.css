@@ -134,10 +134,10 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/ce
 .mx-live .mx-process .mx-roll__note.is-swapping { transform: translateY(calc(-50% + 8px)); }
 /* The illustrations: black line art over the orange, in the site's icon style (sharp outline, one
    thin weight, flat ends, mitred corners), above the paragraph, in one column on the right. */
-.mx-live .mx-process .mx-roll__side { position: absolute; z-index: 2; right: var(--edge); top: var(--roll-line); width: min(30%, 420px); transform: translateY(-50%); display: flex; flex-direction: column; gap: clamp(16px, 2vw, 28px); }
+.mx-live .mx-process .mx-roll__side { position: absolute; z-index: 2; right: var(--edge); top: var(--roll-line); width: min(32%, 460px); transform: translateY(-50%); display: flex; flex-direction: column; gap: clamp(16px, 2vw, 28px); }
 .mx-live .mx-process .mx-roll__side .mx-roll__note { position: static; width: auto; transform: none; }
 .mx-live .mx-process .mx-roll__side .mx-roll__note.is-swapping { transform: translateY(8px); }
-.mx-roll__art { display: block; width: min(100%, 300px); height: auto; overflow: visible; color: var(--black); }
+.mx-roll__art { display: block; width: min(100%, 400px, calc((100svh - 360px) * 1.5)); height: auto; overflow: visible; color: var(--black); }
 .mx-roll__art path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; stroke-dasharray: 1; stroke-dashoffset: 0; }
 .mx-roll__art g { display: none; }
 .mx-roll__art g.is-on { display: inline; }
@@ -168,7 +168,7 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/ce
   .mx-live .mx-process .mx-roll__note { left: var(--edge); right: var(--edge); width: auto; top: auto; bottom: calc(var(--edge) + 48px); transform: none; }
   .mx-live .mx-process .mx-roll__note.is-swapping { transform: translateY(8px); }
   .mx-live .mx-process .mx-roll__side { left: var(--edge); right: var(--edge); width: auto; top: auto; bottom: calc(var(--edge) + 48px); transform: none; gap: 12px; }
-  .mx-roll__art { width: min(62%, 220px); }
+  .mx-roll__art { width: min(82%, 300px, calc((100svh - 560px) * 1.5)); }
 }
 
 /* --- Contact: the dot fills it ---------------------------------------------- */
