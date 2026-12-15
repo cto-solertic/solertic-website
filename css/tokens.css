@@ -19,7 +19,9 @@
   --surface: var(--white);
   --surface-raised: var(--silver);   /* image grounds, quiet panels */
   --text: var(--black);
-  --text-muted: var(--warm-gray);
+  /* Muted text is see-through ink, not a flat gray: on white it reads as the warm gray, and where the
+     orange dot passes behind it, it darkens with it instead of vanishing (flat gray on orange is 1.5:1). */
+  --text-muted: rgb(18 18 17 / 0.66);
   --line: rgb(18 18 17 / 0.14);
   --accent: var(--orange);           /* fills and large marks; never small text on white */
   --on-accent: var(--black);
@@ -93,12 +95,12 @@
 
 [data-surface="white"] {
   --surface: var(--white); --surface-raised: var(--silver);
-  --text: var(--black); --text-muted: var(--warm-gray);
+  --text: var(--black); --text-muted: rgb(18 18 17 / 0.66);
   --line: rgb(18 18 17 / 0.14); --accent: var(--orange); --on-accent: var(--black);
 }
 [data-surface="silver"] {
   --surface: var(--silver); --surface-raised: var(--white);
-  --text: var(--black); --text-muted: var(--warm-gray);
+  --text: var(--black); --text-muted: rgb(18 18 17 / 0.66);
   --line: var(--stone); --accent: var(--orange); --on-accent: var(--black);
 }
 [data-surface="ink"] {
