@@ -70,6 +70,8 @@ def header(base, current):
 def footer(base):
     return f'''<footer class="ed-footer ft" data-tone="black">
   <div class="ft__row">
+    <p class="ft__line">Solertic. Your brand, website, data and AI, built by one team. Serving Canada, the United States and international development organizations.</p>
+    <p class="ft__addr">100 King Street West, Suite 5700, Toronto, ON M5X 1C7, Canada.</p>
     <p class="ft__copy">© Solertic</p>
     <nav class="ft__nav" aria-label="Footer">
       <a href="{base}about.html">About</a><a href="{base}work.html">Work</a><a href="{base}business/">Business</a><a href="{base}development/">NGOs and development</a><a href="{base}./#services">Services</a><a href="{base}contact.html">Contact</a>

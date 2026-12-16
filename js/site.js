@@ -78,12 +78,17 @@ for (const marquee of document.querySelectorAll('.marquee')) {
     if (a && SIDES.includes(a.dataset.sidePick)) save(a.dataset.sidePick);
   });
   if (SIDES.includes(side)) for (const a of document.querySelectorAll(`.ed-nav a[data-side="${side}"]`)) a.classList.add('is-side');
+  // "See services and prices" goes to the side picked before, or else to the two doors.
+  if (SIDES.includes(side)) for (const a of document.querySelectorAll('[data-side-link]')) a.href = a.getAttribute('href').replace(/^#.*/, `${side}/`);
   const field = document.getElementById('f-for');
   if (field) {
     const asked = new URLSearchParams(location.search).get('for');
     const pick = SIDES.includes(asked) ? asked : side;
     if (SIDES.includes(pick)) field.value = pick;
     field.addEventListener('change', () => { if (SIDES.includes(field.value)) save(field.value); });
+    // A "Get a quote" link names the service or package; start the brief with it.
+    const service = new URLSearchParams(location.search).get('service'), brief = document.getElementById('f-brief');
+    if (service && brief && !brief.value) brief.value = `I'm interested in: ${service}\n\n`;
   }
 })();
 

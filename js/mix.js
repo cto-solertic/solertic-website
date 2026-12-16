@@ -320,7 +320,8 @@
     stops.push(pinned(gRect, L.gal.start + (L.gal.end - L.gal.start) * 0.06, L.gal), pinned(gRect, L.gal.end, L.gal));
     const pro = rolls[1];
     stops.push(pinned(full, pro.pin.start, pro.pin), pinned(full, pro.pin.end, pro.pin));
-    stops.push(free(stopsIn[2], docTop(stopsIn[2]) - vh * 0.6));
+    // Why Solertic, Popular starting points and Questions: the dot rests as each title's full stop.
+    for (const el of stopsIn.slice(2)) stops.push(free(el, docTop(el) - vh * 0.6));
     const contact = $('.mx-contact');
     // The dot holds the whole contact section until it is mostly scrolled past.
     stops.push({ ...free(contact, docTop(contact), 0), hold: Math.max(0, contact.offsetHeight - vh * 0.45) });
@@ -425,6 +426,8 @@
         r.on = on;
         // The title in view, and its picture (the strip runs in reverse order).
         r.rows.forEach((li, j) => li.classList.toggle('is-on', j === on));
+        // Phones: the title row is wider than the screen, so slide the title in view to the left.
+        if (r.flat) { const win = r.track.parentElement, li = r.rows[on]; win.scrollTo({ left: Math.max(0, li.offsetLeft - r.rows[0].offsetLeft), behavior: first ? 'auto' : 'smooth' }); }
         if (r.strip) [...r.strip.children].forEach((c, j) => c.classList.toggle('is-on', j === r.n - 1 - on));
         r.count.textContent = on + 1;
         r.art?.show(on);

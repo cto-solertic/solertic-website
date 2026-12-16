@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Request a quote: Solertic</title>
-<meta name="description" content="Tell us what you need, roughly when, and who it is for. A partner reads every brief and answers with questions or a time for an intake call.">
-<meta property="og:title" content="Start a project with Solertic">
-<meta property="og:description" content="A partner reads every brief and answers with questions or a time for an intake call.">
+<title>Request a Quote | Solertic</title>
+<meta name="description" content="Tell us what you need and your deadline. We reply with a fixed scope, price and start date.">
+<meta property="og:title" content="Request a Quote | Solertic">
+<meta property="og:description" content="Tell us what you need and your deadline. We reply with a fixed scope, price and start date.">
 <meta property="og:image" content="img/hero.jpg">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/logomark.svg" type="image/svg+xml">
@@ -45,8 +45,8 @@
   <section class="pg-hero ct-hero" data-tone="light" aria-labelledby="page-title">
     <div class="ed-wrap ct-grid">
       <div class="ct-intro">
-        <h1 class="pg-title ct-title" id="page-title">Request a quote<span class="mx-stop ct-stop"></span></h1>
-        <p class="ct-lead">Tell us what you need, roughly when, and who it is for. A partner reads every request and replies with questions or a time for a call.</p>
+        <h1 class="pg-title ct-title" id="page-title">Tell us what you need<span class="mx-stop ct-stop"></span></h1>
+        <p class="ct-lead">Tell us your deadline and what you have so far. We reply with a fixed scope, a price and a start date, free and with no obligation.</p>
       </div>
 
       <form class="ct-form" id="brief" data-mailto="hello@solertic.example" action="mailto:hello@solertic.example" method="post" enctype="text/plain" aria-label="Request a quote">
@@ -59,8 +59,12 @@
           <input id="f-email" name="email" type="email" autocomplete="email" required>
         </div>
         <div class="pg-field">
-          <label for="f-org">Organization <span class="ct-opt">(optional)</span></label>
+          <label for="f-org">Organization</label>
           <input id="f-org" name="org" type="text" autocomplete="organization">
+        </div>
+        <div class="pg-field">
+          <label for="f-country">Country or region</label>
+          <input id="f-country" name="country" type="text" autocomplete="country-name">
         </div>
         <div class="pg-field">
           <label for="f-for">Who is it for?</label>
@@ -71,19 +75,27 @@
           </select>
         </div>
         <div class="pg-field">
-          <label for="f-brief">What do you need?</label>
-          <textarea id="f-brief" name="brief" placeholder="What you need, your deadline if there is one, and anything we should know." required></textarea>
+          <label for="f-brief">What do you need help with?</label>
+          <textarea id="f-brief" name="brief" required></textarea>
+        </div>
+        <div class="pg-field">
+          <label for="f-when">Deadline, if any</label>
+          <input id="f-when" name="when" type="text">
+        </div>
+        <div class="pg-field">
+          <label for="f-budget">Budget range <span class="ct-opt">(optional)</span></label>
+          <input id="f-budget" name="budget" type="text">
         </div>
         <div class="ct-send">
           <button class="pg-btn" type="submit">Request a quote <span aria-hidden="true">→</span></button>
-          <p class="ct-note">This opens a draft in your email app. Nothing is sent until you press send there. Please do not include passwords or confidential files.</p>
+          <p class="ct-note">Please do not send passwords or confidential files through this form. The button opens a draft in your email app; nothing is sent until you press send there.</p>
         </div>
         <p class="pg-form__status" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>
 
-  <!-- The rest, plain: no motion, just the facts in three columns. -->
+  <!-- The rest, plain: no motion, just how to reach us. -->
   <section class="ed-section ct-info" data-tone="light" aria-label="More ways to reach us">
     <div class="ed-wrap ct-cols">
       <div>
@@ -91,21 +103,8 @@
         <a class="ct-email" href="mailto:hello@solertic.example">hello@<wbr>solertic.example</a>
       </div>
       <div>
-        <h2 class="ct-h">What happens next</h2>
-        <ol class="ct-list ct-list--num" role="list">
-          <li>A partner reads your request.</li>
-          <li>We reply with questions, or a time for a short call.</li>
-          <li>You get a written plan with scope, price and dates to approve before work starts.</li>
-        </ol>
-      </div>
-      <div>
-        <h2 class="ct-h">Helpful to include</h2>
-        <ul class="ct-list" role="list">
-          <li>What you need: brand, website, dashboard or AI</li>
-          <li>Your deadline, if there is one</li>
-          <li>Who it is for</li>
-          <li>A budget range, if you have one</li>
-        </ul>
+        <h2 class="ct-h">Address</h2>
+        <p class="ct-addr">100 King Street West, Suite 5700<br>Toronto, ON M5X 1C7<br>Canada</p>
       </div>
     </div>
   </section>
@@ -113,6 +112,8 @@
 
 <footer class="ed-footer ft" data-tone="black">
   <div class="ft__row">
+    <p class="ft__line">Solertic. Your brand, website, data and AI, built by one team. Serving Canada, the United States and international development organizations.</p>
+    <p class="ft__addr">100 King Street West, Suite 5700, Toronto, ON M5X 1C7, Canada.</p>
     <p class="ft__copy">© Solertic</p>
     <nav class="ft__nav" aria-label="Footer">
       <a href="about.html">About</a><a href="work.html">Work</a><a href="business/">Business</a><a href="development/">NGOs and development</a><a href="./#services">Services</a><a href="contact.html">Contact</a>

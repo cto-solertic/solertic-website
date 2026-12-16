@@ -1,92 +1,154 @@
 #!/usr/bin/env python3
 """Builds the two audience pages, business/index.html and development/index.html.
 
-The text is from the draft Website Copy 2 (December 12, 2026). Services, packages
-and prices are left out until the content is final. Run:
+The words come from the final website copy (Solertic Website Copy, December 15, 2026):
+source/copy_sides.json, made by source/extract_copy.py from the .docx. Templates are left
+out until there is a place to buy them. Run:
 
     python3 source/build_sides.py
 """
-import os, html
+import json, os, re, html
+from urllib.parse import quote
 from build_work import ROOT, head, header, footer
 
-E = lambda s: html.escape(s, quote=True)
+E = lambda s: html.escape(s or '', quote=True)
+COPY = json.load(open(os.path.join(ROOT, 'source', 'copy_sides.json')))
+slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower().replace('+', ' plus ')).strip('-')
+dot = lambda s: (s or '').rstrip('.')
+price = lambda s: dot(s).replace(', before tax', '')
+
+PRICE_NOTE = 'Starting prices, before tax. A written quote confirms the final price.'
+NOTES = {
+  'Websites and Managed Care': 'We test against WCAG 2.1 Level AA and give you a dated report. This is a test record, not legal advice.',
+  'AI Integration and Automation': 'A person reviews AI output before it reaches you. We do not put confidential data into public AI tools without written agreement.',
+}
 
 SIDES = {
   'business': {
-    'title': 'Business and public sector',
     'menu': 'Business',
-    'meta_title': 'Design, web, data and AI for business and the public sector: Solertic',
-    'desc': 'Design, web, data and AI services for small and mid-sized organizations, municipalities and public agencies in Ontario and Ohio.',
-    'lead': 'Design, web, data and AI services for small and mid-sized organizations, municipalities and public agencies in Ontario and Ohio.',
-    'note': 'Prices in CAD and USD, before tax',
+    'meta_title': 'Design, Web, Data and AI for Business | Solertic',
+    'desc': 'One team for brand, websites, dashboards and AI, for businesses and the public sector in Canada and the United States. Fixed prices in CAD and USD.',
     'other': ('development', 'Working in international development?', 'See our development services'),
-    'who': [
-      ('Small and mid-sized businesses', 'You run the business. We handle the website, the brand, the reports and the AI setup.',
-       'Owners rarely have spare hours for a website rebuild or a new reporting system. Our work has a fixed scope, so you know the cost and the date before you start, and we do the setup for you.'),
-      ('Non-profits and associations', 'Clear communication and reliable reporting on a non-profit budget.',
-       'Boards and funders want clear reports and a credible website. We offer small fixed scopes, templates your staff can reuse and training at handover, so the work keeps its value after we leave.'),
-      ('Municipalities and public agencies', 'Small, quotable scopes for websites, accessibility, public dashboards and documents.',
-       'We provide written fixed-price quotes sized for low-value purchasing rules. Ask your purchasing office which rule applies to your purchase.'),
-    ],
-    'lines': [
-      ('Brand and Design', 'Your brand is used most by people who are not designers. We build identities and templates for them: a logo and guide that are easy to follow, documents that look consistent, and design support when you need it.'),
-      ('Websites and Managed Care', 'A website is only useful if someone keeps it current. We build sites and stores your staff can edit, and look after them every month.'),
-      ('Data Systems and Dashboards', 'Most organizations already have the data. It sits in separate tools and reaches decision makers late. We connect and clean it, build one dashboard people use and automate the report that eats staff time.'),
-      ('AI Integration and Automation', 'We keep AI practical. Start with one workflow, one website assistant or one trained team, with written rules for safe use, so you know what the tool does and where a person stays in charge.'),
-    ],
   },
   'development': {
-    'title': 'International development',
     'menu': 'NGOs and development',
-    'meta_title': 'Design, web and data for NGOs and development: Solertic',
-    'desc': 'Design, web, data and AI services for UN agencies, international and local NGOs, foundations and donor-funded projects.',
-    'lead': 'Design, web, data and AI services for UN agencies, international and local NGOs, foundations and donor-funded projects.',
-    'note': 'Prices in USD, before tax',
+    'meta_title': 'Design, Web, Data and AI for NGOs and the UN | Solertic',
+    'desc': 'One team for reports, websites, MEAL dashboards and responsible AI, for NGOs, UN agencies and donor-funded projects. Fixed prices in USD.',
     'other': ('business', 'Working with a business or public body?', 'See our business services'),
-    'who': [
-      ('UN agencies and country offices', 'Design, web and data support by quotation or day rate.',
-       'We respond to requests for quotations. Scopes are small and fixed, with files, admin rights and training handed over at the end.'),
-      ('International NGOs', 'Reports, dashboards and websites delivered to your donor\'s rules and your deadline.',
-       'Smaller teams still owe donors the same reports. We take on the design, data and web tasks that do not need a full-time hire, and we document everything so country offices can carry on.'),
-      ('Local and national NGOs', 'A clear website, clean reports and data you control, at a price a small organization can plan for.',
-       'We build on tools you already use, in accounts you own, and train your team. Prices are fixed, so they can go straight into a budget line.'),
-      ('Foundations and donor-funded projects', 'Start-up visibility, a project website and a results dashboard, ready early in the project.',
-       'New projects need a visibility kit, a website and a way to show results. We deliver each as a fixed scope and hand over the files, so the project team is not dependent on us.'),
-    ],
-    'lines': [
-      ('Brand and Design', 'Donors set visibility rules and readers have little time. We produce branding that follows the donor\'s published guidance, reports and factsheets that people finish reading, and layouts in every language you publish in, including right-to-left scripts.'),
-      ('Websites and Managed Care', 'Partners and donors check your website before they fund or join you, and many of your users are on slow, costly connections. We build light, multilingual sites and resource portals, train your team and keep them online for the life of the project.'),
-      ('Data Systems and Dashboards', 'Terms of reference ask for the same things: a dashboard, training, a guide and a clean handover. We build MEAL dashboards and data collection systems in accounts you own, so the system stays when the consultant leaves.'),
-      ('AI Integration and Automation', 'Staff already use AI. Few organizations have rules for it. We start with a policy and training, then automate routine reporting and build assistants that answer from your own documents and show their sources.'),
-    ],
   },
 }
 
+
 def page(key):
-    d = SIDES[key]
+    d, c = SIDES[key], COPY[key]
     base = '../'
+    quote_url = lambda name=None: f'{base}contact.html?for={key}' + (f'&amp;service={quote(name)}' if name else '') + '#brief'
+
+    # Names a visitor can jump to: services, packages and plans on this page.
+    anchors = {}
+    for ln in c['lines']:
+        for s in ln['services']: anchors[s['name']] = slug(s['name'])
+        for p in ln['packages']: anchors[p['name']] = slug(p['name'])
+    for p in c['plans']['items']: anchors[p['name']] = slug(p['name'])
+    def link_list(text):
+        out = []
+        for part in [x.strip() for x in dot(text).split(';') if x.strip()]:
+            a = anchors.get(part) or next((v for k, v in anchors.items() if part.startswith(k) or k.startswith(part)), None)
+            out.append(f'<a href="#{a}">{E(part)}</a>' if a else E(part))
+        return ', '.join(out)
+
+    h = c['hero']
+    btn1, btn2 = [b.strip() for b in h['buttons'].split('|')]
     other_key, other_q, other_link = d['other']
+
     who = ''.join(f'''
         <article class="sd-who__item" data-draw>
-          <h3>{E(name)}</h3>
-          <p class="sd-who__head">{E(headline)}</p>
-          <p>{E(text)}</p>
-        </article>''' for name, headline, text in d['who'])
-    lines = ''.join(f'''
-        <div class="sd-line" data-draw>
-          <h3><i class="sq" data-dot aria-hidden="true"></i>{E(name)}</h3>
-          <p>{E(text)}</p>
-        </div>''' for name, text in d['lines'])
+          <h3>{E(w['name'])}</h3>
+          <p class="sd-who__head">{E(w['headline'])}</p>
+          <p>{E(w['description'])}</p>
+          <p class="sd-for"><span>Good starting points</span> {link_list(w['good_starting_points'])}</p>
+        </article>''' for w in c['who'])
+
+    def service(s):
+        get = ''.join(f'<li>{E(x)}</li>' for x in s['get'])
+        return f'''
+            <article class="sd-svc" id="{slug(s['name'])}" data-draw>
+              <h4>{E(s['name'])}</h4>
+              <p class="sd-svc__tag">{E(s['tagline'])}</p>
+              <p class="sd-meta"><span>{E(dot(s['timeline']))}</span><span class="sd-price">{E(price(s['price']))}</span></p>
+              <details class="sd-more">
+                <summary>See what is included</summary>
+                <p>{E(s['full_description'])}</p>
+                <ul>{get}</ul>
+                <p class="sd-for"><span>Best for</span> {E(dot(s['best_for']))}</p>
+              </details>
+              <a class="sd-quote" href="{quote_url(s['name'])}" aria-label="{E(s['button'])}">Get a quote <span aria-hidden="true">→</span></a>
+            </article>'''
+
+    def package(p):
+        inc = ''.join(f'<li>{E(x)}</li>' for x in p['included'])
+        exc = ''.join(f'<li>{E(x)}</li>' for x in p['excluded'])
+        return f'''
+            <article class="sd-pack" id="{slug(p['name'])}">
+              <p class="sd-pack__kind">Package</p>
+              <h4>{E(p['name'])}</h4>
+              <p class="sd-pack__text">{E(p['description'])}</p>
+              <p class="sd-meta"><span>{E(dot(p['timeline']))}</span><span class="sd-price">{E(price(p['price']))}</span></p>
+              <details class="sd-more">
+                <summary>See what is included</summary>
+                <div class="sd-pack__lists">
+                  <div><p class="sd-sub">Included</p><ul>{inc}</ul></div>
+                  <div><p class="sd-sub">Not included</p><ul>{exc}</ul></div>
+                </div>
+                <p class="sd-for"><span>Good next steps</span> {link_list(p['good_next_steps'])}</p>
+              </details>
+              <a class="sd-book" href="{quote_url('Package: ' + p['name'])}">{E(p['button'])} <span aria-hidden="true">→</span></a>
+            </article>'''
+
+    def block(ln):
+        note = f'\n          <p class="sd-note">{E(NOTES[ln["name"]])}</p>' if ln['name'] in NOTES else ''
+        return f'''
+        <div class="sd-block" id="{slug(ln['name'])}">
+          <div class="sd-line" data-draw>
+            <h3><i class="sq" data-dot aria-hidden="true"></i>{E(ln['name'])}</h3>
+            <p>{E(ln['full'])}</p>
+          </div>
+          <div class="sd-packs">{''.join(package(p) for p in ln['packages'])}
+          </div>
+          <div class="sd-svcs">{''.join(service(s) for s in ln['services'])}
+          </div>{note}
+        </div>'''
+    lines = ''.join(block(ln) for ln in c['lines'])
+
+    def plan(p):
+        note = f'\n          <p class="sd-plan__note">{E(p["note"])}</p>' if p.get('note') else ''
+        return f'''
+        <article class="sd-plan" id="{slug(p['name'])}" data-draw>
+          <h3>{E(p['name'])}</h3>
+          <p class="sd-for"><span>For</span> {E(dot(p['for']))}</p>
+          <p>{E(p['included'])}</p>{f'''
+          <p class="sd-price">{E(price(p['price']))}</p>''' if p.get('price') else ''}{note}
+        </article>'''
+    plans = ''.join(plan(p) for p in c['plans']['items'])
+
+    faq = ''.join(f'''
+        <details class="sd-faq">
+          <summary>{E(f['q'])}</summary>
+          <p>{E(f['a'])}</p>
+        </details>''' for f in c['faq'])
+
+    rows = ''.join('\n            <tr>' + ''.join(f'<td>{E(x)}</td>' for x in (r[1], r[0], r[2], r[3])) + '</tr>' for r in c['prices'])
+
     out = head(base, d['meta_title'], d['desc'], 'img/work/cei-brand/cei-brand_card.jpg') + header(base, d['menu']) + f'''
 
 <main id="main">
   <section class="pg-hero sd-hero" data-tone="light" aria-labelledby="page-title">
     <div class="ed-wrap">
-      <h1 class="pg-title sd-title" id="page-title">{E(d['title'])}<span class="mx-stop" data-dot data-dot-at="0.42"></span></h1>
+      <h1 class="pg-title sd-title" id="page-title">{E(h['headline'].rstrip('.'))}<span class="mx-stop" data-dot data-dot-at="0.42"></span></h1>
       <div class="cs-hero__foot">
-        <p class="cs-lead">{E(d['lead'])}</p>
-        <p class="cs-labels">{E(d['note'])}</p>
+        <p class="cs-lead">{E(h['supporting_text'])}</p>
       </div>
+      <p class="sd-actions"><a class="pg-btn" href="{quote_url()}">{E(btn1)} <span aria-hidden="true">→</span></a><a class="sd-link" href="#services">{E(btn2)} <span aria-hidden="true">↓</span></a></p>
       <p class="sd-other">{E(other_q)} <a href="{base}{other_key}/" data-side-pick="{other_key}">{E(other_link)} <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
@@ -94,25 +156,56 @@ def page(key):
   <section class="ed-section pg-tight" data-tone="light" aria-labelledby="who-title">
     <div class="ed-wrap">
       <h2 class="pg-h2 pg-h2--spaced" id="who-title">Who we work with<span class="mx-stop" data-dot></span></h2>
-      <div class="sd-who sd-who--{len(d['who'])}">{who}
+      <div class="sd-who sd-who--{len(c['who'])}">{who}
       </div>
     </div>
   </section>
 
-  <section class="ed-section" data-tone="light" aria-labelledby="lines-title">
+  <section class="ed-section" id="services" data-tone="light" aria-labelledby="lines-title">
     <div class="ed-wrap">
-      <h2 class="pg-h2 pg-h2--spaced" id="lines-title">What we do<span class="mx-stop" data-dot></span></h2>
+      <h2 class="pg-h2" id="lines-title">Services and packages<span class="mx-stop" data-dot></span></h2>
+      <p class="sd-intro">{E(PRICE_NOTE)} <a href="#prices">See the price list</a></p>
       <div class="sd-lines">{lines}
       </div>
-      <p class="sd-soon">Services, packages and prices for this page are being finalized. Tell us what you need and we reply with a fixed scope and price.</p>
+    </div>
+  </section>
+
+  <section class="ed-section" id="plans" data-tone="light" aria-labelledby="plans-title">
+    <div class="ed-wrap">
+      <h2 class="pg-h2" id="plans-title">{E(c['plans']['title'])}<span class="mx-stop" data-dot></span></h2>
+      <p class="sd-intro">{E(c['plans']['intro'])}</p>
+      <div class="sd-plans">{plans}
+      </div>
+    </div>
+  </section>
+
+  <section class="ed-section" id="questions" data-tone="light" aria-labelledby="faq-title">
+    <div class="ed-wrap sd-split">
+      <h2 class="pg-h2" id="faq-title">Questions<span class="mx-stop" data-dot></span></h2>
+      <div class="sd-faqs">{faq}
+      </div>
+    </div>
+  </section>
+
+  <section class="ed-section" id="prices" data-tone="light" aria-labelledby="prices-title">
+    <div class="ed-wrap">
+      <h2 class="pg-h2" id="prices-title">Price list<span class="mx-stop" data-dot></span></h2>
+      <p class="sd-intro">{E(PRICE_NOTE)}</p>
+      <div class="sd-table" tabindex="0" role="region" aria-labelledby="prices-title">
+        <table>
+          <thead><tr><th scope="col">Service or package</th><th scope="col">Service line</th><th scope="col">Timeline</th><th scope="col">Price, before tax</th></tr></thead>
+          <tbody>{rows}
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
   <section class="pg-band" data-dot="section" data-tone="orange" aria-labelledby="band-title">
     <div class="ed-wrap">
       <h2 id="band-title">Tell us what you need<span class="mx-stop"></span></h2>
-      <p>Send us your deadline and what you have. We reply with a fixed scope, a price and a start date.</p>
-      <a class="pg-btn" href="{base}contact.html?for={key}#brief">Request a quote <span aria-hidden="true">→</span></a>
+      <p>Tell us your deadline and what you have so far. We reply with a fixed scope, a price and a start date.</p>
+      <a class="pg-btn" href="{quote_url()}">Request a quote <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </main>

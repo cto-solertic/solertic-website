@@ -1,4 +1,4 @@
-// Line illustrations for "How a project runs": one per step, above the step's paragraph.
+// Line illustrations for "How it works": one per step, above the step's paragraph.
 // Drawn in the site's icon style: sharp outline, one thin weight, flat line ends, mitred corners,
 // square geometry (after the brand's square dot). Each one draws itself in fast when its step arrives.
 // Used by js/mix.js: window.SolerticSketches.attach(sectionEl, noteEl) returns { show(i) }.
@@ -7,7 +7,14 @@
 
   // Paths on a 240 x 160 board, in the order they draw. One array per step.
   const ART = [
-    // 1. Plan it in writing: a sheet with lines, a signature and a tick; the pen beside it.
+    // 1. Pick a fixed scope: a price list, one row ticked.
+    [
+      'M52 20 H188 V140 H52 Z', 'M70 40 H130',
+      'M70 62 H82 V74 H70 Z', 'M94 68 H138', 'M152 68 H170',
+      'M70 88 H82 V100 H70 Z', 'M72 93 L76 97 L86 84', 'M94 94 H138', 'M152 94 H170',
+      'M70 114 H82 V126 H70 Z', 'M94 120 H130', 'M152 120 H170',
+    ],
+    // 2. Get a written quote: a sheet with lines, a signature and a tick; the pen beside it.
     [
       'M64 20 H172 V140 H64 Z',
       'M84 44 H152', 'M84 60 H152', 'M84 76 H132',
@@ -15,17 +22,7 @@
       'M138 110 L146 118 L162 100',
       'M186 26 L200 40 L164 76 L150 62 Z', 'M150 62 L144 82 L164 76',
     ],
-    // 2. Four environments: local, preview, staging, production, each a step up from the last.
-    [
-      'M16 100 H60 V132 H16 Z', 'M16 108 H60',
-      'M38 96 V88 H66', 'M62 84 L66 88 L62 92',
-      'M72 80 H116 V112 H72 Z', 'M72 88 H116',
-      'M94 76 V68 H122', 'M118 64 L122 68 L118 72',
-      'M128 60 H172 V92 H128 Z', 'M128 68 H172',
-      'M150 56 V48 H178', 'M174 44 L178 48 L174 52',
-      'M184 40 H228 V72 H184 Z', 'M184 48 H228',
-    ],
-    // 3. QA on staging: a clipboard checklist, every box ticked, and a magnifying glass.
+    // 3. We build and check: a clipboard checklist, every box ticked, and a magnifying glass.
     [
       'M44 22 H148 V146 H44 Z', 'M78 14 H114 V30 H78 Z',
       'M58 48 H70 V60 H58 Z', 'M60 53 L64 57 L74 44', 'M82 54 H130',
@@ -33,7 +30,7 @@
       'M58 108 H70 V120 H58 Z', 'M60 113 L64 117 L74 104', 'M82 114 H122',
       'M156 106 A26 26 0 1 0 208 106 A26 26 0 1 0 156 106', 'M200 125 L222 147',
     ],
-    // 4. Hand it over: an open box, and a square-headed key leaving it for its new owner.
+    // 4. Run it from day one: an open box, and a square-headed key leaving it for its new owner.
     [
       'M44 82 L120 68 L196 82 L120 96 Z',
       'M44 82 V130 L120 146 L196 130 V82', 'M120 96 V146',

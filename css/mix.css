@@ -83,7 +83,7 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/ce
 .mx-live .mx-process { background: none; }
 .mx-roll__fill { position: absolute; inset: 0; background: var(--orange); }
 
-.mx-services { --n: 3; }
+.mx-services { --n: 4; }
 .mx-process { --n: 4; }
 .mx-live .mx-roll { height: calc(100svh + (var(--n) - 1) * 80svh); }
 .mx-live .mx-roll__stage { position: sticky; top: 0; height: 100svh; padding: 0; overflow: hidden; }
@@ -125,6 +125,8 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/ce
 .mx-live .mx-services .mx-roll__note { right: var(--edge); width: min(34%, 540px); top: calc(var(--roll-line) + min(34vw, 540px) * 0.375 + 20px); font-size: var(--fs-small); }
 /* The services picture is the big one: as wide as the screen allows without crowding the titles or the note. */
 #services { --pic-w: min(46vw, 820px, calc((100svh - 300px) * 4 / 3)); }
+/* The four service names are long: size them so the longest fits beside the picture. */
+.mx-live #services { --roll-fs: clamp(1.75rem, calc((100vw - var(--pic-w)) / 17.5), 5rem); }
 .mx-live #services .mx-roll__pics { width: var(--pic-w); }
 .mx-live #services .mx-roll__note { right: var(--edge); width: var(--pic-w); max-width: 52ch; top: calc(var(--roll-line) + var(--pic-w) * 0.375 + 20px); font-size: var(--fs-small); }
 
@@ -150,7 +152,7 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/ce
   .mx-live .mx-roll__pics { top: auto; bottom: calc(var(--edge) + 40px); right: var(--edge); width: calc(100% - 2 * var(--edge)); transform: none; aspect-ratio: 16 / 10; }
   .mx-roll__strip img { aspect-ratio: 16 / 10; }
   .mx-live .mx-services .mx-roll__note { display: none; }
-  /* What we do on phones: the three titles in one line across the top, the picture of the service
+  /* What we do on phones: the four titles in one line across the top (it slides to the one in view), the picture of the service
      in view under them, then its line of text. Scrolling, or tapping a title, changes all three. */
   #services {
     --svc-top: calc(var(--ed-head-h) + 84px);
@@ -158,9 +160,10 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/ce
     --svc-pic: calc(var(--svc-top) + var(--svc-fs) * 1.3 + 22px);
     --svc-pic-h: min(calc((100vw - 2 * var(--edge)) * 0.75), calc(100svh - var(--svc-pic) - 150px));
   }
-  .mx-live #services .mx-roll__window { top: var(--svc-top); bottom: auto; left: calc(var(--edge) + 18px); right: var(--edge); width: auto; height: auto; -webkit-mask-image: none; mask-image: none; }
-  .mx-live #services .mx-roll__track { position: static; display: flex; gap: 0 calc(var(--svc-fs) * 0.75); transform: none !important; }
-  .mx-live #services .mx-roll__track li { display: block; height: auto; opacity: 0.3; transition: opacity 0.25s ease; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .mx-live #services .mx-roll__window { top: var(--svc-top); bottom: auto; left: calc(var(--edge) + 18px); right: 0; width: auto; height: auto; -webkit-mask-image: none; mask-image: none; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .mx-live #services .mx-roll__window::-webkit-scrollbar { display: none; }
+  .mx-live #services .mx-roll__track { position: static; display: flex; gap: 0 calc(var(--svc-fs) * 0.75); padding-right: var(--edge); transform: none !important; }
+  .mx-live #services .mx-roll__track li { flex: none; display: block; height: auto; opacity: 0.3; transition: opacity 0.25s ease; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .mx-live #services .mx-roll__track li.is-on { opacity: 1; }
   .mx-live #services .mx-roll__track h3 { font-size: var(--svc-fs); line-height: 1.3; letter-spacing: -0.02em; white-space: nowrap; }
   .mx-live #services .mx-roll__marker { top: calc(var(--svc-top) + var(--svc-fs) * 0.68); width: 9px; height: 9px; margin-top: -4.5px; }
@@ -247,6 +250,8 @@ html:not(.mx-live) .mx-band { height: 100svh; }
   padding: clamp(80px, 10vw, 152px) var(--edge) clamp(72px, 9.5vw, 144px);
   font: 400 var(--fs-label) / 1.4 var(--font-text);
 }
+.ft__line { grid-column: 1 / span 7; max-width: 52ch; font: 400 var(--fs-small) / 1.45 var(--font-title); padding-bottom: clamp(40px, 5vw, 72px); }
+.ft__addr { grid-column: 9 / -1; color: #a9a59f; padding-bottom: clamp(40px, 5vw, 72px); }
 .ft__copy { grid-column: 1 / span 2; }
 .ft__nav { grid-column: 3 / span 6; display: flex; flex-wrap: wrap; gap: 8px clamp(16px, 1.7vw, 26px); }
 .ft__more { grid-column: 9 / span 3; }
@@ -257,10 +262,12 @@ html:not(.mx-live) .mx-band { height: 100svh; }
 .ft__mark svg { display: block; width: 100%; height: auto; }
 @media (max-width: 900px) {
   .ft__row { grid-template-columns: 1fr auto; row-gap: var(--space-6); }
-  .ft__nav { grid-column: 1 / -1; grid-row: 1; flex-direction: column; gap: 10px; font-size: var(--fs-small); }
-  .ft__more { grid-column: 1 / -1; grid-row: 2; }
-  .ft__copy { grid-column: 1; grid-row: 3; }
-  .ft__end { grid-column: 2; grid-row: 3; }
+  .ft__line { grid-column: 1 / -1; grid-row: 1; padding-bottom: 0; }
+  .ft__addr { grid-column: 1 / -1; grid-row: 2; padding-bottom: var(--space-6); }
+  .ft__nav { grid-column: 1 / -1; grid-row: 3; flex-direction: column; gap: 10px; font-size: var(--fs-small); }
+  .ft__more { grid-column: 1 / -1; grid-row: 4; }
+  .ft__copy { grid-column: 1; grid-row: 5; }
+  .ft__end { grid-column: 2; grid-row: 5; }
 }
 
 /* The header over the footer goes pure black with it. */
@@ -388,3 +395,56 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
 .ed-pill, .ed-pill__where, .ed-pill__next { white-space: nowrap; }
 
 }
+
+/* --- Hero text: headline, one supporting line and two actions, white over the reel. --- */
+.mx-hero__title { max-width: none; right: calc(var(--edge) * 2 + 4rem); }
+.mx-hero__title h1 { font: inherit; letter-spacing: inherit; font-size: min(clamp(1.75rem, 0.9rem + 2.4vw, 3.5rem), 6.4svh); max-width: 20ch; }
+.mx-hero__sub { margin-top: var(--space-4); font: 300 min(var(--fs-body), 3svh) / 1.4 var(--font-text); letter-spacing: 0; max-width: 40ch; }
+.mx-hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); margin-top: min(var(--space-6), 3svh); font: 400 var(--fs-small) / 1 var(--font-title); letter-spacing: 0; }
+.mx-hero__btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: var(--radius-control); background: var(--white); color: var(--black); transition: transform var(--dur-press) var(--ease-out), background-color 0.2s ease, color 0.2s ease; }
+.mx-hero__btn:active { transform: scale(0.97); }
+.mx-hero__link { color: var(--white); text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+@media (hover: hover) and (pointer: fine) { .mx-hero__btn:hover { background: var(--orange); color: var(--black); } .mx-hero__link:hover { text-decoration-color: var(--orange); } }
+.mx-hero__btn:focus-visible, .mx-hero__link:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+@media (max-width: 760px) { .mx-hero__title { right: calc(var(--edge) * 2); } .mx-hero__sub { font-size: var(--fs-small); } }
+
+/* --- The AI card beside "What we do": a line drawing instead of a project grid. --- */
+.mx-roll__drawn { display: grid; place-items: center; background: var(--white); }
+.mx-roll__drawn svg { width: 72%; height: auto; overflow: visible; }
+.mx-roll__drawn path { fill: none; stroke: var(--black); stroke-width: 1.6; stroke-linecap: butt; stroke-linejoin: miter; }
+
+/* --- Why Solertic, Popular starting points, Questions. --- */
+.mx-h2 { font: 500 var(--ed-fs-big) / 1 var(--font-title); letter-spacing: -0.02em; margin-bottom: clamp(40px, 5vw, 72px); }
+.mx-why__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(32px, 4vw, 56px) var(--gutter); }
+.mx-why__item, .mx-start__item { position: relative; display: flex; flex-direction: column; gap: var(--space-4); padding-top: var(--space-5); }
+.mx-why__item::before, .mx-start__item::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: rgb(18 18 17 / 0.16); }
+.mx-why__item h3 { display: flex; align-items: baseline; gap: 12px; font: 500 var(--fs-h3) / 1.15 var(--font-title); letter-spacing: -0.01em; }
+.mx-why__item .sq { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 14%; background: var(--orange); }
+.mx-why__item p { font: 300 var(--fs-small) / 1.5 var(--font-text); }
+.mx-start__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 4vw, 56px) var(--gutter); }
+.mx-start__item { color: var(--black); text-decoration: none; }
+.mx-start__item::after { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: var(--orange); transform: scaleX(0); transform-origin: 0 0; transition: transform 0.4s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .mx-start__item:hover::after { transform: scaleX(1); } }
+.mx-start__item h3 { font: 500 var(--fs-h3) / 1.15 var(--font-title); letter-spacing: -0.01em; }
+.mx-start__item p { font: 300 var(--fs-small) / 1.5 var(--font-text); }
+.mx-start__meta { margin-top: auto; display: grid; gap: 2px; font: 400 var(--fs-label) / 1.4 var(--font-title) !important; color: rgb(18 18 17 / 0.66); }
+.mx-start__price { color: var(--black); font: 500 var(--fs-small) / 1.35 var(--font-title); }
+.mx-start__note { margin-top: clamp(32px, 4vw, 48px); font: 400 var(--fs-label) / 1.45 var(--font-title); color: rgb(18 18 17 / 0.66); }
+.mx-faqs__wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-6) var(--gutter); align-items: start; }
+.mx-faqs__wrap > h2 { grid-column: 1 / span 4; margin-bottom: 0; }
+.mx-faqs__list { grid-column: 6 / -1; }
+.mx-faq { border-top: 1px solid rgb(18 18 17 / 0.16); padding-block: var(--space-5); }
+.mx-faq:last-child { border-bottom: 1px solid rgb(18 18 17 / 0.16); }
+.mx-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); font: 500 var(--fs-h3) / 1.25 var(--font-title); }
+.mx-faq summary::-webkit-details-marker { display: none; }
+.mx-faq summary::after { content: "+"; color: var(--orange); }
+.mx-faq[open] summary::after { content: "\2212"; }
+.mx-faq p { margin-top: var(--space-4); font: 300 var(--fs-body) / 1.55 var(--font-text); max-width: 60ch; }
+@media (max-width: 1100px) { .mx-why__grid { grid-template-columns: repeat(2, 1fr); } .mx-start__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) {
+  .mx-why__grid, .mx-start__grid { grid-template-columns: 1fr; }
+  .mx-faqs__wrap > h2, .mx-faqs__list { grid-column: 1 / -1; }
+}
+/* How it works (home) and How we work (About): size the step names so the longest clears the note. */
+.mx-live #process { --roll-fs: clamp(1.75rem, calc((100vw - min(30vw, 420px)) / 11.5), 7.25rem); }
+.mx-live #how-we-work { --roll-fs: clamp(1.75rem, calc((100vw - min(30vw, 420px)) / 15.5), 7.25rem); }

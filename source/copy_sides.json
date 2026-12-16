@@ -1,0 +1,1506 @@
+{
+ "business": {
+  "hero": {
+   "headline": "Your brand, website, data and AI. Built by one team for businesses and the public sector.",
+   "supporting_text": "For small and mid-sized businesses and non-profits, municipalities and public agencies in Canada and the United States. Clear scope and fixed prices in CAD and USD, before tax.",
+   "buttons": "Request a quote | View packages"
+  },
+  "who": [
+   {
+    "name": "Small and mid-sized businesses",
+    "headline": "You run the business. We handle the website, the brand, the reports and the AI setup.",
+    "description": "Owners rarely have spare hours for a website rebuild or a new reporting system. Our packages have a fixed scope, so you know the cost and the date before you start, and we do the setup while you keep running the business.",
+    "good_starting_points": "Starter Website + Care; Launch Kit; Dashboard Starter; AI Team Kickstart."
+   },
+   {
+    "name": "Non-profits and associations",
+    "headline": "Clear communication and reliable reporting on a non-profit budget.",
+    "description": "Boards and funders want clear reports and a credible website. We offer small fixed scopes, templates your staff can reuse and training at handover, so the work keeps its value after we leave.",
+    "good_starting_points": "Refresh and Templates; Starter Website + Care; Reporting Autopilot."
+   },
+   {
+    "name": "Municipalities and public agencies",
+    "headline": "Small, quotable scopes for websites, accessibility, public dashboards and documents.",
+    "description": "We provide written fixed-price quotes sized for low-value purchasing rules. Web work is tested against WCAG 2.1 Level AA and comes with a dated test report for your records. Ask your purchasing office which rule applies to your purchase.",
+    "good_starting_points": "Accessibility Check and Fix; Website Care: Public Sector; Public Dashboards; Reports and Accessible Documents."
+   }
+  ],
+  "lines": [
+   {
+    "name": "Brand and Design",
+    "services": [
+     {
+      "name": "Logo and Brand Identity",
+      "get": [
+       "Logo set",
+       "Colors",
+       "Type",
+       "8 to 12 page brand guide",
+       "File pack"
+      ],
+      "tagline": "A professional logo and identity your team can apply without a designer in the room.",
+      "short_description": "New or renamed organizations that look inconsistent lose trust before the first conversation. We give you a professional logo and identity that look right everywhere and that your team can apply on its own.",
+      "full_description": "We design a logo, color palette and type system that work on screen and in print, then document them in a short brand guide. You receive every file format you need and clear rules for using them, so staff and suppliers apply the brand the same way each time and you look established from the start.",
+      "best_for": "Owner, marketing lead, communications officer.",
+      "timeline": "2 to 3 weeks.",
+      "price": "From CAD 1,920 / USD 1,360, before tax.",
+      "button": "Get a quote for Logo and Brand Identity"
+     },
+     {
+      "name": "Brand Refresh and Templates",
+      "get": [
+       "Refined logo and palette",
+       "Contrast check",
+       "6 editable templates"
+      ],
+      "tagline": "The brand people already know, sharpened and ready for everyday use.",
+      "short_description": "Brands drift when every document starts from a blank page. We sharpen what you have and turn it into templates your staff will actually use.",
+      "full_description": "Keep what people recognize and fix what has drifted. We sharpen your logo, colors and type, check contrast so text stays readable, and build the six templates your team reaches for most. Everything you send looks like it came from one place, no designer needed.",
+      "best_for": "Marketing lead, office manager.",
+      "timeline": "2 weeks.",
+      "price": "From CAD 1,520 / USD 1,080, before tax.",
+      "button": "Get a quote for Brand Refresh and Templates"
+     },
+     {
+      "name": "Social and Marketing Design",
+      "get": [
+       "Up to 12 designed pieces a month",
+       "Sized for each channel",
+       "Print-ready where needed"
+      ],
+      "tagline": "A month of on-brand graphics, ready to post on schedule.",
+      "short_description": "Small teams run out of time to post and promote. We deliver a month of on-brand graphics on schedule, so your channels stay active and look professional.",
+      "full_description": "A set number of designed pieces each month, sized for each channel and supplied print-ready when needed. You send the brief and the content. One designer who knows your brand returns finished graphics on an agreed schedule.",
+      "best_for": "Owner, marketing coordinator.",
+      "timeline": "Monthly.",
+      "price": "From CAD 520 / USD 360 a month, before tax.",
+      "button": "Get a quote for Social and Marketing Design"
+     },
+     {
+      "name": "Reports and Accessible Documents",
+      "get": [
+       "Designed report up to 12 pages",
+       "Tagged accessible PDF",
+       "Checker report"
+      ],
+      "tagline": "Reports and public documents that read well and pass an accessibility check.",
+      "short_description": "PDFs posted online often fail accessibility rules and shut out readers. We design reports and public documents that read well, pass an accessibility check and come with the report to show it.",
+      "full_description": "We lay out reports, notices and public documents so they are clear to read, then tag the PDF and run it through an accessibility checker. You receive the designed file, the tagged PDF and the checker report, ready to post with confidence.",
+      "best_for": "Clerk, communications officer, operations lead.",
+      "timeline": "1 to 2 weeks.",
+      "price": "From CAD 960 / USD 680, before tax.",
+      "button": "Get a quote for Reports and Accessible Documents"
+     }
+    ],
+    "packages": [
+     {
+      "name": "Launch Kit",
+      "included": [
+       "Logo set",
+       "Color and type system",
+       "8 to 12 page brand guide",
+       "Business card",
+       "Social profile set",
+       "3 editable templates"
+      ],
+      "excluded": [
+       "Naming",
+       "Trademark search",
+       "Printing",
+       "Website"
+      ],
+      "one_line": "Look established from day one with a complete identity for a new business, program or name. CAD 2,720 / USD 1,920, 3 weeks.",
+      "description": "For new businesses, new programs and organizations changing their name. One team designs your logo, colors, type and first templates and documents them in a brand guide, so you look consistent from day one. Scope and price are fixed before we start.",
+      "timeline": "3 weeks.",
+      "price": "CAD 2,720 / USD 1,920, before tax.",
+      "good_next_steps": "Refresh and Templates; Starter Website + Care.",
+      "button": "Book Launch Kit"
+     },
+     {
+      "name": "Refresh and Templates",
+      "included": [
+       "Refined logo and palette",
+       "Contrast check",
+       "10 editable templates (letterhead, proposal, slides, social, report cover)",
+       "Short usage guide"
+      ],
+      "excluded": [
+       "New logo concept",
+       "Illustration",
+       "Printing"
+      ],
+      "one_line": "Your brand, sharpened and built into ten templates your staff use every day. CAD 3,120 / USD 2,200, 3 weeks.",
+      "description": "For brands that look dated or inconsistent. We refine what people already recognize, check color contrast and build ten templates, from letterhead to slides, plus a short guide to using them. Your staff stop starting from scratch, and everything they send looks on-brand. Scope and price are fixed before we start.",
+      "timeline": "3 weeks.",
+      "price": "CAD 3,120 / USD 2,200, before tax.",
+      "good_next_steps": "Design Hours plan; Reports and Accessible Documents.",
+      "button": "Book Refresh and Templates"
+     }
+    ],
+    "short": "Identity, templates and documents your team can use every day.",
+    "full": "Your brand is used most by people who are not designers. We build identities and templates for them: a logo and guide that are easy to follow, documents that look consistent, monthly design support when you need it and public documents that pass an accessibility check."
+   },
+   {
+    "name": "Websites and Managed Care",
+    "services": [
+     {
+      "name": "Website Design and Build",
+      "get": [
+       "Up to 8 pages",
+       "Content structure",
+       "Forms",
+       "Analytics",
+       "Training session"
+      ],
+      "tagline": "A clear, fast website that turns visitors into inquiries and that staff can update themselves.",
+      "short_description": "Old sites are hard to edit and do not explain what you offer. We build a clear, fast site that turns visitors into inquiries and that your staff can update themselves.",
+      "full_description": "We plan the pages, design them around your content and build on WordPress, Webflow or Framer, chosen with you. The site includes forms and analytics, and we train your team so they can update pages without paying for every change.",
+      "best_for": "Owner, marketing lead, communications officer.",
+      "timeline": "4 to 6 weeks.",
+      "price": "From CAD 3,600 / USD 2,520, before tax.",
+      "button": "Get a quote for Website Design and Build"
+     },
+     {
+      "name": "Online Stores",
+      "get": [
+       "Theme setup",
+       "Up to 30 products",
+       "Payments",
+       "Shipping",
+       "Tax settings",
+       "Training"
+      ],
+      "tagline": "A Shopify store set up to take orders from day one.",
+      "short_description": "Selling online means getting products, payments, shipping and tax right. We set up a Shopify store that takes orders from day one, tested with a full order before launch.",
+      "full_description": "We set up a Shopify store with your products, payment, shipping and tax settings in place, and test an order from start to finish. Your team is trained to add products and process orders.",
+      "best_for": "Owner, retail manager.",
+      "timeline": "4 to 6 weeks.",
+      "price": "From CAD 4,000 / USD 2,800, before tax.",
+      "button": "Get a quote for Online Stores"
+     },
+     {
+      "name": "Website Care Plans",
+      "get": [
+       "Updates",
+       "Backups",
+       "Uptime checks",
+       "Monthly report",
+       "Small edits by plan"
+      ],
+      "tagline": "Updates, backups and fixes handled every month, so you never have to think about them.",
+      "short_description": "Nobody on staff has time to keep the site secure and current. We handle updates, backups and fixes every month and send you a short report.",
+      "full_description": "We apply updates, take backups, watch uptime and send a short report every month. Higher plans add time for edits and, for public sector organizations, a quarterly accessibility scan with a report.",
+      "best_for": "Owner, office manager, IT contact.",
+      "timeline": "Monthly.",
+      "price": "From CAD 119 / USD 84 a month, before tax.",
+      "button": "Get a quote for Website Care Plans"
+     },
+     {
+      "name": "Accessibility Audit and Fixes",
+      "get": [
+       "Manual and automated audit to WCAG 2.1 AA",
+       "Prioritized issue list",
+       "Fixes",
+       "Retest report"
+      ],
+      "tagline": "Know where your site fails WCAG, then fix it, with a test report to show.",
+      "short_description": "Accessibility deadlines are coming up and most websites have errors their owners do not know about. We find them, fix them and give you a dated test report to show.",
+      "full_description": "We test your site against WCAG 2.1 Level AA using automated tools and manual checks, and give you a prioritized list of issues. We then fix what can be fixed on your platform and retest. You receive a dated report that lists the pages tested and the results. It is a test record, not a legal opinion.",
+      "best_for": "Clerk, communications officer, HR or compliance lead, owner.",
+      "timeline": "2 to 4 weeks.",
+      "price": "From CAD 2,000 / USD 1,400, before tax.",
+      "button": "Get a quote for Accessibility Audit and Fixes"
+     }
+    ],
+    "packages": [
+     {
+      "name": "Starter Website + Care",
+      "included": [
+       "Up to 6 pages on a tested template",
+       "Your content loaded",
+       "Forms",
+       "Analytics",
+       "1 training session",
+       "3 months of Website Care: Essential"
+      ],
+      "excluded": [
+       "Custom features",
+       "Online store",
+       "Copywriting beyond light edits",
+       "Paid plugins"
+      ],
+      "one_line": "A clear website your staff can update, with 3 months of care included. CAD 3,920 / USD 2,760, 4 weeks.",
+      "description": "For small businesses, non-profits and small public sector organizations with no website, or one nobody can update. We build on a tested template, load your content, train your team and look after the site for three months. Scope and price are fixed before we start.",
+      "timeline": "4 weeks.",
+      "price": "CAD 3,920 / USD 2,760, before tax.",
+      "good_next_steps": "Website Care: Essential; Online Stores; Accessibility Check and Fix.",
+      "button": "Book Starter Website + Care"
+     },
+     {
+      "name": "Accessibility Check and Fix",
+      "included": [
+       "Audit of up to 15 page types to WCAG 2.1 AA",
+       "Issue list by priority",
+       "Up to 20 hours of fixes",
+       "Accessibility statement",
+       "Retest report"
+      ],
+      "excluded": [
+       "Rebuilds",
+       "PDF remediation beyond 20 pages",
+       "Legal advice",
+       "Third-party widgets we cannot edit"
+      ],
+      "one_line": "Find and fix your website's WCAG issues, with a dated retest report. CAD 4,720 / USD 3,320, 4 weeks.",
+      "description": "For businesses, non-profits and public sector organizations facing an accessibility filing or deadline. We test your site against WCAG 2.1 Level AA, fix the issues we can, retest and give you a dated report. It is a test record, not legal advice.",
+      "timeline": "4 weeks.",
+      "price": "CAD 4,720 / USD 3,320, before tax.",
+      "good_next_steps": "Website Care: Public Sector; Reports and Accessible Documents; Website Design and Build.",
+      "button": "Book Accessibility Check and Fix"
+     }
+    ],
+    "short": "Websites, stores and care plans, with accessibility testing when you need it.",
+    "full": "A website is only useful if someone keeps it current. We build sites and stores your staff can edit, look after them every month, and test them against WCAG 2.1 Level AA when you need evidence for a report, a funder or a deadline."
+   },
+   {
+    "name": "Data Systems and Dashboards",
+    "services": [
+     {
+      "name": "Business Dashboards",
+      "get": [
+       "1 dashboard",
+       "Up to 2 data sources",
+       "Training",
+       "User guide"
+      ],
+      "tagline": "One screen that shows sales, costs and targets, updated automatically.",
+      "short_description": "Owners decide from spreadsheets that are out of date. We give you one screen with sales, costs and targets, updated automatically, so you spot problems while there is still time to act.",
+      "full_description": "We connect up to two data sources, agree the measures that matter and build one dashboard that refreshes on its own. Training and a short guide are included so your team can read it and maintain it.",
+      "best_for": "Owner, finance lead, operations manager.",
+      "timeline": "3 to 4 weeks.",
+      "price": "From CAD 3,360 / USD 2,360, before tax.",
+      "button": "Get a quote for Business Dashboards"
+     },
+     {
+      "name": "Automated Reporting",
+      "get": [
+       "1 recurring report automated from up to 2 sources",
+       "Schedule",
+       "Guide"
+      ],
+      "tagline": "Your monthly report builds itself and arrives on time.",
+      "short_description": "Staff rebuild the same report by hand every month. We make it build itself and arrive on time, and give those hours back to your team.",
+      "full_description": "We take one report that staff rebuild by hand and make it build itself from your data on a schedule. It arrives as a PDF or an email, with an alert if something fails.",
+      "best_for": "Finance lead, operations manager, department head.",
+      "timeline": "2 to 3 weeks.",
+      "price": "From CAD 2,240 / USD 1,560, before tax.",
+      "button": "Get a quote for Automated Reporting"
+     },
+     {
+      "name": "Data Connections and Cleanup",
+      "get": [
+       "Up to 3 sources connected",
+       "Cleaning rules",
+       "Data dictionary"
+      ],
+      "tagline": "Your systems feed one clean, documented dataset.",
+      "short_description": "Data sits in separate tools and the numbers never match. We connect them into one clean, documented dataset you can trust.",
+      "full_description": "Before a dashboard can be trusted, the data behind it has to match. We connect up to three sources, write the cleaning rules and document every field in a data dictionary your team keeps.",
+      "best_for": "Operations manager, IT contact.",
+      "timeline": "2 to 3 weeks.",
+      "price": "From CAD 1,600 / USD 1,120, before tax.",
+      "button": "Get a quote for Data Connections and Cleanup"
+     },
+     {
+      "name": "Public Dashboards",
+      "get": [
+       "Public dashboard",
+       "Accessibility test report",
+       "Embed on website",
+       "Update guide"
+      ],
+      "tagline": "Publish your numbers in an accessible dashboard the public can use and trust.",
+      "short_description": "The public and councils want to see results, not read tables. We publish your numbers in an accessible dashboard on your own website, with a guide so staff keep it current.",
+      "full_description": "We build a dashboard for the public and stakeholders, test it for accessibility and embed it on your website. An update guide shows staff how to refresh the figures.",
+      "best_for": "Clerk, performance or finance lead, communications officer.",
+      "timeline": "4 to 6 weeks.",
+      "price": "From CAD 6,000 / USD 4,200, before tax.",
+      "button": "Get a quote for Public Dashboards"
+     }
+    ],
+    "packages": [
+     {
+      "name": "Dashboard Starter",
+      "included": [
+       "1 dashboard",
+       "Up to 2 data sources",
+       "Up to 8 measures",
+       "Data cleanup rules",
+       "60-minute training",
+       "2-page guide"
+      ],
+      "excluded": [
+       "New data collection",
+       "Data warehouse",
+       "Software licenses"
+      ],
+      "one_line": "Your key numbers on one screen, updated automatically. CAD 3,920 / USD 2,760, 3 weeks.",
+      "description": "For owner-led firms, non-profits and departments that decide from old spreadsheets. We clean your data, build one dashboard with up to eight measures and train your team to use it. Scope and price are fixed before we start.",
+      "timeline": "3 weeks.",
+      "price": "CAD 3,920 / USD 2,760, before tax.",
+      "good_next_steps": "Dashboard Care; Automated Reporting; a second dashboard.",
+      "button": "Book Dashboard Starter"
+     },
+     {
+      "name": "Reporting Autopilot",
+      "included": [
+       "1 recurring report automated from up to 2 sources",
+       "Scheduled delivery as PDF or email",
+       "Error alerts",
+       "Guide"
+      ],
+      "excluded": [
+       "Changes to source systems",
+       "More than 1 report",
+       "Licenses"
+      ],
+      "one_line": "Your monthly report, built and sent automatically. CAD 2,880 / USD 2,000, 3 weeks.",
+      "description": "For finance, operations and department leads who rebuild the same report by hand. We automate one recurring report from up to two sources, schedule its delivery and add alerts if anything fails. Scope and price are fixed before we start.",
+      "timeline": "3 weeks.",
+      "price": "CAD 2,880 / USD 2,000, before tax.",
+      "good_next_steps": "Dashboard Starter; Dashboard Care.",
+      "button": "Book Reporting Autopilot"
+     }
+    ],
+    "short": "Dashboards and automated reports built on your own data.",
+    "full": "Most organizations already have the data. It sits in separate tools and reaches decision makers late. We connect and clean it, build one dashboard people use, automate the report that eats staff time and publish figures for the public where that is required."
+   },
+   {
+    "name": "AI Integration and Automation",
+    "services": [
+     {
+      "name": "Workflow Automation",
+      "get": [
+       "1 workflow built",
+       "Tested and documented",
+       "Error alerts"
+      ],
+      "tagline": "Repetitive work between your tools, handled automatically, with a log and alerts you can trust.",
+      "short_description": "Staff re-key the same data between tools. We automate it end to end, with a log and alerts so nothing fails quietly.",
+      "full_description": "A chatbot can suggest how to automate a task. It cannot connect your forms, spreadsheets and inbox, or warn you when a step breaks. Pick one repetitive task, such as copying form entries into a spreadsheet or sending routine follow-ups. We build the workflow, test it, document it and add alerts so you know the moment it stops.",
+      "best_for": "Owner, operations manager.",
+      "timeline": "1 to 2 weeks.",
+      "price": "From CAD 1,720 / USD 1,200, before tax.",
+      "button": "Get a quote for Workflow Automation"
+     },
+     {
+      "name": "AI Website Assistant",
+      "get": [
+       "Assistant set up on your content",
+       "Handoff rules",
+       "Test log",
+       "Privacy notice text"
+      ],
+      "tagline": "A website assistant that answers from your own content around the clock and knows when to hand off to a person.",
+      "short_description": "Inquiries arrive after hours and go unanswered. Our assistant answers visitors from your own content and passes complex questions to your team.",
+      "full_description": "A general chatbot guesses. Ours is set up to answer from your own website content and documents, and passes the conversation to a person when it should. Before launch we test it against a set of real questions and give you the log, so you see how it answers before your customers do. Platform fees are billed separately by the provider.",
+      "best_for": "Owner, customer service lead.",
+      "timeline": "1 to 2 weeks.",
+      "price": "From CAD 1,520 / USD 1,080 plus platform fees, before tax.",
+      "button": "Get a quote for AI Website Assistant"
+     },
+     {
+      "name": "AI Training for Teams",
+      "get": [
+       "Half-day workshop for up to 15 people",
+       "Task exercises",
+       "Prompt pack"
+      ],
+      "tagline": "A half-day session that turns casual AI use into reliable results on your team's real tasks.",
+      "short_description": "Staff use AI tools without shared rules or skills. A half-day session that turns casual AI use into reliable results on real tasks.",
+      "full_description": "Most people use AI like a search box and get average results. This half-day, hands-on session is built around your team's real tasks. People leave with tested prompts for their own work, clear rules on what to do and what to avoid, and the judgment to check what AI gives them.",
+      "best_for": "Owner, HR lead, department head.",
+      "timeline": "Half day, booked within 3 weeks.",
+      "price": "From CAD 2,320 / USD 1,640, before tax.",
+      "button": "Get a quote for AI Training for Teams"
+     },
+     {
+      "name": "AI Policy and Readiness",
+      "get": [
+       "AI use policy",
+       "Approved-tools list",
+       "5 ranked use cases",
+       "60-minute briefing"
+      ],
+      "tagline": "A clear AI policy and a ranked plan showing where AI will save your organization time first.",
+      "short_description": "No written rules on what staff may put into AI tools. A clear AI policy and a ranked plan for where AI will pay off first.",
+      "full_description": "Your staff are already deciding how to use AI, one person at a time. We write a short AI use policy, list the tools staff may use and rank the five places AI is most likely to save time in your organization, so you invest where it pays off. A briefing session walks managers through it.",
+      "best_for": "Owner, HR lead, clerk, IT contact.",
+      "timeline": "2 to 3 weeks.",
+      "price": "From CAD 2,320 / USD 1,640, before tax.",
+      "button": "Get a quote for AI Policy and Readiness"
+     }
+    ],
+    "packages": [
+     {
+      "name": "AI Front Desk",
+      "included": [
+       "Assistant set up on your website content and up to 20 documents",
+       "Handoff to email or phone",
+       "30-question test log",
+       "Privacy notice text",
+       "Staff walkthrough"
+      ],
+      "excluded": [
+       "Platform subscription (about USD 20 to 100 a month)",
+       "Booking or payment integrations",
+       "Phone voice agents"
+      ],
+      "one_line": "An assistant that answers visitors from your own content after hours and hands off to your team. CAD 1,520 / USD 1,080 plus platform fees, 2 weeks.",
+      "description": "For service businesses, clinics, non-profits and municipal service desks whose inquiries go unanswered after hours. Unlike an off-the-shelf chatbot, it is set up on your own content, tested against 30 questions before launch and given clear rules for handing off to a person. Scope and price are fixed before we start.",
+      "timeline": "2 weeks.",
+      "price": "CAD 1,520 / USD 1,080 plus platform fees, before tax.",
+      "good_next_steps": "AI Assistant Care; Workflow Automation.",
+      "button": "Book AI Front Desk"
+     },
+     {
+      "name": "AI Team Kickstart",
+      "included": [
+       "Half-day workshop for up to 15 people",
+       "AI use policy",
+       "Approved-tools list",
+       "Prompt pack for 10 tasks",
+       "30-day follow-up call"
+      ],
+      "excluded": [
+       "Tool licenses",
+       "Custom software",
+       "Legal review of the policy"
+      ],
+      "one_line": "A trained team, a written AI policy and prompts for ten real tasks. CAD 3,120 / USD 2,200, 3 weeks.",
+      "description": "For teams of 5 to 15 people who want AI to save time without adding risk. Your team gets hands-on training, a written AI use policy, an approved-tools list and prompts for ten of its real tasks, followed by a check-in call after 30 days to make the habits stick. Scope and price are fixed before we start.",
+      "timeline": "3 weeks.",
+      "price": "CAD 3,120 / USD 2,200, before tax.",
+      "good_next_steps": "Workflow Automation; AI Front Desk; AI Training for Teams as a refresher.",
+      "button": "Book AI Team Kickstart"
+     }
+    ],
+    "short": "AI connected to your tools and your information, tested before your team relies on it.",
+    "full": "Free AI tools can draft an email. They cannot see your systems, know your services or tell you when they are wrong. We connect AI to the tools and content you already have, test it against your real tasks and set clear rules for when a person takes over. Start with one workflow, one website assistant or one trained team. Every project ends with written rules and a test record, so you know exactly what the tool does."
+   }
+  ],
+  "plans": {
+   "intro": "Plans are billed monthly. Each plan lists exactly what is covered, so there are no surprise invoices.",
+   "items": [
+    {
+     "name": "Website Care: Essential",
+     "for": "Brochure sites.",
+     "included": "Updates, daily backups, uptime checks, monthly report.",
+     "price": "CAD 119 / USD 84 a month, before tax."
+    },
+    {
+     "name": "Website Care: Plus",
+     "for": "Sites that bring in leads or sales.",
+     "included": "Everything in Essential, plus 2 hours of edits a month and a quarterly speed check.",
+     "price": "CAD 239 / USD 168 a month, before tax."
+    },
+    {
+     "name": "Website Care: Public Sector",
+     "for": "Municipal and agency sites.",
+     "included": "Everything in Plus, a quarterly accessibility scan with a report and a response within 1 business day.",
+     "price": "CAD 472 / USD 332 a month, before tax.",
+     "note": "Accessibility scan supports reporting; it is not a legal opinion."
+    },
+    {
+     "name": "Dashboard Care",
+     "for": "Organizations with a dashboard we built.",
+     "included": "Monthly refresh check, 2 hours of changes, quarterly review call.",
+     "price": "CAD 312 / USD 220 a month, before tax."
+    },
+    {
+     "name": "Design Hours",
+     "for": "Teams with steady design needs.",
+     "included": "8 design hours a month and a 3-business-day turnaround. Unused hours do not roll over.",
+     "price": "CAD 712 / USD 500 a month, before tax."
+    },
+    {
+     "name": "AI Assistant Care",
+     "for": "Organizations with an AI Front Desk or AI Website Assistant we set up.",
+     "included": "Monthly transcript review, content refresh, accuracy spot check.",
+     "price": "CAD 96 / USD 68 a month, before tax.",
+     "note": "Platform fees are separate."
+    }
+   ],
+   "title": "Monthly plans"
+  },
+  "templates": {
+   "intro": "Templates built by the same team that does our client work. Prices in USD. Each listing states the license and which fonts and images are included.",
+   "items": [
+    {
+     "name": "Service business website templates (Framer)",
+     "for": "Small businesses and their freelancers.",
+     "what_makes_it_different": "Tested for accessibility, with a layout ready for two languages. It is the same base we use for Starter Website builds.",
+     "price": "USD 63.",
+     "button": "View template"
+    },
+    {
+     "name": "Accessible document pack for municipalities",
+     "for": "Clerks and communications officers.",
+     "what_makes_it_different": "Word and PowerPoint templates for council reports, notices and agendas, tested with an accessibility checker.",
+     "price": "USD 47.",
+     "button": "View template"
+    },
+    {
+     "name": "AI Use Policy Kit (business and NGO editions)",
+     "for": "Owners, HR leads, operations directors.",
+     "what_makes_it_different": "A policy, rollout slides and a staff quiz. A free short version is also available.",
+     "price": "USD 39.",
+     "button": "View template"
+    },
+    {
+     "name": "Proposal and capability statement templates",
+     "for": "Small firms and NGOs bidding for work.",
+     "what_makes_it_different": "Accessible Word templates with a compliance checklist page.",
+     "price": "USD 23.",
+     "button": "View template"
+    },
+    {
+     "name": "Public dashboard starter (Power BI theme)",
+     "for": "Municipal performance and finance staff.",
+     "what_makes_it_different": "Accessible color and layout theme with a municipal sample report.",
+     "price": "USD 63.",
+     "button": "View template"
+    },
+    {
+     "name": "Small business launch kits (Canva)",
+     "for": "New owners.",
+     "what_makes_it_different": "Kits matched to the styles of our Launch Kit.",
+     "price": "USD 15.",
+     "button": "View template"
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "Are prices final?",
+    "a": "Prices are starting prices before tax. You get a fixed written quote before work starts."
+   },
+   {
+    "q": "Do you add tax?",
+    "a": "Any applicable sales tax appears as a separate line on the quote."
+   },
+   {
+    "q": "Will my website meet AODA or ADA rules?",
+    "a": "We test against WCAG 2.1 Level AA and give you a dated report that lists the pages tested and the results. We do not give legal advice or certify legal compliance."
+   },
+   {
+    "q": "Which platforms do you work on?",
+    "a": "WordPress, Webflow and Framer for websites, Shopify for stores, and Power BI or the reporting tool you already use for dashboards."
+   },
+   {
+    "q": "Who owns the work?",
+    "a": "You do, once the invoice is paid. Fonts, images, plugins and software are licensed in your name, and we list each license at handover."
+   },
+   {
+    "q": "Can public sector organizations buy from you?",
+    "a": "Yes. We provide written fixed-price quotes and respond to requests for quotations. Most packages are sized to fit low-value purchasing limits. Ask your purchasing office which rule applies."
+   },
+   {
+    "q": "What about our data and AI?",
+    "a": "Your data stays in your accounts. We do not put confidential data into public AI tools without your written agreement."
+   }
+  ],
+  "prices": [
+   [
+    "Brand and Design",
+    "Logo and Brand Identity",
+    "2 to 3 weeks",
+    "From CAD 1,920 / USD 1,360"
+   ],
+   [
+    "Brand and Design",
+    "Brand Refresh and Templates",
+    "2 weeks",
+    "From CAD 1,520 / USD 1,080"
+   ],
+   [
+    "Brand and Design",
+    "Social and Marketing Design",
+    "Monthly",
+    "From CAD 520 / USD 360 a month"
+   ],
+   [
+    "Brand and Design",
+    "Reports and Accessible Documents",
+    "1 to 2 weeks",
+    "From CAD 960 / USD 680"
+   ],
+   [
+    "Websites and Managed Care",
+    "Website Design and Build",
+    "4 to 6 weeks",
+    "From CAD 3,600 / USD 2,520"
+   ],
+   [
+    "Websites and Managed Care",
+    "Online Stores",
+    "4 to 6 weeks",
+    "From CAD 4,000 / USD 2,800"
+   ],
+   [
+    "Websites and Managed Care",
+    "Website Care Plans",
+    "Monthly",
+    "From CAD 119 / USD 84 a month"
+   ],
+   [
+    "Websites and Managed Care",
+    "Accessibility Audit and Fixes",
+    "2 to 4 weeks",
+    "From CAD 2,000 / USD 1,400"
+   ],
+   [
+    "Data Systems and Dashboards",
+    "Business Dashboards",
+    "3 to 4 weeks",
+    "From CAD 3,360 / USD 2,360"
+   ],
+   [
+    "Data Systems and Dashboards",
+    "Automated Reporting",
+    "2 to 3 weeks",
+    "From CAD 2,240 / USD 1,560"
+   ],
+   [
+    "Data Systems and Dashboards",
+    "Data Connections and Cleanup",
+    "2 to 3 weeks",
+    "From CAD 1,600 / USD 1,120"
+   ],
+   [
+    "Data Systems and Dashboards",
+    "Public Dashboards",
+    "4 to 6 weeks",
+    "From CAD 6,000 / USD 4,200"
+   ],
+   [
+    "AI Integration and Automation",
+    "Workflow Automation",
+    "1 to 2 weeks",
+    "From CAD 1,720 / USD 1,200"
+   ],
+   [
+    "AI Integration and Automation",
+    "AI Website Assistant",
+    "1 to 2 weeks",
+    "From CAD 1,520 / USD 1,080 plus platform fees"
+   ],
+   [
+    "AI Integration and Automation",
+    "AI Training for Teams",
+    "Half day, booked within 3 weeks",
+    "From CAD 2,320 / USD 1,640"
+   ],
+   [
+    "AI Integration and Automation",
+    "AI Policy and Readiness",
+    "2 to 3 weeks",
+    "From CAD 2,320 / USD 1,640"
+   ],
+   [
+    "Brand and Design",
+    "Package: Launch Kit",
+    "3 weeks",
+    "CAD 2,720 / USD 1,920"
+   ],
+   [
+    "Brand and Design",
+    "Package: Refresh and Templates",
+    "3 weeks",
+    "CAD 3,120 / USD 2,200"
+   ],
+   [
+    "Websites and Managed Care",
+    "Package: Starter Website + Care",
+    "4 weeks",
+    "CAD 3,920 / USD 2,760"
+   ],
+   [
+    "Websites and Managed Care",
+    "Package: Accessibility Check and Fix",
+    "4 weeks",
+    "CAD 4,720 / USD 3,320"
+   ],
+   [
+    "Data Systems and Dashboards",
+    "Package: Dashboard Starter",
+    "3 weeks",
+    "CAD 3,920 / USD 2,760"
+   ],
+   [
+    "Data Systems and Dashboards",
+    "Package: Reporting Autopilot",
+    "3 weeks",
+    "CAD 2,880 / USD 2,000"
+   ],
+   [
+    "AI Integration and Automation",
+    "Package: AI Front Desk",
+    "2 weeks",
+    "CAD 1,520 / USD 1,080 plus platform fees"
+   ],
+   [
+    "AI Integration and Automation",
+    "Package: AI Team Kickstart",
+    "3 weeks",
+    "CAD 3,120 / USD 2,200"
+   ]
+  ]
+ },
+ "development": {
+  "hero": {
+   "headline": "Your reports, website, data and AI. Built by one team for development and humanitarian work.",
+   "supporting_text": "For UN agencies, international and local NGOs, foundations and donor-funded projects. Small fixed scopes, proven work and a full handover. Prices in USD, before tax.",
+   "buttons": "Request a quote | View packages"
+  },
+  "who": [
+   {
+    "name": "UN agencies and country offices",
+    "headline": "Design, web and data support by quotation or day rate.",
+    "description": "We respond to requests for quotations and can work under long-term agreements at published day rates. Scopes are small and fixed, with files, admin rights and training handed over at the end, so the work outlasts the contract.",
+    "good_starting_points": "Report Design Sprint; Dashboard in 15 Days; Long-Term Agreement rate card."
+   },
+   {
+    "name": "International NGOs",
+    "headline": "Reports, dashboards and websites delivered to your donor's rules and your deadline.",
+    "description": "Smaller teams still owe donors the same reports. We take on the design, data and web tasks that do not need a full-time hire, and we document everything so country offices can carry on.",
+    "good_starting_points": "Visibility Kit; Dashboard in 15 Days; Data System Setup; Responsible AI Starter."
+   },
+   {
+    "name": "Local and national NGOs",
+    "headline": "A clear website, clean reports and data you control, at a price a small organization can plan for.",
+    "description": "We build on tools you already use, in accounts you own, and train your team. Prices are fixed and published, so they can go straight into a budget line.",
+    "good_starting_points": "Project Website in 30 Days; Report Design Sprint; Dashboard in 15 Days."
+   },
+   {
+    "name": "Foundations and donor-funded projects",
+    "headline": "Start-up visibility, a project website and a results dashboard, ready early in the project.",
+    "description": "New projects need a visibility kit, a website and a way to show results. We deliver each as a fixed package and hand over the files, so the project team is not dependent on us.",
+    "good_starting_points": "Visibility Kit; Project Website in 30 Days; Resource Portal."
+   }
+  ],
+  "lines": [
+   {
+    "name": "Brand and Design",
+    "services": [
+     {
+      "name": "Program Branding and Visibility",
+      "get": [
+       "Logo lockups per donor rules",
+       "5 templates",
+       "One-page visibility guide"
+      ],
+      "tagline": "Project materials that meet your donor's visibility rules.",
+      "short_description": "Visibility rules differ by donor and mistakes delay approval. We prepare materials that follow your donor's rules, so you can submit them with confidence.",
+      "full_description": "We prepare logo lockups, templates and a one-page guide that follow your donor's published visibility rules. Your team submits them for donor approval and then has a consistent set to use for the life of the project.",
+      "best_for": "Communications officer, program manager.",
+      "timeline": "2 weeks.",
+      "price": "From USD 1,440, before tax.",
+      "button": "Get a quote for Program Branding and Visibility"
+     },
+     {
+      "name": "Reports and Publications",
+      "get": [
+       "Layout up to 24 pages",
+       "Charts redrawn",
+       "Print and accessible PDF"
+      ],
+      "tagline": "Reports people finish reading, ready for print and screen.",
+      "short_description": "Long Word files bury your results. We turn them into reports people finish reading, ready for print and screen.",
+      "full_description": "We turn your final text into a designed report with redrawn charts, a clear structure and files for print and screen, including a tagged PDF.",
+      "best_for": "Communications officer, MEAL manager.",
+      "timeline": "2 weeks.",
+      "price": "From USD 1,920, before tax.",
+      "button": "Get a quote for Reports and Publications"
+     },
+     {
+      "name": "Infographics and Factsheets",
+      "get": [
+       "1 infographic or 2-page factsheet",
+       "2 revision rounds",
+       "Source file"
+      ],
+      "tagline": "One clear page that explains a result.",
+      "short_description": "Key findings are buried in long reports. We turn one result into one clear page that donors, partners and the public can read and share.",
+      "full_description": "One finding, one page. We turn a result or a dataset into an infographic or a two-page factsheet, with two rounds of revisions and the source file.",
+      "best_for": "Communications officer, program manager.",
+      "timeline": "5 working days.",
+      "price": "From USD 280 each, before tax.",
+      "button": "Get a quote for Infographics and Factsheets"
+     },
+     {
+      "name": "Multilingual Layout",
+      "get": [
+       "Layout of supplied translations",
+       "Right-to-left support",
+       "Proof for your reviewer"
+      ],
+      "tagline": "Your publication laid out in each language, including right-to-left scripts.",
+      "short_description": "Translated text breaks layouts and delays publication. We lay out each language, including right-to-left scripts, so every version looks as good as the original.",
+      "full_description": "We lay out your translated text in each language, including right-to-left scripts, and send a proof for your own reviewer to check. You supply the translation.",
+      "best_for": "Communications officer, publications lead.",
+      "timeline": "Agreed per document.",
+      "price": "From USD 8 per page (USD 200 minimum), before tax.",
+      "button": "Get a quote for Multilingual Layout"
+     }
+    ],
+    "packages": [
+     {
+      "name": "Report Design Sprint",
+      "included": [
+       "Layout up to 32 pages",
+       "Up to 10 charts redrawn",
+       "Cover",
+       "2 revision rounds",
+       "Print PDF and accessible PDF"
+      ],
+      "excluded": [
+       "Writing",
+       "Editing",
+       "Translation",
+       "Printing"
+      ],
+      "one_line": "Your final text, designed, accessible and ready to publish. USD 2,800, 10 working days.",
+      "description": "For NGOs, UN project teams and foundations with a report due. We lay out up to 32 pages, redraw up to ten charts and deliver both a print PDF and an accessible PDF. Scope and price are fixed before we start.",
+      "timeline": "10 working days.",
+      "price": "USD 2,800, before tax.",
+      "good_next_steps": "Multilingual Layout; Infographics and Factsheets; Visibility Kit.",
+      "button": "Book Report Design Sprint"
+     },
+     {
+      "name": "Visibility Kit",
+      "included": [
+       "Logo lockups per donor rules",
+       "Templates for report cover, banner, signboard, slides and social",
+       "One-page visibility guide",
+       "File pack"
+      ],
+      "excluded": [
+       "Donor approval (the grantee submits)",
+       "Printing",
+       "Photography"
+      ],
+      "one_line": "Templates and lockups that follow your donor's visibility rules. USD 2,000, 2 weeks.",
+      "description": "For donor-funded projects at start-up. We prepare logo lockups and templates from your donor's published guidance, with a one-page guide your team can follow for the life of the project. Your organization submits them for donor approval.",
+      "timeline": "2 weeks.",
+      "price": "USD 2,000, before tax.",
+      "good_next_steps": "Report Design Sprint; Project Website in 30 Days.",
+      "button": "Book Visibility Kit"
+     }
+    ],
+    "short": "Visibility, reports and factsheets that meet donor rules and get read.",
+    "full": "Donors set visibility rules and readers have little time. We produce branding that follows the donor's published guidance, reports and factsheets that people finish reading, and layouts in every language you publish in, including right-to-left scripts."
+   },
+   {
+    "name": "Websites and Managed Care",
+    "services": [
+     {
+      "name": "Organization and Project Websites",
+      "get": [
+       "Up to 8 pages",
+       "2 languages",
+       "Training",
+       "3 months of care"
+      ],
+      "tagline": "A credible site for your organization or project, with training for your team.",
+      "short_description": "Donors and partners check your website before they fund or partner with you. We build a credible site in 30 days and train your team to keep it current.",
+      "full_description": "A site of up to eight pages in two languages, built in 30 days on a tested template, with a block for donor visibility. Training and three months of care are included.",
+      "best_for": "Communications officer, country director, project manager.",
+      "timeline": "30 days.",
+      "price": "From USD 3,600, before tax.",
+      "button": "Get a quote for Organization and Project Websites"
+     },
+     {
+      "name": "Multilingual, Low-Bandwidth Sites",
+      "get": [
+       "Lightweight build",
+       "Page weight budget",
+       "Up to 3 languages",
+       "Right-to-left support"
+      ],
+      "tagline": "A site that loads on slow connections in the languages your users read.",
+      "short_description": "Heavy sites exclude users on slow or costly mobile data. We build to a measured page weight, so your site loads quickly in the languages your users read.",
+      "full_description": "We set a page weight budget at the start and build to it, so pages load on slow and costly mobile connections. The site supports up to three languages, including right-to-left scripts.",
+      "best_for": "Communications officer, program manager.",
+      "timeline": "5 to 6 weeks.",
+      "price": "From USD 4,800, before tax.",
+      "button": "Get a quote for Multilingual, Low-Bandwidth Sites"
+     },
+     {
+      "name": "Knowledge and Resource Portals",
+      "get": [
+       "Portal with search",
+       "Tags",
+       "Up to 200 documents loaded",
+       "Editor training"
+      ],
+      "tagline": "A searchable library for your reports, tools and guidance.",
+      "short_description": "Knowledge is scattered across drives and lost when staff leave. We gather it into one searchable library that stays with your organization when people move on.",
+      "full_description": "A searchable library for your reports, tools and guidance, with tags and filters. We load up to 200 documents and train your editors to add more.",
+      "best_for": "Knowledge management lead, MEAL manager.",
+      "timeline": "8 weeks.",
+      "price": "From USD 7,200, before tax.",
+      "button": "Get a quote for Knowledge and Resource Portals"
+     },
+     {
+      "name": "Managed Hosting and Care",
+      "get": [
+       "Hosting",
+       "Updates",
+       "Backups",
+       "Uptime checks",
+       "Quarterly report"
+      ],
+      "tagline": "Hosting, updates and backups handled for the life of the project.",
+      "short_description": "Sites go stale or offline when the project team changes. We handle hosting, updates and backups, so your site stays online for the life of the project.",
+      "full_description": "We host the site, apply updates, take backups and check uptime, with a report every quarter. The site stays online when the project team changes.",
+      "best_for": "Communications officer, operations manager.",
+      "timeline": "Monthly.",
+      "price": "From USD 120 a month, before tax.",
+      "button": "Get a quote for Managed Hosting and Care"
+     }
+    ],
+    "packages": [
+     {
+      "name": "Project Website in 30 Days",
+      "included": [
+       "Up to 8 pages",
+       "2 languages",
+       "Lightweight build",
+       "Donor visibility block",
+       "Training",
+       "3 months of care"
+      ],
+      "excluded": [
+       "Content writing",
+       "Translation",
+       "Custom databases"
+      ],
+      "one_line": "A credible, lightweight project website, live in 30 days. USD 3,600, 30 days.",
+      "description": "For projects and local NGOs with no website, or only a page on a partner's site. We build up to eight pages in two languages on a tested, lightweight template, add a donor visibility block, train your team and look after the site for three months. Scope and price are fixed before we start.",
+      "timeline": "30 days.",
+      "price": "USD 3,600, before tax.",
+      "good_next_steps": "Managed Hosting and Care; Resource Portal.",
+      "button": "Book Project Website in 30 Days"
+     },
+     {
+      "name": "Resource Portal",
+      "included": [
+       "Searchable library",
+       "Tags and filters",
+       "Up to 200 documents loaded",
+       "2 languages",
+       "Editor training",
+       "3 months of care"
+      ],
+      "excluded": [
+       "Document digitization",
+       "Translation",
+       "Single sign-on"
+      ],
+      "one_line": "A searchable library for your reports, tools and guidance. USD 7,200, 8 weeks.",
+      "description": "For networks, clusters and programs with many publications. We build a searchable library with tags and filters, load up to 200 documents in two languages and train your editors to add more. Scope and price are fixed before we start.",
+      "timeline": "8 weeks.",
+      "price": "USD 7,200, before tax.",
+      "good_next_steps": "Knowledge Assistant Pilot; Managed Hosting and Care.",
+      "button": "Book Resource Portal"
+     }
+    ],
+    "short": "Project and organization websites that load on slow connections.",
+    "full": "Partners and donors check your website before they fund or join you, and many of your users are on slow, costly connections. We build light, multilingual sites and resource portals, train your team and keep them online for the life of the project."
+   },
+   {
+    "name": "Data Systems and Dashboards",
+    "services": [
+     {
+      "name": "MEAL Dashboards",
+      "get": [
+       "1 dashboard",
+       "Up to 10 indicators",
+       "Training",
+       "Guide",
+       "Handover"
+      ],
+      "tagline": "Program results on one screen, updated from your data.",
+      "short_description": "Indicator data sits in spreadsheets and reaches managers late. We put program results on one screen, updated from your data and ready for donor reporting.",
+      "full_description": "We build one dashboard for up to ten indicators from your existing data, then train your team and hand over the files and admin rights.",
+      "best_for": "MEAL manager, program director.",
+      "timeline": "15 working days.",
+      "price": "From USD 3,600, before tax.",
+      "button": "Get a quote for MEAL Dashboards"
+     },
+     {
+      "name": "Data Collection Systems (KoboToolbox, ODK)",
+      "get": [
+       "Up to 5 forms",
+       "Validation rules",
+       "Export flow",
+       "Enumerator guide"
+      ],
+      "tagline": "Digital forms and a clean data flow, owned by your organization.",
+      "short_description": "Paper or ad hoc forms produce data that cannot be trusted or combined. We build digital forms with validation checks and a clean data flow, owned by your organization.",
+      "full_description": "We build up to five forms in KoboToolbox or ODK under your organization's account, with validation rules and a clean export flow. An enumerator guide is included.",
+      "best_for": "MEAL manager, information management officer.",
+      "timeline": "3 to 4 weeks.",
+      "price": "From USD 2,400, before tax.",
+      "button": "Get a quote for Data Collection Systems (KoboToolbox, ODK)"
+     },
+     {
+      "name": "Dashboard Training and Handover",
+      "get": [
+       "2 live sessions",
+       "Recorded walkthrough",
+       "Update guide",
+       "Admin handover"
+      ],
+      "tagline": "Your team can update and extend the dashboard without us.",
+      "short_description": "Dashboards die when the consultant leaves. We train your team to update and extend yours without us.",
+      "full_description": "Two live sessions, a recorded walkthrough and an update guide, so your team can refresh and extend a dashboard without outside help.",
+      "best_for": "MEAL manager, country office data focal point.",
+      "timeline": "1 week.",
+      "price": "From USD 960, before tax.",
+      "button": "Get a quote for Dashboard Training and Handover"
+     },
+     {
+      "name": "Data Visualization for Reports",
+      "get": [
+       "Set of up to 10 charts or maps in your style",
+       "Editable files"
+      ],
+      "tagline": "Charts and maps that make your findings clear.",
+      "short_description": "Default spreadsheet charts hide the story. We draw charts and maps that make your findings clear at a glance.",
+      "full_description": "A set of up to ten charts or maps drawn in your style, supplied as editable files for your report or presentation.",
+      "best_for": "Communications officer, researcher, MEAL manager.",
+      "timeline": "1 week.",
+      "price": "From USD 720 per set, before tax.",
+      "button": "Get a quote for Data Visualization for Reports"
+     }
+    ],
+    "packages": [
+     {
+      "name": "Dashboard in 15 Days",
+      "included": [
+       "1 dashboard",
+       "Up to 10 indicators",
+       "1 clean dataset",
+       "90-minute training",
+       "2-page guide",
+       "Handover of files and admin rights"
+      ],
+      "excluded": [
+       "Data collection",
+       "Cleaning of more than 1 dataset",
+       "Licenses"
+      ],
+      "one_line": "Your indicators on one screen, ready for managers and donors. USD 3,200, 15 working days.",
+      "description": "For projects with indicator data in Excel or KoboToolbox that reaches managers late. We clean one dataset, build one dashboard with up to ten indicators, train your team and hand over the files and admin rights. Scope and price are fixed before we start.",
+      "timeline": "15 working days.",
+      "price": "USD 3,200, before tax.",
+      "good_next_steps": "Dashboard Training and Handover; Data System Setup; Dashboard Care.",
+      "button": "Book Dashboard in 15 Days"
+     },
+     {
+      "name": "Data System Setup",
+      "included": [
+       "Up to 5 forms in KoboToolbox or ODK under your account",
+       "Validation rules",
+       "Flow to a dashboard",
+       "Data protection notes",
+       "Enumerator lead training",
+       "Procedure document"
+      ],
+      "excluded": [
+       "Field data collection",
+       "Devices",
+       "Server hosting"
+      ],
+      "one_line": "Digital forms and a clean data flow, owned by your organization. USD 6,400, 6 weeks.",
+      "description": "For projects starting data collection on paper or ad hoc forms. We build up to five forms in KoboToolbox or ODK under your account, add validation rules and a flow to a dashboard, and train your enumerator leads. Scope and price are fixed before we start.",
+      "timeline": "6 weeks.",
+      "price": "USD 6,400, before tax.",
+      "good_next_steps": "Dashboard in 15 Days; Dashboard Care.",
+      "button": "Book Data System Setup"
+     }
+    ],
+    "short": "MEAL dashboards and data collection systems your team owns.",
+    "full": "Terms of reference ask for the same things: a dashboard, training, a guide and a clean handover. We build MEAL dashboards and data collection systems in accounts you own, so the system stays when the consultant leaves."
+   },
+   {
+    "name": "AI Integration and Automation",
+    "services": [
+     {
+      "name": "AI Readiness and Responsible Use",
+      "get": [
+       "AI use policy",
+       "Risk register",
+       "Approved-tools list",
+       "Staff briefing"
+      ],
+      "tagline": "A practical AI policy your staff will follow, built for the data risks of program work.",
+      "short_description": "Staff use AI on sensitive data with no rules. A practical AI policy your staff will follow, built for program data.",
+      "full_description": "Generic AI policies miss what matters most in program work: personal data about the people you serve. We write an AI use policy for your organization, with a risk register and a list of approved tools, and brief staff on it, so they can use AI with confidence and you can show donors how you manage the risk.",
+      "best_for": "Director of operations, IT lead, MEAL or safeguarding lead.",
+      "timeline": "3 weeks.",
+      "price": "From USD 2,400, before tax.",
+      "button": "Get a quote for AI Readiness and Responsible Use"
+     },
+     {
+      "name": "AI Training for Program Teams",
+      "get": [
+       "Remote half-day session for up to 20 people",
+       "Exercises on your documents",
+       "Prompt pack"
+      ],
+      "tagline": "Hands-on sessions that make AI faster and safer for proposals, reports and data.",
+      "short_description": "Teams use AI unevenly and without checks. Hands-on sessions that make AI faster and safer for proposals, reports and data.",
+      "full_description": "Your staff can already open an AI tool. What they need is to know where it helps, where it fails and what never to paste into it. This remote half-day session for up to 20 people uses exercises on your own proposals, reports and data, so the skills apply the next morning.",
+      "best_for": "Program director, HR or learning lead.",
+      "timeline": "Half day.",
+      "price": "From USD 1,600, before tax.",
+      "button": "Get a quote for AI Training for Program Teams"
+     },
+     {
+      "name": "Reporting Automation",
+      "get": [
+       "1 report flow automated",
+       "Review step",
+       "Guide"
+      ],
+      "tagline": "Routine donor and internal reports drafted automatically from your data and approved by a person.",
+      "short_description": "Fewer staff must produce the same number of reports. Routine reports drafted automatically from your data, with a person approving every one.",
+      "full_description": "Pasting figures into a chatbot gives you a one-off draft that no one can trace. We automate one routine report end to end, from data to draft, so it runs the same way every cycle, with a review step where a person approves it before it goes out.",
+      "best_for": "MEAL manager, grants manager.",
+      "timeline": "3 to 4 weeks.",
+      "price": "From USD 2,800, before tax.",
+      "button": "Get a quote for Reporting Automation"
+     },
+     {
+      "name": "Knowledge Assistants",
+      "get": [
+       "Assistant on up to 100 documents",
+       "Answers with sources",
+       "Test set",
+       "Admin guide"
+      ],
+      "tagline": "An assistant that answers staff questions from your own documents and shows where every answer came from.",
+      "short_description": "Staff cannot find past guidance, reports and lessons. An assistant that answers from your own documents and shows its sources.",
+      "full_description": "Public AI tools do not know your guidance, and they can invent answers. Our assistant answers staff questions from up to 100 of your own documents and shows its sources, so every answer can be checked. We test it against a question set, report the accuracy and give you an admin guide.",
+      "best_for": "Knowledge management lead, program quality lead.",
+      "timeline": "8 weeks.",
+      "price": "From USD 5,200, before tax.",
+      "button": "Get a quote for Knowledge Assistants"
+     }
+    ],
+    "packages": [
+     {
+      "name": "Responsible AI Starter",
+      "included": [
+       "AI use policy",
+       "Risk register",
+       "Approved-tools list",
+       "2 remote sessions for staff",
+       "One-page staff guide"
+      ],
+      "excluded": [
+       "Legal review",
+       "Tool licenses",
+       "Custom software"
+      ],
+      "one_line": "A practical AI policy and staff trained to apply it. USD 2,400, 3 weeks.",
+      "description": "For NGOs and project offices where staff already use AI without written rules. We turn that hidden risk into a managed one: an AI use policy with a risk register and an approved-tools list, then two remote sessions so staff know how to apply it. Scope and price are fixed before we start.",
+      "timeline": "3 weeks.",
+      "price": "USD 2,400, before tax.",
+      "good_next_steps": "AI Training for Program Teams; Knowledge Assistant Pilot.",
+      "button": "Book Responsible AI Starter"
+     },
+     {
+      "name": "Knowledge Assistant Pilot",
+      "included": [
+       "Assistant on up to 100 documents",
+       "Answers show sources",
+       "50-question test set with accuracy report",
+       "Admin guide",
+       "8-week pilot review"
+      ],
+      "excluded": [
+       "Model or hosting fees",
+       "Sensitive personal data",
+       "More than 2 languages"
+      ],
+      "one_line": "Ask your own guidance and reports a question and get a sourced answer. USD 5,200, 8 weeks.",
+      "description": "For organizations with a large body of guidance and reports that staff cannot find. We set up an assistant on up to 100 of your documents, test it against 50 questions, report its accuracy and review the pilot with you after 8 weeks, so you decide whether to scale up based on evidence. Scope and price are fixed before we start.",
+      "timeline": "8 weeks.",
+      "price": "USD 5,200, before tax.",
+      "good_next_steps": "Knowledge Assistant Care; Resource Portal.",
+      "button": "Book Knowledge Assistant Pilot"
+     }
+    ],
+    "short": "Responsible AI for program teams: clear policies, practical training and assistants that cite their sources.",
+    "full": "Your staff already use AI. The risk is in how: sensitive data pasted into public tools and outputs nobody checks. We give teams a policy and training built for program data, then automate routine reporting and build assistants that answer from your own documents and cite their sources."
+   }
+  ],
+  "plans": {
+   "intro": "Plans are billed monthly. Each plan lists exactly what is covered, so there are no surprise invoices.",
+   "items": [
+    {
+     "name": "Managed Hosting and Care",
+     "for": "Project and organization sites.",
+     "included": "Hosting, updates, backups, uptime checks, quarterly report.",
+     "price": "USD 120 a month, before tax."
+    },
+    {
+     "name": "Managed Hosting and Care: Plus",
+     "for": "Portals and multilingual sites.",
+     "included": "Everything in Managed Hosting and Care, plus 3 hours of edits a month.",
+     "price": "USD 280 a month, before tax."
+    },
+    {
+     "name": "Dashboard Care",
+     "for": "Organizations with a dashboard we built.",
+     "included": "Monthly data refresh check, 2 hours of changes, quarterly review.",
+     "price": "USD 240 a month, before tax."
+    },
+    {
+     "name": "Knowledge Assistant Care",
+     "for": "Organizations with a knowledge assistant we built.",
+     "included": "Document updates, monthly accuracy check, usage report.",
+     "price": "USD 200 a month, before tax.",
+     "note": "Model and hosting fees are separate."
+    },
+    {
+     "name": "Long-Term Agreement rate card",
+     "for": "UN agencies and INGOs that buy by day rate.",
+     "included": "Designer USD 256 a day; developer or data analyst USD 336 a day; senior lead USD 440 a day.",
+     "note": "Billed per day worked. Rates are confirmed in the agreement."
+    }
+   ],
+   "title": "Monthly plans and day rates"
+  },
+  "templates": {
+   "intro": "Templates built by the same team that does our client work. Prices in USD. Each listing states the license and which fonts and images are included.",
+   "items": [
+    {
+     "name": "NGO project website template",
+     "for": "Local NGOs, project teams.",
+     "what_makes_it_different": "Lightweight, right-to-left ready, donor visibility block.",
+     "price": "USD 79.",
+     "button": "View template"
+    },
+    {
+     "name": "Donor Visibility Kit templates",
+     "for": "Communications officers on donor-funded projects.",
+     "what_makes_it_different": "Layouts that follow published EU, UK and Canadian rules; buyers add official logos themselves.",
+     "price": "USD 31.",
+     "button": "View template"
+    },
+    {
+     "name": "Report and impact report templates",
+     "for": "NGOs, non-profits, small public sector organizations.",
+     "what_makes_it_different": "InDesign, Word and Canva versions with an accessible PDF setup guide.",
+     "price": "USD 23.",
+     "button": "View template"
+    },
+    {
+     "name": "MEAL dashboard kit (Power BI + sample data)",
+     "for": "MEAL officers.",
+     "what_makes_it_different": "Indicator tracking layout with KoboToolbox sample data and a setup guide.",
+     "price": "USD 39.",
+     "button": "View template"
+    },
+    {
+     "name": "AI Use Policy Kit (business and NGO editions)",
+     "for": "Owners, HR leads, operations directors.",
+     "what_makes_it_different": "A policy, rollout slides and a staff quiz. A free short version is also available.",
+     "price": "USD 39.",
+     "button": "View template"
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What currency are prices in?",
+    "a": "USD, before any tax. We confirm tax treatment for your country and organization type in the quote."
+   },
+   {
+    "q": "Can you follow our donor's visibility rules?",
+    "a": "Yes. We work from the donor's published guidance and your grant agreement. Your organization submits materials for donor approval. We use official logo files from the donor, and we do not redistribute them."
+   },
+   {
+    "q": "Which languages do you support?",
+    "a": "We lay out the translated text you supply, including right-to-left scripts. Translation and proofreading by a native speaker are not included."
+   },
+   {
+    "q": "How do you handle slow connections?",
+    "a": "We agree a page weight budget at the start and report the measured weight of each page at handover."
+   },
+   {
+    "q": "What happens when the project ends?",
+    "a": "You keep the accounts, files and admin rights. Every package includes training and a short guide so your team can carry on."
+   },
+   {
+    "q": "How do you fit our procurement rules?",
+    "a": "We respond to requests for quotations, provide day rates for long-term agreements and keep packages small enough for low-value purchase routes."
+   },
+   {
+    "q": "How do you protect program data?",
+    "a": "We do not use personal data in AI pilots. Systems are built in accounts your organization owns, and each project has a written data handling note."
+   }
+  ],
+  "prices": [
+   [
+    "Brand and Design",
+    "Program Branding and Visibility",
+    "2 weeks",
+    "From USD 1,440"
+   ],
+   [
+    "Brand and Design",
+    "Reports and Publications",
+    "2 weeks",
+    "From USD 1,920"
+   ],
+   [
+    "Brand and Design",
+    "Infographics and Factsheets",
+    "5 working days",
+    "From USD 280 each"
+   ],
+   [
+    "Brand and Design",
+    "Multilingual Layout",
+    "Agreed per document",
+    "From USD 8 per page (USD 200 minimum)"
+   ],
+   [
+    "Websites and Managed Care",
+    "Organization and Project Websites",
+    "30 days",
+    "From USD 3,600"
+   ],
+   [
+    "Websites and Managed Care",
+    "Multilingual, Low-Bandwidth Sites",
+    "5 to 6 weeks",
+    "From USD 4,800"
+   ],
+   [
+    "Websites and Managed Care",
+    "Knowledge and Resource Portals",
+    "8 weeks",
+    "From USD 7,200"
+   ],
+   [
+    "Websites and Managed Care",
+    "Managed Hosting and Care",
+    "Monthly",
+    "From USD 120 a month"
+   ],
+   [
+    "Data Systems and Dashboards",
+    "MEAL Dashboards",
+    "15 working days",
+    "From USD 3,600"
+   ],
+   [
+    "Data Systems and Dashboards",
+    "Data Collection Systems (KoboToolbox, ODK)",
+    "3 to 4 weeks",
+    "From USD 2,400"
+   ],
+   [
+    "Data Systems and Dashboards",
+    "Dashboard Training and Handover",
+    "1 week",
+    "From USD 960"
+   ],
+   [
+    "Data Systems and Dashboards",
+    "Data Visualization for Reports",
+    "1 week",
+    "From USD 720 per set"
+   ],
+   [
+    "AI Integration and Automation",
+    "AI Readiness and Responsible Use",
+    "3 weeks",
+    "From USD 2,400"
+   ],
+   [
+    "AI Integration and Automation",
+    "AI Training for Program Teams",
+    "Half day",
+    "From USD 1,600"
+   ],
+   [
+    "AI Integration and Automation",
+    "Reporting Automation",
+    "3 to 4 weeks",
+    "From USD 2,800"
+   ],
+   [
+    "AI Integration and Automation",
+    "Knowledge Assistants",
+    "8 weeks",
+    "From USD 5,200"
+   ],
+   [
+    "Brand and Design",
+    "Package: Report Design Sprint",
+    "10 working days",
+    "USD 2,800"
+   ],
+   [
+    "Brand and Design",
+    "Package: Visibility Kit",
+    "2 weeks",
+    "USD 2,000"
+   ],
+   [
+    "Websites and Managed Care",
+    "Package: Project Website in 30 Days",
+    "30 days",
+    "USD 3,600"
+   ],
+   [
+    "Websites and Managed Care",
+    "Package: Resource Portal",
+    "8 weeks",
+    "USD 7,200"
+   ],
+   [
+    "Data Systems and Dashboards",
+    "Package: Dashboard in 15 Days",
+    "15 working days",
+    "USD 3,200"
+   ],
+   [
+    "Data Systems and Dashboards",
+    "Package: Data System Setup",
+    "6 weeks",
+    "USD 6,400"
+   ],
+   [
+    "AI Integration and Automation",
+    "Package: Responsible AI Starter",
+    "3 weeks",
+    "USD 2,400"
+   ],
+   [
+    "AI Integration and Automation",
+    "Package: Knowledge Assistant Pilot",
+    "8 weeks",
+    "USD 5,200"
+   ]
+  ]
+ }
+}

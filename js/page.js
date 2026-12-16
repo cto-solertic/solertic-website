@@ -58,9 +58,11 @@
         `Name: ${get('name')}`,
         `Email: ${get('email')}`,
         `Organization: ${get('org') || '-'}`,
+        form.querySelector('[name="country"]') && `Country or region: ${get('country') || '-'}`,
         `For: ${form.querySelector('#f-for')?.selectedOptions[0]?.textContent || 'Not sure yet'}`,
         form.querySelector('[name="need"]') && `What we need: ${needs}`,
-        form.querySelector('[name="when"]') && `When: ${get('when')}`,
+        form.querySelector('[name="when"]') && `Deadline: ${get('when') || '-'}`,
+        form.querySelector('[name="budget"]') && `Budget range: ${get('budget') || '-'}`,
         '',
         get('brief'),
       ].filter(l => l !== false && l !== null).join('\n');
