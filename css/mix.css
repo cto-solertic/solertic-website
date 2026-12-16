@@ -217,8 +217,9 @@ html:not(.mx-live) .ed-pill { display: none; }
 .mx-intro .ed-nav { visibility: hidden; }
 
 /* --- Brand book alignment ----------------------------------------------------
-   Dark grounds are near black (#202220); #121211 is kept for the wordmark itself. */
-.mx-band, .ed-pill { background: var(--near-black); }
+   The opening screen is pure black, like the footer; the pill stays near black (#202220). */
+.mx-band { background: #000; }
+.ed-pill { background: var(--near-black); }
 
 /* --- Header: a solid bar once past the opening -------------------------------
    Over the content it takes the colour of the section under it, so the nav
@@ -226,7 +227,7 @@ html:not(.mx-live) .ed-pill { display: none; }
 .mx-live .ed-header { transition: color 0.3s ease, background-color 0.3s ease; }
 .mx-head-solid .ed-header { background: var(--white); }
 .mx-head-solid.tone-orange .ed-header { background: var(--orange); }
-.mx-head-solid.tone-dark .ed-header { background: var(--near-black); }
+.mx-head-solid.tone-dark .ed-header { background: #000; }
 
 /* --- Without motion (reduced motion, no JavaScript) ------------------------- */
 /* Content sits above the orange layer it is drawn on. */
