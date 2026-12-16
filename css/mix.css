@@ -71,7 +71,7 @@
     linear-gradient(to right, rgb(0 0 0 / 0.26), rgb(0 0 0 / 0.14) 38%, rgb(0 0 0 / 0) 62%),
     linear-gradient(to top, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.18) 50%, rgb(0 0 0 / 0.1) 80%, rgb(0 0 0 / 0.26)); }
 /* Without motion: one picture, still. */
-html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/cei-brand/01.jpg) center / contain no-repeat; }
+html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/zaytoun-brand/l/23.jpg) center / cover no-repeat; }
 .mx-intro { overflow: hidden; }
 
 /* --- Rolls: pinned, titles move up through one line ------------------------- */

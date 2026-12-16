@@ -90,7 +90,9 @@
   const picUrl = (p, i, need) => {
     const [w, h] = p.pics[i], long = Math.max(w, h);
     const pick = SIZES.find(([px]) => (w * px / long) >= need * 0.95 || (phone && px >= 960)) || SIZES[SIZES.length - 1];
-    return `img/reel/${p.slug}/${pick[1]}${String(i + 1).padStart(2, '0')}.jpg`;
+    // A set drawn from several projects names each picture's copy as "<project>/<NN>".
+    const [dir, n] = p.files ? p.files[i].split('/') : [p.slug, String(i + 1).padStart(2, '0')];
+    return `img/reel/${dir}/${pick[1]}${n}.jpg`;
   };
   // Rows of pictures, edge to edge. For each row count, split the pictures in order into rows of
   // about equal total width; keep the split whose natural shape is closest to the slide's, so
@@ -183,7 +185,7 @@
       { const r = reel.getBoundingClientRect(); projectGrid(data[at], Math.max(200, r.width), Math.max(200, r.height), { w: Math.max(r.width, innerWidth), h: Math.max(r.height, innerHeight) }); }
       busy = false;
     };
-    workData.then(d => { data = d; show(); });
+    workData.then(d => { data = d.filter(x => !x.card); show(); });
     setInterval(() => { if (reelOn && !document.hidden) show(); }, 1400);
   }
 
@@ -229,8 +231,9 @@
     }
     if (!best) return projectGrid(p, W, H).grid;
     const { C, R, F, spots, cells } = best;
-    // Big: the cover (last in the list), then the first picture and one from the middle. Small: the rest, in order.
-    const bigs = [n - 1, 0, Math.floor(n / 2)].filter((v, k, a) => a.indexOf(v) === k).slice(0, F);
+    // Big: for a project, the cover (last in the list), then the first picture and one from the middle;
+    // for a set, its first pictures (listed best first). Small: the rest, in order.
+    const bigs = (p.files ? [0, 1, 2] : [n - 1, 0, Math.floor(n / 2)]).filter((v, k, a) => a.indexOf(v) === k).slice(0, F);
     const smalls = [...Array(n).keys()].filter(i => !bigs.includes(i)).slice(0, cells.length);
     const dpr = Math.min(2, devicePixelRatio || 1), cell = W / C;
     const grid = document.createElement('div');
