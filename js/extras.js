@@ -1,9 +1,34 @@
-// Small motions on the homepage that work with or without the travelling dot (js/mix.js):
+// Small motions on the homepage and the business and development pages, with or without the travelling dot:
+//   - .sd-menu     the section menu marks the section in view
 //   - [data-art]   orange line drawings that draw themselves in as they arrive, and again under the pointer
 //   - .mx-faq      questions that slide open, with the answer streaming in very fast, like generated text
 // With reduced motion, drawings show at once and questions open plainly.
 (() => {
   const html = document.documentElement;
+
+  // --- Section menu (business and development pages): the section in view is marked --------
+  const menu = document.querySelector('.sd-menu');
+  if (menu) {
+    const links = [...menu.querySelectorAll('a[href^="#"]')];
+    const targets = links.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+    let on = null;
+    const mark = () => {
+      const line = innerHeight * 0.35;
+      let cur = null;
+      for (const t of targets) if (t.getBoundingClientRect().top <= line) cur = t;
+      if (cur === on) return;
+      on = cur;
+      links.forEach(a => {
+        const is = cur && a.getAttribute('href') === `#${cur.id}`;
+        a.classList.toggle('is-on', !!is);
+        // On narrow screens the menu scrolls sideways: bring the marked one into it (never the page).
+        if (is) a.parentElement.scrollTo({ left: Math.max(0, a.offsetLeft - 24), behavior: 'smooth' });
+      });
+    };
+    addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+    mark();
+  }
+
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const EASE = 'cubic-bezier(0.23, 1, 0.32, 1)';
 
