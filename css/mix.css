@@ -408,11 +408,18 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
 .mx-hero__title h1 { font: inherit; letter-spacing: inherit; font-size: min(clamp(1.75rem, 0.9rem + 2.4vw, 3.5rem), 6.4svh); max-width: 20ch; }
 .mx-hero__sub { margin-top: var(--space-4); font: 300 min(var(--fs-body), 3svh) / 1.4 var(--font-text); letter-spacing: 0; max-width: 40ch; }
 .mx-hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); margin-top: min(var(--space-6), 3svh); font: 400 var(--fs-small) / 1 var(--font-title); letter-spacing: 0; }
-.mx-hero__btn { text-shadow: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: var(--radius-control); background: var(--white); color: var(--black); transition: transform var(--dur-press) var(--ease-out), background-color 0.2s ease, color 0.2s ease; }
+.mx-hero__btn { text-shadow: none; text-decoration: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: var(--radius-control); background: var(--white); color: var(--black); transition: transform var(--dur-press) var(--ease-out), background-color 0.2s ease, color 0.2s ease; }
 .mx-hero__btn:active { transform: scale(0.97); }
 .mx-hero__link { color: var(--white); text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
 @media (hover: hover) and (pointer: fine) { .mx-hero__btn:hover { background: var(--orange); color: var(--black); } .mx-hero__link:hover { text-decoration-color: var(--orange); } }
 .mx-hero__btn:focus-visible, .mx-hero__link:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+/* Off the reel (white page, or the orange dot behind it): black text, a black button, no shadow. */
+.mx-hero__title, .mx-hero__cue { transition: color 0.25s ease, text-shadow 0.25s ease; }
+.mx-hero__title.is-ink, .mx-hero__cue.is-ink { color: var(--black); text-shadow: none; }
+.mx-hero__title.is-ink .mx-hero__btn { background: var(--black); color: var(--white); }
+.mx-hero__title.is-ink .mx-hero__link { color: var(--black); }
+.mx-hero__title.is-ink .mx-hero__btn:focus-visible, .mx-hero__title.is-ink .mx-hero__link:focus-visible { outline-color: var(--black); }
+@media (hover: hover) and (pointer: fine) { .mx-hero__title.is-ink .mx-hero__btn:hover { background: var(--near-black); color: var(--white); } }
 @media (max-width: 760px) { .mx-hero__title { right: calc(var(--edge) * 2); } .mx-hero__sub { font-size: var(--fs-small); } }
 
 

@@ -557,9 +557,18 @@
   }
 
   // Header colour and the pill follow the real scroll.
-  let tone = null, place = -1;
+  let tone = null, place = -1, heroInk = null;
+  const heroText = [$('.mx-hero__title'), $('.mx-hero__cue')].filter(Boolean);
   function chrome(y) {
     let t;
+    // The hero text is white while the reel is behind it. Once the dot shrinks off it (white page) or the
+    // reel has given way to the orange, it turns black, with a black button.
+    if (heroText.length) {
+      const d = dot.getBoundingClientRect(), b = heroText[0].getBoundingClientRect();
+      const onReel = reelK > 0.5 && d.left <= b.left && d.right >= b.right && d.top <= b.top && d.bottom >= b.bottom;
+      const ink = onReel || !reel ? 'light' : 'dark';
+      if (ink !== heroInk) { heroInk = ink; for (const el of heroText) el.classList.toggle('is-ink', ink === 'dark'); }
+    }
     if (y < L.hero.len) {
       // Over the reel the header is white; once the panel shrinks off the top of the screen the
       // page behind the header is white again, so the header goes dark with it.
