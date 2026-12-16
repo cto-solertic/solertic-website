@@ -415,10 +415,6 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
 .mx-hero__btn:focus-visible, .mx-hero__link:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
 @media (max-width: 760px) { .mx-hero__title { right: calc(var(--edge) * 2); } .mx-hero__sub { font-size: var(--fs-small); } }
 
-/* --- The AI card beside "What we do": a line drawing instead of a project grid. --- */
-.mx-roll__drawn { display: grid; place-items: center; background: var(--white); }
-.mx-roll__drawn svg { width: 72%; height: auto; overflow: visible; }
-.mx-roll__drawn path { fill: none; stroke: var(--black); stroke-width: 1.6; stroke-linecap: butt; stroke-linejoin: miter; }
 
 /* --- Why Solertic, Popular starting points, Questions. --- */
 .mx-h2 { font: 500 var(--ed-fs-big) / 1 var(--font-title); letter-spacing: -0.02em; margin-bottom: clamp(40px, 5vw, 72px); }
