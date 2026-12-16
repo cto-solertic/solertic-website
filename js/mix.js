@@ -187,13 +187,76 @@
     setInterval(() => { if (reelOn && !document.hidden) show(); }, 1400);
   }
 
-  // The pictures beside "What we do": one card per service, each the grid of a project.
+  // A mosaic for a card of W x H px: a few pictures big (the project's cover first), the rest as small
+  // tiles filling every cell left. Cells are about square. The bigs have fixed places: the first at the
+  // top left (3 x 3 on wide grids, else 2 x 2), the second at the bottom right, a third at the bottom left.
+  // Of the grids that work, prefer two or three bigs, then few pictures left out (a large project may
+  // lose a few small tiles); cells left over after the last tile, on its row, are filled by widening it.
+  const mosaic = (p, W, H) => {
+    const n = p.pics.length;
+    const plan = (C, R, F) => {
+      const s1 = C >= 6 && R >= 4 ? 3 : 2;
+      const spots = [[0, 0, s1], [R - 2, C - 2, 2], [R - 2, 0, 2]].slice(0, F);
+      const used = Array.from({ length: R }, () => Array(C).fill(false));
+      for (const [r, c, z] of spots) {
+        if (r < 0 || c < 0 || r + z > R || c + z > C) return null;
+        for (let y = r; y < r + z; y++) for (let x = c; x < c + z; x++) { if (used[y][x]) return null; used[y][x] = true; }
+      }
+      const free = [];
+      for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) if (!used[y][x]) free.push([y, x]);
+      const m = n - F;
+      if (m >= free.length) return { C, R, spots, free, cells: free.map(f => [...f, 1]), drop: m - free.length };
+      // Fewer pictures than cells: widen the last ones along their row, if the spare cells follow them.
+      const cells = free.slice(0, m).map(f => [...f, 1]);
+      for (const [y, x] of free.slice(m)) {
+        const last = cells[cells.length - 1];
+        if (!last || last[0] !== y || last[1] + last[2] !== x) return null;
+        last[2]++;
+      }
+      return { C, R, spots, free, cells, drop: 0 };
+    };
+    let best = null;
+    for (let C = 3; C <= 9; C++) {
+      const R = Math.max(3, Math.round(C * H / W));
+      for (let F = 1; F <= Math.min(3, n); F++) {
+        const L = plan(C, R, F);
+        if (!L) continue;
+        // Bigs matter most; a few small tiles may be left out of a large project; widened tiles look odd.
+        const spare = L.cells.reduce((s, c) => s + c[2] - 1, 0);
+        const score = Math.abs(F - (n > 8 ? 3 : 2)) * 3 + L.drop * 0.6 + spare + Math.max(0, L.cells.length - 18) * 0.2;
+        if (!best || score < best.score) best = { ...L, F, score };
+      }
+    }
+    if (!best) return projectGrid(p, W, H).grid;
+    const { C, R, F, spots, cells } = best;
+    // Big: the cover (last in the list), then the first picture and one from the middle. Small: the rest, in order.
+    const bigs = [n - 1, 0, Math.floor(n / 2)].filter((v, k, a) => a.indexOf(v) === k).slice(0, F);
+    const smalls = [...Array(n).keys()].filter(i => !bigs.includes(i)).slice(0, cells.length);
+    const dpr = Math.min(2, devicePixelRatio || 1), cell = W / C;
+    const grid = document.createElement('div');
+    grid.className = 'dot__mosaic';
+    grid.style.gridTemplateColumns = `repeat(${C}, 1fr)`;
+    grid.style.gridTemplateRows = `repeat(${R}, 1fr)`;
+    const put = (i, r, c, w, h) => {
+      const im = new Image();
+      im.alt = ''; im.decoding = 'async';
+      im.style.gridArea = `${r + 1} / ${c + 1} / span ${h} / span ${w}`;
+      const [pw, ph] = p.pics[i];
+      im.src = picUrl(p, i, Math.max(cell * w, cell * h * pw / ph) * dpr);
+      grid.append(im);
+    };
+    bigs.forEach((i, k) => put(i, spots[k][0], spots[k][1], spots[k][2], spots[k][2]));
+    smalls.forEach((i, k) => put(i, cells[k][0], cells[k][1], cells[k][2], 1));
+    return grid;
+  };
+
+  // The pictures beside "What we do": one card per service, each a mosaic of a project's pictures.
   const gridCards = $$('[data-grid]');
   if (gridCards.length) workData.then(d => {
     for (const card of gridCards) {
       const p = d.find(x => x.slug === card.dataset.grid);
       const r = card.getBoundingClientRect();
-      if (p) card.replaceChildren(projectGrid(p, r.width || 4, r.height || 3).grid);
+      if (p) card.replaceChildren(mosaic(p, r.width || 4, r.height || 3));
     }
   });
 
