@@ -11,7 +11,8 @@ import json, os, re, sys
 
 NAMES = ['Clock01Icon', 'Tag01Icon', 'CheckmarkCircle02Icon', 'CancelCircleIcon', 'UserGroupIcon',
          'ArrowRight02Icon', 'ArrowLeft02Icon', 'Briefcase01Icon', 'Layers01Icon', 'Money03Icon',
-         'Calendar03Icon', 'InformationCircleIcon', 'PackageIcon', 'Task01Icon']
+         'Calendar03Icon', 'InformationCircleIcon', 'PackageIcon', 'Task01Icon',
+         'ArrowDown02Icon', 'ArrowUp02Icon', 'ArrowUpRight01Icon', 'PlusSignIcon', 'MinusSignIcon']
 ATTR = {'strokeLinecap': 'stroke-linecap', 'strokeLinejoin': 'stroke-linejoin', 'strokeWidth': 'stroke-width',
         'fillRule': 'fill-rule', 'clipRule': 'clip-rule', 'strokeMiterlimit': 'stroke-miterlimit'}
 

@@ -159,7 +159,7 @@
 /* ==========================================================================
    Audience pages (business/, development/). Icons are Hugeicons (.hi), drawings are .mx-art.
    ========================================================================== */
-.hi { width: 1.25em; height: 1.25em; flex: none; }
+.hi { width: 1.25em; height: 1.25em; }
 
 /* The opening holds for a screen: the headline and buttons, then the supporting line in large type. */
 .sd-hero { padding: 0; }

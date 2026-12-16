@@ -10,6 +10,8 @@ img/work/<slug>/. Edit the JSON (or the docs, then re-extract) and run:
 import json, os, re, html, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ICONS = json.load(open(os.path.join(ROOT, 'source', 'icons.json')))   # Hugeicons, see source/hugeicons.py
+ARR_R, ARR_U, ARR_UR = (ICONS[n] for n in ('ArrowRight02Icon', 'ArrowUp02Icon', 'ArrowUpRight01Icon'))
 P = json.load(open(os.path.join(ROOT, 'source', 'projects.json')))
 E = lambda s: html.escape(s, quote=True)
 
@@ -81,7 +83,7 @@ def footer(base):
       <a href="{base}about.html">About</a><a href="{base}work.html">Work</a><a href="{base}business/">Business</a><a href="{base}development/">NGOs and development</a><a href="{base}./#services">Services</a><a href="{base}contact.html">Contact</a>
     </nav>
     <p class="ft__more"><a href="mailto:hello@solertic.com">hello@solertic.com</a></p>
-    <a class="ft__end" href="#main">Back to top <span aria-hidden="true">↑</span></a>
+    <a class="ft__end" href="#main">Back to top <span aria-hidden="true">{ARR_U}</span></a>
   </div>
   <div class="ed-footer__mark ft__mark" data-tone="black" data-dot="logo">
     <svg viewBox="0 0 3310 702" role="img" aria-label="Solertic"><use href="{base}img/brand.svg#wordmark"/></svg>
@@ -145,7 +147,7 @@ def facts_html(p):
     for lab, val in p['facts']:
         if lab == 'Live link':
             if re.match(r'^[a-z0-9.-]+\.[a-z]{2,}$', val):
-                val_html = f'<a href="https://{E(val)}" target="_blank" rel="noopener">{E(val)} <span aria-hidden="true">↗</span></a>'
+                val_html = f'<a href="https://{E(val)}" target="_blank" rel="noopener">{E(val)} <span aria-hidden="true">{ARR_UR}</span></a>'
             else:
                 lab, val_html = 'Access', E(re.sub(r'\s*\(.*\)', '', val))
         else:
@@ -252,7 +254,7 @@ def case_page(p, nxt):
     <div class="ed-wrap">
       <a class="cs-next__link" href="{nxt['slug']}.html">
         <span class="cs-next__label" id="next-title">Next project</span>
-        <span class="cs-next__name">{E(nxt['title'])} <span aria-hidden="true">→</span></span>
+        <span class="cs-next__name">{E(nxt['title'])} <span aria-hidden="true">{ARR_R}</span></span>
         <span class="cs-next__img" aria-hidden="true"><img src="{base}{nk}" alt="" width="{nw}" height="{nh}" loading="lazy"></span>
       </a>
     </div>
@@ -262,7 +264,7 @@ def case_page(p, nxt):
     <div class="ed-wrap">
       <h2 id="band-title">Tell us about your project<span class="mx-stop"></span></h2>
       <p>What you need, roughly when, and who it is for. A partner reads every brief and answers with questions or a time for an intake call.</p>
-      <a class="pg-btn" href="{base}contact.html">Start a project <span aria-hidden="true">→</span></a>
+      <a class="pg-btn" href="{base}contact.html">Start a project <span aria-hidden="true">{ARR_R}</span></a>
     </div>
   </section>
 </main>
@@ -283,7 +285,7 @@ def card(p, kind, base=''):
         <li class="wk-card wk-card--{kind}" data-disc="{disc}">
           <a href="work/{slug}.html">
             <figure class="wk-card__img" data-reveal>{tag}</figure>
-            <h2 class="wk-card__title">{E(p['title'])}<span class="wk-card__arrow" aria-hidden="true">→</span></h2>
+            <h2 class="wk-card__title">{E(p['title'])}<span class="wk-card__arrow" aria-hidden="true">{ARR_R}</span></h2>
             <p class="wk-card__desc">{E(p['descriptor'])}</p>
             <p class="wk-card__labels"><i class="sq" data-dot aria-hidden="true"></i>{''.join(f'<span>{E(l)}</span>' for l in labels)}</p>
           </a>
@@ -324,7 +326,7 @@ def work_page():
     <div class="ed-wrap">
       <h2 id="band-title">Tell us about your project<span class="mx-stop"></span></h2>
       <p>What you need, roughly when, and who it is for. A partner reads every brief and answers with questions or a time for an intake call.</p>
-      <a class="pg-btn" href="contact.html">Start a project <span aria-hidden="true">→</span></a>
+      <a class="pg-btn" href="contact.html">Start a project <span aria-hidden="true">{ARR_R}</span></a>
     </div>
   </section>
 </main>

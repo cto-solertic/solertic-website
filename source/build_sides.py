@@ -23,6 +23,7 @@ COPY = json.load(open(os.path.join(ROOT, 'source', 'copy_sides.json')))
 REEL = {s['slug']: s for s in json.load(open(os.path.join(ROOT, 'img', 'reel', 'reel.json')))}
 ICONS = json.load(open(os.path.join(ROOT, 'source', 'icons.json')))   # Hugeicons, see source/hugeicons.py
 ic = lambda n: ICONS[n]
+ARR_R, ARR_D, ARR_U, ARR_UR = (ICONS[n] for n in ('ArrowRight02Icon', 'ArrowDown02Icon', 'ArrowUp02Icon', 'ArrowUpRight01Icon'))  # Hugeicons
 slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower().replace('+', ' plus ')).strip('-')
 dot = lambda s: (s or '').rstrip('.')
 price = lambda s: dot(s).replace(', before tax', '')
@@ -265,11 +266,11 @@ def page(key):
         <div class="sd-hero__text">
           <div class="sd-step sd-step--1">
             <h1 class="pg-title sd-title" id="page-title">{E(h['headline'].rstrip('.'))}<span class="mx-stop" data-dot data-dot-to="0.28"></span></h1>
-            <p class="sd-actions"><a class="pg-btn" href="{quote_url()}">{E(btn1)} <span aria-hidden="true">→</span></a><a class="sd-link" href="#services">{E(btn2)} <span aria-hidden="true">↓</span></a></p>
+            <p class="sd-actions"><a class="pg-btn" href="{quote_url()}">{E(btn1)} <span aria-hidden="true">{ARR_R}</span></a><a class="sd-link" href="#services">{E(btn2)} <span aria-hidden="true">{ARR_D}</span></a></p>
           </div>
           <div class="sd-step sd-step--2">
             <p class="sd-hero__big">{E(h['supporting_text'].rstrip('.'))}<span class="mx-stop" data-dot data-dot-from="0.34"></span></p>
-            <p class="sd-other">{E(other_q)} <a href="{base}{other_key}/" data-side-pick="{other_key}">{E(other_link)} <span aria-hidden="true">→</span></a></p>
+            <p class="sd-other">{E(other_q)} <a href="{base}{other_key}/" data-side-pick="{other_key}">{E(other_link)} <span aria-hidden="true">{ARR_R}</span></a></p>
           </div>
         </div>
         {mosaic(d['hero'], base, 'sd-mosaic--hero')}
@@ -334,7 +335,7 @@ def page(key):
     <div class="ed-wrap">
       <h2 id="band-title">Tell us what you need<span class="mx-stop"></span></h2>
       <p>Tell us your deadline and what you have so far. We reply with a fixed scope, a price and a start date.</p>
-      <a class="pg-btn" href="{quote_url()}">Request a quote <span aria-hidden="true">→</span></a>
+      <a class="pg-btn" href="{quote_url()}">Request a quote <span aria-hidden="true">{ARR_R}</span></a>
     </div>
   </section>
 </main>
