@@ -5,10 +5,11 @@ The words come from the final website copy (Solertic Website Copy, December 15, 
 source/copy_sides.json, made by source/extract_copy.py from the .docx. Templates are left
 out until there is a place to buy them.
 
-Layout, top to bottom: a hero with a mosaic of the work; a sticky menu of the sections; who we
-work with, each audience with an orange line drawing; each service line with its own mosaic, its
-two packages as dark pricing cards and its four services as light ones; monthly plans as pricing
-cards; questions that open with the answer streaming in (js/extras.js); the full price list.
+Layout, top to bottom: a held opening (the headline, then the supporting line) beside a mosaic of
+the work; who we work with, a row each with an orange drawing; then, under a sticky menu, each
+service line (its title hugged by the orange dot, its mosaic, its packages and services as cards that
+turn over to show what is in them), monthly plans in tall columns, questions, the price list.
+Icons are Hugeicons (source/icons.json).
 The mosaics use the reel's light copies (img/reel, made by source/build_reel.py, run it first). Run:
 
     python3 source/build_sides.py
@@ -20,6 +21,8 @@ from build_work import ROOT, ALT, head, header, footer
 E = lambda s: html.escape(s or '', quote=True)
 COPY = json.load(open(os.path.join(ROOT, 'source', 'copy_sides.json')))
 REEL = {s['slug']: s for s in json.load(open(os.path.join(ROOT, 'img', 'reel', 'reel.json')))}
+ICONS = json.load(open(os.path.join(ROOT, 'source', 'icons.json')))   # Hugeicons, see source/hugeicons.py
+ic = lambda n: ICONS[n]
 slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower().replace('+', ' plus ')).strip('-')
 dot = lambda s: (s or '').rstrip('.')
 price = lambda s: dot(s).replace(', before tax', '')
@@ -42,6 +45,20 @@ ART = {
   'International NGOs': ['M30 24 H50 V44 H30 Z', 'M150 24 H170 V44 H150 Z', 'M30 78 H50 V98 H30 Z', 'M150 78 H170 V98 H150 Z', 'M50 34 L88 56', 'M150 34 L112 56', 'M50 88 L88 66', 'M150 88 L112 66', 'M88 50 H112 V72 H88 Z', '#F M94 56 H106 V66 H94 Z'],
   'Local and national NGOs': ['M50 56 L100 22 L150 56', 'M60 50 V104 H140 V50', 'M88 74 H112 V104 H88 Z', '#F M66 64 H80 V78 H66 Z', 'M120 64 H134 V78 H120 Z'],
   'Foundations and donor-funded projects': ['M50 16 H122 V104 H50 Z', 'M64 34 H108', 'M64 48 H108', 'M64 62 H94', 'M128 70 A18 18 0 1 0 164 70 A18 18 0 1 0 128 70', 'M136 84 L132 108 L146 100 L160 108 L156 84', '#F M140 64 H152 V76 H140 Z'],
+}
+
+# Orange line drawings for the monthly plans (same board and style).
+PLAN_ART = {
+  'Website Care: Essential': ['M30 24 H170 V96 H30 Z', 'M30 40 H170', '#F M38 29 H46 V35 H38 Z', 'M84 66 L96 78 L120 54'],
+  'Website Care: Plus': ['M24 24 H134 V96 H24 Z', 'M24 40 H134', 'M54 80 L86 56 L94 64 L62 88 Z', 'M146 92 A24 24 0 0 1 194 92', 'M170 92 L182 74', '#F M32 29 H40 V35 H32 Z'],
+  'Website Care: Public Sector': ['M30 24 H170 V96 H30 Z', 'M30 40 H170', 'M70 54 L100 46 L130 54', 'M78 58 V84', 'M92 58 V84', 'M108 58 V84', 'M122 58 V84', 'M70 86 H130', '#F M38 29 H46 V35 H38 Z'],
+  'Dashboard Care': ['M36 100 H164', 'M56 100 V66', 'M80 100 V50', 'M104 100 V74', 'M128 100 V42', 'M150 24 A14 14 0 1 1 136 38', 'M150 18 L150 30 L138 24', '#F M124 44 H132 V52 H124 Z'],
+  'Design Hours': ['M36 30 H100 V94 H36 Z', 'M68 42 V62 L82 70', 'M132 26 L164 60 L144 96 L124 60 Z', 'M144 60 V78', '#F M140 54 H148 V62 H140 Z'],
+  'AI Assistant Care': ['M30 26 H150 V78 H94 L78 94 V78 H30 Z', 'M48 44 H132', 'M48 60 H112', 'M160 66 L166 80 L180 86 L166 92 L160 106 L154 92 L140 86 L154 80 Z', '#F M156 28 H168 V40 H156 Z'],
+  'Managed Hosting and Care': ['M50 18 H150 V42 H50 Z', 'M50 50 H150 V74 H50 Z', 'M50 82 H150 V106 H50 Z', 'M110 30 H136', 'M110 62 H136', 'M110 94 H136', '#F M62 26 H70 V34 H62 Z'],
+  'Managed Hosting and Care: Plus': ['M36 30 H116 V54 H36 Z', 'M36 62 H116 V86 H36 Z', '#F M48 38 H56 V46 H48 Z', 'M132 88 L164 56 L172 64 L140 96 Z', 'M128 100 L132 88 L140 96 Z'],
+  'Knowledge Assistant Care': ['M28 30 H88 V96 H28 Z', 'M58 30 V96', 'M40 46 H52', 'M64 46 H78', 'M108 30 H176 V70 H140 L126 84 V70 H108 Z', 'M122 44 H164', 'M122 56 H150', '#F M164 76 H176 V88 H164 Z'],
+  'Long-Term Agreement rate card': ['M40 26 H160 V98 H40 Z', 'M40 44 H160', 'M64 18 V34', 'M136 18 V34', '#F M58 56 H72 V68 H58 Z', 'M86 56 H100 V68 H86 Z', 'M114 56 H128 V68 H114 Z', 'M58 78 H72 V90 H58 Z', 'M86 78 H100 V90 H86 Z'],
 }
 
 SIDES = {
@@ -96,8 +113,8 @@ def mosaic(picks, base, cls=''):
     return f'<div class="sd-mosaic sd-mosaic--{n} {cls}" data-reveal>{"".join(tiles)}</div>'
 
 
-def art(name):
-    paths = ''.join(f'<path class="fill" d="{d[3:]}"/>' if d.startswith('#F ') else f'<path d="{d}"/>' for d in ART.get(name, []))
+def art(name, table=None):
+    paths = ''.join(f'<path class="fill" d="{d[3:]}"/>' if d.startswith('#F ') else f'<path d="{d}"/>' for d in (table or ART).get(name, []))
     return f'<svg class="mx-art" viewBox="0 0 200 120" aria-hidden="true">{paths}</svg>' if paths else ''
 
 
@@ -138,115 +155,139 @@ def page(key):
     menu = ''.join(f'<a href="#{slug(ln["name"])}">{E(SHORT.get(ln["name"], ln["name"]))}</a>' for ln in c['lines'])
     menu += '<a href="#plans">Plans</a><a href="#questions">Questions</a><a href="#prices">Price list</a>'
 
-    who = ''.join(f'''
+    who = ''.join(f"""
         <article class="sd-aud" data-art>
+          <div class="sd-aud__text">
+            <h3>{E(w['name']).replace('-', '\u2011')}</h3>
+            <p class="sd-aud__head">{E(w['headline'])}</p>
+            <p>{E(w['description'])}</p>
+            <p class="sd-for"><span>Good starting points</span> {link_list(w['good_starting_points'])}</p>
+          </div>
           {art(w['name'])}
-          <h3>{E(w['name'])}</h3>
-          <p class="sd-aud__head">{E(w['headline'])}</p>
-          <p>{E(w['description'])}</p>
-          <p class="sd-for"><span>Good starting points</span> {link_list(w['good_starting_points'])}</p>
-        </article>''' for w in c['who'])
+        </article>""" for w in c['who'])
 
-    def service(s):
-        get = ''.join(f'<li>{E(x)}</li>' for x in s['get'])
-        return f'''
-            <article class="sd-card" id="{slug(s['name'])}">
-              <h4>{E(s['name'])}</h4>
-              <p class="sd-card__tag">{E(s['tagline'])}</p>
-              <p class="sd-amount">{amount(s['price'])}</p>
-              <p class="sd-card__time">{E(dot(s['timeline']))}</p>
-              <details class="sd-more">
-                <summary>See what is included</summary>
-                <p>{E(s['full_description'])}</p>
-                <ul>{get}</ul>
-                <p class="sd-for"><span>Best for</span> {E(dot(s['best_for']))}</p>
-              </details>
-              <a class="sd-card__go" href="{quote_url(s['name'])}" aria-label="{E(s['button'])}">Get a quote <span aria-hidden="true">→</span></a>
-            </article>'''
+    def first_sentence(text):
+        """A package's one line without the price and time at its end."""
+        return re.split(r'(?<=\.)\s+(?=(?:From )?(?:CAD|USD) )', text)[0]
+
+    def front_back(cid, kind, name, lead, amt, time, back, book_text, book_url, extra=''):
+        """A card that turns over: the front says what it is and what it costs; the back says what is in it."""
+        return f"""
+            <article class="sd-flip sd-flip--{kind}" id="{cid}">
+              <div class="sd-flip__in">
+                <div class="sd-face sd-face--front">
+                  <h4>{E(name)}</h4>
+                  <p class="sd-face__lead">{E(lead)}</p>
+                  <p class="sd-amount">{amt}</p>
+                  <p class="sd-facts"><span>{ic('Clock01Icon')}{E(time)}</span>{extra}</p>
+                  <p class="sd-face__acts">
+                    <button type="button" class="sd-turn" aria-expanded="false" aria-controls="{cid}-back">{ic('InformationCircleIcon')}See what is included</button>
+                    <a class="sd-go" href="{book_url}">{E(book_text)}{ic('ArrowRight02Icon')}</a>
+                  </p>
+                </div>
+                <div class="sd-face sd-face--back" id="{cid}-back">
+                  <p class="sd-face__mini"><span>{E(name)}</span><span>{amt_plain(amt)} · {E(time)}</span></p>
+                  {back}
+                  <p class="sd-face__acts">
+                    <button type="button" class="sd-turn sd-turn--back" aria-expanded="true" aria-controls="{cid}-back">{ic('ArrowLeft02Icon')}Back</button>
+                    <a class="sd-go" href="{book_url}">{E(book_text)}{ic('ArrowRight02Icon')}</a>
+                  </p>
+                </div>
+              </div>
+            </article>"""
+
+    def amt_plain(html_amt):
+        return re.sub(r'<[^>]+>', ' ', html_amt).replace('  ', ' ').strip()
+
+    def checks(items, icon):
+        return '<ul class="sd-ticks">' + ''.join(f'<li>{ic(icon)}{E(x)}</li>' for x in items) + '</ul>'
+
+    def service(s_):
+        back = (f'<p class="sd-sub">What you get</p>{checks(s_["get"], "CheckmarkCircle02Icon")}'
+                f'<p class="sd-who-for">{ic("UserGroupIcon")}<span>{E(dot(s_["best_for"]))}</span></p>')
+        return front_back(slug(s_['name']), 'svc', s_['name'], s_['tagline'], amount(s_['price']), dot(s_['timeline']),
+                          back, 'Get a quote', quote_url(s_['name']))
 
     def package(p):
-        inc = ''.join(f'<li>{E(x)}</li>' for x in p['included'])
-        exc = ''.join(f'<li>{E(x)}</li>' for x in p['excluded'])
-        return f'''
-            <article class="sd-card sd-card--pack" id="{slug(p['name'])}">
-              <p class="sd-card__kind">Package</p>
-              <h4>{E(p['name'])}</h4>
-              <p class="sd-card__tag">{E(p['description'])}</p>
-              <p class="sd-amount">{amount(p['price'])}</p>
-              <p class="sd-card__time">{E(dot(p['timeline']))}</p>
-              <details class="sd-more">
-                <summary>See what is included</summary>
-                <div class="sd-pack__lists">
-                  <div><p class="sd-sub">Included</p><ul>{inc}</ul></div>
-                  <div><p class="sd-sub">Not included</p><ul>{exc}</ul></div>
-                </div>
-                <p class="sd-for"><span>Good next steps</span> {link_list(p['good_next_steps'])}</p>
-              </details>
-              <a class="sd-card__book" href="{quote_url('Package: ' + p['name'])}">{E(p['button'])} <span aria-hidden="true">→</span></a>
-            </article>'''
+        back = (f'<div class="sd-pack__lists"><div><p class="sd-sub">Included</p>{checks(p["included"], "CheckmarkCircle02Icon")}</div>'
+                f'<div><p class="sd-sub">Not included</p>{checks(p["excluded"], "CancelCircleIcon")}</div></div>'
+                f'<p class="sd-for"><span>Good next steps</span> {link_list(p["good_next_steps"])}</p>')
+        extra = f'<span>{ic("CheckmarkCircle02Icon")}{len(p["included"])} things included</span>'
+        return front_back(slug(p['name']), 'pack', p['name'], first_sentence(p.get('one_line') or p['description']), amount(p['price']),
+                          dot(p['timeline']), back, f'Book {p["name"]}', quote_url('Package: ' + p['name']), extra)
 
     def block(ln):
         note = f'\n          <p class="sd-note">{E(NOTES[ln["name"]])}</p>' if ln['name'] in NOTES else ''
         pics = [(LINE_SET[ln['name']], i) for i in range(len(REEL[LINE_SET[ln['name']]]['files']))]
-        return f'''
+        return f"""
         <div class="sd-block" id="{slug(ln['name'])}">
           <div class="sd-block__head">
             <div class="sd-block__text">
-              <h3><i class="sq" data-dot aria-hidden="true"></i>{E(ln['name'])}</h3>
+              <h3 class="sd-hug" data-dot data-dot-hug>{E(ln['name'])}</h3>
               <p class="sd-block__short">{E(ln.get('short', ''))}</p>
               <p>{E(ln['full'])}</p>
             </div>
             {mosaic(pics, base)}
           </div>
-          <p class="sd-row-label">Packages</p>
           <div class="sd-packs">{''.join(package(p) for p in ln['packages'])}
           </div>
-          <p class="sd-row-label">Services</p>
-          <div class="sd-cards">{''.join(service(s) for s in ln['services'])}
+          <div class="sd-cards">{''.join(service(x) for x in ln['services'])}
           </div>{note}
-        </div>'''
+        </div>"""
     lines = ''.join(block(ln) for ln in c['lines'])
 
     def plan(p):
         note = f'\n          <p class="sd-plan__note">{E(p["note"])}</p>' if p.get('note') else ''
         amt = f'\n          <p class="sd-amount">{amount(p["price"])}</p>' if p.get('price') else ''
-        return f'''
-        <article class="sd-card sd-card--plan" id="{slug(p['name'])}">
+        return f"""
+        <article class="sd-plan" id="{slug(p['name'])}" data-art>
+          {art(p['name'], PLAN_ART)}
           <h3>{E(p['name'])}</h3>
-          <p class="sd-for"><span>For</span> {E(dot(p['for']))}</p>{amt}
-          <p class="sd-card__tag">{E(p['included'])}</p>{note}
-        </article>'''
+          <p class="sd-plan__for">{E(dot(p['for']))}</p>{amt}
+          <p class="sd-plan__inc">{E(p['included'])}</p>{note}
+        </article>"""
     plans = ''.join(plan(p) for p in c['plans']['items'])
 
-    faq = ''.join(f'''
-        <details class="mx-faq"><summary>{E(f['q'])}</summary><p>{E(f['a'])}</p></details>''' for f in c['faq'])
+    faq = ''.join(f"""
+        <details class="mx-faq"><summary>{E(f['q'])}</summary><p>{E(f['a'])}</p></details>""" for f in c['faq'])
 
     rows = ''.join('\n            <tr>' + ''.join(f'<td>{E(x)}</td>' for x in (r[1], r[0], r[2], r[3])) + '</tr>' for r in c['prices'])
+    th = lambda icon, label: f'<th scope="col"><span class="sd-th">{ic(icon)}{E(label)}</span></th>'
 
-    out = head(base, d['meta_title'], d['desc'], 'img/work/cei-brand/cei-brand_card.jpg', f'\n<script src="{base}js/extras.js" defer></script>') + header(base, d['menu']) + f'''
+    out = head(base, d['meta_title'], d['desc'], 'img/work/cei-brand/cei-brand_card.jpg', f'\n<script src="{base}js/extras.js" defer></script>') + header(base, d['menu']) + f"""
 
 <main id="main">
-  <section class="pg-hero sd-hero" data-tone="light" aria-labelledby="page-title">
-    <div class="ed-wrap sd-hero__grid">
-      <div class="sd-hero__text">
-        <h1 class="pg-title sd-title" id="page-title">{E(h['headline'].rstrip('.'))}<span class="mx-stop" data-dot data-dot-at="0.42"></span></h1>
-        <p class="cs-lead">{E(h['supporting_text'])}</p>
-        <p class="sd-actions"><a class="pg-btn" href="{quote_url()}">{E(btn1)} <span aria-hidden="true">→</span></a><a class="sd-link" href="#services">{E(btn2)} <span aria-hidden="true">↓</span></a></p>
-        <p class="sd-other">{E(other_q)} <a href="{base}{other_key}/" data-side-pick="{other_key}">{E(other_link)} <span aria-hidden="true">→</span></a></p>
+  <!-- The opening holds for a screen: first the headline and the buttons, then, as you scroll,
+       the supporting line takes over in large type (js/extras.js); then the page moves on. -->
+  <section class="pg-hero sd-hero" data-pin data-tone="light" aria-labelledby="page-title">
+    <div class="pin-stage">
+      <div class="ed-wrap sd-hero__grid">
+        <div class="sd-hero__text">
+          <div class="sd-step sd-step--1">
+            <h1 class="pg-title sd-title" id="page-title">{E(h['headline'].rstrip('.'))}<span class="mx-stop" data-dot data-dot-to="0.28"></span></h1>
+            <p class="sd-actions"><a class="pg-btn" href="{quote_url()}">{E(btn1)} <span aria-hidden="true">→</span></a><a class="sd-link" href="#services">{E(btn2)} <span aria-hidden="true">↓</span></a></p>
+          </div>
+          <div class="sd-step sd-step--2">
+            <p class="sd-hero__big">{E(h['supporting_text'].rstrip('.'))}<span class="mx-stop" data-dot data-dot-from="0.34"></span></p>
+            <p class="sd-other">{E(other_q)} <a href="{base}{other_key}/" data-side-pick="{other_key}">{E(other_link)} <span aria-hidden="true">→</span></a></p>
+          </div>
+        </div>
+        {mosaic(d['hero'], base, 'sd-mosaic--hero')}
       </div>
-      {mosaic(d['hero'], base, 'sd-mosaic--hero')}
     </div>
   </section>
-
-  <nav class="sd-menu" aria-label="On this page"><div class="sd-menu__in">{menu}</div></nav>
 
   <section class="ed-section pg-tight" data-tone="light" aria-labelledby="who-title">
     <div class="ed-wrap">
       <h2 class="pg-h2 pg-h2--spaced" id="who-title">Who we work with<span class="mx-stop" data-dot></span></h2>
-      <div class="sd-auds sd-auds--{len(c['who'])}">{who}
+      <div class="sd-auds">{who}
       </div>
     </div>
   </section>
+
+  <!-- The section menu holds under the header through these sections and leaves with the last. -->
+  <div class="sd-scope">
+  <nav class="sd-menu" aria-label="On this page"><div class="sd-menu__in">{menu}</div></nav>
 
   <section class="ed-section" id="services" data-tone="light" aria-labelledby="lines-title">
     <div class="ed-wrap">
@@ -261,7 +302,7 @@ def page(key):
     <div class="ed-wrap">
       <h2 class="pg-h2" id="plans-title">{E(c['plans']['title'])}<span class="mx-stop" data-dot></span></h2>
       <p class="sd-intro">{E(c['plans']['intro'])}</p>
-      <div class="sd-plans">{plans}
+      <div class="sd-plans sd-plans--{len(c['plans']['items'])}">{plans}
       </div>
     </div>
   </section>
@@ -280,13 +321,14 @@ def page(key):
       <p class="sd-intro">{E(PRICE_NOTE)}</p>
       <div class="sd-table" tabindex="0" role="region" aria-labelledby="prices-title">
         <table>
-          <thead><tr><th scope="col">Service or package</th><th scope="col">Service line</th><th scope="col">Timeline</th><th scope="col">Price, before tax</th></tr></thead>
+          <thead><tr>{th('PackageIcon', 'Service or package')}{th('Layers01Icon', 'Service line')}{th('Clock01Icon', 'Timeline')}{th('Tag01Icon', 'Price, before tax')}</tr></thead>
           <tbody>{rows}
           </tbody>
         </table>
       </div>
     </div>
   </section>
+  </div>
 
   <section class="pg-band" data-dot="section" data-tone="orange" aria-labelledby="band-title">
     <div class="ed-wrap">
@@ -300,7 +342,7 @@ def page(key):
 {footer(base)}
 </body>
 </html>
-'''
+"""
     # Mark the page's side on <html>, so the site remembers it (js/site.js).
     return out.replace('<html lang="en" class="no-js pg">', f'<html lang="en" class="no-js pg" data-side="{key}">', 1)
 

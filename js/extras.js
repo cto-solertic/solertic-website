@@ -1,5 +1,8 @@
 // Small motions on the homepage and the business and development pages, with or without the travelling dot:
 //   - .sd-menu     the section menu marks the section in view
+//   - .sd-flip     cards that turn over to show what is included
+//   - .sd-hero     the opening that holds: headline first, then the supporting line
+//   - [data-dot-hug] titles that turn white while the orange dot sits behind them
 //   - [data-art]   orange line drawings that draw themselves in as they arrive, and again under the pointer
 //   - .mx-faq      questions that slide open, with the answer streaming in very fast, like generated text
 // With reduced motion, drawings show at once and questions open plainly.
@@ -27,6 +30,54 @@
     };
     addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
     mark();
+  }
+
+  // --- Cards that turn over (business and development pages) --------------------------------
+  // The front says what it is and what it costs; "See what is included" turns it to the back.
+  // The face that is turned away is inert, so keyboard and screen readers only meet the one in view.
+  const flips = [...document.querySelectorAll('.sd-flip')];
+  if (flips.length) {
+    html.classList.add('js-flip');
+    for (const card of flips) {
+      const front = card.querySelector('.sd-face--front'), back = card.querySelector('.sd-face--back');
+      const set = on => {
+        card.classList.toggle('is-flipped', on);
+        front.inert = on; back.inert = !on;
+        card.querySelectorAll('.sd-turn').forEach(b => b.setAttribute('aria-expanded', String(on)));
+        (on ? back : front).querySelector('.sd-turn')?.focus({ preventScroll: true });
+      };
+      back.inert = true;
+      card.querySelectorAll('.sd-turn').forEach(b => b.addEventListener('click', () => set(!card.classList.contains('is-flipped'))));
+    }
+  }
+
+  // --- The opening that holds (business and development pages) ------------------------------
+  // First the headline and the buttons; a third of the way through the hold, the supporting line.
+  const steps = document.querySelector('.sd-hero');
+  if (steps && steps.hasAttribute('data-pin')) {
+    const tick = () => {
+      const r = steps.getBoundingClientRect(), p = -r.top / Math.max(1, r.height - innerHeight);
+      steps.classList.toggle('is-2', p > 0.3);
+    };
+    addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true });
+    tick();
+  }
+
+  // --- Titles the orange dot hugs: white while it sits behind them, black otherwise ----------
+  const hugs = [...document.querySelectorAll('[data-dot-hug]')];
+  if (hugs.length) {
+    const check = () => {
+      const dot = document.querySelector('.dot');
+      if (!dot) return;
+      const d = dot.getBoundingClientRect();
+      for (const h of hugs) {
+        const b = h.getBoundingClientRect();
+        const ix = Math.max(0, Math.min(d.right, b.right) - Math.max(d.left, b.left)), iy = Math.max(0, Math.min(d.bottom, b.bottom) - Math.max(d.top, b.top));
+        h.classList.toggle('is-hugged', ix * iy > b.width * b.height * 0.6);
+      }
+    };
+    const loop = () => { check(); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
   }
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;

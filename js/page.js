@@ -7,7 +7,9 @@
 //                           "logo"    the square on the footer wordmark (the last stop)
 //                           "fill"    inside a pinned stage: fills the whole screen while it is held
 //                           data-dot-at="0.55" where on screen a small stop sits when the dot lands
+//                           data-dot-from/-to  inside a pin: the part of it (0 to 1) the stop is held for
 //                           data-dot-sticky   a bullet on a sticky card (held while the card is stuck)
+//                           data-dot-hug      the dot rests behind the whole title (js/extras.js turns it white there)
 //   [data-pin]              a section whose stage (.pin-stage or .mx-roll__stage) sticks;
 //                           stops inside it are held for the whole pin
 //   [data-roll]             a pinned list whose titles roll up through one line (see mix.css)
@@ -242,8 +244,9 @@
         const s = pin.stage.getBoundingClientRect();
         // "fill" covers the whole stage (square corners); anything else is a brand square.
         const rect = { x: b.left, y: b.top - s.top, w: b.width, h: b.height, r: kind === 'fill' ? 0 : b.width * 0.14 };
-        const from = +(el.dataset.dotFrom || 0);
-        stops.push({ at: pin.start + from * (pin.end - pin.start), pinned: true, pin, rest: rect }, { at: pin.end, pinned: true, pin, rest: rect });
+        // data-dot-from / data-dot-to: the part of the pin (0 to 1) the dot holds this stop for.
+        const from = +(el.dataset.dotFrom || 0), to = +(el.dataset.dotTo || 1);
+        stops.push({ at: pin.start + from * (pin.end - pin.start), pinned: true, pin, rest: rect }, { at: pin.start + to * (pin.end - pin.start), pinned: true, pin, rest: rect });
         continue;
       }
       if (el.hasAttribute('data-dot-sticky')) {
@@ -265,7 +268,9 @@
       }
       // Never before the top of the page, so the dot starts on a title that is already on screen.
       const at = Math.max(0, docTop(el) - vh * +(el.dataset.dotAt || 0.55));
-      stops.push({ at, pinned: false, rest: { x: b.left, y: b.top + scrollY - at, w: b.width, h: b.height, r: b.width * 0.14 } });
+      // A title the dot hugs (data-dot-hug) gets the brand corner on its height, not its width.
+      const r = el.hasAttribute('data-dot-hug') ? b.height * 0.14 : b.width * 0.14;
+      stops.push({ at, pinned: false, rest: { x: b.left, y: b.top + scrollY - at, w: b.width, h: b.height, r } });
     }
     cards.forEach(c => { c.style.position = ''; c.style.top = ''; });
     for (let i = 1; i < stops.length; i++) stops[i].at = Math.max(stops[i].at, stops[i - 1].at + 1);
