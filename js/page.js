@@ -9,7 +9,7 @@
 //                           data-dot-at="0.55" where on screen a small stop sits when the dot lands
 //                           data-dot-from/-to  inside a pin: the part of it (0 to 1) the stop is held for
 //                           data-dot-sticky   a bullet on a sticky card (held while the card is stuck)
-//                           data-dot-hug      the dot rests behind the whole title (js/extras.js turns it white there)
+//                           data-dot-hug      the dot rests behind the element and js/extras.js turns its words white there
 //   [data-pin]              a section whose stage (.pin-stage or .mx-roll__stage) sticks;
 //                           stops inside it are held for the whole pin
 //   [data-roll]             a pinned list whose titles roll up through one line (see mix.css)
@@ -268,7 +268,7 @@
       }
       // Never before the top of the page, so the dot starts on a title that is already on screen.
       const at = Math.max(0, docTop(el) - vh * +(el.dataset.dotAt || 0.55));
-      // A title the dot hugs (data-dot-hug) gets the brand corner on its height, not its width.
+      // A short title the dot hugs (data-dot-hug) gets the brand corner on its height, not its width.
       const r = el.hasAttribute('data-dot-hug') ? b.height * 0.14 : b.width * 0.14;
       stops.push({ at, pinned: false, rest: { x: b.left, y: b.top + scrollY - at, w: b.width, h: b.height, r } });
     }

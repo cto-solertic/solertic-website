@@ -476,8 +476,8 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
 .mx-faq:last-child { border-bottom: 1px solid rgb(18 18 17 / 0.16); }
 .mx-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); font: 500 var(--fs-h3) / 1.25 var(--font-title); }
 .mx-faq summary::-webkit-details-marker { display: none; }
-.mx-faq summary::after { content: ""; flex: none; width: 1.2em; height: 1.2em; align-self: center; background: var(--orange); -webkit-mask: var(--hi-plus) center / contain no-repeat; mask: var(--hi-plus) center / contain no-repeat; }
-.mx-faq[open] summary::after { -webkit-mask-image: var(--hi-minus); mask-image: var(--hi-minus); }
+.mx-faq summary::after { content: "+"; color: var(--orange); }
+.mx-faq[open] summary::after { content: "\2212"; }
 .mx-faq p { margin-top: var(--space-4); font: 300 var(--fs-body) / 1.55 var(--font-text); max-width: 60ch; }
 @media (max-width: 1100px) { .mx-why__item { grid-template-columns: 1fr; } .mx-why__item .mx-art { grid-row: auto; max-width: 260px; } .mx-start__grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 760px) {

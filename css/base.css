@@ -104,10 +104,9 @@ p { text-wrap: pretty; }
   html { scroll-behavior: auto; }
 }
 
-/* Icons: Hugeicons only (source/hugeicons.py). Inline SVG that takes the text colour. */
+/* Small icons: Hugeicons (source/hugeicons.py), inline SVG in the text colour. Large arrows and
+   the question + and − stay the typeface's own glyphs, which are sharper at that size. */
 .hi { display: inline-block; width: 1.15em; height: 1.15em; flex: none; vertical-align: -0.22em; }
 :root {
   --hi-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24' fill='none'%3E%3Cpath d='M18.5 12L4.99997 12' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5'/%3E%3Cpath d='M13 18C13 18 19 13.5811 19 12C19 10.4188 13 6 13 6' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5'/%3E%3C/svg%3E");
-  --hi-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24' fill='none'%3E%3Cpath d='M12 4V20M20 12H4' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5'/%3E%3C/svg%3E");
-  --hi-minus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24' fill='none'%3E%3Cpath d='M20 12L4 12' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5'/%3E%3C/svg%3E");
 }

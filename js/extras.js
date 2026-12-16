@@ -2,7 +2,7 @@
 //   - .sd-menu     the section menu marks the section in view
 //   - .sd-flip     cards that turn over to show what is included
 //   - .sd-hero     the opening that holds: headline first, then the supporting line
-//   - [data-dot-hug] titles that turn white while the orange dot sits behind them
+//   - [data-dot-hug] blocks whose words turn white while the orange dot sits behind them
 //   - [data-art]   orange line drawings that draw themselves in as they arrive, and again under the pointer
 //   - .mx-faq      questions that slide open, with the answer streaming in very fast, like generated text
 // With reduced motion, drawings show at once and questions open plainly.

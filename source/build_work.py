@@ -254,7 +254,7 @@ def case_page(p, nxt):
     <div class="ed-wrap">
       <a class="cs-next__link" href="{nxt['slug']}.html">
         <span class="cs-next__label" id="next-title">Next project</span>
-        <span class="cs-next__name">{E(nxt['title'])} <span aria-hidden="true">{ARR_R}</span></span>
+        <span class="cs-next__name">{E(nxt['title'])} <span aria-hidden="true">→</span></span>
         <span class="cs-next__img" aria-hidden="true"><img src="{base}{nk}" alt="" width="{nw}" height="{nh}" loading="lazy"></span>
       </a>
     </div>
@@ -285,7 +285,7 @@ def card(p, kind, base=''):
         <li class="wk-card wk-card--{kind}" data-disc="{disc}">
           <a href="work/{slug}.html">
             <figure class="wk-card__img" data-reveal>{tag}</figure>
-            <h2 class="wk-card__title">{E(p['title'])}<span class="wk-card__arrow" aria-hidden="true">{ARR_R}</span></h2>
+            <h2 class="wk-card__title">{E(p['title'])}<span class="wk-card__arrow" aria-hidden="true">→</span></h2>
             <p class="wk-card__desc">{E(p['descriptor'])}</p>
             <p class="wk-card__labels"><i class="sq" data-dot aria-hidden="true"></i>{''.join(f'<span>{E(l)}</span>' for l in labels)}</p>
           </a>

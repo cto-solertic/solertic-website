@@ -7,7 +7,7 @@ out until there is a place to buy them.
 
 Layout, top to bottom: a held opening (the headline, then the supporting line) beside a mosaic of
 the work; who we work with, a row each with an orange drawing; then, under a sticky menu, each
-service line (its title hugged by the orange dot, its mosaic, its packages and services as cards that
+service line (its head, title to mosaic, hugged by the orange dot, its mosaic, its packages and services as cards that
 turn over to show what is in them), monthly plans in tall columns, questions, the price list.
 Icons are Hugeicons (source/icons.json).
 The mosaics use the reel's light copies (img/reel, made by source/build_reel.py, run it first). Run:
@@ -222,9 +222,9 @@ def page(key):
         pics = [(LINE_SET[ln['name']], i) for i in range(len(REEL[LINE_SET[ln['name']]]['files']))]
         return f"""
         <div class="sd-block" id="{slug(ln['name'])}">
-          <div class="sd-block__head">
+          <div class="sd-block__head" data-dot="panel" data-dot-hug>
             <div class="sd-block__text">
-              <h3 class="sd-hug" data-dot data-dot-hug>{E(ln['name'])}</h3>
+              <h3 class="sd-block__title">{E(ln['name'])}<span class="mx-stop" data-dot></span></h3>
               <p class="sd-block__short">{E(ln.get('short', ''))}</p>
               <p>{E(ln['full'])}</p>
             </div>
