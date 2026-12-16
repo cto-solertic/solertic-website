@@ -68,8 +68,8 @@
    its line and the buttons sit, so they read even over white mockups; a touch at the top for the menu. */
 .dot__reel::after, html:not(.mx-live) .mx-hero__panel::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 2;
   background:
-    linear-gradient(to right, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.32) 38%, rgb(0 0 0 / 0) 68%),
-    linear-gradient(to top, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.3) 55%, rgb(0 0 0 / 0.12) 80%, rgb(0 0 0 / 0.3)); }
+    linear-gradient(to right, rgb(0 0 0 / 0.26), rgb(0 0 0 / 0.14) 38%, rgb(0 0 0 / 0) 62%),
+    linear-gradient(to top, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.18) 50%, rgb(0 0 0 / 0.1) 80%, rgb(0 0 0 / 0.26)); }
 /* Without motion: one picture, still. */
 html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/cei-brand/01.jpg) center / contain no-repeat; }
 .mx-intro { overflow: hidden; }
@@ -401,7 +401,7 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
 }
 
 /* --- Hero text: headline, one supporting line and two actions, white over the reel. --- */
-.mx-hero__title { max-width: none; text-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 2px 28px rgb(0 0 0 / 0.35); right: calc(var(--edge) * 2 + 4rem); }
+.mx-hero__title { max-width: none; text-shadow: 0 1px 3px rgb(0 0 0 / 0.35), 0 2px 32px rgb(0 0 0 / 0.45); right: calc(var(--edge) * 2 + 4rem); }
 .mx-hero__title h1 { font: inherit; letter-spacing: inherit; font-size: min(clamp(1.75rem, 0.9rem + 2.4vw, 3.5rem), 6.4svh); max-width: 20ch; }
 .mx-hero__sub { margin-top: var(--space-4); font: 300 min(var(--fs-body), 3svh) / 1.4 var(--font-text); letter-spacing: 0; max-width: 40ch; }
 .mx-hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); margin-top: min(var(--space-6), 3svh); font: 400 var(--fs-small) / 1 var(--font-title); letter-spacing: 0; }
