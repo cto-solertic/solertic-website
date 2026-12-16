@@ -13,9 +13,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = json.load(open(os.path.join(ROOT, 'source', 'projects.json')))
 E = lambda s: html.escape(s, quote=True)
 
-# Work page order: the feature project first.
-ORDER = ['cei-brand', 'kebabco-brand', 'zaytoun-brand', 'adroit-templates', 'ohw-dashboard',
-         'snapsolutions-platform', 'purplebird-brand', 'ohw-brand', 'ipas-booklet']
+# Work page order, in rows: one big, then two side by side, again and again.
+ORDER = ['cei-brand',
+         'kebabco-brand', 'zaytoun-brand',
+         'ohw-dashboard',
+         'adroit-templates', 'snapsolutions-platform',
+         'purplebird-brand',
+         'ipas-booklet', 'ohw-brand']
 BY = {p['slug']: p for p in P}
 
 # Alt text per image, from what each picture shows.
@@ -288,7 +292,8 @@ def card(p, kind, base=''):
 def work_page():
     cards = []
     for i, slug in enumerate(ORDER):
-        kind = 'feature' if i == 0 else ('small' if i % 2 == 1 else 'large')
+        # Every third card, from the first, is big across the page; the two after it share a row.
+        kind = 'feature' if i % 3 == 0 else 'pair'
         cards.append(card(BY[slug], kind))
     filters = ['Brand', 'Website', 'App', 'Document kit']
     chips = ''.join(f'<button type="button" class="wk-filter" data-filter="{f.lower().replace(" ", "-")}" aria-pressed="false">{f}</button>' for f in filters)
