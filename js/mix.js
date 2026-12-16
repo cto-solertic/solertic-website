@@ -262,6 +262,7 @@
 
   const mark = $('.ed-mark'), nav = $('.ed-nav'), band = $('.mx-band');
   const hero = $('.mx-hero'), panel = $('.mx-hero__panel');
+  const aboutMark = $('.ed-about__mark');
   const scrubs = $$('[data-scrub]').map(el => ({ el, words: $$('.w', el), last: [] }));
   const rolls = $$('[data-roll]').map(el => {
     const stage = $('.mx-roll__stage', el);
@@ -335,6 +336,7 @@
         // and there is always a card coming, so no long empty stretches.
         const lanes = [0, vh * 0.2], GAP = 40;
         for (const it of items) {
+          if (it.el.matches('[data-deep]')) { it.h = 0; it.base = -9999; it.k = 1; continue; }
           const k = lanes[0] <= lanes[1] ? 0 : 1;
           it.el.dataset.lane = k;
           it.h = it.el.offsetHeight;
@@ -371,6 +373,8 @@
     // It reaches the title as the doors come into view and stays there while they pass.
     if (doorStop) stops.push({ ...free(doorStop, docTop(doorStop) - vh * 0.3), hold: $('.mx-doors__grid').offsetHeight * 0.9 });
     L.doors = doors.map(el => ({ el, x: el.getBoundingClientRect().left, top: docTop(el), w: el.offsetWidth, h: el.offsetHeight, r: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0 }));
+    // About: the dot settles behind the S (which turns white on it), then goes on to the statement's full stop.
+    if (aboutMark) stops.push({ ...free(aboutMark, docTop(aboutMark) - vh * 0.55), hold: vh * 0.2 });
     stops.push(free(stopsIn[0], docTop(stopsIn[0]) - vh * 0.6));
     const svc = rolls[0], marker = $('.mx-roll__marker', svc.el);
     const mr = inStage(marker, svc.stage);
@@ -559,8 +563,16 @@
   // Header colour and the pill follow the real scroll.
   let tone = null, place = -1, heroInk = null;
   const heroText = [$('.mx-hero__title'), $('.mx-hero__cue')].filter(Boolean);
+  let markOn = null;
   function chrome(y) {
     let t;
+    // The About S is white while the dot covers it, black otherwise.
+    if (aboutMark) {
+      const d = dot.getBoundingClientRect(), b = aboutMark.getBoundingClientRect();
+      const ix = Math.max(0, Math.min(d.right, b.right) - Math.max(d.left, b.left)), iy = Math.max(0, Math.min(d.bottom, b.bottom) - Math.max(d.top, b.top));
+      const on = ix * iy > b.width * b.height * 0.8;
+      if (on !== markOn) { markOn = on; aboutMark.classList.toggle('is-on', on); }
+    }
     // The hero text is white while the reel is behind it. Once the dot shrinks off it (white page) or the
     // reel has given way to the orange, it turns black, with a black button.
     if (heroText.length) {
@@ -631,6 +643,23 @@
       d.addEventListener('blur', off);
     }
     addEventListener('scroll', request, { passive: true });
+    // "From the studio": scrolling down into it and stopping part way, the page moves on quickly by
+    // itself until the gallery fills the screen with its title in the middle.
+    if (gallery && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let snapT = 0, lastY = scrollY, down = false, snapping = false;
+      addEventListener('scroll', () => {
+        down = scrollY > lastY; lastY = scrollY;
+        clearTimeout(snapT);
+        if (snapping) return;
+        snapT = setTimeout(() => {
+          const top = L.gal.start - scrollY;
+          if (!down || top < vh * 0.06 || top > vh * 0.82) return;
+          snapping = true;
+          scrollTo({ top: L.gal.start, behavior: 'smooth' });
+          setTimeout(() => { snapping = false; }, 700);
+        }, 120);
+      }, { passive: true });
+    }
     addEventListener('resize', remeasure);
     new ResizeObserver(remeasure).observe(document.body);
     document.fonts?.ready.then(remeasure);

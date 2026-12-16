@@ -88,5 +88,5 @@ The header and footer are copied into each page. When a page links back to the h
 
 ## Placeholders still to replace
 
-- `hello@solertic.example` (homepage, template, footer).
+- `hello@solertic.com` (homepage, template, footer).
 - Branding cards show the Solertic identity; swap in client work as it is cleared.

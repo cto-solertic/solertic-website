@@ -21,7 +21,7 @@ Where things are on the homepage, top to bottom:
 - **How a project runs**: one `<li>` per step, title and paragraph.
 - **What we make**: the long line of capabilities, then a paragraph.
 - **Start a project**: the call to action and its paragraph.
-- **Email**: `hello@solertic.example` is a placeholder; replace every copy with the real address (homepage, About, Contact, and the `data-mailto` and `action` on the Contact form).
+- **Email**: `hello@solertic.com` is a placeholder; replace every copy with the real address (homepage, About, Contact, and the `data-mailto` and `action` on the Contact form).
 
 On the About page, the partner descriptions and the "Why one team" paragraph are draft copy written from the homepage; please check them. On the Contact page, the form writes the brief as an email in the visitor's own email app (the site has no server), so it needs the real address to be useful.
 
@@ -52,6 +52,6 @@ Everything in `img/` was made from the brand files. `t*` is the image strip, `b*
 
 ## Placeholders to replace before launch
 
-- hello@solertic.example, in the Start a project section and the footer
+- hello@solertic.com, in the Start a project section and the footer
 - The branding cards show pieces of the Solertic identity. Swap them for client projects as each one is cleared to show; the card sizes are listed in the case study structure doc.
 - Writings, LinkedIn, Instagram and Privacy Policy are in the Figma frame but are left out here until they have somewhere to link to.

@@ -229,3 +229,10 @@ html:not(.ed-live) .ed-pill { display: none; }
 
 /* Without motion the header scrolls away with the big wordmark. */
 html:not(.ed-live) .ed-header { position: absolute; }
+/* Home About: the side label reads a size up. */
+#about .ed-split__side { font: 400 var(--fs-h3) / 1.25 var(--font-title); }
+/* Home About: the S logo mark. The travelling dot rests behind it and the S turns white on it. */
+.ed-about__mark { position: relative; z-index: 1; aspect-ratio: 1; display: grid; place-items: center; overflow: visible; color: var(--black); transition: color 0.3s ease; }
+.ed-about__mark svg { width: 38%; height: auto; overflow: visible; }
+.ed-about__mark.is-on { color: var(--white); }
+html:not(.mx-live) .ed-about__mark { background: var(--orange); color: var(--white); border-radius: 14%; }

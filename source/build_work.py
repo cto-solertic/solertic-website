@@ -76,7 +76,7 @@ def footer(base):
     <nav class="ft__nav" aria-label="Footer">
       <a href="{base}about.html">About</a><a href="{base}work.html">Work</a><a href="{base}business/">Business</a><a href="{base}development/">NGOs and development</a><a href="{base}./#services">Services</a><a href="{base}contact.html">Contact</a>
     </nav>
-    <p class="ft__more"><a href="mailto:hello@solertic.example">hello@solertic.example</a></p>
+    <p class="ft__more"><a href="mailto:hello@solertic.com">hello@solertic.com</a></p>
     <a class="ft__end" href="#main">Back to top <span aria-hidden="true">↑</span></a>
   </div>
   <div class="ed-footer__mark ft__mark" data-tone="black" data-dot="logo">

@@ -323,7 +323,9 @@ html.tone-orange .ed-nav a[aria-current="page"]:not(.ed-nav__cta), html.tone-ora
   padding: clamp(24px, 3vw, 48px); border-radius: var(--ed-r); background: var(--silver); color: var(--black); text-decoration: none;
   transition: background-color 0.3s ease;
 }
-.mx-door__name { font: 500 var(--fs-h1) / 1.05 var(--font-title); letter-spacing: -0.015em; max-width: 12ch; }
+/* Two lines each (the line break is in the markup): the size follows the card so neither line wraps. */
+.mx-door { container-type: inline-size; }
+.mx-door__name { font: 500 min(var(--fs-h1), 7.4cqi) / 1.05 var(--font-title); letter-spacing: -0.015em; white-space: nowrap; }
 .mx-door__text { font: 300 var(--fs-body) / 1.45 var(--font-text); max-width: 34ch; }
 .mx-door__meta { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font: 400 var(--fs-small) / 1.3 var(--font-title); }
 .mx-door__arrow { font-size: 1.6em; transition: translate 0.35s var(--ease-out); }
@@ -350,15 +352,21 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
   .ed-gallery__items a:hover img { translate: 0 -6px; }
   .ed-gallery__items a:hover .ed-gallery__cap::after { opacity: 1; translate: 0 0; }
 }
-/* Far cards stay readable: a lighter fade than before, and they still take the pointer. */
-.ed-live .ed-gallery__items li[data-deep] { opacity: 0.7; }
-/* Phones: all 30 cards in two lanes (js/mix.js stacks them so they never overlap), at one depth,
+/* Depth: far cards are small, slow, soft and faded, behind the title; they sharpen under the pointer.
+   Near cards are large and fast and pass in front of it. */
+.ed-live .ed-gallery__items li[data-deep] { opacity: 0.5; z-index: 0; filter: blur(1.4px) saturate(0.85); transition: opacity 0.3s ease, filter 0.3s ease; }
+.ed-live .ed-gallery__items li[data-deep] .ed-gallery__cap { font-size: 0.8rem; }
+@media (hover: hover) and (pointer: fine) { .ed-live .ed-gallery__items li[data-deep]:hover { opacity: 1; filter: none; } }
+.ed-live .ed-gallery__items li[data-near] { z-index: 3; }
+/* Phones: the cards in two lanes (js/mix.js stacks them so they never overlap), at one depth,
    always behind the title and its "See the work" link. */
 @media (max-width: 760px) {
   .ed-live .ed-gallery__items li { width: 44%; left: auto; right: auto; opacity: 1; z-index: 1; }
   .ed-live .ed-gallery__items li[data-lane="0"] { left: 4%; }
   .ed-live .ed-gallery__items li[data-lane="1"] { right: 4%; }
-  .ed-live .ed-gallery__items li[data-deep], .ed-live .ed-gallery__items li[data-near] { opacity: 1; z-index: 1; }
+  .ed-live .ed-gallery__items li[data-near] { opacity: 1; z-index: 1; }
+  /* Phones keep the two lanes of cards as they were: the far ones are left out. */
+  .ed-live .ed-gallery__items li[data-deep] { display: none; }
   .ed-live .ed-gallery__more { z-index: 4; }
 }
 
@@ -425,32 +433,53 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
 
 /* --- Why Solertic, Popular starting points, Questions. --- */
 .mx-h2 { font: 500 var(--ed-fs-big) / 1 var(--font-title); letter-spacing: -0.02em; margin-bottom: clamp(40px, 5vw, 72px); }
-.mx-why__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(32px, 4vw, 56px) var(--gutter); }
-.mx-why__item, .mx-start__item { position: relative; display: flex; flex-direction: column; gap: var(--space-4); padding-top: var(--space-5); }
-.mx-why__item::before, .mx-start__item::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: rgb(18 18 17 / 0.16); }
-.mx-why__item h3 { display: flex; align-items: baseline; gap: 12px; font: 500 var(--fs-h3) / 1.15 var(--font-title); letter-spacing: -0.01em; }
-.mx-why__item .sq { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 14%; background: var(--orange); }
+/* Why Solertic: four cards, each with an orange line drawing that draws itself in as it arrives
+   (js/extras.js) and again under the pointer. */
+.mx-why__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gutter); }
+.mx-why__item { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr; column-gap: clamp(20px, 3vw, 48px); row-gap: var(--space-4); align-items: start; padding: clamp(24px, 3vw, 44px); border-radius: var(--ed-r); background: var(--silver); }
+.mx-why__item .mx-art { grid-row: 1 / span 2; width: 100%; height: auto; align-self: center; }
+.mx-why__item h3 { font: 500 var(--fs-h2) / 1.1 var(--font-title); letter-spacing: -0.01em; }
 .mx-why__item p { font: 300 var(--fs-small) / 1.5 var(--font-text); }
-.mx-start__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 4vw, 56px) var(--gutter); }
-.mx-start__item { color: var(--black); text-decoration: none; }
-.mx-start__item::after { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: var(--orange); transform: scaleX(0); transform-origin: 0 0; transition: transform 0.4s var(--ease-out); }
-@media (hover: hover) and (pointer: fine) { .mx-start__item:hover::after { transform: scaleX(1); } }
-.mx-start__item h3 { font: 500 var(--fs-h3) / 1.15 var(--font-title); letter-spacing: -0.01em; }
-.mx-start__item p { font: 300 var(--fs-small) / 1.5 var(--font-text); }
-.mx-start__meta { margin-top: auto; display: grid; gap: 2px; font: 400 var(--fs-label) / 1.4 var(--font-title) !important; color: rgb(18 18 17 / 0.66); }
-.mx-start__price { color: var(--black); font: 500 var(--fs-small) / 1.35 var(--font-title); }
-.mx-start__note { margin-top: clamp(32px, 4vw, 48px); font: 400 var(--fs-label) / 1.45 var(--font-title); color: rgb(18 18 17 / 0.66); }
+.mx-art { overflow: visible; }
+.mx-art path { fill: none; stroke: var(--orange); stroke-width: 2; stroke-linecap: butt; stroke-linejoin: miter; }
+.mx-art path.fill { fill: var(--orange); stroke: none; }
+.js-art .mx-art path:not(.fill) { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.6s var(--ease-out) calc(var(--i, 0) * 60ms); }
+.js-art .mx-art path.fill { opacity: 0; transform: scale(0.6); transform-box: fill-box; transform-origin: center; transition: opacity 0.3s ease calc(var(--i, 0) * 60ms), transform 0.45s var(--ease-out) calc(var(--i, 0) * 60ms); }
+.js-art .is-drawn .mx-art path:not(.fill) { stroke-dashoffset: 0; }
+.js-art .is-drawn .mx-art path.fill { opacity: 1; transform: none; }
+
+/* Popular starting points: pricing cards. Business prices show CAD large and USD under it. */
+.mx-start__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
+.mx-price { position: relative; display: flex; flex-direction: column; gap: var(--space-3); padding: clamp(24px, 2.6vw, 40px); border-radius: var(--ed-r); background: var(--silver); color: var(--black); text-decoration: none; transition: background-color 0.25s ease, transform var(--dur-press) var(--ease-out); }
+.mx-price:active { transform: scale(0.99); }
+.mx-price__side { display: inline-flex; align-items: center; gap: 8px; font: 400 var(--fs-label) / 1.2 var(--font-title); color: rgb(18 18 17 / 0.66); }
+.mx-price__side::before { content: ""; width: 8px; height: 8px; border-radius: 14%; background: var(--orange); }
+.mx-price h3 { font: 500 var(--fs-h2) / 1.1 var(--font-title); letter-spacing: -0.01em; }
+.mx-price__text { font: 300 var(--fs-small) / 1.5 var(--font-text); }
+.mx-price__amount { margin-top: auto; padding-top: var(--space-5); border-top: 1px solid rgb(18 18 17 / 0.16); display: grid; gap: 2px; }
+.mx-price__main { font: 500 var(--fs-h1) / 1 var(--font-title); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.mx-price__alt { font: 400 var(--fs-small) / 1.3 var(--font-title); color: rgb(18 18 17 / 0.66); }
+.mx-price__time { font: 400 var(--fs-label) / 1.3 var(--font-title); }
+.mx-price__go { margin-top: var(--space-3); font: 400 var(--fs-label) / 1.3 var(--font-title); text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; text-decoration-color: var(--orange); }
+.mx-price__go span { display: inline-block; transition: translate 0.3s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .mx-price:hover { background: #e9e8e4; } .mx-price:hover .mx-price__go span { translate: 4px 0; } }
+.mx-price:focus-visible { outline: 2px solid var(--black); outline-offset: 4px; }
+.mx-start__note { margin-top: clamp(24px, 3vw, 40px); font: 400 var(--fs-label) / 1.45 var(--font-title); color: rgb(18 18 17 / 0.66); }
 .mx-faqs__wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-6) var(--gutter); align-items: start; }
 .mx-faqs__wrap > h2 { grid-column: 1 / span 4; margin-bottom: 0; }
 .mx-faqs__list { grid-column: 6 / -1; }
-.mx-faq { border-top: 1px solid rgb(18 18 17 / 0.16); padding-block: var(--space-5); }
+.mx-faq { border-top: 1px solid rgb(18 18 17 / 0.16); padding-block: var(--space-5); overflow: hidden; }
+/* The answer streams in with an orange square for a cursor (js/extras.js). */
+.mx-caret { display: inline-block; width: 0.5em; height: 0.5em; margin-left: 3px; border-radius: 14%; background: var(--orange); vertical-align: baseline; }
+.mx-faq summary::after { transition: rotate 0.26s var(--ease-out); }
+.mx-faq[open] summary::after { rotate: 180deg; }
 .mx-faq:last-child { border-bottom: 1px solid rgb(18 18 17 / 0.16); }
 .mx-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); font: 500 var(--fs-h3) / 1.25 var(--font-title); }
 .mx-faq summary::-webkit-details-marker { display: none; }
 .mx-faq summary::after { content: "+"; color: var(--orange); }
 .mx-faq[open] summary::after { content: "\2212"; }
 .mx-faq p { margin-top: var(--space-4); font: 300 var(--fs-body) / 1.55 var(--font-text); max-width: 60ch; }
-@media (max-width: 1100px) { .mx-why__grid { grid-template-columns: repeat(2, 1fr); } .mx-start__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 1100px) { .mx-why__item { grid-template-columns: 1fr; } .mx-why__item .mx-art { grid-row: auto; max-width: 260px; } .mx-start__grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 760px) {
   .mx-why__grid, .mx-start__grid { grid-template-columns: 1fr; }
   .mx-faqs__wrap > h2, .mx-faqs__list { grid-column: 1 / -1; }
