@@ -40,3 +40,12 @@
 /* The square stays put as the title's full stop here: on this page the dot does not travel. */
 .ct-title .mx-stop.ct-stop { opacity: 1 !important; background: var(--orange) !important; }
 .ct-addr { font: 400 var(--fs-h3) / 1.35 var(--font-title); }
+
+/* A field only bots fill in: kept out of sight and out of the tab order. */
+.ct-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Sending: the button waits; the status line says what happened. */
+.ct-form.is-sending .pg-btn { opacity: 0.6; cursor: progress; }
+.ct-form .pg-form__status:empty { display: none; }
+.ct-form .pg-form__status { margin-top: var(--space-4); font: 400 var(--fs-body) / 1.4 var(--font-text); }
+.ct-form .pg-form__status[data-state="sent"] { display: flex; gap: 12px; align-items: baseline; }
+.ct-form .pg-form__status[data-state="sent"]::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 14%; background: var(--orange); transform: translateY(0.05em); }

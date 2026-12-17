@@ -1,0 +1,22 @@
+// The solertic.com Worker: static site plus the quote form. Deploy with `npx wrangler deploy`.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "solertic-site",
+  "account_id": "b1e6159e1a920569e9c32af89787f9e2",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+  "send_email": [
+    { "name": "EMAIL", "destination_address": "hello@solertic.com", "allowed_sender_addresses": ["website@mail.solertic.com"] }
+  ],
+  "routes": [
+    { "pattern": "solertic.com", "custom_domain": true },
+    { "pattern": "www.solertic.com", "custom_domain": true }
+  ],
+  "observability": { "enabled": true }
+}

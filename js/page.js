@@ -75,11 +75,33 @@
       return `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     };
     form.buildHref = buildHref;
-    form.addEventListener('submit', e => {
+    const opened = Date.now();
+    const button = $('button[type="submit"]', form);
+    const say = (text, state) => { if (!status) return; status.textContent = text; status.dataset.state = state || ''; };
+    // Sends the brief to /api/quote. If that cannot work (no server, offline), the brief opens as an
+    // email draft instead, so the visitor never loses what they wrote.
+    form.addEventListener('submit', async e => {
       e.preventDefault();
-      if (!form.reportValidity()) return;
-      location.href = buildHref();
-      if (status) status.textContent = 'Your email app should open with the brief written out. Press send there.';
+      if (!form.reportValidity() || form.classList.contains('is-sending')) return;
+      const data = Object.fromEntries(new FormData(form));
+      data.opened = opened;
+      form.classList.add('is-sending'); button && (button.disabled = true);
+      say('Sending your brief…', 'busy');
+      try {
+        const res = await fetch(form.dataset.endpoint || '/api/quote', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+        const body = await res.json().catch(() => ({}));
+        if (res.ok && body.ok) {
+          form.reset();
+          say('Thank you. Your brief is with us, and we will reply by email.', 'sent');
+        } else if (res.status === 422) {
+          say(body.error || 'Please check the form and try again.', 'error');
+        } else throw new Error(body.error || res.status);
+      } catch {
+        location.href = buildHref();
+        say('We could not send it from here, so your email app should open with the brief written out. Press send there.', 'error');
+      } finally {
+        form.classList.remove('is-sending'); button && (button.disabled = false);
+      }
     });
   }
 

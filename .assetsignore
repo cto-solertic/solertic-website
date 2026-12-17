@@ -1,0 +1,21 @@
+# Files in the repo that are not part of the website.
+.git
+.github
+.claude
+.wrangler
+.assetsignore
+.gitignore
+.nojekyll
+node_modules
+source
+worker
+preview
+wrangler.jsonc
+package.json
+package-lock.json
+README.md
+DESIGN.md
+index-gradient.html
+*.py
+*.md
+.DS_Store
