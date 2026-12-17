@@ -405,15 +405,15 @@ ul.pg-card-social {
 /* Where we are: the address beside a line drawing of the skyline, our tower marked in orange. */
 .ab-where .ed-wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-6) var(--gutter); align-items: end; }
 .ab-where__text { grid-column: 1 / span 4; }
-.ab-where h2 { display: flex; align-items: baseline; gap: 14px; font: 500 var(--fs-h2) / 1.1 var(--font-title); letter-spacing: -0.01em; margin-bottom: var(--space-4); }
-.ab-where h2 .sq { width: 12px; height: 12px; transform: translateY(-0.1em); }
+.ab-where h2 { font: 500 var(--fs-h2) / 1.1 var(--font-title); letter-spacing: -0.01em; margin-bottom: var(--space-4); }
 .ab-where p { font: 300 var(--fs-body) / 1.45 var(--font-text); max-width: 40ch; }
-.ab-sky { grid-column: 5 / -1; margin: 0; }
+.ab-sky { grid-column: 5 / -1; margin: 0; position: relative; }
+/* The orange square on our tower is the travelling dot's stop: 12px whatever the drawing's size. */
+.ab-sky__pin { position: absolute; left: 49.75%; top: 29.7%; width: 12px; height: 12px; margin: -6px 0 0 -6px; }
 .ab-sky svg { display: block; width: 100%; height: auto; }
 .ab-sky .mx-art path { stroke: currentColor; stroke-width: 1.5; }
 .ab-sky .mx-art path.pin { stroke: var(--orange); }
 .js-art .ab-sky .mx-art path { transition-delay: calc(var(--i, 0) * 22ms); }
-.js-art .ab-sky .mx-art path.fill { transition-delay: 0.9s; }
 @media (max-width: 900px) {
   .ab-where__text, .ab-sky { grid-column: 1 / -1; }
   .ab-sky .mx-art path { stroke-width: 3; }
