@@ -11,7 +11,7 @@
 
 const TO = 'hello@solertic.com';
 const FROM = { email: 'website@mail.solertic.com', name: 'Solertic website' };
-const FOR = { business: 'Business and public sector', development: 'International development' };
+const FOR = { business: 'Businesses and Government', development: 'International Development' };
 const LIMITS = { name: 120, email: 200, org: 200, country: 120, for: 40, brief: 5000, when: 200, budget: 200 };
 const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
 const MAX_BODY = 32 * 1024;

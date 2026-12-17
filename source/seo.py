@@ -2,7 +2,7 @@
 
 Run after build_work.py and build_sides.py (which rewrite their pages' heads):
 
-    python3 -B source/seo.py
+    python3 -B source/seo.py   (also applies Title Case to every heading: source/titlecase.py)
 
 For each page it keeps the page's own title and description, and writes one block between
 <!-- seo --> and <!-- /seo -->: the canonical address on solertic.com, Open Graph and Twitter
@@ -33,8 +33,10 @@ def pages():
         if p.startswith(('source/', 'preview/')) or p == '404.html':
             continue
         keep.append(p)
-    # Pages written but not yet committed (a new work page) count too.
-    for p in ROOT.glob('work/*.html'):
+    # New pages not yet committed count too (never the private index-gradient.html).
+    for p in [*ROOT.glob('*.html'), *ROOT.glob('work/*.html')]:
+        if p.name in ('index-gradient.html', '404.html'):
+            continue
         rel = p.relative_to(ROOT).as_posix()
         if rel not in keep:
             keep.append(rel)
@@ -47,6 +49,8 @@ def meta(s, attr, name):
 
 
 def run():
+    import titlecase
+    titlecase.run()  # every heading in Title Case, before the tags are read
     for page in pages():
         f = ROOT / page
         s = f.read_text()

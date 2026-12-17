@@ -57,8 +57,8 @@ CUR = ' aria-current="page"'
 # The main menu, shared by every page (index.html, about.html and contact.html carry
 # the same links by hand). The two audience links carry data-side, so the side a
 # visitor chose is marked (js/site.js); "Request a quote" is the one button.
-NAV = [('about.html', 'About', ''), ('work.html', 'Work', ''), ('business/', 'Business', 'business'),
-       ('development/', 'NGOs and development', 'development'), ('contact.html', 'Contact', '')]
+NAV = [('about.html', 'About', ''), ('work.html', 'Work', ''), ('business/', 'Businesses and Government', 'business'),
+       ('development/', 'International Development', 'development'), ('insights.html', 'Insights', '')]
 def nav_html(base, current):
     links = ''.join(f'<a href="{base}{h}"{CUR if t == current else ""}{f' data-side="{sd}"' if sd else ''}>{t}</a>' for h, t, sd in NAV)
     return links + f'<a class="ed-nav__cta" href="{base}contact.html#brief">Request a quote</a>'
@@ -80,7 +80,7 @@ def footer(base):
     <p class="ft__addr">100 King Street West, Suite 5700, Toronto, ON M5X 1C7, Canada.</p>
     <p class="ft__copy">© Solertic</p>
     <nav class="ft__nav" aria-label="Footer">
-      <a href="{base}about.html">About</a><a href="{base}work.html">Work</a><a href="{base}business/">Business</a><a href="{base}development/">NGOs and development</a><a href="{base}./#services">Services</a><a href="{base}contact.html">Contact</a>
+      <a href="{base}about.html">About</a><a href="{base}work.html">Work</a><a href="{base}business/">Businesses and Government</a><a href="{base}development/">International Development</a><a href="{base}./#services">Services</a><a href="{base}insights.html">Insights</a><a href="{base}contact.html">Contact</a>
     </nav>
     <p class="ft__more"><a href="mailto:hello@solertic.com">hello@solertic.com</a></p>
     <a class="ft__end" href="#main">Back to top <span aria-hidden="true">{ARR_U}</span></a>

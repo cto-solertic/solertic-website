@@ -369,7 +369,7 @@
       return { el, at, pinned: false, rest: { x: b.left, y: b.top + scrollY - at, w: b.width, h: b.height, r: r ?? b.width * 0.14 } };
     };
     const pinned = (rect, at, pin, kind) => ({ at, pinned: true, pin, kind, rest: rect });
-    stops = [];
+    stops = []; L.offs = [];
     stops.push(pinned({ x: panel.offsetLeft, y: panel.offsetTop, w: panel.offsetWidth, h: panel.offsetHeight, r: L.hero.r }, 0, heroPin, 'hero'));
     stops.push(pinned(full, L.hero.len * 0.85, heroPin, 'expand'));
     const stopsIn = $$('.mx-stop').filter(el => el !== doorStop);
@@ -383,15 +383,33 @@
     const mr = inStage(marker, svc.stage);
     const mRect = { ...mr, r: mr.w * 0.14 };
     stops.push(pinned(mRect, svc.pin.start, svc.pin), pinned(mRect, svc.pin.end, svc.pin));
-    const gStage = $('.ed-gallery__stage');
-    const gr = inStage(stopsIn[1], gStage);
-    // The gallery title is centred with a transform; at the pinned moment the stage sits at the top.
-    const gRect = { ...gr, r: gr.w * 0.14 };
-    stops.push(pinned(gRect, L.gal.start + (L.gal.end - L.gal.start) * 0.06, L.gal), pinned(gRect, L.gal.end, L.gal));
+    if (gallery) {
+      const gStage = $('.ed-gallery__stage');
+      const gr = inStage(stopsIn[1], gStage);
+      // The gallery title is centred with a transform; at the pinned moment the stage sits at the top.
+      const gRect = { ...gr, r: gr.w * 0.14 };
+      stops.push(pinned(gRect, L.gal.start + (L.gal.end - L.gal.start) * 0.06, L.gal), pinned(gRect, L.gal.end, L.gal));
+    } else {
+      // From Solertic: the dot is the title's full stop and rides up with it for a while; then it
+      // fades out while the picture grid passes, so it never sits on a picture, and comes back for
+      // the next section.
+      const t = free(stopsIn[1], docTop(stopsIn[1]) - vh * 0.6), hold = vh * 0.3;
+      stops.push({ ...t, hold });
+      const grid = $('.mx-works__grid');
+      if (grid) (L.offs ||= []).push({ a: t.at + hold, b: docTop(grid) + grid.offsetHeight - vh * 0.08 });
+    }
     const pro = rolls[1];
     stops.push(pinned(full, pro.pin.start, pro.pin), pinned(full, pro.pin.end, pro.pin));
     // Why Solertic, Popular starting points and Questions: the dot rests as each title's full stop.
-    for (const el of stopsIn.slice(2)) stops.push(free(el, docTop(el) - vh * 0.6));
+    // Each title's dot rides up with it for a while, then fades while the section's cards pass
+    // ([data-dot-off]), so it never crosses text, and comes back for the next title.
+    for (const el of stopsIn.slice(2)) {
+      const t = free(el, docTop(el) - vh * 0.6), off = el.closest('section')?.querySelector('[data-dot-off]');
+      if (!off) { stops.push(t); continue; }
+      const hold = vh * 0.3;
+      stops.push({ ...t, hold });
+      (L.offs ||= []).push({ a: t.at + hold, b: docTop(off) + off.offsetHeight - vh * 0.08 });
+    }
     const contact = $('.mx-contact');
     // The dot holds the whole contact section until it is mostly scrolled past.
     stops.push({ ...free(contact, docTop(contact), 0), hold: Math.max(0, contact.offsetHeight - vh * 0.45) });
@@ -447,7 +465,7 @@
 
   // --- One frame ---------------------------------------------------------------------------
   const set = (el, prop, v) => { if (el._c?.[prop] !== v) { (el._c ||= {})[prop] = v; el.style.setProperty(prop, v); } };
-  let prev = null, vel = { x: 0, y: 0 }, isAbove = null;
+  let prev = null, vel = { x: 0, y: 0 }, isAbove = null, isOff = false;
 
   function draw(sy, y, dt) {
     // Opening: the wordmark shrinks into the header; its square comes back once it's there.
@@ -560,6 +578,8 @@
     const settling = goal !== doorK;
     const above = small && !(dd && dk > 0.02);
     if (above !== isAbove) { dot.style.zIndex = above ? 3 : ''; isAbove = above; }
+    const off = (L.offs || []).some(o => sy > o.a && sy < o.b);
+    if (off !== isOff) { dot.style.filter = off ? 'opacity(0)' : ''; isOff = off; }
     return settling ? Math.max(speed, 2) : speed;
   }
 

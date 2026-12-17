@@ -148,6 +148,17 @@
     requestAnimationFrame(loop);
   }
 
+  // --- Insights filters: show one kind of piece (article, guide, video) or all ---------------
+  const inFilters = [...document.querySelectorAll('.in-filter')];
+  if (inFilters.length) {
+    const cards = [...document.querySelectorAll('.in-card')];
+    for (const b of inFilters) b.addEventListener('click', () => {
+      const kind = b.dataset.kind;
+      inFilters.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      cards.forEach(c => { c.hidden = kind !== 'all' && c.dataset.kind !== kind; });
+    });
+  }
+
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const EASE = 'cubic-bezier(0.23, 1, 0.32, 1)';
 

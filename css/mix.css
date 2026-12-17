@@ -487,3 +487,44 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
 /* How it works (home) and How we work (About): size the step names so the longest clears the note. */
 .mx-live #process { --roll-fs: clamp(1.75rem, calc((100vw - min(30vw, 420px)) / 11.5), 7.25rem); }
 .mx-live #how-we-work { --roll-fs: clamp(1.75rem, calc((100vw - min(30vw, 420px)) / 15.5), 7.25rem); }
+
+/* --- From Solertic: the work as a grid, each picture in its own ratio (source/build_gallery.py). ---
+   In a row every picture gets flex-grow equal to its width/height, so all of them end up the same
+   height and none is cropped. Rows of two are the featured work; rows of three are smaller. */
+.mx-works__title { font: 500 var(--ed-fs-big) / 1 var(--font-title); letter-spacing: -0.02em; margin-bottom: clamp(40px, 5vw, 72px); }
+.mx-works__title sup { font-size: 0.32em; letter-spacing: 0; vertical-align: top; position: relative; top: 0.15em; margin-left: 0.2em; }
+.mx-works__grid { display: grid; gap: clamp(28px, 3.4vw, 56px); }
+.mx-works__row { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(16px, 2vw, 32px); align-items: flex-start; }
+.mx-works__item { flex: var(--r) 1 0; min-width: 0; }
+.mx-works__item a { display: block; color: inherit; text-decoration: none; border-radius: 4px; }
+.mx-works__item img { display: block; width: 100%; height: auto; border-radius: 4px; background: var(--stone); transition: translate 0.4s var(--ease-out); }
+.mx-works__item a:focus-visible { outline: 2px solid var(--black); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .mx-works__item a:hover img { translate: 0 -6px; }
+  .mx-works__item a:hover .ed-gallery__cap::after { opacity: 1; translate: 0 0; }
+}
+.mx-works__more { display: table; margin: clamp(40px, 5vw, 72px) 0 0; }
+/* Phones: the first piece of every row runs full width; the rest share the line under it. */
+@media (max-width: 760px) {
+  .mx-works__row { flex-wrap: wrap; row-gap: clamp(28px, 7vw, 40px); }
+  .mx-works__item:first-child { flex-basis: 100%; }
+}
+
+/* Each roll spaces its titles by its own title size (a --roll-row set on :root would use the
+   root's larger size, leaving big gaps between smaller titles). */
+.mx-roll { --roll-row: calc(var(--roll-fs) * 1.16); }
+
+/* Line drawings in ink with orange accents (Why Solertic). .acc: orange line; .fill: orange shape;
+   .cut: a white mark on an orange shape. */
+.mx-art--ink path { stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.mx-art--ink path.acc { stroke: var(--orange); stroke-width: 2; }
+.mx-art--ink path.fill { fill: var(--orange); stroke: none; }
+.mx-art--ink path.cut { fill: none; stroke: var(--white); stroke-width: 1.8; }
+.mx-art--ink path.cut:is([d*=" Z"]) { fill: var(--white); stroke: none; }
+.js-art .mx-art--ink path.cut { stroke-dasharray: none; stroke-dashoffset: 0; opacity: 0; transition: opacity 0.3s ease calc(var(--i, 0) * 60ms + 0.15s); }
+.js-art .is-drawn .mx-art--ink path.cut { opacity: 1; }
+
+/* Phones: room under the footer wordmark, so it sits above the browser's own bottom bar. */
+@media (max-width: 760px) {
+  .ed-footer__mark.ft__mark { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+}

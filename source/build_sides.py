@@ -67,20 +67,22 @@ PLAN_ART = {
 
 SIDES = {
   'business': {
-    'menu': 'Business',
-    'meta_title': 'Design, Web, Data and AI for Business | Solertic',
-    'desc': 'One team for brand, websites, dashboards and AI, for businesses and the public sector in Canada and the United States. Fixed prices in CAD and USD.',
+    'menu': 'Businesses and Government',
+    'meta_title': 'Design, Web, Data and AI for Businesses and Government | Solertic',
+    'desc': 'One team for brand, websites, dashboards and AI, for businesses and government in Canada and the United States. Fixed prices in CAD and USD.',
     'other': ('development', 'Working in international development?', 'See our development services'),
     # The hero mosaic: the first picture big. ('set', i) picks from a set, ('project', key) from a project.
-    'hero': [('web', 0), ('svc-data', 0), ('svc-brand', 0), ('web', 4), ('svc-ai', 1), ('svc-brand', 3), ('web', 2), ('svc-data', 2), ('web', 6)],
+    # Five strong pieces, the first shown big: sites, the dashboard, brand work at full scale.
+    'hero': [('purplebird-brand', 'ch03_02'), ('ohw-dashboard', 'ch02_01'), ('kebabco-brand', 'cover'),
+             ('zaytoun-brand', 'ch04_02'), ('snapsolutions-platform', 'cover')],
   },
   'development': {
-    'menu': 'NGOs and development',
-    'meta_title': 'Design, Web, Data and AI for NGOs and the UN | Solertic',
+    'menu': 'International Development',
+    'meta_title': 'Design, Web, Data and AI for International Development | Solertic',
     'desc': 'One team for reports, websites, MEAL dashboards and responsible AI, for NGOs, UN agencies and donor-funded projects. Fixed prices in USD.',
     'other': ('business', 'Working with a business or public body?', 'See our business services'),
-    'hero': [('svc-data', 0), ('ipas-booklet', 'cover'), ('ohw-brand', 'cover'), ('svc-data', 2), ('ipas-booklet', 'ch02_01'),
-             ('ohw-brand', 'ch02_01'), ('snapsolutions-platform', 'ch04_02'), ('svc-data', 3), ('ohw-brand', 'ch03_01')],
+    'hero': [('ohw-dashboard', 'ch02_01'), ('ipas-booklet', 'ch02_03'), ('snapsolutions-platform', 'cover'),
+             ('ohw-brand', 'ch01_01'), ('cei-brand', 'ch04_01')],
   },
 }
 

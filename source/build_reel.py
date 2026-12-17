@@ -36,17 +36,16 @@ assert sorted(REEL_ORDER) == sorted(ORDER)
 #   web      the reel's first slide, and the Websites card beside "What we do"
 #   svc-*    the other cards beside "What we do", one per service line
 SETS = {
-  'web': [('zaytoun-brand', 'ch04_02'), ('purplebird-brand', 'cover'), ('cei-brand', 'ch04_01'), ('kebabco-brand', 'ch04_01'),
-          ('purplebird-brand', 'ch03_01'), ('zaytoun-brand', 'ch04_03'), ('cei-brand', 'ch04_02'), ('purplebird-brand', 'ch03_02'),
-          ('snapsolutions-platform', 'cover')],
-  'svc-brand': [('kebabco-brand', 'cover'), ('ohw-brand', 'cover'), ('zaytoun-brand', 'cover'), ('kebabco-brand', 'ch01_01'),
-                ('cei-brand', 'ch02_01'), ('purplebird-brand', 'ch01_01'), ('adroit-templates', 'cover'), ('zaytoun-brand', 'ch01_01'),
-                ('kebabco-brand', 'ch02_01'), ('ipas-booklet', 'cover'), ('ohw-brand', 'ch02_01'), ('zaytoun-brand', 'ch03_01'),
-                ('cei-brand', 'ch03_02'), ('kebabco-brand', 'ch03_07'), ('adroit-templates', 'ch02_01'), ('purplebird-brand', 'ch02_01')],
-  'svc-data': [('ohw-dashboard', 'cover'), ('ohw-dashboard', 'ch03_03'), ('ohw-dashboard', 'ch04_01'), ('ohw-dashboard', 'ch02_01'),
-               ('ohw-dashboard', 'ch03_01'), ('ohw-dashboard', 'ch03_02'), ('ohw-dashboard', 'ch04_03'), ('ohw-dashboard', 'ch04_04')],
+  # Five or six strong pictures each, best first (the first ones get the big tiles). Only major
+  # pieces: sites, screens, the dashboard, signage and print at full scale; no mugs, caps or pouches.
+  'web': [('purplebird-brand', 'ch03_02'), ('kebabco-brand', 'ch04_01'), ('zaytoun-brand', 'ch04_02'),
+          ('cei-brand', 'ch04_01'), ('purplebird-brand', 'ch03_01'), ('purplebird-brand', 'cover')],
+  'svc-brand': [('kebabco-brand', 'cover'), ('zaytoun-brand', 'cover'), ('kebabco-brand', 'ch03_08'),
+                ('zaytoun-brand', 'ch02_05'), ('ohw-brand', 'ch01_01'), ('cei-brand', 'ch02_01')],
+  'svc-data': [('ohw-dashboard', 'ch02_01'), ('ohw-dashboard', 'ch03_03'), ('ohw-dashboard', 'cover'),
+               ('ohw-dashboard', 'ch04_01'), ('ohw-dashboard', 'ch03_01'), ('ipas-booklet', 'ch02_03')],
   'svc-ai': [('snapsolutions-platform', 'cover'), ('snapsolutions-platform', 'ch03_01'), ('ohw-dashboard', 'ch03_03'),
-             ('ohw-dashboard', 'ch03_01'), ('ohw-dashboard', 'ch04_03')],
+             ('ohw-dashboard', 'ch03_01'), ('snapsolutions-platform', 'ch04_01')],
 }
 
 shutil.rmtree(OUT, ignore_errors=True)
