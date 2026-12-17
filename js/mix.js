@@ -401,15 +401,7 @@
     const pro = rolls[1];
     stops.push(pinned(full, pro.pin.start, pro.pin), pinned(full, pro.pin.end, pro.pin));
     // Why Solertic, Popular starting points and Questions: the dot rests as each title's full stop.
-    // Each title's dot rides up with it for a while, then fades while the section's cards pass
-    // ([data-dot-off]), so it never crosses text, and comes back for the next title.
-    for (const el of stopsIn.slice(2)) {
-      const t = free(el, docTop(el) - vh * 0.6), off = el.closest('section')?.querySelector('[data-dot-off]');
-      if (!off) { stops.push(t); continue; }
-      const hold = vh * 0.3;
-      stops.push({ ...t, hold });
-      (L.offs ||= []).push({ a: t.at + hold, b: docTop(off) + off.offsetHeight - vh * 0.08 });
-    }
+    for (const el of stopsIn.slice(2)) stops.push(free(el, docTop(el) - vh * 0.6));
     const contact = $('.mx-contact');
     // The dot holds the whole contact section until it is mostly scrolled past.
     stops.push({ ...free(contact, docTop(contact), 0), hold: Math.max(0, contact.offsetHeight - vh * 0.45) });
