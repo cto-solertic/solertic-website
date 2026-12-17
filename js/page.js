@@ -77,6 +77,19 @@
     form.buildHref = buildHref;
     const opened = Date.now();
     const button = $('button[type="submit"]', form);
+    // Turnstile: Cloudflare's invisible check that a person is sending the form. Its token goes in
+    // the form as cf-turnstile-response. Locally it uses Cloudflare's always-pass test key.
+    const check = $('[data-turnstile]', form);
+    let checkId = null;
+    if (check) {
+      const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+      window.onSolerticTurnstile = () => { checkId = window.turnstile.render(check, { sitekey: local ? '1x00000000000000000000BB' : check.dataset.turnstile, action: 'quote' }); };
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onSolerticTurnstile';
+      s.async = true; s.defer = true;
+      document.head.append(s);
+    }
+    const freshCheck = () => { try { if (checkId !== null) window.turnstile.reset(checkId); } catch {} };
     const say = (text, state) => { if (!status) return; status.textContent = text; status.dataset.state = state || ''; };
     // Sends the brief to /api/quote. If that cannot work (no server, offline), the brief opens as an
     // email draft instead, so the visitor never loses what they wrote.
@@ -93,7 +106,7 @@
         if (res.ok && body.ok) {
           form.reset();
           say('Thank you. Your brief is with us, and we will reply by email.', 'sent');
-        } else if (res.status === 422) {
+        } else if (res.status === 422 || res.status === 429) {
           say(body.error || 'Please check the form and try again.', 'error');
         } else throw new Error(body.error || res.status);
       } catch {
@@ -101,6 +114,7 @@
         say('We could not send it from here, so your email app should open with the brief written out. Press send there.', 'error');
       } finally {
         form.classList.remove('is-sending'); button && (button.disabled = false);
+        freshCheck();
       }
     });
   }

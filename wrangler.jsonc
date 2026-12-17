@@ -1,4 +1,5 @@
-// The solertic.com Worker: static site plus the quote form. Deploy with `npx wrangler deploy`.
+// The solertic.com Worker: static site plus the quote form.
+// Deploy from a clean copy of the committed files (see README), never from a working folder.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "solertic-site",
@@ -9,11 +10,26 @@
     "directory": ".",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": true
+    // Only the form runs the Worker. Pages and images are served directly: free, unlimited,
+    // and still up if the Worker's daily request allowance is ever used up.
+    // www.solertic.com is redirected by a zone Redirect Rule, not here.
+    "run_worker_first": ["/api/*"]
   },
   "send_email": [
     { "name": "EMAIL", "destination_address": "hello@solertic.com", "allowed_sender_addresses": ["website@mail.solertic.com"] }
   ],
+  // Per visitor (IP): 3 briefs a minute, per Cloudflare location.
+  "ratelimits": [
+    { "name": "QUOTE_IP", "namespace_id": "4201", "simple": { "limit": 3, "period": 60 } }
+  ],
+  // Counts briefs per day for the daily cap.
+  "kv_namespaces": [
+    { "binding": "QUOTE_CAP", "id": "be0d2cd7a73747d4b90d8a242096eaf1" }
+  ],
+  "vars": { "DAILY_CAP": "50" },
+  // Turnstile: the site key is in contact.html. TURNSTILE_SECRET is a secret, set once with
+  //   npx wrangler secret put TURNSTILE_SECRET --name solertic-site
+  // Until it is set, the Worker skips the Turnstile check.
   "routes": [
     { "pattern": "solertic.com", "custom_domain": true },
     { "pattern": "www.solertic.com", "custom_domain": true }

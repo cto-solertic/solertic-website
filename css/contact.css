@@ -49,3 +49,4 @@
 .ct-form .pg-form__status { margin-top: var(--space-4); font: 400 var(--fs-body) / 1.4 var(--font-text); }
 .ct-form .pg-form__status[data-state="sent"] { display: flex; gap: 12px; align-items: baseline; }
 .ct-form .pg-form__status[data-state="sent"]::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 14%; background: var(--orange); transform: translateY(0.05em); }
+

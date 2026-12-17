@@ -39,17 +39,23 @@ the brief as an email draft.
 `wrangler.jsonc` describes the Worker `solertic-site` in the Adroit Associates Cloudflare account,
 where the solertic.com zone lives:
 
-- every file in the repo except those in `.assetsignore` is served as-is; missing pages get `404.html`
-- `www.solertic.com` redirects to `solertic.com`
-- `POST /api/quote` (`worker/index.js`) emails the brief to hello@solertic.com from
-  website@mail.solertic.com, with the visitor's address as Reply-To
+- every committed file except those in `.assetsignore` is served as-is, without running the Worker
+  (free and unlimited); missing pages get `404.html`
+- `www.solertic.com` redirects to `solertic.com` through a Redirect Rule on the zone
+- only `POST /api/quote` runs the Worker (`worker/index.js`): it emails the brief to hello@solertic.com
+  from website@mail.solertic.com, with the visitor's address as Reply-To
 
-Deploy by hand with `npx wrangler deploy`, or connect the repo in Cloudflare (Workers Builds) so each
-push to `main` deploys.
+Deploy from a clean copy of the committed files, so nothing private in the working folder goes out:
 
-The quote email needs, once: `mail.solertic.com` onboarded in Cloudflare Email Service (Email Sending),
-and hello@solertic.com verified as a destination address. Mail for solertic.com itself stays on
-Microsoft 365; nothing here changes its MX records.
+    git archive HEAD | tar -x -C /path/to/empty/folder
+    cd /path/to/empty/folder && npx wrangler deploy
+
+The quote form is protected by, in order: a hidden field and timing check, a per-visitor rate limit
+(3 a minute), Cloudflare Turnstile (invisible; site key in `contact.html`, secret set once with
+`npx wrangler secret put TURNSTILE_SECRET --name solertic-site`), and a daily cap (`DAILY_CAP`,
+counted in the `solertic-quote-cap` KV namespace). Over the cap, or if sending fails, the page opens
+the brief as an email draft instead. Mail for solertic.com itself stays on Microsoft 365; nothing
+here changes its MX records.
 
 ## How it is put together
 
