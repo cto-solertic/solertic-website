@@ -24,7 +24,7 @@
 .mx-band { position: absolute; inset: 0 0 auto; height: 100svh; min-height: 520px; background: var(--black); z-index: -1; }
 .mx-live .mx-band { position: fixed; inset: 0; height: auto; }
 .mx-live main, .mx-live .ed-footer { position: relative; z-index: 1; }
-.dot { position: fixed; top: 0; left: 0; z-index: 0; width: 0; height: 0; background: var(--orange); pointer-events: none; will-change: transform, width, height; contain: layout paint style; }
+.dot { position: fixed; top: 0; left: 0; z-index: 0; width: 0; height: 0; background: var(--orange); pointer-events: none; will-change: transform, width, height; contain: layout paint style; transition: filter 0.3s ease; }
 
 /* --- Header on orange: the logo goes all black ------------------------------ */
 .tone-orange .ed-header { color: var(--black); }

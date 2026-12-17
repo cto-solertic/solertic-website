@@ -6,9 +6,12 @@ source/copy_sides.json, made by source/extract_copy.py from the .docx. Templates
 out until there is a place to buy them.
 
 Layout, top to bottom: a held opening (the headline, then the supporting line) beside a mosaic of
-the work; who we work with, a row each with an orange drawing; then, under a sticky menu, each
-service line (its head, title to mosaic, hugged by the orange dot, its mosaic, its packages and services as cards that
-turn over to show what is in them), monthly plans in tall columns, questions, the price list.
+the work; who we work with, cards that stick and pile up (the orange dot rests on each one's square);
+then, under a sticky menu, the service lines and the monthly plans as sheets: each slides up over the
+last, which steps back and blurs (js/extras.js), and the dot stays out of the way while they move.
+Inside a sheet: its title, text and mosaic, its packages and services as cards that turn over to show
+what is in them. Then questions, and the price list, whose rows pop out in place to show more; the
+dot waits small beside it, then fills the closing band.
 Icons are Hugeicons (source/icons.json).
 The mosaics use the reel's light copies (img/reel, made by source/build_reel.py, run it first). Run:
 
@@ -157,15 +160,15 @@ def page(key):
     menu += '<a href="#plans">Plans</a><a href="#questions">Questions</a><a href="#prices">Price list</a>'
 
     who = ''.join(f"""
-        <article class="sd-aud" data-art>
+        <article class="pg-card sd-aud" data-art style="--i:{i}">
           <div class="sd-aud__text">
-            <h3>{E(w['name']).replace('-', '\u2011')}</h3>
+            <h3><span class="sq" data-dot data-dot-sticky></span>{E(w['name']).replace('-', '\u2011')}</h3>
             <p class="sd-aud__head">{E(w['headline'])}</p>
             <p>{E(w['description'])}</p>
             <p class="sd-for"><span>Good starting points</span> {link_list(w['good_starting_points'])}</p>
           </div>
           {art(w['name'])}
-        </article>""" for w in c['who'])
+        </article>""" for i, w in enumerate(c['who']))
 
     def first_sentence(text):
         """A package's one line without the price and time at its end."""
@@ -217,14 +220,17 @@ def page(key):
         return front_back(slug(p['name']), 'pack', p['name'], first_sentence(p.get('one_line') or p['description']), amount(p['price']),
                           dot(p['timeline']), back, f'Book {p["name"]}', quote_url('Package: ' + p['name']), extra)
 
-    def block(ln):
+    def block(ln, first=False):
         note = f'\n          <p class="sd-note">{E(NOTES[ln["name"]])}</p>' if ln['name'] in NOTES else ''
         pics = [(LINE_SET[ln['name']], i) for i in range(len(REEL[LINE_SET[ln['name']]]['files']))]
+        intro = (f'\n          <div class="sd-sheet__intro"><h2 class="sd-sheet__kick" id="lines-title">Services and packages</h2>'
+                 f'<p class="sd-intro">{E(PRICE_NOTE)} <a href="#prices">See the price list</a></p></div>') if first else ''
         return f"""
-        <div class="sd-block" id="{slug(ln['name'])}">
-          <div class="sd-block__head" data-dot="panel" data-dot-hug>
+        <section class="sd-sheet sd-block" id="{slug(ln['name'])}" aria-labelledby="{slug(ln['name'])}-title">
+         <div class="sd-sheet__in ed-wrap">{intro}
+          <div class="sd-block__head">
             <div class="sd-block__text">
-              <h3 class="sd-block__title">{E(ln['name'])}<span class="mx-stop" data-dot></span></h3>
+              <h3 class="sd-block__title" id="{slug(ln['name'])}-title">{E(ln['name'])}<span class="sd-sq" aria-hidden="true"></span></h3>
               <p class="sd-block__short">{E(ln.get('short', ''))}</p>
               <p>{E(ln['full'])}</p>
             </div>
@@ -234,8 +240,9 @@ def page(key):
           </div>
           <div class="sd-cards">{''.join(service(x) for x in ln['services'])}
           </div>{note}
-        </div>"""
-    lines = ''.join(block(ln) for ln in c['lines'])
+         </div>
+        </section>"""
+    lines = ''.join(block(ln, i == 0) for i, ln in enumerate(c['lines']))
 
     def plan(p):
         note = f'\n          <p class="sd-plan__note">{E(p["note"])}</p>' if p.get('note') else ''
@@ -252,8 +259,28 @@ def page(key):
     faq = ''.join(f"""
         <details class="mx-faq"><summary>{E(f['q'])}</summary><p>{E(f['a'])}</p></details>""" for f in c['faq'])
 
-    rows = ''.join('\n            <tr>' + ''.join(f'<td>{E(x)}</td>' for x in (r[1], r[0], r[2], r[3])) + '</tr>' for r in c['prices'])
-    th = lambda icon, label: f'<th scope="col"><span class="sd-th">{ic(icon)}{E(label)}</span></th>'
+    info = {}
+    for ln in c['lines']:
+        for s_ in ln['services']: info[s_['name']] = (s_['tagline'], s_['get'], 'What you get')
+        for p_ in ln['packages']: info[p_['name']] = (first_sentence(p_.get('one_line') or p_['description']), p_['included'], 'Included')
+    for p_ in c['plans']['items']: info[p_['name']] = (dot(p_['for']), [dot(p_['included'])], 'Covered each month')
+    def row(i, r):
+        line, name, time, cost = r
+        nm = re.sub(r'^Package: ', '', name)
+        lead, items, label = info.get(nm, ('', [], ''))
+        kind = 'Package' if name.startswith('Package: ') else ''
+        more = (f'<p class="sd-prow__lead">{E(dot(lead))}</p>' if lead else '') \
+             + (f'<p class="sd-sub">{E(label)}</p>{checks(items, "CheckmarkCircle02Icon")}' if items else '') \
+             + f'<p class="sd-prow__acts"><a class="sd-link" href="#{slug(nm)}">See it in {E(line)}</a><a class="sd-go" href="{quote_url(name)}">Get a quote{ic("ArrowRight02Icon")}</a></p>'
+        return f"""
+          <li class="sd-prow">
+            <button type="button" class="sd-prow__btn" aria-expanded="false" aria-controls="pr-{i}">
+              <span class="sd-prow__name">{E(nm)}{f' <em>{kind}</em>' if kind else ''}</span><span class="sd-prow__line">{E(line)}</span><span class="sd-prow__time">{E(time)}</span><span class="sd-prow__cost">{E(cost)}</span>{ic('ArrowDown02Icon')}
+            </button>
+            <div class="sd-prow__more" id="pr-{i}"><div class="sd-prow__inner">{more}</div></div>
+          </li>"""
+    rows = ''.join(row(i, r) for i, r in enumerate(c['prices']))
+    th = lambda icon, label: f'<span class="sd-th">{ic(icon)}{E(label)}</span>'
 
     out = head(base, d['meta_title'], d['desc'], 'img/work/cei-brand/cei-brand_card.jpg', f'\n<script src="{base}js/extras.js" defer></script>') + header(base, d['menu']) + f"""
 
@@ -281,7 +308,7 @@ def page(key):
   <section class="ed-section pg-tight" data-tone="light" aria-labelledby="who-title">
     <div class="ed-wrap">
       <h2 class="pg-h2 pg-h2--spaced" id="who-title">Who we work with<span class="mx-stop" data-dot></span></h2>
-      <div class="sd-auds">{who}
+      <div class="pg-stack sd-auds">{who}
       </div>
     </div>
   </section>
@@ -290,23 +317,18 @@ def page(key):
   <div class="sd-scope">
   <nav class="sd-menu" aria-label="On this page"><div class="sd-menu__in">{menu}</div></nav>
 
-  <section class="ed-section" id="services" data-tone="light" aria-labelledby="lines-title">
-    <div class="ed-wrap">
-      <h2 class="pg-h2" id="lines-title">Services and packages<span class="mx-stop" data-dot></span></h2>
-      <p class="sd-intro">{E(PRICE_NOTE)} <a href="#prices">See the price list</a></p>
-      <div class="sd-lines">{lines}
-      </div>
-    </div>
-  </section>
-
-  <section class="ed-section" id="plans" data-tone="light" aria-labelledby="plans-title">
-    <div class="ed-wrap">
-      <h2 class="pg-h2" id="plans-title">{E(c['plans']['title'])}<span class="mx-stop" data-dot></span></h2>
-      <p class="sd-intro">{E(c['plans']['intro'])}</p>
+  <!-- Each service line, then the plans: a sheet that slides up over the one before, which steps
+       back and blurs (js/extras.js). The orange dot stays out of the way here (data-dot-off). -->
+  <div class="sd-sheets" id="services" data-tone="light" data-dot-off>{lines}
+    <section class="sd-sheet" id="plans" aria-labelledby="plans-title">
+     <div class="sd-sheet__in ed-wrap">
+      <div class="sd-sheet__intro"><h2 class="sd-block__title" id="plans-title">{E(c['plans']['title'])}<span class="sd-sq" aria-hidden="true"></span></h2>
+      <p class="sd-intro">{E(c['plans']['intro'])}</p></div>
       <div class="sd-plans sd-plans--{len(c['plans']['items'])}">{plans}
       </div>
-    </div>
-  </section>
+     </div>
+    </section>
+  </div>
 
   <section class="ed-section" id="questions" data-tone="light" aria-labelledby="faq-title">
     <div class="ed-wrap mx-faqs__wrap">
@@ -316,22 +338,24 @@ def page(key):
     </div>
   </section>
 
-  <section class="ed-section" id="prices" data-tone="light" aria-labelledby="prices-title">
-    <div class="ed-wrap">
-      <h2 class="pg-h2" id="prices-title">Price list<span class="mx-stop" data-dot></span></h2>
-      <p class="sd-intro">{E(PRICE_NOTE)}</p>
-      <div class="sd-table" tabindex="0" role="region" aria-labelledby="prices-title">
-        <table>
-          <thead><tr>{th('PackageIcon', 'Service or package')}{th('Layers01Icon', 'Service line')}{th('Clock01Icon', 'Timeline')}{th('Tag01Icon', 'Price, before tax')}</tr></thead>
-          <tbody>{rows}
-          </tbody>
-        </table>
+  <!-- The price list: the title holds on the left with the dot small on its square; a row pops
+       out in place to show what it is (js/extras.js). -->
+  <section class="ed-section sd-prices" id="prices" data-tone="light" aria-labelledby="prices-title">
+    <div class="ed-wrap sd-prices__grid">
+      <div class="sd-prices__side">
+        <h2 class="pg-h2" id="prices-title">Price list<span class="mx-stop" data-dot data-dot-stick></span></h2>
+        <p class="sd-intro">{E(PRICE_NOTE)} Choose a row to see what it includes.</p>
+      </div>
+      <div class="sd-plist" data-dot-off="(max-width: 900px)">
+        <p class="sd-plist__head" aria-hidden="true">{th('PackageIcon', 'Service or package')}{th('Layers01Icon', 'Service line')}{th('Clock01Icon', 'Timeline')}{th('Tag01Icon', 'Price, before tax')}</p>
+        <ul class="sd-plist__rows">{rows}
+        </ul>
       </div>
     </div>
   </section>
   </div>
 
-  <section class="pg-band" data-dot="section" data-tone="orange" aria-labelledby="band-title">
+  <section class="pg-band" data-dot="section" data-dot-at="0.4" data-tone="orange" aria-labelledby="band-title">
     <div class="ed-wrap">
       <h2 id="band-title">Tell us what you need<span class="mx-stop"></span></h2>
       <p>Tell us your deadline and what you have so far. We reply with a fixed scope, a price and a start date.</p>

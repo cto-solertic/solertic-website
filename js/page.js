@@ -10,6 +10,10 @@
 //                           data-dot-from/-to  inside a pin: the part of it (0 to 1) the stop is held for
 //                           data-dot-sticky   a bullet on a sticky card (held while the card is stuck)
 //                           data-dot-hug      the dot rests behind the element and js/extras.js turns its words white there
+//                           data-dot-stick    a square inside a sticky block: held while the block is stuck
+//                           (section) data-dot-at="0.7"  fill the section once its top is this far down the screen
+//   [data-dot-off]          the dot fades out while this region fills the screen (sheets that cover each other);
+//                           a media query as its value limits it to those screens
 //   [data-pin]              a section whose stage (.pin-stage or .mx-roll__stage) sticks;
 //                           stops inside it are held for the whole pin
 //   [data-roll]             a pinned list whose titles roll up through one line (see mix.css)
@@ -228,6 +232,10 @@
     cards.forEach((c, i) => { c._next = cards[i + 1]?._start ?? c._end; });
     odoRow = $('.pg-odos'); if (odoRow) { odoRow._top = docTop(odoRow); odoRow._h = odoRow.offsetHeight; }
 
+    // Regions the dot fades out over: from when the region's top is halfway up the screen until its
+    // bottom is a little higher, so it comes back close to its next stop.
+    offs = $$('[data-dot-off]').filter(el => !el.dataset.dotOff || matchMedia(el.dataset.dotOff).matches).map(el => { const t = docTop(el); return { a: t - vh * 0.5, b: t + el.offsetHeight - vh * 0.38 }; });
+
     // The dot's stops, in page order.
     stops = [];
     for (const el of $$('[data-dot]')) {
@@ -257,9 +265,25 @@
         continue;
       }
       if (kind === 'section') {
-        const at = docTop(el);
-        stops.push({ at, pinned: false, rest: { x: b.left, y: 0, w: b.width, h: b.height, r: 0 }, hold: Math.max(0, b.height - vh * 0.45) });
+        const k = +(el.dataset.dotAt || 0), at = docTop(el) - vh * k;
+        stops.push({ at, pinned: false, rest: { x: b.left, y: vh * k, w: b.width, h: b.height, r: 0 }, hold: Math.max(0, b.height - vh * 0.45) });
         continue;
+      }
+      // A square in a sticky block: held where the block sticks, for as long as it is stuck.
+      if (el.hasAttribute('data-dot-stick')) {
+        let box = el.parentElement;
+        while (box && getComputedStyle(box).position !== 'sticky') box = box.parentElement;
+        if (box) {
+          const top = parseFloat(getComputedStyle(box).top) || 0;
+          box.style.position = 'relative';
+          const bb = box.getBoundingClientRect(), eb = el.getBoundingClientRect(), outer = box.parentElement;
+          const start = bb.top + scrollY - top, end = outer.getBoundingClientRect().bottom + scrollY - top - bb.height;
+          box.style.position = '';
+          const rect = { x: eb.left, y: top + (eb.top - bb.top), w: eb.width, h: eb.height, r: eb.width * 0.14 };
+          const pinR = { start, end };
+          stops.push({ at: start, pinned: true, pin: pinR, rest: rect }, { at: Math.max(start + 1, end), pinned: true, pin: pinR, rest: rect });
+          continue;
+        }
       }
       if (kind === 'panel') {
         const at = docTop(el) - vh * 0.14;
@@ -303,7 +327,9 @@
       if (d <= hold) { rc = follow(a, d); shift = shiftOf(a, sy, y); }
       else {
         const t = clamp01((d - hold) / (len - hold));
-        rc = travel(follow(a, hold), b.rest, t);
+        let from = follow(a, hold);
+        if (from.y + from.h < 0 || from.y > vh) from = { x: b.rest.x + b.rest.w / 2, y: b.rest.y + b.rest.h / 2, w: 0, h: 0, r: 0 };
+        rc = travel(from, b.rest, t);
         shift = lerp(shiftOf(a, sy, y), shiftOf(b, sy, y), t);
       }
     }
@@ -319,7 +345,7 @@
   };
 
   // --- One frame -------------------------------------------------------------------------------------
-  let prev = null, vel = { x: 0, y: 0 }, isAbove = null;
+  let prev = null, vel = { x: 0, y: 0 }, isAbove = null, isOff = false, offs = [];
   function draw(sy, y, dt) {
     for (const s of scrubs) {
       let p;
@@ -409,6 +435,8 @@
       rc.x -= (w - rc.w) / 2; rc.y -= (h - rc.h) / 2; rc.w = w; rc.h = h;
     }
     paint(rc);
+    const off = offs.some(o => sy > o.a && sy < o.b);
+    if (off !== isOff) { dot.style.filter = off ? 'opacity(0)' : ''; isOff = off; }
     if (small !== isAbove) { dot.style.zIndex = small ? 3 : ''; isAbove = small; }
     return speed;
   }

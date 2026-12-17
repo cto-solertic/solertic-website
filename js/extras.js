@@ -3,6 +3,8 @@
 //   - .sd-flip     cards that turn over to show what is included
 //   - .sd-hero     the opening that holds: headline first, then the supporting line
 //   - [data-dot-hug] blocks whose words turn white while the orange dot sits behind them
+//   - .sd-sheet    sheets that slide up over each other; the covered one steps back and blurs
+//   - .sd-prow     price list rows that pop out in place to show more, and settle back
 //   - [data-art]   orange line drawings that draw themselves in as they arrive, and again under the pointer
 //   - .mx-faq      questions that slide open, with the answer streaming in very fast, like generated text
 // With reduced motion, drawings show at once and questions open plainly.
@@ -61,6 +63,72 @@
     };
     addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true });
     tick();
+  }
+
+  // --- Sheets (business and development pages) -------------------------------------------------
+  // Each sticks under the menu; a sheet taller than the screen sticks by its bottom edge, so all of
+  // it is read before the next one slides up over it. The covered sheet steps back and blurs.
+  const sheets = [...document.querySelectorAll('.sd-sheet')];
+  if (sheets.length) {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const menuEl = document.querySelector('.sd-menu');
+    let stick = 0, vh = innerHeight;
+    const size = () => {
+      vh = innerHeight;
+      stick = menuEl ? (parseFloat(getComputedStyle(menuEl).top) || 0) + menuEl.offsetHeight : 0;
+      for (const s of sheets) {
+        s._top = Math.min(stick, vh - s.offsetHeight);
+        s.style.setProperty('--sheet-top', `${s._top.toFixed(1)}px`);
+        s.style.setProperty('--sheet-o', `${(vh * 0.5 - s._top).toFixed(1)}px`);
+      }
+      tick();
+    };
+    const tick = () => {
+      if (still) return;
+      for (let i = 0; i < sheets.length - 1; i++) {
+        const s = sheets[i], top = sheets[i + 1].getBoundingClientRect().top;
+        const k = Math.round(Math.min(1, Math.max(0, (vh - top) / Math.max(1, vh - stick))) * 1000) / 1000;
+        if (k === s._k) continue;
+        s._k = k;
+        s.style.setProperty('--k', k);
+        s.style.transform = k ? `scale(${(1 - 0.07 * k).toFixed(4)})` : '';
+        s.style.filter = k > 0.01 ? `blur(${(k * 6).toFixed(2)}px)` : '';
+      }
+    };
+    let queued = false;
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; tick(); }); } }, { passive: true });
+    addEventListener('resize', size);
+    new ResizeObserver(size).observe(document.body);
+    size();
+  }
+
+  // --- Price list rows that pop out (business and development pages) ------------------------
+  // A row lifts where it is into a card over the others and opens to show what it is; clicking it
+  // again, clicking anywhere else or Escape settles it back into the list.
+  const plist = document.querySelector('.sd-plist__rows');
+  if (plist) {
+    html.classList.add('js-prow');
+    let open = null;
+    const set = (li, on) => {
+      li.classList.toggle('is-open', on);
+      li.querySelector('.sd-prow__btn').setAttribute('aria-expanded', String(on));
+      li.querySelector('.sd-prow__more').inert = !on;
+    };
+    const close = () => { if (open) { set(open, false); open = null; plist.classList.remove('has-open'); } };
+    for (const li of plist.querySelectorAll('.sd-prow')) {
+      li.querySelector('.sd-prow__more').inert = true;
+      li.querySelector('.sd-prow__btn').addEventListener('click', () => {
+        const was = open === li;
+        close();
+        if (!was) { open = li; set(li, true); plist.classList.add('has-open'); }
+      });
+    }
+    document.addEventListener('click', e => { if (open && !open.contains(e.target)) close(); });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || !open) return;
+      const btn = open.querySelector('.sd-prow__btn');
+      close(); btn.focus();
+    });
   }
 
   // --- Titles the orange dot hugs: white while it sits behind them, black otherwise ----------
