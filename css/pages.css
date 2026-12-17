@@ -422,3 +422,27 @@ ul.pg-card-social {
 /* The four values are long: size them so the longest fits beside the picture. */
 .mx-live .pg-principles { --roll-fs: clamp(1.75rem, calc((100vw - min(34vw, 540px)) / 16), 5rem); }
 @media (max-width: 900px) { .ab-split > h2, .ab-list { grid-column: 1 / -1; } }
+
+/* --- About: the people who lead Solertic. Portrait on the left, name, role and bio beside it. --- */
+.ab-people { display: grid; gap: clamp(72px, 9vw, 160px); margin-top: clamp(56px, 7vw, 112px); }
+.ab-person { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-6) var(--gutter); align-items: start; }
+.ab-person__photo { grid-column: 1 / span 4; margin: 0; aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden; background: var(--stone); }
+.ab-person__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ab-person__text { grid-column: 6 / span 6; }
+.ab-person h3 { font: 500 var(--fs-h1) / 1.05 var(--font-title); letter-spacing: -0.015em; }
+.ab-person__role { display: flex; align-items: center; gap: 12px; margin: var(--space-3) 0 var(--space-6); font: 400 var(--fs-small) / 1.3 var(--font-title); }
+.ab-person__role .sq { width: 10px; height: 10px; }
+.ab-person__text p:not(.ab-person__role) { font: 300 var(--fs-body) / 1.5 var(--font-text); max-width: 58ch; }
+.ab-person__text p + p:not(.ab-person__role) { margin-top: var(--space-4); }
+@media (max-width: 900px) {
+  .ab-person__photo { grid-column: 1 / -1; width: min(100%, 420px); }
+  .ab-person__text { grid-column: 1 / -1; }
+}
+/* While the bio is read, the portrait stays beside it. */
+@media (min-width: 901px) {
+  .ab-person__photo { position: sticky; top: calc(var(--ed-head-h, 72px) + 32px); }
+}
+/* The travelling square rests on the portrait's corner while the portrait is held. */
+.ab-person__photo { position: relative; }
+.ab-person__pin { position: absolute; top: 20px; right: 20px; width: 12px; height: 12px; }
+@media (min-width: 901px) { .ab-person__photo { position: sticky; } }
