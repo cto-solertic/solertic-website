@@ -78,12 +78,13 @@
     const opened = Date.now();
     const button = $('button[type="submit"]', form);
     // Turnstile: Cloudflare's invisible check that a person is sending the form. Its token goes in
-    // the form as cf-turnstile-response. Locally it uses Cloudflare's always-pass test key.
+    // the form as cf-turnstile-response. Locally it uses Cloudflare's always-pass test key. If the check
+    // fails there is no token, the Worker refuses the brief, and the page offers the email draft instead.
     const check = $('[data-turnstile]', form);
     let checkId = null;
     if (check) {
       const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-      window.onSolerticTurnstile = () => { checkId = window.turnstile.render(check, { sitekey: local ? '1x00000000000000000000BB' : check.dataset.turnstile, action: 'quote' }); };
+      window.onSolerticTurnstile = () => { checkId = window.turnstile.render(check, { sitekey: local ? '1x00000000000000000000BB' : check.dataset.turnstile, action: 'quote', 'error-callback': () => true }); };
       const s = document.createElement('script');
       s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onSolerticTurnstile';
       s.async = true; s.defer = true;
