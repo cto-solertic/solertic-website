@@ -154,7 +154,7 @@
   // The bar under the slides: the project on screen (linked to its case study), the count, and a pause
   // button (moving content needs a pause: WCAG 2.2.2). The grids also wait while the pointer or the
   // keyboard is on the bar.
-  const NAMES = { web: 'Websites', 'purplebird-brand': 'PurpleBird', 'cei-brand': 'CEI Impact', 'kebabco-brand': 'Kebab&Co',
+  const NAMES = { web: 'Websites', 'purplebird-brand': 'PurpleBird', 'cei-brand': 'CEI Impact', 'kebabco-brand': 'Kebab & Co',
     'zaytoun-brand': 'Zaytoun International Market', 'ohw-dashboard': 'OHW MEAL Dashboard', 'snapsolutions-platform': 'SnapSolutions',
     'adroit-templates': 'Adroit Associates', 'ohw-brand': 'OHW Brand Identity', 'ipas-booklet': 'Ipas Ethiopia' };
   const bar = $('.mx-slides__bar'), cap = $('.mx-slides__cap'), num = $('.mx-slides__count'), pauseBtn = $('.mx-slides__pause');

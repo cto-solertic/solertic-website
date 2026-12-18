@@ -12,24 +12,24 @@ Run after build_reel.py:  python3 source/build_gallery.py
 import glob, html, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NAMES = {'kebabco-brand': 'Kebab&Co', 'zaytoun-brand': 'Zaytoun International Market', 'cei-brand': 'CEI Impact',
+NAMES = {'kebabco-brand': 'Kebab & Co', 'zaytoun-brand': 'Zaytoun International Market', 'cei-brand': 'CEI Impact',
          'purplebird-brand': 'PurpleBird', 'ohw-dashboard': 'OHW MEAL Dashboard', 'adroit-templates': 'Adroit Associates',
          'snapsolutions-platform': 'SnapSolutions', 'ohw-brand': 'OHW Brand Identity', 'ipas-booklet': 'Ipas Ethiopia'}
 
 # Rows, top to bottom: (project, picture key, description). Two per row = featured, three = supporting.
 ROWS = [
     [('ohw-dashboard', 'ch02_01', 'The OHW dashboard: summary cards, charts and map'),
-     ('kebabco-brand', 'cover', 'Kebab&Co posters on a street wall')],
+     ('kebabco-brand', 'cover', 'Kebab & Co posters on a street wall')],
     [('purplebird-brand', 'ch03_02', 'The PurpleBird website on a laptop'),
      ('cei-brand', 'ch04_01', 'The CEI website on desktop'),
      ('zaytoun-brand', 'ch04_03', 'The Zaytoun online store on a phone')],
     [('snapsolutions-platform', 'cover', 'The SnapSolutions platform on a laptop'),
      ('zaytoun-brand', 'cover', 'Zaytoun store signage')],
-    [('kebabco-brand', 'ch03_08', 'The Kebab&Co catering van wrap'),
+    [('kebabco-brand', 'ch03_08', 'The Kebab & Co catering van wrap'),
      ('ipas-booklet', 'ch02_03', 'The Ipas Ethiopia booklet open on a study spread'),
      ('ohw-brand', 'ch01_01', 'The OHW brand guideline booklet')],
     [('purplebird-brand', 'cover', 'The PurpleBird website on a tablet'),
-     ('kebabco-brand', 'ch04_01', 'The Kebab&Co website')],
+     ('kebabco-brand', 'ch04_01', 'The Kebab & Co website')],
     [('cei-brand', 'cover', 'The CEI Impact identity across print and screens'),
      ('zaytoun-brand', 'ch02_05', 'The Zaytoun sign on the building'),
      ('snapsolutions-platform', 'ch03_01', 'The SnapSolutions buying routes on phones')],
