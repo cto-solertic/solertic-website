@@ -562,3 +562,11 @@ html:not(.mx-live) .mx-slides__count, html:not(.mx-live) .mx-slides__pause { dis
   .mx-door { padding-bottom: 128px; }
   .mx-door__art { width: min(50%, 190px); }
 }
+
+/* --- Homepage section titles: one size, the landing title's -------------------------------
+   We Work With, What We Do, From Solertic, How It Works, Why Solertic, Popular Starting Points
+   and Questions all take the size of "Your Brand, Website, Data and AI. Built by One Team." */
+.mx-home { --home-title: min(clamp(1.75rem, 0.9rem + 2.4vw, 3.5rem), 6.4svh); }
+.mx-home .mx-doors__title, .mx-home .mx-h2, .mx-home .mx-works__title, .mx-home .mx-roll__label {
+  font: 500 var(--home-title) / 1.04 var(--font-title); letter-spacing: -0.02em;
+}
