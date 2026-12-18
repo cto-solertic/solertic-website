@@ -61,7 +61,7 @@ NAV = [('about.html', 'About', ''), ('work.html', 'Work', ''), ('business/', 'Bu
        ('development/', 'International Development', 'development'), ('insights.html', 'Insights', '')]
 def nav_html(base, current):
     links = ''.join(f'<a href="{base}{h}"{CUR if t == current else ""}{f' data-side="{sd}"' if sd else ''}>{t}</a>' for h, t, sd in NAV)
-    return links + f'<a class="ed-nav__cta" href="{base}contact.html#brief">Request a quote</a>'
+    return links + f'<a class="ed-nav__cta" href="{base}contact.html#brief">Request a Quote</a>'
 
 def header(base, current):
     return f'''<header class="ed-header">
