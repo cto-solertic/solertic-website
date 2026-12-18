@@ -159,6 +159,77 @@
     });
   }
 
+  // --- Team (About): a card out of the chosen portrait ---------------------------------------
+  // The card is placed over the grid, starting at the portrait chosen (it opens toward the side with
+  // room); the others stay where they are underneath. It grows out of the portrait: clipped to the
+  // portrait's box at first, then to the whole card. Button, Escape or a click outside close it, and
+  // focus goes back to the portrait.
+  const teamWrap = document.querySelector('.ab-team-wrap');
+  if (teamWrap) {
+    html.classList.add('js-team');
+    const card = teamWrap.querySelector('.ab-card'), cardImg = card.querySelector('.ab-card__photo img');
+    const cName = card.querySelector('.ab-card__name'), cRole = card.querySelector('.ab-card__role span'), cBio = card.querySelector('.ab-card__bio');
+    const btns = [...teamWrap.querySelectorAll('.ab-member__btn')];
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let openBtn = null, anim = null;
+    const place = btn => {
+      const w = teamWrap.getBoundingClientRect(), ph = btn.querySelector('.ab-member__photo').getBoundingClientRect();
+      const narrow = matchMedia('(max-width: 760px)').matches;
+      const gap = parseFloat(getComputedStyle(teamWrap.firstElementChild).columnGap) || 0;
+      const width = narrow ? w.width : Math.min(w.width, ph.width * 2 + gap);
+      const left = narrow ? 0 : Math.min(ph.left - w.left, w.width - width);
+      card.style.left = `${left}px`;
+      card.style.top = `${ph.top - w.top}px`;
+      card.style.width = `${width}px`;
+      card.style.setProperty('--pw', `${narrow ? Math.round(width * 0.45) : ph.width}px`);
+      return { dx: ph.left - w.left - left, ph };
+    };
+    const close = (back = true) => {
+      if (!openBtn) return;
+      const btn = openBtn;
+      openBtn = null;
+      btn.setAttribute('aria-expanded', 'false');
+      const done = () => { card.hidden = true; };
+      anim?.cancel();
+      if (still) done();
+      else {
+        const ph = btn.querySelector('.ab-member__photo').getBoundingClientRect();
+        const c = card.getBoundingClientRect();
+        anim = card.animate([{ clipPath: 'inset(0 round 16px)', opacity: 1 }, { clipPath: `inset(${ph.top - c.top}px ${c.right - ph.right}px ${c.bottom - ph.bottom}px ${ph.left - c.left}px round 4px)`, opacity: 0.6 }],
+          { duration: 240, easing: 'cubic-bezier(0.4, 0, 1, 1)' });
+        anim.onfinish = done;
+      }
+      if (back) btn.focus({ preventScroll: true });
+    };
+    const open = btn => {
+      if (openBtn === btn) return close();
+      if (openBtn) close(false);
+      openBtn = btn;
+      const li = btn.closest('.ab-member');
+      const im = btn.querySelector('img');
+      cardImg.src = im.currentSrc || im.src;
+      cName.textContent = btn.querySelector('.ab-member__name').textContent;
+      cRole.textContent = btn.querySelector('.ab-member__role')?.textContent || '';
+      cBio.replaceChildren(...[...li.querySelector('.ab-member__bio').children].map(n => n.cloneNode(true)));
+      card.hidden = false;
+      const { ph } = place(btn);
+      btn.setAttribute('aria-expanded', 'true');
+      anim?.cancel();
+      if (!still) {
+        const c = card.getBoundingClientRect();
+        anim = card.animate([{ clipPath: `inset(${ph.top - c.top}px ${c.right - ph.right}px ${c.bottom - ph.bottom}px ${ph.left - c.left}px round 4px)` }, { clipPath: 'inset(0 round 16px)' }],
+          { duration: 420, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+        for (const el of [cName, card.querySelector('.ab-card__role'), cBio]) el.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: 120, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' });
+      }
+      card.querySelector('.ab-card__close').focus({ preventScroll: true });
+    };
+    btns.forEach(b => b.addEventListener('click', () => open(b)));
+    card.querySelector('.ab-card__close').addEventListener('click', () => close());
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && openBtn) close(); });
+    document.addEventListener('pointerdown', e => { if (openBtn && !card.contains(e.target) && !e.target.closest('.ab-member__btn')) close(false); });
+    addEventListener('resize', () => { if (openBtn) place(openBtn); });
+  }
+
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const EASE = 'cubic-bezier(0.23, 1, 0.32, 1)';
 
