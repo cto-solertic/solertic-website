@@ -24,7 +24,6 @@ words between the tags. The work, business and development pages are generated: 
     python3 -B source/build_work.py
     python3 -B source/build_sides.py
     python3 -B source/build_gallery.py   (the homepage's From Solertic grid; picks in the file)
-    python3 -B source/build_hero.py      (the homepage's full-screen slider; picks and crops in the file)
     python3 -B source/seo.py
 
 `seo.py` puts every heading in Title Case (`source/titlecase.py`), then writes each page's address

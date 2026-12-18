@@ -1,7 +1,7 @@
 // Mixed route, the homepage (index.html): the editorial layout, with the orange dot travelling it.
 //
 // One smoothed scroll value (a critically damped spring) drives everything:
-//   - (the opening runs by time instead: the wordmark builds on black and flies into the header)
+//   - the dot-hero growing to full screen (the opening itself runs by time: see intro)
 //   - words darkening as you read
 //   - two pinned "rolls" whose titles move up through one line (Services, Process)
 //   - the drifting gallery, the opening image, the rising footer wordmark
@@ -80,7 +80,8 @@
   dot.setAttribute('aria-hidden', 'true');
   document.body.append(dot);
 
-  // --- Project grids: every picture of a project, edge to edge in rows (the pictures beside "What we do"). Sizes come from img/reel/reel.json, made by source/build_reel.py.
+  // --- Project grids: every picture of a project, edge to edge in rows (the landing reel and the
+  // pictures beside "What we do"). Sizes come from img/reel/reel.json, made by source/build_reel.py.
   const phone = matchMedia('(max-width: 760px)').matches;
   const workData = fetch('img/reel/reel.json').then(r => r.json());
   // Three copies of each picture (480, 960 and 1600px on the long side): take the smallest one that
@@ -118,7 +119,8 @@
     return best;
   };
 
-  // A grid for a box of W x H px (its shape sets the rows; the rows stretch with the box).
+  // A grid for a box of W x H px (its shape sets the rows; the rows stretch with the box). The box can
+  // grow (the landing panel opens to the full screen), so pictures are chosen for the largest size, big.
   const projectGrid = (p, W, H, big = { w: W, h: H }) => {
     const L = layout(p.pics, W, H);
     const dpr = Math.min(2, devicePixelRatio || 1);
@@ -143,6 +145,69 @@
     });
     return { grid, imgs };
   };
+
+  // The landing reel: while the dot is the hero it is filled with the work, one project at a time,
+  // every picture of the project on one slide, as a project grid filling the slide.
+  // Two slides take turns; the next one comes in only once all its pictures are ready.
+  const reel = $('.mx-hero__panel')?.hasAttribute('data-reel') ? document.createElement('div') : null;
+  let reelOn = false, reelK = -1;
+  // The bar under the slides: the project on screen (linked to its case study), the count, and a pause
+  // button (moving content needs a pause: WCAG 2.2.2). The grids also wait while the pointer or the
+  // keyboard is on the bar.
+  const NAMES = { web: 'Websites', 'purplebird-brand': 'PurpleBird', 'cei-brand': 'CEI Impact', 'kebabco-brand': 'Kebab&Co',
+    'zaytoun-brand': 'Zaytoun International Market', 'ohw-dashboard': 'OHW MEAL Dashboard', 'snapsolutions-platform': 'SnapSolutions',
+    'adroit-templates': 'Adroit Associates', 'ohw-brand': 'OHW Brand Identity', 'ipas-booklet': 'Ipas Ethiopia' };
+  const bar = $('.mx-slides__bar'), cap = $('.mx-slides__cap'), num = $('.mx-slides__count'), pauseBtn = $('.mx-slides__pause');
+  let reelPaused = false, reelHeld = false;
+  if (pauseBtn) pauseBtn.addEventListener('click', () => {
+    reelPaused = !reelPaused;
+    pauseBtn.setAttribute('aria-pressed', String(reelPaused));
+    pauseBtn.setAttribute('aria-label', reelPaused ? 'Play the slideshow' : 'Pause the slideshow');
+  });
+  if (bar) for (const [ev, v] of [['pointerenter', true], ['pointerleave', false], ['focusin', true], ['focusout', false]]) bar.addEventListener(ev, () => { reelHeld = v; });
+  if (reel) {
+    reel.className = 'dot__reel';
+    const slides = [document.createElement('div'), document.createElement('div')];
+    slides.forEach(s => { s.className = 'dot__slide'; reel.append(s); });
+    dot.append(reel);
+    const WIPE = { duration: 700, easing: 'cubic-bezier(0.77, 0, 0.175, 1)', fill: 'forwards' };
+    const SETTLE = { duration: 700, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' };
+
+    let data = null, at = 0, front = 0, busy = false;
+    const build = async slide => {
+      const p = data[at];
+      const r = reel.getBoundingClientRect();
+      const { grid, imgs } = projectGrid(p, Math.max(200, r.width), Math.max(200, r.height), { w: Math.max(r.width, innerWidth), h: Math.max(r.height, innerHeight) });
+      await Promise.all(imgs.map(im => im.decode()));
+      slide.replaceChildren(grid);
+    };
+    const show = async () => {
+      if (busy || !data) return;
+      busy = true;
+      const back = slides[1 - front];
+      back.classList.remove('is-prev'); // hidden at once, ready to be uncovered
+      try { await build(back); } catch (e) { at = (at + 1) % data.length; busy = false; return; }
+      // The old slide stays put underneath; the new one is wiped in over it, left to right, settling a touch.
+      slides[front].classList.replace('is-on', 'is-prev');
+      back.getAnimations().forEach(a => a.cancel());
+      back.classList.add('is-on');
+      back.animate([{ maskPosition: '100% 0', webkitMaskPosition: '100% 0' }, { maskPosition: '0% 0', webkitMaskPosition: '0% 0' }], WIPE);
+      back.firstChild.animate([{ transform: 'scale(1.03)' }, { transform: 'none' }], SETTLE);
+      front = 1 - front;
+      if (cap) {
+        const p = data[at];
+        cap.href = p.files ? 'work.html' : `work/${p.slug}.html`;
+        cap.replaceChildren(Object.assign(document.createElement('b'), { textContent: NAMES[p.slug] || p.slug }));
+        num.replaceChildren(Object.assign(document.createElement('b'), { textContent: String(at + 1) }), ` / ${data.length}`);
+      }
+      at = (at + 1) % data.length;
+      // Fetch the next project's pictures while this one shows (the same sizes the slide will ask for).
+      { const r = reel.getBoundingClientRect(); projectGrid(data[at], Math.max(200, r.width), Math.max(200, r.height), { w: Math.max(r.width, innerWidth), h: Math.max(r.height, innerHeight) }); }
+      busy = false;
+    };
+    workData.then(d => { data = d.filter(x => !x.card); show(); });
+    setInterval(() => { if (reelOn && !reelPaused && !reelHeld && !document.hidden) show(); }, 1400);
+  }
 
   // A mosaic for a card of W x H px: a few pictures big (the project's cover first), the rest as small
   // tiles filling every cell left. Cells are about square. The bigs have fixed places: the first at the
@@ -219,7 +284,7 @@
   });
 
   const mark = $('.ed-mark'), nav = $('.ed-nav'), band = $('.mx-band');
-  const hero = $('.mx-hero');
+  const hero = $('.mx-hero'), panel = $('.mx-hero__panel');
   const aboutMark = $('.ed-about__mark');
   const scrubs = $$('[data-scrub]').map(el => ({ el, words: $$('.w', el), last: [] }));
   const rolls = $$('[data-roll]').map(el => {
@@ -267,9 +332,8 @@
   function measure() {
     vh = innerHeight; vw = innerWidth;
     maxScroll = Math.max(0, html.scrollHeight - vh);
-    const headH = parseFloat(getComputedStyle(html).getPropertyValue('--ed-head-h')) || 72;
-    // The hero is one screen; the header is see-through over it and solid after it.
-    L.hero = { len: Math.max(1, hero.offsetHeight - headH), h: hero.offsetHeight };
+    const heroPin = { start: 0, end: Math.max(1, hero.offsetHeight - vh) };
+    L.hero = { len: heroPin.end, r: Math.min(18, Math.max(10, vw * 0.012)) };
 
     for (const s of scrubs) { s.top = docTop(s.el); s.h = s.el.offsetHeight; }
     for (const r of rolls) {
@@ -320,9 +384,8 @@
     };
     const pinned = (rect, at, pin, kind) => ({ at, pinned: true, pin, kind, rest: rect });
     stops = []; L.offs = [];
-    // The opening: the dot is the title's full stop and rides up with it, then goes on to the doors.
-    const heroStop = $('.mx-hero__stop');
-    if (heroStop) stops.push({ ...free(heroStop, 0), hold: L.hero.h * 0.3 });
+    stops.push(pinned({ x: panel.offsetLeft, y: panel.offsetTop, w: panel.offsetWidth, h: panel.offsetHeight, r: L.hero.r }, 0, heroPin, 'hero'));
+    stops.push(pinned(full, L.hero.len * 0.85, heroPin, 'expand'));
     const stopsIn = $$('.mx-stop').filter(el => el !== doorStop);
     // It reaches the title as the doors come into view and stays there while they pass.
     if (doorStop) stops.push({ ...free(doorStop, docTop(doorStop) - vh * 0.3), hold: $('.mx-doors__grid').offsetHeight * 0.9 });
@@ -411,6 +474,18 @@
   let prev = null, vel = { x: 0, y: 0 }, isAbove = null, isOff = false;
 
   function draw(sy, y, dt) {
+    // Opening: the dot-hero grows to the full screen as you scroll (the logo is already in the header).
+    const e = inOut(clamp01(sy / (L.hero.len * 0.85)));
+    // The black ground goes once the dot covers the whole screen, so the page
+    // behind it is white when the dot shrinks away.
+    band.style.visibility = e > 0.999 ? 'hidden' : '';
+    // The reel holds through the hero, then gives way to the orange as the dot shrinks away.
+    if (reel) {
+      const k = +(1 - clamp01((sy - L.hero.len) / (vh * 0.35))).toFixed(3);
+      if (k !== reelK) { reelK = k; reel.style.opacity = k; reel.style.visibility = k > 0 ? '' : 'hidden'; }
+      reelOn = k > 0;
+    }
+
     for (const s of scrubs) {
       const p = (vh * 0.88 - (s.top - sy)) / (s.h + vh * 0.24);
       const n = s.words.length;
@@ -510,7 +585,8 @@
   }
 
   // Header colour and the pill follow the real scroll.
-  let tone = null, place = -1;
+  let tone = null, place = -1, heroInk = null;
+  const heroText = [$('.mx-hero__title'), $('.mx-slides__bar')].filter(Boolean);
   let markOn = null;
   function chrome(y) {
     let t;
@@ -521,16 +597,28 @@
       const on = ix * iy > b.width * b.height * 0.8;
       if (on !== markOn) { markOn = on; aboutMark.classList.toggle('is-on', on); }
     }
-    // Over the slider the header is white and see-through; after it, it follows the section under it.
-    if (y < L.hero.len) t = 'dark';
+    // The hero text is white while the reel is behind it. Once the dot shrinks off it (white page) or the
+    // reel has given way to the orange, it turns black, with a black button.
+    if (heroText.length) {
+      const d = dot.getBoundingClientRect(), b = heroText[0].getBoundingClientRect();
+      const onReel = reelK > 0.5 && d.left <= b.left && d.right >= b.right && d.top <= b.top && d.bottom >= b.bottom;
+      const ink = onReel || !reel ? 'light' : 'dark';
+      if (ink !== heroInk) { heroInk = ink; for (const el of heroText) el.classList.toggle('is-ink', ink === 'dark'); }
+    }
+    if (y < L.hero.len) {
+      // Over the reel the header is white; once the panel shrinks off the top of the screen the
+      // page behind the header is white again, so the header goes dark with it.
+      const d = dot.getBoundingClientRect();
+      const covered = d.top < 8 && d.left < 8 && d.right > vw - 8;
+      t = reel ? (y < L.hero.len * 0.85 || covered ? 'dark' : 'light') : inOut(clamp01(y / (L.hero.len * 0.85))) < 0.82 ? 'dark' : 'orange';
+    }
     else t = L.tones.findLast(r => y + 36 >= r.top && y + 36 < r.bottom)?.tone || 'light';
     if (t !== tone) {
       html.classList.toggle('tone-dark', t === 'dark' || t === 'black'); html.classList.toggle('tone-black', t === 'black');
       html.classList.toggle('tone-orange', t === 'orange');
       tone = t;
     }
-    // See-through over the still hero; solid as soon as the page moves, so nothing slides under the nav.
-    html.classList.toggle('mx-head-solid', y > 4);
+    html.classList.toggle('mx-head-solid', y >= L.hero.len - 1);
     let idx = 0;
     for (let i = 0; i < L.places.length; i++) if (L.places[i].top - y <= vh * 0.5) idx = i;
     if (idx !== place) {
@@ -540,7 +628,8 @@
       clearTimeout(pillLabel._t);
       pillLabel._t = setTimeout(() => { pillLabel.textContent = label; pillLabel.classList.remove('is-swapping'); }, 150);
     }
-    pill.classList.toggle('is-on', y > L.hero.h * 0.7 && y + vh * 0.85 < L.footTop);
+    // Phones: the bar under the slides sits where the pill would, so the pill waits until the hero is past.
+    pill.classList.toggle('is-on', y > L.hero.len * (vw <= 760 ? 1 : 0.7) && y + vh * 0.85 < L.footTop);
   }
   pillNext.addEventListener('click', () => {
     const next = L.places.find(p => p.top > scrollY + 8);
@@ -604,80 +693,31 @@
     // (lazy pictures load late; before that a card is only as tall as its caption).
     let galT = 0;
     for (const it of items) it.el.querySelector('img')?.addEventListener('load', () => { clearTimeout(galT); galT = setTimeout(remeasure, 60); });
-    slider();
-  }
-
-  // --- Slider: the work, full screen, one major piece at a time ----------------------------------------
-  // Every 5 s the next slide cross-fades in (css/mix.css), once its picture is decoded; the one after
-  // it starts loading then. It waits while the hero is off screen, the tab is hidden, the pointer or
-  // keyboard is on the bar, or the pause button is pressed (moving content needs a pause: WCAG 2.2.2).
-  function slider() {
-    const root = $('.mx-slides');
-    const slides = root ? $$('.mx-slide', root) : [];
-    if (slides.length < 2) return;
-    const n = slides.length, cap = $('.mx-slides__cap'), num = $('.mx-slides__count b'), btn = $('.mx-slides__pause'), bar = $('.mx-slides__bar');
-    let i = 0, paused = false, held = false, seen = true, timer = 0, busy = false;
-    const load = sl => {
-      const im = $('img', sl);
-      if (im.dataset.srcset) { im.srcset = im.dataset.srcset; im.dataset.srcset = ''; }
-      return im;
-    };
-    const ready = im => im.complete && im.naturalWidth ? Promise.resolve() : im.decode().catch(() => {});
-    const go = async j => {
-      if (busy) return;
-      busy = true;
-      const sl = slides[j];
-      await ready(load(sl));
-      slides[i].classList.toggle('is-on', false);
-      sl.classList.toggle('is-on', true);
-      i = j;
-      load(slides[(i + 1) % n]);
-      num.textContent = i + 1;
-      cap.classList.toggle('is-swapping', true);
-      setTimeout(() => {
-        cap.href = sl.dataset.href;
-        cap.replaceChildren(Object.assign(document.createElement('b'), { textContent: sl.dataset.cap }), ` ${sl.dataset.what}`);
-        cap.classList.toggle('is-swapping', false);
-      }, 300);
-      busy = false;
-    };
-    const tick = () => {
-      clearTimeout(timer);
-      if (!paused && !held && seen && !document.hidden) timer = setTimeout(async () => { await go((i + 1) % n); tick(); }, 5000);
-    };
-    btn.addEventListener('click', () => {
-      paused = !paused;
-      btn.setAttribute('aria-pressed', String(paused));
-      btn.setAttribute('aria-label', paused ? 'Play the slideshow' : 'Pause the slideshow');
-      tick();
-    });
-    for (const [ev, v] of [['pointerenter', true], ['pointerleave', false], ['focusin', true], ['focusout', false]]) bar.addEventListener(ev, () => { held = v; tick(); });
-    document.addEventListener('visibilitychange', tick);
-    new IntersectionObserver(([e]) => { seen = e.isIntersecting; tick(); }, { threshold: 0.15 }).observe(hero);
-    load(slides[1]);
-    tick();
   }
 
   // --- Intro ---------------------------------------------------------------------------------
   // About 1.3 s, once a session (?intro replays it; any click, key, wheel or touch skips to the end):
-  //   on black, the letters rise one by one in the middle of the screen, the square drops onto the i,
-  //   then the wordmark flies into its place in the header while the black lifts off the slider,
-  //   and the nav comes in as it lands.
+  //   on black, the letters rise one by one in the middle of the screen and the square drops onto the
+  //   i; then the wordmark flies into its place in the header while the dot-hero, already showing the
+  //   work, rises in from below, and the nav comes in as the logo lands.
   function intro() {
     scrollTo(0, 0);
+    measure();
     const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)', FLY = 'cubic-bezier(0.77, 0, 0.175, 1)';
-    const svg = $('svg', mark), letters = $$('.mx-l', svg), idot = $('.mx-idot', svg);
+    const easeExpo = bezier(0.16, 1, 0.3, 1);
+    const svg = $('svg', mark), letters = $$('.mx-l', svg), idot = $('.mx-idot', svg), menu = $('.ed-menu');
     const r = mark.getBoundingClientRect();
-    const W = innerWidth, H = innerHeight;
-    const bigW = Math.min(W * (W < 760 ? 0.8 : 0.56), 1000), k = bigW / r.width;
-    const big = `translate(${((W - bigW) / 2 - r.left).toFixed(1)}px, ${((H - r.height * k) / 2 - r.top).toFixed(1)}px) scale(${k.toFixed(4)})`;
+    const bigW = Math.min(vw * (vw < 760 ? 0.8 : 0.56), 1000), k = bigW / r.width;
+    const big = `translate(${((vw - bigW) / 2 - r.left).toFixed(1)}px, ${((vh - r.height * k) / 2 - r.top).toFixed(1)}px) scale(${k.toFixed(4)})`;
     const anims = [], timers = [];
-    let done = false;
+    let raf = 0, done = false;
     const A = (el, kf, o) => { const a = el.animate(kf, { fill: 'both', ...o }); anims.push(a); return a; };
     const at = (ms, fn) => timers.push(setTimeout(fn, ms));
-    const menu = $('.ed-menu');
+    const rest = stops[0].rest;
+    const below = { ...rest, y: vh + 8 };
 
     mark.style.transform = big;
+    paint(below);
     letters.forEach((el, j) => A(el, [{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 520, delay: 60 + j * 32, easing: EASE }));
     const dropAt = 60 + (letters.length - 1) * 32 + 240;
     A(idot, [{ opacity: 0, transform: 'translateY(-140%)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: dropAt, easing: EASE });
@@ -685,8 +725,15 @@
     at(flyAt, () => {
       A(mark, [{ transform: big }, { transform: 'none' }], { duration: 560, easing: FLY });
       mark.style.transform = '';
-      A(band, [{ opacity: 1 }, { opacity: 0 }], { duration: 480, delay: 80, easing: 'ease-out' });
-      for (const el of $$('.mx-hero__title, .mx-slides__bar')) A(el, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 260, easing: EASE });
+      // The dot-hero rises in from below with the work already in it.
+      const t0 = performance.now() + 60, D = 640;
+      const rise = now => {
+        const t = clamp01((now - t0) / D);
+        paint(mixRect(below, rest, easeExpo(t)));
+        if (t < 1 && !done) raf = requestAnimationFrame(rise);
+      };
+      raf = requestAnimationFrame(rise);
+      for (const el of $$('.mx-hero__title, .mx-slides__bar')) A(el, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 320, easing: EASE });
       // The nav: in a quick cascade as the wordmark lands.
       const items = $$('.ed-nav > a').concat(menu ? [menu] : []).filter(el => el.offsetWidth);
       nav.style.visibility = 'visible';
@@ -698,13 +745,14 @@
     function finish() {
       if (done) return;
       done = true;
+      cancelAnimationFrame(raf);
       timers.forEach(clearTimeout);
       for (const t of ['pointerdown', 'keydown', 'wheel', 'touchstart']) window.removeEventListener(t, skip);
       mark.style.transform = '';
       nav.style.visibility = '';
       if (menu) menu.style.visibility = '';
       html.classList.toggle('mx-intro', false);
-      anims.forEach(a => a.cancel());
+      anims.forEach(x => x.cancel());
       try { sessionStorage.setItem('solertic-mix-intro', '1'); } catch (e) {}
       start();
     }

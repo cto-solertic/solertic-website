@@ -33,22 +33,45 @@
 
 /* --- Stops ------------------------------------------------------------------- */
 .mx-stop { display: inline-block; width: 0.2em; height: 0.2em; margin-left: 0.05em; border-radius: 14%; background: var(--orange); vertical-align: baseline; }
-.mx-live .mx-stop, .mx-live .mx-hero__stop, .mx-live .mx-roll__fill, .mx-live .mx-contact__fill, .mx-live .mx-roll__marker { background: transparent; }
+.mx-live .mx-stop, .mx-live .mx-hero__panel, .mx-live .mx-roll__fill, .mx-live .mx-contact__fill, .mx-live .mx-roll__marker { background: transparent; }
 .mx-live .ed-footer__mark { --logo-dot: transparent; }
 
 /* --- Hero: the dot holds the title ------------------------------------------ */
 .mx-hero { position: relative; height: 100svh; min-height: 520px; }
+.mx-live .mx-hero { height: 220svh; }
+.mx-hero__stage { position: sticky; top: 0; height: 100svh; min-height: 520px; overflow: hidden; }
+.mx-hero__panel { position: absolute; top: var(--ed-band); left: var(--edge); right: var(--edge); bottom: var(--edge); border-radius: var(--ed-r); background: var(--orange); }
 .mx-hero__title {
   position: absolute; left: calc(var(--edge) * 2); bottom: calc(var(--edge) * 1.7); z-index: 2; color: var(--white);
   font: 500 clamp(1.75rem, 0.9rem + 2.4vw, 3.5rem) / 1.04 var(--font-title); letter-spacing: -0.02em; max-width: 20ch;
 }
-.mx-intro .mx-hero__title, .mx-intro .mx-slides__bar { opacity: 0; }
+.mx-hero__cue { position: absolute; right: calc(var(--edge) * 2); bottom: calc(var(--edge) * 1.7); z-index: 2; color: var(--white); font: 400 var(--fs-label) / 1 var(--font-title); }
+.mx-intro .mx-hero__title, .mx-intro .mx-hero__cue, .mx-intro .mx-slides__bar { opacity: 0; }
 
-/* Project grids (the What we do mosaics fall back to these). */
+/* The landing reel: the work, fast, under a dark veil, inside the dot while it is the hero. */
+.dot__reel { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: var(--white); }
+/* One slide per project: its pictures fill the whole slide edge to edge, in rows, with thin white seams. */
+.dot__slide { position: absolute; inset: 0; background: var(--white); opacity: 0; }
 .dot__grid { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 4px; }
 .dot__row { display: flex; gap: 4px; min-height: 0; }
 .dot__row img { display: block; min-width: 0; width: 0; height: 100%; object-fit: cover; }
 @media (max-width: 760px) { .dot__grid, .dot__row { gap: 3px; } }
+/* The new slide is wiped in over the old one through a mask three times its width: a soft
+   edge about a quarter of the slide wide, moved across by the script. */
+.dot__slide.is-on {
+  z-index: 1; opacity: 1;
+  -webkit-mask-image: linear-gradient(to right, #000 46%, transparent 54%); -webkit-mask-size: 300% 100%; -webkit-mask-repeat: no-repeat; -webkit-mask-position: 0% 0;
+          mask-image: linear-gradient(to right, #000 46%, transparent 54%);         mask-size: 300% 100%;         mask-repeat: no-repeat;         mask-position: 0% 0;
+}
+.dot__slide.is-prev { opacity: 1; }
+/* A veil: light over most of the pictures, deep at the bottom left where the white headline,
+   its line and the buttons sit, so they read even over white mockups; a touch at the top for the menu. */
+.dot__reel::after, html:not(.mx-live) .mx-hero__panel::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 2;
+  background:
+    linear-gradient(to right, rgb(0 0 0 / 0.26), rgb(0 0 0 / 0.14) 38%, rgb(0 0 0 / 0) 62%),
+    linear-gradient(to top, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.18) 50%, rgb(0 0 0 / 0.1) 80%, rgb(0 0 0 / 0.26)); }
+/* Without motion: one picture, still. */
+html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/zaytoun-brand/l/23.jpg) center / cover no-repeat; }
 .mx-intro { overflow: hidden; }
 
 /* --- Rolls: pinned, titles move up through one line ------------------------- */
@@ -174,11 +197,11 @@ html:not(.mx-live) .ed-pill { display: none; }
 
 /* Phones: the pill sits where the cue and the counter would be. */
 @media (max-width: 760px) {
-  .mx-live .mx-roll__count { display: none; }
+  .mx-hero__cue, .mx-live .mx-roll__count { display: none; }
 }
 
-/* --- Opening: on black, the letters rise, the square lands on the i, and the wordmark flies
-   into its place in the header as the black lifts off the slider (js/mix.js, intro). ------- */
+/* --- Opening: on black, the letters rise one by one, the square lands on the i, then the
+   wordmark flies into its place in the header while the dot-hero rises in from below (js/mix.js). */
 .mx-live .ed-mark svg { animation: none; }
 .mx-word path { transform-box: fill-box; will-change: transform; }
 /* Before the script takes over: letters and square wait below and above their places. */
@@ -204,6 +227,7 @@ html:not(.mx-live) .ed-pill { display: none; }
 html:not(.mx-live) .mx-roll__stage > :not(.mx-roll__fill) { position: relative; z-index: 1; }
 /* The big wordmark sits under the header bar, so its square never meets the nav. */
 html:not(.mx-live) .ed-mark { top: var(--ed-head-h); }
+html:not(.mx-live) .mx-hero__panel { top: calc(var(--ed-band) + var(--ed-head-h) - var(--ed-pad)); }
 html:not(.mx-live) .mx-band { height: 100svh; }
 
 /* A quiet link under a paragraph, to the page that says more. */
@@ -385,7 +409,13 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
 @media (hover: hover) and (pointer: fine) { .mx-hero__btn:hover { background: var(--orange); color: var(--black); } .mx-hero__link:hover { text-decoration-color: var(--orange); } }
 .mx-hero__btn:focus-visible, .mx-hero__link:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
 /* Off the reel (white page, or the orange dot behind it): black text, a black button, no shadow. */
-@media (hover: hover) and (pointer: fine) { @media (max-width: 760px) { .mx-hero__title { right: calc(var(--edge) * 2); } .mx-hero__sub { font-size: var(--fs-small); } }
+.mx-hero__title, .mx-hero__cue { transition: color 0.25s ease, text-shadow 0.25s ease; }
+.mx-hero__title.is-ink, .mx-hero__cue.is-ink { color: var(--black); text-shadow: none; }
+.mx-hero__title.is-ink .mx-hero__btn { background: var(--black); color: var(--white); }
+.mx-hero__title.is-ink .mx-hero__link { color: var(--black); }
+.mx-hero__title.is-ink .mx-hero__btn:focus-visible, .mx-hero__title.is-ink .mx-hero__link:focus-visible { outline-color: var(--black); }
+@media (hover: hover) and (pointer: fine) { .mx-hero__title.is-ink .mx-hero__btn:hover { background: var(--near-black); color: var(--white); } }
+@media (max-width: 760px) { .mx-hero__title { right: calc(var(--edge) * 2); } .mx-hero__sub { font-size: var(--fs-small); } }
 
 
 /* --- Why Solertic, Popular starting points, Questions. --- */
@@ -487,49 +517,32 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
 }
 
 
-/* --- Homepage opening: the work, full screen, from the first moment -----------------------
-   The wordmark sits in the header at its small size from the first paint (no giant logo); the
-   nav is there too. One major piece per slide (source/build_hero.py), cross-fading with a slow
-   zoom; a soft shade keeps the header and the title readable over any picture. */
+/* --- Homepage: the logo in the header from the first paint ---------------------------------
+   No giant wordmark: it sits at its header size (the opening flies it there), the nav is always
+   there, and the dot-hero (the work, in project grids) starts right under the header. */
 .mx-home .ed-mark { width: var(--ed-mark-w); top: calc((var(--ed-head-h) - var(--ed-mark-w) * 702 / 3310) / 2); }
 .mx-home:not(.mx-live) .ed-mark { position: absolute; top: calc((var(--ed-head-h) - var(--ed-mark-w) * 702 / 3310) / 2); }
-.mx-home:not(.mx-intro) .mx-band { display: none; }
-.mx-intro .mx-band { z-index: 39; }
-.mx-hero { position: relative; height: 100svh; min-height: 520px; overflow: hidden; background: #000; }
-.mx-slides { position: absolute; inset: 0; margin: 0; }
-.mx-slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 0.9s ease; }
-.mx-slide.is-on { opacity: 1; z-index: 1; }
-.mx-slide img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
-@media (max-width: 760px) { .mx-slide img { object-position: var(--pos-m, var(--pos, 50% 50%)); } }
-/* A slow zoom while a slide shows; it resets once the slide has faded out. */
-.mx-live .mx-slide img { transform: scale(1.06); transition: transform 0s linear 1s; }
-.mx-live .mx-slide.is-on img { transform: none; transition: transform 7s cubic-bezier(0.25, 0.1, 0.25, 1); }
-.mx-hero__shade { position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background:
-    linear-gradient(to bottom, rgb(0 0 0 / 0.42), rgb(0 0 0 / 0) 22%),
-    linear-gradient(to right, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.1) 40%, rgb(0 0 0 / 0) 65%),
-    linear-gradient(to top, rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.2) 45%, rgb(0 0 0 / 0) 70%); }
-.mx-hero__title { z-index: 3; }
-.mx-hero__stop { display: inline-block; width: 0.2em; height: 0.2em; margin-left: 0.06em; border-radius: 14%; background: var(--orange); vertical-align: baseline; }
-.mx-slides__bar { position: absolute; z-index: 3; right: calc(var(--edge) * 2); bottom: calc(var(--edge) * 1.7); display: flex; align-items: center; gap: 18px; color: var(--white); font: 400 var(--fs-label) / 1 var(--font-title); text-shadow: 0 1px 3px rgb(0 0 0 / 0.35); }
-.mx-slides__cap { color: inherit; text-decoration: none; display: inline-flex; gap: 6px; align-items: baseline; padding-block: 12px; background: linear-gradient(currentColor 0 0) 0 calc(100% - 6px) / 0 1px no-repeat; transition: background-size 0.25s var(--ease-out), opacity 0.3s ease; }
+.mx-home .mx-hero__panel, .mx-home:not(.mx-live) .mx-hero__panel { top: var(--ed-head-h); }
+.mx-home .mx-hero__cue { display: none; }
+
+/* The bar under the slides: the project on screen, linked to its case study; the count; pause. */
+.mx-slides__bar { position: absolute; z-index: 2; right: calc(var(--edge) * 2); bottom: calc(var(--edge) * 1.7); display: flex; align-items: center; gap: 18px; color: var(--white); font: 400 var(--fs-label) / 1 var(--font-title); text-shadow: 0 1px 3px rgb(0 0 0 / 0.35); transition: color 0.25s ease, text-shadow 0.25s ease; }
+.mx-slides__cap { color: inherit; text-decoration: none; padding-block: 12px; background: linear-gradient(currentColor 0 0) 0 calc(100% - 6px) / 0 1px no-repeat; transition: background-size 0.25s var(--ease-out); }
 .mx-slides__cap b { font-weight: 500; }
-.mx-slides__cap.is-swapping { opacity: 0; }
 @media (hover: hover) and (pointer: fine) { .mx-slides__cap:hover { background-size: 100% 1px; } }
 .mx-slides__count { font-variant-numeric: tabular-nums; opacity: 0.8; }
 .mx-slides__count b { font-weight: inherit; }
-.mx-slides__pause { display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1.5px solid rgb(255 255 255 / 0.7); border-radius: var(--radius-control); background: transparent; color: inherit; cursor: pointer; transition: transform var(--dur-press) var(--ease-out), background-color 0.2s ease; }
+.mx-slides__pause { display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1.5px solid currentColor; border-radius: var(--radius-control); background: transparent; color: inherit; cursor: pointer; transition: transform var(--dur-press) var(--ease-out), background-color 0.2s ease; }
 .mx-slides__pause:active { transform: scale(0.95); }
 .mx-slides__pause .hi { width: 18px; height: 18px; vertical-align: 0; }
 .mx-slides__pause .mx-slides__icon-play, .mx-slides__pause[aria-pressed="true"] .mx-slides__icon-pause { display: none; }
 .mx-slides__pause[aria-pressed="true"] .mx-slides__icon-play { display: block; }
 @media (hover: hover) and (pointer: fine) { .mx-slides__pause:hover { background: rgb(255 255 255 / 0.14); } }
-.mx-slides__cap:focus-visible, .mx-slides__pause:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
-/* Without motion: the first piece, still; no count or pause. */
+.mx-slides__cap:focus-visible, .mx-slides__pause:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.mx-slides__bar.is-ink { color: var(--black); text-shadow: none; }
 html:not(.mx-live) .mx-slides__count, html:not(.mx-live) .mx-slides__pause { display: none; }
-/* Phones: the title sits above the bar; both clear the browser's bottom bar (svh). */
 @media (max-width: 760px) {
-  .mx-hero__title { bottom: calc(var(--edge) + 64px); }
-  .mx-slides__bar { left: var(--edge); right: var(--edge); bottom: var(--edge); justify-content: space-between; gap: 12px; }
-  .mx-slides__cap { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+  .mx-home .mx-hero__title { bottom: calc(var(--edge) * 1.7 + 52px); }
+  .mx-slides__bar { left: calc(var(--edge) * 2); right: calc(var(--edge) * 2); justify-content: space-between; gap: 12px; }
+  .mx-slides__cap { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
