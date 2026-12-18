@@ -7,14 +7,14 @@
   const NS = 'http://www.w3.org/2000/svg';
 
   // Paths on a 240 x 160 board, in the order they draw. One array per step. A path written
-  // 'fill:…' is a white shape (the accent on the orange); it fades in instead of drawing.
+  // 'fill:…' is a small solid mark in the line colour (no white); it fades in instead of drawing.
   const ART = [
     // 1. Pick a fixed scope: three packages side by side; the middle one is picked and lifted. It lists
     //    what is included (ticked) and what is not (crossed), its price and its timeline.
     [
       'M18 44 H80 V136 H18 Z', 'M28 58 H62', 'M28 76 H68', 'M28 88 H60', 'M28 100 H64', 'M28 120 H50',
       'M160 44 H222 V136 H160 Z', 'M170 58 H204', 'M170 76 H210', 'M170 88 H202', 'M170 100 H206', 'M170 120 H192',
-      'fill:M90 20 H150 V146 H90 Z', 'M90 20 H150 V146 H90 Z', 'M100 34 H134',
+      'M90 20 H150 V146 H90 Z', 'M100 34 H134',
       'M100 46 H126 V58 H100 Z',
       'M100 76 L104 80 L111 72', 'M118 76 H142',
       'M100 90 L104 94 L111 86', 'M118 90 H142',
@@ -40,7 +40,7 @@
     //    it, with the tick; the two of them above (one builds, one checks).
     [
       'M14 32 H142 V126 H14 Z', 'M14 44 H142', 'M20 38 H24', 'M28 38 H32', 'M36 38 H40',
-      'fill:M24 54 H132 V76 H24 Z', 'M24 54 H132 V76 H24 Z', 'M34 62 H80',
+      'M24 54 H132 V76 H24 Z', 'M34 62 H80',
       'M24 84 H72 V116 H24 Z', 'M42 94 L36 100 L42 106', 'M54 94 L60 100 L54 106',
       'M84 84 H132 V116 H84 Z', 'M92 94 H124', 'M92 102 H118', 'M92 110 H122',
       'M152 100 A24 24 0 1 0 200 100 A24 24 0 1 0 152 100', 'M193 117 L218 142', 'M197 113 L222 138',
@@ -56,7 +56,7 @@
       'M52 54 H70 L76 60 H98 V92 H52 Z', 'M52 66 H98',
       'M106 30 H136 V80 H106 Z', 'M112 30 V80', 'M118 44 H130', 'M118 52 H130', 'M118 60 H126',
       'M144 50 H188 V80 H144 Z', 'fill:M160 57 L173 65 L160 73 Z', 'M166 80 V88', 'M156 88 H176',
-      'fill:M196 14 H214 V32 H196 Z', 'M196 14 H214 V32 H196 Z', 'M201 19 H209 V27 H201 Z',
+      'M196 14 H214 V32 H196 Z', 'M201 19 H209 V27 H201 Z',
       'M214 23 H236', 'M226 23 V31', 'M232 23 V29',
     ],
   ];
@@ -66,7 +66,7 @@
   const REVIEW = [
     // We build, you review: the site in a browser window, your comments pinned on it, and your approval.
     'M14 32 H150 V128 H14 Z', 'M14 44 H150', 'M20 38 H24', 'M28 38 H32', 'M36 38 H40',
-    'fill:M24 54 H140 V74 H24 Z', 'M24 54 H140 V74 H24 Z', 'M34 62 H84',
+    'M24 54 H140 V74 H24 Z', 'M34 62 H84',
     'M24 84 H78 V118 H24 Z', 'M32 96 H66', 'M32 104 H60',
     'M88 84 H140 V118 H88 Z', 'M96 96 H130', 'M96 104 H122',
     'M58 70 H80 V84 H68 L63 89 V84 H58 Z', 'M63 77 H75',
@@ -116,7 +116,7 @@
       current = i;
       groups.forEach((g, j) => g.classList.toggle('is-on', j === i));
       // Fast: each line draws in 300ms, the next one starting 40ms later (about a second in all).
-      // A white shape fades in as its outline draws.
+      // A solid mark fades in as the lines draw.
       [...groups[i].children].forEach((p, k) => {
         p.getAnimations().forEach(a => a.cancel());
         const kf = p.classList.contains('fill') ? [{ opacity: 0 }, { opacity: 1 }] : [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }];
