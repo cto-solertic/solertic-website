@@ -222,6 +222,9 @@
         for (const el of [cName, card.querySelector('.ab-card__role'), cBio]) el.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: 120, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' });
       }
       card.querySelector('.ab-card__close').focus({ preventScroll: true });
+      // If the card runs past the bottom of the screen, bring its top just under the header.
+      const r = card.getBoundingClientRect(), head = (document.querySelector('.ed-header')?.offsetHeight || 72) + 20;
+      if (r.bottom > innerHeight && r.top > head) scrollBy({ top: Math.min(r.top - head, r.bottom - innerHeight + 24), behavior: still ? 'auto' : 'smooth' });
     };
     btns.forEach(b => b.addEventListener('click', () => open(b)));
     card.querySelector('.ab-card__close').addEventListener('click', () => close());
