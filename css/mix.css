@@ -315,7 +315,7 @@ html.tone-orange .ed-nav a[aria-current="page"]:not(.ed-nav__cta), html.tone-ora
 .mx-door { container-type: inline-size; }
 .mx-door__name { font: 500 min(var(--fs-h1), 7.4cqi) / 1.05 var(--font-title); letter-spacing: -0.015em; white-space: nowrap; }
 .mx-door__text { font: 300 var(--fs-body) / 1.45 var(--font-text); max-width: 34ch; }
-.mx-door__meta { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font: 400 var(--fs-small) / 1.3 var(--font-title); }
+.mx-door__meta { margin-top: auto; display: flex; justify-content: flex-start; gap: 12px; align-items: center; font: 400 var(--fs-small) / 1.3 var(--font-title); }
 .mx-door__arrow { font-size: 1.6em; transition: translate 0.35s var(--ease-out); }
 .mx-door:focus-visible { outline: 2px solid var(--black); outline-offset: 4px; }
 .mx-door:active { transform: scale(0.99); }
@@ -550,3 +550,15 @@ html:not(.mx-live) .mx-slides__count, html:not(.mx-live) .mx-slides__pause { dis
 
 /* About on the homepage starts with its statement (no S mark above it). */
 .ed-about .ed-statement:first-child { margin-top: 0; }
+
+/* We Work With cards: a line drawing in the bottom-right corner, tucked past the card's edges so about
+   70% of it shows. The text sits above it. */
+.mx-door { overflow: hidden; }
+.mx-door > :not(.mx-door__art) { position: relative; z-index: 1; }
+.mx-door__art { position: absolute; right: 0; bottom: 0; width: clamp(180px, 44%, 320px); height: auto; translate: 16% 16%; pointer-events: none; }
+.mx-door__art path { stroke-width: 1.4; }
+@media (max-width: 760px) {
+  /* Phones: the drawing sits under the Explore line, in room left for it at the bottom of the card. */
+  .mx-door { padding-bottom: 128px; }
+  .mx-door__art { width: min(50%, 190px); }
+}
