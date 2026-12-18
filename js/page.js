@@ -221,7 +221,9 @@
     note.setAttribute('aria-hidden', 'true');
     stage.append(note);
     const rows = $$('.mx-roll__track li', el);
-    return { el, stage, rows, track: $('.mx-roll__track', el), note, notes: rows.map(li => $('p', li)?.innerHTML || ''),
+    // How we work (About): a line drawing above each step's paragraph (js/sketches.js).
+    const art = el.matches('.mx-process') && window.SolerticSketches ? window.SolerticSketches.attach(el, note) : null;
+    return { el, stage, rows, track: $('.mx-roll__track', el), note, art, notes: rows.map(li => $('p', li)?.innerHTML || ''),
       count: $('.mx-roll__count b', el), pics: $('.mx-roll__pics', el), strip: $('.mx-roll__strip', el), on: -1, lastO: [] };
   });
 
@@ -412,6 +414,7 @@
         const first = r.on < 0;
         r.on = on;
         if (r.count) r.count.textContent = on + 1;
+        r.art?.show(on);
         if (first) r.note.innerHTML = r.notes[on];
         else {
           r.note.classList.add('is-swapping');

@@ -147,6 +147,7 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/za
 .mx-live .mx-process .mx-roll__side .mx-roll__note.is-swapping { transform: translateY(8px); }
 .mx-roll__art { display: block; width: min(100%, 400px, calc((100svh - 360px) * 1.5)); height: auto; overflow: visible; color: var(--black); }
 .mx-roll__art path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.mx-roll__art path.fill { fill: var(--white); stroke: none; stroke-dasharray: none; }
 .mx-roll__art g { display: none; }
 .mx-roll__art g.is-on { display: inline; }
 
