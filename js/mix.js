@@ -392,14 +392,17 @@
     L.doors = doors.map(el => ({ el, x: el.getBoundingClientRect().left, top: docTop(el), w: el.offsetWidth, h: el.offsetHeight, r: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0 }));
     // About: the dot settles behind the S (which turns white on it), then goes on to the statement's full stop.
     if (aboutMark) stops.push({ ...free(aboutMark, docTop(aboutMark) - vh * 0.55), hold: vh * 0.2 });
-    stops.push(free(stopsIn[0], docTop(stopsIn[0]) - vh * 0.6));
+    // The About statement (if the page has one) and From Solertic are found by name; the rest of the
+    // titles (Why Solertic, Popular Starting Points, Questions) follow in page order.
+    const statement = $('.ed-about .mx-stop'), worksStop = $('#gallery-title .mx-stop');
+    if (statement) stops.push(free(statement, docTop(statement) - vh * 0.6));
     const svc = rolls[0], marker = $('.mx-roll__marker', svc.el);
     const mr = inStage(marker, svc.stage);
     const mRect = { ...mr, r: mr.w * 0.14 };
     stops.push(pinned(mRect, svc.pin.start, svc.pin), pinned(mRect, svc.pin.end, svc.pin));
     if (gallery) {
       const gStage = $('.ed-gallery__stage');
-      const gr = inStage(stopsIn[1], gStage);
+      const gr = inStage(worksStop, gStage);
       // The gallery title is centred with a transform; at the pinned moment the stage sits at the top.
       const gRect = { ...gr, r: gr.w * 0.14 };
       stops.push(pinned(gRect, L.gal.start + (L.gal.end - L.gal.start) * 0.06, L.gal), pinned(gRect, L.gal.end, L.gal));
@@ -407,7 +410,7 @@
       // From Solertic: the dot is the title's full stop and rides up with it for a while; then it
       // fades out while the picture grid passes, so it never sits on a picture, and comes back for
       // the next section.
-      const t = free(stopsIn[1], docTop(stopsIn[1]) - vh * 0.6), hold = vh * 0.3;
+      const t = free(worksStop, docTop(worksStop) - vh * 0.6), hold = vh * 0.3;
       stops.push({ ...t, hold });
       const grid = $('.mx-works__grid');
       if (grid) (L.offs ||= []).push({ a: t.at + hold, b: docTop(grid) + grid.offsetHeight - vh * 0.08 });
@@ -415,7 +418,7 @@
     const pro = rolls[1];
     stops.push(pinned(full, pro.pin.start, pro.pin), pinned(full, pro.pin.end, pro.pin));
     // Why Solertic, Popular starting points and Questions: the dot rests as each title's full stop.
-    for (const el of stopsIn.slice(2)) stops.push(free(el, docTop(el) - vh * 0.6));
+    for (const el of stopsIn.filter(el => el !== statement && el !== worksStop)) stops.push(free(el, docTop(el) - vh * 0.6));
     const contact = $('.mx-contact');
     // The dot holds the whole contact section until it is mostly scrolled past.
     stops.push({ ...free(contact, docTop(contact), 0), hold: Math.max(0, contact.offsetHeight - vh * 0.45) });

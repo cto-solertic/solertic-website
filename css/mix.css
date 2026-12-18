@@ -570,3 +570,18 @@ html:not(.mx-live) .mx-slides__count, html:not(.mx-live) .mx-slides__pause { dis
 .mx-home .mx-doors__title, .mx-home .mx-h2, .mx-home .mx-works__title, .mx-home .mx-roll__label {
   font: 500 var(--home-title) / 1.04 var(--font-title); letter-spacing: -0.02em;
 }
+
+/* A short line under a roll's label (What We Do, How We Work). In the pinned stage it sits under the
+   label at the top of the screen. */
+.mx-roll__intro { max-width: 44ch; margin: calc(var(--space-6) * -1) 0 var(--space-8); font: 300 var(--fs-body) / 1.4 var(--font-text); }
+.mx-live .mx-roll__intro { position: absolute; left: var(--edge); top: calc(var(--ed-head-h) + 24px + var(--home-title, var(--fs-h2)) * 1.04 + 12px); margin: 0; z-index: 2; }
+/* How We Work: the earlier steps fade out before they reach the intro line under the label. */
+.mx-home.mx-live #process .mx-roll__window {
+  -webkit-mask-image: linear-gradient(transparent 28%, #000 43%, #000 66%, transparent 88%);
+          mask-image: linear-gradient(transparent 28%, #000 43%, #000 66%, transparent 88%);
+}
+@media (max-width: 760px) {
+  .mx-roll__intro { font-size: var(--fs-small); }
+  /* What We Do on phones: the row of service names moves down under the intro line. */
+  .mx-home.mx-live #services { --svc-top: calc(var(--ed-head-h) + 132px); }
+}
