@@ -70,7 +70,7 @@ def run():
     block = ('<!-- works:start -->\n'
              '  <section class="mx-works ed-section" data-tone="light" data-pill="From Solertic" aria-labelledby="gallery-title">\n'
              '    <div class="ed-wrap">\n'
-             f'      <h2 class="mx-works__title" id="gallery-title">From Solertic<span class="mx-stop" data-dot="stop"></span><sup>({count})</sup></h2>\n'
+             f'      <h2 class="mx-works__title" id="gallery-title">From Solertic<span class="mx-stop" data-dot="stop"></span></h2>\n'
              '      <div class="mx-works__grid">\n' + '\n'.join(rows) + '\n      </div>\n'
              '      <a class="mx-more mx-works__more" href="work.html">See the work <span aria-hidden="true">'
              '<svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M18.5 12L4.99997 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M13 18C13 18 19 13.5811 19 12C19 10.4188 13 6 13 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>'

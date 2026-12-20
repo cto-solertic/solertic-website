@@ -6,7 +6,7 @@
   "title": "Ipas Ethiopia",
   "descriptor": "Fifteen studies on reproductive health, turned into one readable booklet.",
   "discipline": [
-   "Document kit"
+   "Documents"
   ],
   "sector": "Health",
   "facts": [
@@ -171,7 +171,7 @@
   "descriptor": "A brand guideline, put to work across every Adroit document.",
   "discipline": [
    "Brand",
-   "Document kit"
+   "Documents"
   ],
   "sector": "Development",
   "facts": [
@@ -440,9 +440,9 @@
   "slug": "ohw-dashboard",
   "folder": "06 OHW MEAL Dashboard",
   "title": "OHW MEAL Dashboard",
-  "descriptor": "Field data from KOBO, turned into live answers for program teams.",
+  "descriptor": "Field data from KoboToolbox, turned into live answers for program teams.",
   "discipline": [
-   "App"
+   "Dashboard"
   ],
   "sector": "Non-profit",
   "facts": [
@@ -460,7 +460,7 @@
    ],
    [
     "Scope",
-    "MEAL system design, KOBO Toolbox API integration, Python data backend, React dashboard, statistical analysis modules, user and access management, branding settings, user manual and guideline (written by Solertic)"
+    "MEAL system design, KoboToolbox API integration, Python data backend, React dashboard, statistical analysis modules, user and access management, branding settings, user manual and guideline (written by Solertic)"
    ],
    [
     "Team",
@@ -471,14 +471,14 @@
     "Internal system (not public)"
    ]
   ],
-  "brief": "The Organization of Human Welfare (OHW) collects field data from enumerators through KOBO Toolbox across its projects. Before this project, its MEAL work depended on manual downloads, scattered Excel files and slow reporting. That made it hard to track progress, verify field activity and produce reliable evidence on time, and data quality varied from file to file. OHW asked us to build one digital system that would carry data from the field to analysis automatically, and that program teams could use without coding skills.",
+  "brief": "The Organization of Human Welfare (OHW) collects field data from enumerators through KoboToolbox across its projects. Before this project, its MEAL work depended on manual downloads, scattered Excel files and slow reporting. That made it hard to track progress, verify field activity and produce reliable evidence on time, and data quality varied from file to file. OHW asked us to build one digital system that would carry data from the field to analysis automatically, and that program teams could use without coding skills.",
   "idea_line": "Pick a form, and the analysis is ready.",
-  "idea_text": "We organized the whole system around the KOBO form, the unit OHW's teams already work in. Choosing a survey, assessment or monitoring checklist loads its latest submissions, detects which questions are numeric, categorical or multi-select, and switches on the analysis that fits. Staff with no statistical background can move from raw submissions to disaggregated tables and charts in a few clicks, and several KOBO projects can run on the same platform.",
+  "idea_text": "We organized the whole system around the KoboToolbox form, the unit OHW's teams already work in. Choosing a survey, assessment or monitoring checklist loads its latest submissions, detects which questions are numeric, categorical or multi-select, and switches on the analysis that fits. Staff with no statistical background can move from raw submissions to disaggregated tables and charts in a few clicks, and several KoboToolbox projects can run on the same platform.",
   "chapters": [
    {
     "n": 1,
     "title": "From the field to the screen, automatically",
-    "text": "Enumerators fill forms on KOBO Collect, offline if needed, and upload them to the KOBO server. The MEAL system then pulls the data through the KOBO REST API, with no manual Excel downloads. A Python backend cleans and structures each submission before the dashboard displays it. Staff choose an incremental sync for daily use or a full sync when a form or its data has changed, and a sync log records every update, the records processed and any errors."
+    "text": "Enumerators fill forms on KoboCollect, offline if needed, and upload them to the KoboToolbox server. The MEAL system then pulls the data through the KoboToolbox REST API, with no manual Excel downloads. A Python backend cleans and structures each submission before the dashboard displays it. Staff choose an incremental sync for daily use or a full sync when a form or its data has changed, and a sync log records every update, the records processed and any errors."
    },
    {
     "n": 2,
@@ -493,15 +493,15 @@
    {
     "n": 4,
     "title": "Secure, branded and documented",
-    "text": "Three user roles, admin, editor and visitor, control who sees what, and administrators grant access form by form and can activate or deactivate accounts. A branding module lets OHW set its own logo, name, description and colors, so staff recognize the platform as their own. We also wrote the user manual, which guides MEAL officers, project managers and administrators through each module, from designing dashboard-ready KOBO forms to keeping data clean."
+    "text": "Three user roles, admin, editor and visitor, control who sees what, and administrators grant access form by form and can activate or deactivate accounts. A branding module lets OHW set its own logo, name, description and colors, so staff recognize the platform as their own. We also wrote the user manual, which guides MEAL officers, project managers and administrators through each module, from designing dashboard-ready KoboToolbox forms to keeping data clean."
    }
   ],
-  "how": "We delivered the system between January and February 2026. It has three connected parts: KOBO Toolbox for questionnaire design and offline data capture, a Python backend that connects to the KOBO REST API, downloads new submissions and prepares the data, and a React dashboard where users select a form, explore results and export them. To make sure data arrives ready for analysis, we set rules for building KOBO forms: clear variable names, correct data types, and validation through required fields, range limits, skip logic and constraints. The work closed with a user manual we wrote for OHW, which sets out each module, common data issues and who is responsible for data quality, from enumerators who sync daily to MEAL officers who review and validate.",
+  "how": "We delivered the system between January and February 2026. It has three connected parts: KoboToolbox for questionnaire design and offline data capture, a Python backend that connects to the KoboToolbox REST API, downloads new submissions and prepares the data, and a React dashboard where users select a form, explore results and export them. To make sure data arrives ready for analysis, we set rules for building KoboToolbox forms: clear variable names, correct data types, and validation through required fields, range limits, skip logic and constraints. The work closed with a user manual we wrote for OHW, which sets out each module, common data issues and who is responsible for data quality, from enumerators who sync daily to MEAL officers who review and validate.",
   "outcome": "OHW's teams now see field data as soon as it is synced, not weeks later in a spreadsheet. MEAL officers can check daily progress, confirm geographic coverage and catch outliers before they reach a report, while project managers get disaggregated results ready for donor reporting. One platform now covers the MEAL cycle, from field capture to learning. Evidence now arrives in time to change what happens next.",
   "credits": [
    [
     "Technology",
-    "KOBO Toolbox and KOBO REST API, Python, React"
+    "KoboToolbox and KoboToolbox REST API, Python, React"
    ],
    [
     "Visuals",
@@ -605,7 +605,7 @@
   "descriptor": "An established NGO's logo, given a full brand system.",
   "discipline": [
    "Brand",
-   "Document kit"
+   "Documents"
   ],
   "sector": "Non-profit",
   "facts": [
