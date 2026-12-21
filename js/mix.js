@@ -154,9 +154,11 @@
   // The bar under the slides: the project on screen (linked to its case study), the count, and a pause
   // button (moving content needs a pause: WCAG 2.2.2). The grids also wait while the pointer or the
   // keyboard is on the bar.
-  const NAMES = { web: 'Websites', 'purplebird-brand': 'PurpleBird', 'cei-brand': 'CEI Impact', 'kebabco-brand': 'Kebab & Co',
-    'zaytoun-brand': 'Zaytoun International Market', 'ohw-dashboard': 'OHW MEAL Dashboard', 'snapsolutions-platform': 'SnapSolutions',
-    'adroit-templates': 'Adroit Associates', 'ohw-brand': 'OHW Brand Identity', 'ipas-booklet': 'Ipas Ethiopia' };
+  // Captions as "Client, work type" (review H2).
+  const NAMES = { web: 'Websites', 'purplebird-brand': 'PurpleBird, brand and website', 'cei-brand': 'CEI Impact, brand and website',
+    'kebabco-brand': 'Kebab & Co, brand and website', 'zaytoun-brand': 'Zaytoun International Market, brand and website',
+    'ohw-dashboard': 'OHW, MEAL dashboard', 'snapsolutions-platform': 'SnapSolutions, brand and website',
+    'adroit-templates': 'Adroit Associates, brand and documents', 'ohw-brand': 'OHW, brand identity', 'ipas-booklet': 'Ipas Ethiopia, research booklet' };
   const bar = $('.mx-slides__bar'), cap = $('.mx-slides__cap'), num = $('.mx-slides__count'), pauseBtn = $('.mx-slides__pause');
   let reelPaused = false, reelHeld = false;
   if (pauseBtn) pauseBtn.addEventListener('click', () => {
@@ -205,7 +207,10 @@
       { const r = reel.getBoundingClientRect(); projectGrid(data[at], Math.max(200, r.width), Math.max(200, r.height), { w: Math.max(r.width, innerWidth), h: Math.max(r.height, innerHeight) }); }
       busy = false;
     };
-    workData.then(d => { data = d.filter(x => !x.card); show(); });
+    // Review H2: flagship work first, one slide per project (the mixed 'web' set repeated projects).
+    const TIER = ['ohw-dashboard', 'kebabco-brand', 'zaytoun-brand', 'snapsolutions-platform', 'purplebird-brand', 'cei-brand',
+      'adroit-templates', 'ohw-brand', 'ipas-booklet'];
+    workData.then(d => { data = d.filter(x => !x.card && TIER.includes(x.slug)).sort((a, b) => TIER.indexOf(a.slug) - TIER.indexOf(b.slug)); show(); });
     setInterval(() => { if (reelOn && !reelPaused && !reelHeld && !document.hidden) show(); }, 1400);
   }
 

@@ -70,6 +70,11 @@
   background:
     linear-gradient(to right, rgb(0 0 0 / 0.26), rgb(0 0 0 / 0.14) 38%, rgb(0 0 0 / 0) 62%),
     linear-gradient(to top, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.18) 50%, rgb(0 0 0 / 0.1) 80%, rgb(0 0 0 / 0.26)); }
+/* Review H1: on phones the headline sits over most of the slide, so the veil is deeper there. */
+@media (max-width: 760px) {
+  .dot__reel::after, html:not(.mx-live) .mx-hero__panel::after { background:
+    linear-gradient(to top, rgb(0 0 0 / 0.8), rgb(0 0 0 / 0.62) 45%, rgb(0 0 0 / 0.3) 75%, rgb(0 0 0 / 0.35)); }
+}
 /* Without motion: one picture, still. */
 html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/zaytoun-brand/l/23.jpg) center / cover no-repeat; }
 .mx-intro { overflow: hidden; }
