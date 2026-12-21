@@ -114,7 +114,7 @@ def mosaic(picks, base, cls=''):
         f, w, h, alt = reel_pick(where, what)
         d, nn = f.split('/')
         sizes = '(max-width: 760px) 90vw, 30vw' if k == 0 else '(max-width: 760px) 45vw, 15vw'
-        tiles.append(f'<img src="{base}img/reel/{d}/{nn}.jpg" srcset="{base}img/reel/{d}/m/{nn}.jpg 480w, {base}img/reel/{d}/{nn}.jpg 960w, {base}img/reel/{d}/l/{nn}.jpg 1600w" '
+        tiles.append(f'<img src="{base}img/reel/{d}/{nn}.webp" srcset="{base}img/reel/{d}/m/{nn}.webp 480w, {base}img/reel/{d}/{nn}.webp 960w, {base}img/reel/{d}/l/{nn}.webp 1600w" '
                      f'sizes="{sizes}" width="{w}" height="{h}" alt="{E(alt)}" loading="lazy" decoding="async">')
     return f'<div class="sd-mosaic sd-mosaic--{n} {cls}" data-reveal>{"".join(tiles)}</div>'
 

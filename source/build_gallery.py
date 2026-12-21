@@ -62,7 +62,7 @@ def run():
             base = f'img/reel/{slug}'
             items.append(
                 f'        <li class="mx-works__item" style="--r:{w / h:.4f}"><a href="work/{slug}.html">'
-                f'<img src="{base}/{nn}.jpg" srcset="{base}/m/{nn}.jpg 480w, {base}/{nn}.jpg 960w, {base}/l/{nn}.jpg 1600w" '
+                f'<img src="{base}/{nn}.webp" srcset="{base}/m/{nn}.webp 480w, {base}/{nn}.webp 960w, {base}/l/{nn}.webp 1600w" '
                 f'sizes="{size}" width="{w}" height="{h}" alt="{html.escape(alt)}" loading="lazy" decoding="async">'
                 f'<span class="ed-gallery__cap">{html.escape(NAMES[slug])}</span></a></li>')
         rows.append(f'      <ul class="mx-works__row" data-n="{many}" role="list">\n' + '\n'.join(items) + '\n      </ul>')

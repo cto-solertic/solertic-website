@@ -73,6 +73,24 @@ def add_icons(f):
     f.write_text(s)
 
 
+def clean_links(f):
+    """Review G1: link to the clean addresses (about, work/ohw-dashboard, business/) the server answers with,
+    not to the .html files it redirects from."""
+    s = f.read_text()
+    def fix(m):
+        url = m.group(2)
+        if '://' in url or url.startswith(('mailto:', 'tel:')):
+            return m.group(0)
+        path, rest = re.match(r'([^?#]*)(.*)', url).groups()
+        if path.endswith('index.html'):
+            path = path[:-len('index.html')] or './'
+        elif path.endswith('.html'):
+            path = path[:-len('.html')]
+        return f'{m.group(1)}{path}{rest}"'
+    s = re.sub(r'(<a\b[^>]*?\shref=")([^"]*)"', fix, s)
+    f.write_text(s)
+
+
 def write_llms():
     """llms.txt: a plain summary for AI engines, made only from each page's own title and description."""
     def info(p):
@@ -132,6 +150,7 @@ def run():
 
     for page in [*pages(), '404.html']:
         add_icons(ROOT / page)
+        clean_links(ROOT / page)
 
     urls = '\n'.join(f'  <url><loc>{url_for(p)}</loc><lastmod>{lastmod(p)}</lastmod></url>' for p in pages())
     (ROOT / 'sitemap.xml').write_text(

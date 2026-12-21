@@ -122,7 +122,11 @@ def img(base, slug, key, cls='', sizes='100vw', eager=False):
     w, h = dims(os.path.join(ROOT, path))
     alt = ALT.get(slug, {}).get(key, '')
     load = 'eager' if eager else 'lazy'
-    return f'<img src="{base}{path}" alt="{E(alt)}" width="{w}" height="{h}" loading="{load}" decoding="async"{(' class="' + cls + '"') if cls else ""}>', w, h
+    webp = path[:-4] + '.webp'
+    small = path[:-4] + '-1000.webp'
+    srcset = f' srcset="{base}{small} 1000w, {base}{webp} {w}w" sizes="{sizes}"' if key != 'card' and w > 1000 and os.path.exists(os.path.join(ROOT, small)) else ''
+    prio = ' fetchpriority="high"' if eager else ''
+    return f'<img src="{base}{webp}"{srcset} alt="{E(alt)}" width="{w}" height="{h}" loading="{load}"{prio} decoding="async"{(' class="' + cls + '"') if cls else ""}>', w, h
 
 # ---------------------------------------------------------------------------------- case pages
 def chapter_media(base, slug, keys):
@@ -255,7 +259,7 @@ def case_page(p, nxt):
       <a class="cs-next__link" href="{nxt['slug']}.html">
         <span class="cs-next__label" id="next-title">Next project</span>
         <span class="cs-next__name">{E(nxt['title'])} <span aria-hidden="true">→</span></span>
-        <span class="cs-next__img" aria-hidden="true"><img src="{base}{nk}" alt="" width="{nw}" height="{nh}" loading="lazy"></span>
+        <span class="cs-next__img" aria-hidden="true"><img src="{base}{nk[:-4]}.webp" alt="" width="{nw}" height="{nh}" loading="lazy"></span>
       </a>
     </div>
   </section>

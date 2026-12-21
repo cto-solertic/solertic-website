@@ -92,7 +92,7 @@
     const pick = SIZES.find(([px]) => (w * px / long) >= need * 0.95 || (phone && px >= 960)) || SIZES[SIZES.length - 1];
     // A set drawn from several projects names each picture's copy as "<project>/<NN>".
     const [dir, n] = p.files ? p.files[i].split('/') : [p.slug, String(i + 1).padStart(2, '0')];
-    return `img/reel/${dir}/${pick[1]}${n}.jpg`;
+    return `img/reel/${dir}/${pick[1]}${n}.webp`;
   };
   // Rows of pictures, edge to edge. For each row count, split the pictures in order into rows of
   // about equal total width; keep the split whose natural shape is closest to the slide's, so
@@ -198,7 +198,7 @@
       front = 1 - front;
       if (cap) {
         const p = data[at];
-        cap.href = p.files ? 'work.html' : `work/${p.slug}.html`;
+        cap.href = p.files ? 'work' : `work/${p.slug}`;
         cap.replaceChildren(Object.assign(document.createElement('b'), { textContent: NAMES[p.slug] || p.slug }));
         num.replaceChildren(Object.assign(document.createElement('b'), { textContent: String(at + 1) }), ` / ${data.length}`);
       }

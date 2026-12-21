@@ -76,7 +76,7 @@
     linear-gradient(to top, rgb(0 0 0 / 0.8), rgb(0 0 0 / 0.62) 45%, rgb(0 0 0 / 0.3) 75%, rgb(0 0 0 / 0.35)); }
 }
 /* Without motion: one picture, still. */
-html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/zaytoun-brand/l/23.jpg) center / cover no-repeat; }
+html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/zaytoun-brand/l/23.webp) center / cover no-repeat; }
 .mx-intro { overflow: hidden; }
 
 /* --- Rolls: pinned, titles move up through one line ------------------------- */
@@ -308,9 +308,9 @@ html .ed-nav a[aria-current="page"]:not(.ed-nav__cta), html .ed-nav a:not(.ed-na
 }
 html.tone-orange .ed-nav a[aria-current="page"]:not(.ed-nav__cta), html.tone-orange .ed-nav a:not(.ed-nav__cta):active { background-image: linear-gradient(var(--black) 0 0); }
 /* Narrower screens: Contact goes (the button covers it), then the gaps tighten. */
-@media (max-width: 1180px) { .ed-nav a[href$="contact.html"]:not(.ed-nav__cta) { display: none; } }
+@media (max-width: 1180px) { .ed-nav a[href$="contact"]:not(.ed-nav__cta) { display: none; } }
 @media (max-width: 1000px) { .ed-nav { gap: 14px; } .ed-nav a.ed-nav__cta { padding: 0 12px; } }
-@media (max-width: 900px) { .ed-nav a[href$="about.html"], .ed-nav a[href$="work.html"] { display: none; } }
+@media (max-width: 900px) { .ed-nav a[href$="about"], .ed-nav a[href$="work"] { display: none; } }
 
 /* --- Two doors (homepage) ---------------------------------------------------------- */
 .mx-doors__title { font: 500 var(--fs-page-title) / 1.04 var(--font-title); letter-spacing: -0.02em; margin-bottom: clamp(32px, 4vw, 64px); }
