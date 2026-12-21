@@ -676,9 +676,9 @@
       d.addEventListener('blur', off);
     }
     addEventListener('scroll', request, { passive: true });
-    // One scroll past the opening: the first scroll down from the top glides the page by itself to
-    // We Work With, its client line first, so the slides zoom in and
-    // out in one go; scrolling up from there glides back to the top. Input waits while it moves.
+    // The opening in single scrolls: the first scroll down from the top glides the page by itself until
+    // the slides fill the screen; the next one glides on to We Work With (its client line first).
+    // Scrolling up goes back the same steps. Input waits while it moves.
     const doorsTitle = $('#doors-title'), landAt = $('.mx-proof') || doorsTitle;
     if (doorsTitle) {
       const land = () => Math.max(0, Math.round(docTop(landAt) - (parseFloat(getComputedStyle(html).scrollPaddingTop) || 0) - 24));
@@ -702,12 +702,16 @@
         };
         requestAnimationFrame(step);
       };
+      // Resting points: the top, the slides at full screen, then We Work With. A scroll between two of
+      // them glides on to the next one in its direction.
       addEventListener('scroll', () => {
         if (gliding) return;
         const y = scrollY, end = land(), down = y > lastY;
         lastY = y;
         if (y <= 0 || y >= end - 1) return;
-        glide(down ? end : 0);
+        const full = Math.min(end - 1, Math.round(L.hero.len * 0.85));
+        const pts = [0, full, end];
+        glide(down ? pts.find(p => p > y + 1) ?? end : [...pts].reverse().find(p => p < y - 1) ?? 0);
       }, { passive: true });
     }
     // "From the studio": scrolling down into it and stopping part way, the page moves on quickly by
