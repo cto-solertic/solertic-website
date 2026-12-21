@@ -91,6 +91,23 @@ def clean_links(f):
     f.write_text(s)
 
 
+def version_assets(f):
+    """Review P3: CSS and JS addresses carry a hash of the file (?v=...), so browsers can keep them for a year
+    (see _headers) and still get a changed file at once."""
+    import hashlib
+    s = f.read_text()
+    def tag(m):
+        url = m.group(2).split('?')[0]
+        local = (f.parent / url).resolve() if not url.startswith('/') else ROOT / url.lstrip('/')
+        if not local.is_file():
+            return m.group(0)
+        v = hashlib.sha1(local.read_bytes()).hexdigest()[:8]
+        return f'{m.group(1)}{url}?v={v}"'
+    s = re.sub(r'(<link rel="stylesheet" href=")([^"]+\.css(?:\?v=[0-9a-f]+)?)"', tag, s)
+    s = re.sub(r'(<script src=")([^"]+\.js(?:\?v=[0-9a-f]+)?)"', tag, s)
+    f.write_text(s)
+
+
 def write_llms():
     """llms.txt: a plain summary for AI engines, made only from each page's own title and description."""
     def info(p):
@@ -151,6 +168,7 @@ def run():
     for page in [*pages(), '404.html']:
         add_icons(ROOT / page)
         clean_links(ROOT / page)
+        version_assets(ROOT / page)
 
     urls = '\n'.join(f'  <url><loc>{url_for(p)}</loc><lastmod>{lastmod(p)}</lastmod></url>' for p in pages())
     (ROOT / 'sitemap.xml').write_text(
