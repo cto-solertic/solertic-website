@@ -676,6 +676,40 @@
       d.addEventListener('blur', off);
     }
     addEventListener('scroll', request, { passive: true });
+    // One scroll past the opening: the first scroll down from the top glides the page by itself to
+    // We Work With, its client line first, so the slides zoom in and
+    // out in one go; scrolling up from there glides back to the top. Input waits while it moves.
+    const doorsTitle = $('#doors-title'), landAt = $('.mx-proof') || doorsTitle;
+    if (doorsTitle) {
+      const land = () => Math.max(0, Math.round(docTop(landAt) - (parseFloat(getComputedStyle(html).scrollPaddingTop) || 0) - 24));
+      const KEYS = [' ', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'];
+      const hold = e => e.preventDefault();
+      const holdKeys = e => { if (KEYS.includes(e.key)) e.preventDefault(); };
+      let gliding = false, lastY = scrollY;
+      const glide = to => {
+        gliding = true;
+        const from = scrollY, t0 = performance.now(), dur = Math.min(1400, 700 + Math.abs(to - from) * 0.35);
+        addEventListener('wheel', hold, { passive: false });
+        addEventListener('touchmove', hold, { passive: false });
+        addEventListener('keydown', holdKeys);
+        const step = now => {
+          const t = Math.min(1, (now - t0) / dur);
+          scrollTo({ top: from + (to - from) * inOut(t), behavior: 'instant' });
+          if (t < 1) { requestAnimationFrame(step); return; }
+          removeEventListener('wheel', hold); removeEventListener('touchmove', hold); removeEventListener('keydown', holdKeys);
+          lastY = scrollY;
+          setTimeout(() => { gliding = false; lastY = scrollY; }, 120);
+        };
+        requestAnimationFrame(step);
+      };
+      addEventListener('scroll', () => {
+        if (gliding) return;
+        const y = scrollY, end = land(), down = y > lastY;
+        lastY = y;
+        if (y <= 0 || y >= end - 1) return;
+        glide(down ? end : 0);
+      }, { passive: true });
+    }
     // "From the studio": scrolling down into it and stopping part way, the page moves on quickly by
     // itself until the gallery fills the screen with its title in the middle.
     if (gallery && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
