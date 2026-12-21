@@ -507,7 +507,7 @@
       if (!r.flat) {
         r.track.style.transform = `translate3d(0, ${(-(f * r.row) - r.row / 2).toFixed(1)}px, 0)`;
         r.rows.forEach((li, j) => {
-          const o = (1 - 0.5 * clamp01(Math.abs(j - f))).toFixed(2);
+          const o = (1 - 0.8 * clamp01(Math.abs(j - f))).toFixed(2);
           if (r.lastO[j] !== o) { r.lastO[j] = o; li.style.setProperty('--o', o); }
         });
         if (r.strip) r.strip.style.transform = `translate3d(0, ${(-(r.n - 1 - f) * r.frameH).toFixed(1)}px, 0)`;

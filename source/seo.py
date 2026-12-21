@@ -48,50 +48,6 @@ def meta(s, attr, name):
     return html.unescape(m.group(1)) if m else None
 
 
-def lastmod(page):
-    """The day the page last changed: today if it differs from the last commit, else that commit's date."""
-    dirty = subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', page], cwd=ROOT).returncode != 0
-    tracked = subprocess.run(['git', 'ls-files', '--error-unmatch', page], cwd=ROOT, capture_output=True).returncode == 0
-    if dirty or not tracked:
-        return date.today().isoformat()
-    return subprocess.check_output(['git', 'log', '-1', '--format=%cs', '--', page], cwd=ROOT, text=True).strip()
-
-
-ICONS = ('<link rel="icon" href="{b}favicon.ico" sizes="32x32">\n'
-         '<link rel="apple-touch-icon" href="{b}apple-touch-icon.png">\n'
-         '<link rel="manifest" href="{b}site.webmanifest">')
-
-
-def add_icons(f):
-    """favicon.ico, the Apple touch icon and the web manifest, beside the SVG icon (same base path)."""
-    s = f.read_text()
-    s = re.sub(r'\n<link rel="icon" href="[^"]*favicon\.ico"[^>]*>|\n<link rel="apple-touch-icon"[^>]*>|\n<link rel="manifest"[^>]*>', '', s)
-    m = re.search(r'<link rel="icon" href="([^"]*)img/logomark\.svg"[^>]*>', s)
-    if not m:
-        return
-    s = s[:m.end()] + '\n' + ICONS.format(b=m.group(1)) + s[m.end():]
-    f.write_text(s)
-
-
-def write_llms():
-    """llms.txt: a plain summary for AI engines, made only from each page's own title and description."""
-    def info(p):
-        s = (ROOT / p).read_text()
-        t = html.unescape(re.search(r'<title>(.*?)</title>', s, re.S).group(1)).strip()
-        return t.replace(' | Solertic', '').replace('Solertic | ', ''), meta(s, 'name', 'description') or ''
-    home_t, home_d = info('index.html')
-    groups = [('Main pages', [p for p in pages() if not p.startswith('work/')]),
-              ('Case studies', [p for p in pages() if p.startswith('work/')])]
-    out = ['# Solertic', '', f'> {home_d}', '',
-           'Solertic is one team for brand, websites, data and AI. Every service has a published scope and a fixed price. '
-           'Contact: hello@solertic.com. Quotes: https://solertic.com/contact', '']
-    for name, ps in groups:
-        out += [f'## {name}', '']
-        out += [f'- [{info(p)[0]}]({url_for(p)}): {info(p)[1]}' for p in ps if p != 'index.html']
-        out.append('')
-    (ROOT / 'llms.txt').write_text('\n'.join(out))
-
-
 def run():
     import titlecase
     titlecase.run()  # every heading in Title Case, before the tags are read
@@ -105,7 +61,7 @@ def run():
         img_url = img if img.startswith('http') else f'{SITE}/' + str((Path(page).parent / img)).replace('\\', '/')
         img_url = re.sub(r'/[^/]+/\.\./', '/', img_url).replace('/./', '/')
         # Drop the old loose sharing tags; the block below carries them.
-        s = re.sub(r'<meta property="og:(?:title|description|image|url|type|site_name|locale)" content="[^"]*">\n?', '', s)
+        s = re.sub(r'<meta property="og:(?:title|description|image|url|type|site_name)" content="[^"]*">\n?', '', s)
         s = re.sub(r'<meta name="twitter:[a-z]+" content="[^"]*">\n?', '', s)
         s = re.sub(r'<link rel="canonical" href="[^"]*">\n?', '', s)
         s = re.sub(r'<!-- seo -->.*?<!-- /seo -->\n?', '', s, flags=re.S)
@@ -116,29 +72,23 @@ def run():
             f'<link rel="canonical" href="{url_for(page)}">',
             f'<meta property="og:type" content="{kind}">',
             '<meta property="og:site_name" content="Solertic">',
-            '<meta property="og:locale" content="en_CA">',
             f'<meta property="og:url" content="{url_for(page)}">',
             f'<meta property="og:title" content="{e(title)}">',
             f'<meta property="og:description" content="{e(desc)}">',
             f'<meta property="og:image" content="{img_url}">',
             '<meta name="twitter:card" content="summary_large_image">',
-            f'<meta name="twitter:title" content="{e(title)}">',
-            f'<meta name="twitter:description" content="{e(desc)}">',
             '<!-- /seo -->',
         ])
         anchor = re.search(r'<meta name="description" content="[^"]*">', s) or re.search(r'</title>', s)
         s = s[:anchor.end()] + '\n' + block + s[anchor.end():]
         f.write_text(s)
 
-    for page in [*pages(), '404.html']:
-        add_icons(ROOT / page)
-
-    urls = '\n'.join(f'  <url><loc>{url_for(p)}</loc><lastmod>{lastmod(p)}</lastmod></url>' for p in pages())
+    today = date.today().isoformat()
+    urls = '\n'.join(f'  <url><loc>{url_for(p)}</loc><lastmod>{today}</lastmod></url>' for p in pages())
     (ROOT / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '\n</urlset>\n')
-    write_llms()
-    print(f'{len(pages())} pages tagged, sitemap.xml and llms.txt written')
+    print(f'{len(pages())} pages tagged, sitemap.xml written')
 
 
 if __name__ == '__main__':

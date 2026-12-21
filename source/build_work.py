@@ -297,14 +297,14 @@ def work_page():
         # Every third card, from the first, is big across the page; the two after it share a row.
         kind = 'feature' if i % 3 == 0 else 'pair'
         cards.append(card(BY[slug], kind))
-    filters = ['Brand', 'Website', 'Dashboard', 'Documents']
+    filters = ['Brand', 'Website', 'App', 'Document kit']
     chips = ''.join(f'<button type="button" class="wk-filter" data-filter="{f.lower().replace(" ", "-")}" aria-pressed="false">{f}</button>' for f in filters)
     return head('', 'Work: Solertic case studies', 'Brand identities, websites, apps and document systems Solertic has designed and built.', 'img/work/cei-brand/cei-brand_card.jpg', '\n<script src="js/work.js" defer></script>') + header('', 'Work') + f'''
 
 <main id="main">
   <section class="pg-hero wk-hero" data-tone="light" aria-labelledby="page-title">
     <div class="ed-wrap">
-      <h1 class="pg-title" id="page-title">Select work<span class="mx-stop" data-dot data-dot-at="0.42"></span></h1>
+      <h1 class="pg-title" id="page-title">Selected work<span class="mx-stop" data-dot data-dot-at="0.42"></span></h1>
       <div class="cs-hero__foot">
         <p class="cs-lead">Brand identities, websites, apps and document systems, designed and built by the same team.</p>
         <div class="wk-filters" role="group" aria-label="Filter by discipline">

@@ -331,7 +331,7 @@ html.pg.tone-black .ed-header { background: #000; }
 .pg-principles { --n: 4; }
 .mx-live .pg-principles { --roll-x: calc(var(--edge) + var(--roll-fs) * 0.42); }
 html:not(.mx-live) .pg-principles .mx-roll__pics { display: none; }
-.pg-principles .mx-roll__strip img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; height: auto; }
+.pg-principles .mx-roll__strip img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
 @media (max-width: 760px) {
   .mx-live .pg-principles .mx-roll__note { display: block; left: var(--edge); right: var(--edge); top: auto; width: auto; font-size: var(--fs-small); bottom: calc((100vw - 2 * var(--edge)) * 0.625 + var(--edge) + 56px); }
   .pg-principles .mx-roll__strip img { aspect-ratio: 16 / 10; }
