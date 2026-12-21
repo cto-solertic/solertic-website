@@ -146,19 +146,36 @@
     return { grid, imgs };
   };
 
-  // A landing slide: the project's few chosen pictures (img/reel/hero.json, from source/build_hero.py),
-  // the first and most valuable in a big tile, the rest smaller beside or under it. Wide slides put the
-  // big tile on the left; tall ones (phones) put it on top. Tiles fill by cropping.
-  const heroGrid = (p, W, H) => {
-    const n = p.pics.length, wide = W >= H * 0.9;
+  // A landing slide: the project's chosen pictures (img/reel/hero.json, from source/build_hero.py), most
+  // valuable first. Tiles come from one of a few layouts, taken in turn so slides differ: one big tile,
+  // two medium, the rest small. Every tile is landscape, close to the photos' own shape, so cropping
+  // never has to blow a picture up (which made them blurry).
+  // Each tile: [column, row, columns spanned, rows spanned] on a 12 x 8 grid (wide) or 6 x 11 (tall).
+  const SMALL_BOTTOM = (n, row) => n === 7 ? [[1, row, 3, 2], [4, row, 3, 2], [7, row, 3, 2], [10, row, 3, 2]] : [[1, row, 4, 2], [5, row, 4, 2], [9, row, 4, 2]];
+  const WIDE = [
+    n => [[1, 1, 8, 6], [9, 1, 4, 3], [9, 4, 4, 3], ...SMALL_BOTTOM(n, 7)],   // big left, smalls under
+    n => [[5, 1, 8, 6], [1, 1, 4, 3], [1, 4, 4, 3], ...SMALL_BOTTOM(n, 7)],   // big right, smalls under
+    n => [[1, 3, 8, 6], [9, 3, 4, 3], [9, 6, 4, 3], ...SMALL_BOTTOM(n, 1)],   // smalls on top, big left
+  ];
+  const TALL = [
+    n => [[1, 1, 6, 4], [1, 5, 6, 3], [1, 8, 3, 2], [4, 8, 3, 2], ...(n === 7 ? [[1, 10, 2, 2], [3, 10, 2, 2], [5, 10, 2, 2]] : [[1, 10, 3, 2], [4, 10, 3, 2]])],
+    n => [[1, 1, 6, 4], [1, 5, 3, 2], [4, 5, 3, 2], [1, 7, 6, 3], ...(n === 7 ? [[1, 10, 2, 2], [3, 10, 2, 2], [5, 10, 2, 2]] : [[1, 10, 3, 2], [4, 10, 3, 2]])],
+  ];
+  const heroGrid = (p, W, H, turn = 0) => {
+    const n = Math.min(7, Math.max(6, p.pics.length)), wide = W >= H * 0.9;
+    const set = wide ? WIDE : TALL, cols = wide ? 12 : 6, rows = wide ? 8 : 11;
+    const tiles = set[turn % set.length](n);
     const grid = document.createElement('div');
-    grid.className = `dot__grid dot__grid--hero dot__grid--${wide ? 'wide' : 'tall'} dot__grid--${n}`;
+    grid.className = `dot__grid dot__grid--hero dot__grid--${wide ? 'wide' : 'tall'}`;
     const dpr = Math.min(2, devicePixelRatio || 1);
-    const imgs = p.pics.map((_, i) => {
+    const imgs = p.pics.slice(0, tiles.length).map(([w, h], i) => {
+      const [c, r, cs, rs] = tiles[i];
       const im = new Image();
       im.alt = ''; im.decoding = 'async';
-      const share = wide ? [0.4, 0.3][i] ?? 0.16 : [1, 0.67][i] ?? 0.34;
-      im.src = picUrl(p, i, W * share * dpr);
+      im.style.gridArea = `${r} / ${c} / span ${rs} / span ${cs}`;
+      // The picture is drawn at least as wide as its tile, and wider when the tile is taller than the picture.
+      const tw = W * cs / cols, th = H * rs / rows;
+      im.src = picUrl(p, i, Math.max(tw, th * w / h) * dpr);
       grid.append(im);
       return im;
     });
@@ -198,7 +215,7 @@
     const build = async slide => {
       const p = data[at];
       const r = reel.getBoundingClientRect();
-      const { grid, imgs } = heroGrid(p, Math.max(r.width, innerWidth), Math.max(r.height, innerHeight));
+      const { grid, imgs } = heroGrid(p, Math.max(r.width, innerWidth), Math.max(r.height, innerHeight), at);
       await Promise.all(imgs.map(im => im.decode()));
       slide.replaceChildren(grid);
     };
@@ -223,7 +240,7 @@
       }
       at = (at + 1) % data.length;
       // Fetch the next project's pictures while this one shows (the same sizes the slide will ask for).
-      { const r = reel.getBoundingClientRect(); heroGrid(data[at], Math.max(r.width, innerWidth), Math.max(r.height, innerHeight)); }
+      { const r = reel.getBoundingClientRect(); heroGrid(data[at], Math.max(r.width, innerWidth), Math.max(r.height, innerHeight), at); }
       busy = false;
     };
     // Review H2: flagship work first, one slide per project (the mixed 'web' set repeated projects).
