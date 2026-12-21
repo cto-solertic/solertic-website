@@ -255,7 +255,7 @@ html:not(.mx-live) .mx-band { height: 100svh; }
   font: 400 var(--fs-label) / 1.4 var(--font-text);
 }
 .ft__line { grid-column: 1 / span 7; max-width: 52ch; font: 400 var(--fs-small) / 1.45 var(--font-title); padding-bottom: clamp(40px, 5vw, 72px); }
-.ft__addr { grid-column: 9 / -1; color: #a9a59f; padding-bottom: clamp(40px, 5vw, 72px); }
+.ft__addr { grid-column: 1 / span 8; color: #a9a59f; padding-bottom: clamp(40px, 5vw, 72px); }
 .ft__copy { grid-column: 1 / span 2; }
 .ft__nav { grid-column: 3 / span 6; display: flex; flex-wrap: wrap; gap: 8px clamp(16px, 1.7vw, 26px); }
 .ft__more { grid-column: 9 / span 3; }
@@ -291,6 +291,19 @@ html:not(.mx-live) .mx-band { height: 100svh; }
   transition: background-color 0.2s ease, color 0.2s ease, transform var(--dur-press) var(--ease-out);
 }
 .ed-nav a.ed-nav__cta:active { transform: scale(0.97); }
+/* "In Less Than 24 Hours" slides in under the quote button on hover (shown always in the phone menu). */
+.ed-nav a.ed-nav__cta { position: relative; }
+.ed-nav a.ed-nav__cta::after {
+  content: "In Less Than 24 Hours"; position: absolute; top: calc(100% + 8px); right: 0; white-space: nowrap; pointer-events: none;
+  font: 400 var(--fs-label) / 1.2 var(--font-title); color: var(--black); opacity: 0; transform: translateY(-4px);
+  transition: opacity 0.2s ease, transform 0.25s var(--ease-out);
+}
+.tone-dark .ed-nav a.ed-nav__cta::after, .tone-black .ed-nav a.ed-nav__cta::after { color: var(--white); }
+@media (hover: hover) and (pointer: fine) {
+  .ed-nav a.ed-nav__cta:hover::after, .ed-nav a.ed-nav__cta:focus-visible::after { opacity: 1; transform: none; }
+}
+.mx-contact__arrow { display: inline-block; margin-left: 0.25em; text-decoration: none; transition: transform 0.35s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .mx-contact__link:hover .mx-contact__arrow { transform: translateX(0.12em); } }
 .tone-dark .ed-nav a.ed-nav__cta, .tone-black .ed-nav a.ed-nav__cta { background: var(--white); color: var(--black); }
 /* Review Q6, G5: the quote button turns orange with black text and lifts 1px on hover, on light and dark
    headers alike; on the orange header, where orange would vanish, it turns white. */
@@ -401,7 +414,9 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
     background: linear-gradient(var(--orange) 0 0) 0 100% / 0 2px no-repeat; }
   .ed-sheet a[aria-current="page"], .ed-sheet a:active { background-size: 100% 2px; }
   .ed-sheet a.ed-nav__cta { margin-top: 28px; display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: var(--radius-control);
-    background: var(--black); color: var(--white); font: 400 var(--fs-small) / 1 var(--font-title); letter-spacing: 0; }
+    background: var(--black); color: var(--white); font: 400 var(--fs-small) / 1 var(--font-title); letter-spacing: 0; position: relative; overflow: visible; }
+  .ed-sheet a.ed-nav__cta::after { content: "In Less Than 24 Hours"; position: absolute; top: calc(100% + 10px); left: 0; white-space: nowrap;
+    font: 400 var(--fs-label) / 1.2 var(--font-title); color: rgb(18 18 17 / 0.66); }
   html.menu-open, html.menu-open body { overflow: hidden; }
   html.menu-open .ed-header { background: var(--white) !important; color: var(--black) !important; }
   html.menu-open .ed-header .ed-mark { color: var(--black) !important; --logo-dot: var(--orange); }

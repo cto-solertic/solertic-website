@@ -196,6 +196,37 @@ def write_llms():
     (ROOT / 'llms.txt').write_text('\n'.join(out))
 
 
+# The header button reads "Get a Quote" everywhere (its "In Less Than 24 Hours" note is in css/mix.css).
+def quote_button(f):
+    s = f.read_text()
+    s = re.sub(r'(<a class="ed-nav__cta"[^>]*>)[^<]*(</a>)', r'\1Get a Quote\2', s)
+    f.write_text(s)
+
+
+# Every page but Contact ends with the homepage's closing section, the only version of it.
+CLOSING = """  <section class="mx-contact" id="contact" data-tone="orange" data-pill="Contact" aria-labelledby="contact-title"{sec}>
+    <div class="mx-contact__fill"{fill}></div>
+    <div class="ed-wrap mx-contact__body">
+      <p class="mx-contact__lead">Tell us what you need.</p>
+      <h2 id="contact-title"><a class="mx-contact__link" href="{b}contact#brief">Get a Quote<span class="mx-contact__arrow" aria-hidden="true">→</span></a></h2>
+      <p class="ed-body">We reply with a fixed scope and competitive price in less than 24 hours.</p>
+    </div>
+  </section>
+"""
+
+
+def closing(f, page):
+    s = f.read_text()
+    s = re.sub(r'\n?  <section class="(?:pg-band|mx-contact)"[^>]*>.*?</section>\n', '\n', s, flags=re.S)
+    if page != 'contact.html':
+        m = re.search(r'<link rel="icon" href="([^"]*)img/logomark\.svg"', s)
+        b = m.group(1) if m else ''
+        home = page == 'index.html'
+        block = CLOSING.format(b=b, sec='' if home else ' data-dot="section"', fill=' data-dot="full"' if home else '')
+        s = s.replace('</main>', '\n' + block + '</main>', 1)
+    f.write_text(s)
+
+
 # Review K4: Cloudflare Web Analytics (no cookies, no personal data). The token is public by design.
 BEACON = ('<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
           'data-cf-beacon=\'{"token": "943f53f4b0b749f0858d7ea09bc33bae"}\'></script><!-- End Cloudflare Web Analytics -->')
@@ -211,6 +242,7 @@ def analytics(f):
 # Review G3, X6: the legal name and the Privacy and How We Use AI pages in every footer.
 def legal_footer(f):
     s = f.read_text()
+    s = re.sub(r'\s*<p class="ft__line">.*?</p>', '', s, flags=re.S)  # the repeated tagline: removed on request
     m = re.search(r'<link rel="icon" href="([^"]*)img/logomark\.svg"', s)
     b = m.group(1) if m else ''
     s = re.sub(r'<p class="ft__copy">[^<]*</p>', '<p class="ft__copy">© 2026 Solertic Inc.</p>', s)
@@ -271,6 +303,8 @@ def run():
         add_icons(ROOT / page)
         clean_links(ROOT / page)
         hide_links(ROOT / page)
+        quote_button(ROOT / page)
+        closing(ROOT / page, page)
         legal_footer(ROOT / page)
         analytics(ROOT / page)
         version_assets(ROOT / page)
