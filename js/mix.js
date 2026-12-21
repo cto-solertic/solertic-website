@@ -91,7 +91,7 @@
     const [w, h] = p.pics[i], long = Math.max(w, h);
     const pick = SIZES.find(([px]) => (w * px / long) >= need * 0.95 || (phone && px >= 960)) || SIZES[SIZES.length - 1];
     // A set drawn from several projects names each picture's copy as "<project>/<NN>".
-    const [dir, n] = p.files ? p.files[i].split('/') : [p.slug, String(i + 1).padStart(2, '0')];
+    const [dir, n] = p.files ? p.files[i].split('/') : [p.slug, p.nn ? p.nn[i] : String(i + 1).padStart(2, '0')];
     return `img/reel/${dir}/${pick[1]}${n}.webp`;
   };
   // Rows of pictures, edge to edge. For each row count, split the pictures in order into rows of
@@ -146,6 +146,25 @@
     return { grid, imgs };
   };
 
+  // A landing slide: the project's few chosen pictures (img/reel/hero.json, from source/build_hero.py),
+  // the first and most valuable in a big tile, the rest smaller beside or under it. Wide slides put the
+  // big tile on the left; tall ones (phones) put it on top. Tiles fill by cropping.
+  const heroGrid = (p, W, H) => {
+    const n = p.pics.length, wide = W >= H * 0.9;
+    const grid = document.createElement('div');
+    grid.className = `dot__grid dot__grid--hero dot__grid--${wide ? 'wide' : 'tall'} dot__grid--${n}`;
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    const imgs = p.pics.map((_, i) => {
+      const im = new Image();
+      im.alt = ''; im.decoding = 'async';
+      const share = i === 0 ? (wide ? 0.62 : 1) : (wide ? (n === 4 && i === 1 ? 0.38 : 0.19) : 1 / Math.max(1, n - 1));
+      im.src = picUrl(p, i, W * share * dpr);
+      grid.append(im);
+      return im;
+    });
+    return { grid, imgs };
+  };
+
   // The landing reel: while the dot is the hero it is filled with the work, one project at a time,
   // every picture of the project on one slide, as a project grid filling the slide.
   // Two slides take turns; the next one comes in only once all its pictures are ready.
@@ -179,7 +198,7 @@
     const build = async slide => {
       const p = data[at];
       const r = reel.getBoundingClientRect();
-      const { grid, imgs } = projectGrid(p, Math.max(200, r.width), Math.max(200, r.height), { w: Math.max(r.width, innerWidth), h: Math.max(r.height, innerHeight) });
+      const { grid, imgs } = heroGrid(p, Math.max(r.width, innerWidth), Math.max(r.height, innerHeight));
       await Promise.all(imgs.map(im => im.decode()));
       slide.replaceChildren(grid);
     };
@@ -204,13 +223,13 @@
       }
       at = (at + 1) % data.length;
       // Fetch the next project's pictures while this one shows (the same sizes the slide will ask for).
-      { const r = reel.getBoundingClientRect(); projectGrid(data[at], Math.max(200, r.width), Math.max(200, r.height), { w: Math.max(r.width, innerWidth), h: Math.max(r.height, innerHeight) }); }
+      { const r = reel.getBoundingClientRect(); heroGrid(data[at], Math.max(r.width, innerWidth), Math.max(r.height, innerHeight)); }
       busy = false;
     };
     // Review H2: flagship work first, one slide per project (the mixed 'web' set repeated projects).
     const TIER = ['ohw-dashboard', 'kebabco-brand', 'zaytoun-brand', 'snapsolutions-platform', 'purplebird-brand', 'cei-brand',
       'adroit-templates', 'ohw-brand', 'ipas-booklet'];
-    workData.then(d => { data = d.filter(x => !x.card && TIER.includes(x.slug)).sort((a, b) => TIER.indexOf(a.slug) - TIER.indexOf(b.slug)); show(); });
+    fetch('img/reel/hero.json').then(r => r.json()).then(d => { data = d.filter(x => TIER.includes(x.slug)).sort((a, b) => TIER.indexOf(a.slug) - TIER.indexOf(b.slug)); show(); });
     setInterval(() => { if (reelOn && !reelPaused && !reelHeld && !document.hidden) show(); }, 1400);
   }
 
