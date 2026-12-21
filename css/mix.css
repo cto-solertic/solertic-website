@@ -13,7 +13,7 @@
 @property --logo-dot { syntax: "<color>"; inherits: true; initial-value: #ff3f00; }
 
 :root {
-  --roll-fs: clamp(2.5rem, 0.9rem + 5.4vw, 7.25rem);
+  --roll-fs: calc(var(--fs-page-title) * 0.72);
   --roll-row: calc(var(--roll-fs) * 1.12);
   --roll-line: 50%;
 }
@@ -88,7 +88,7 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/za
 
 .mx-services { --n: 4; }
 .mx-process { --n: 4; }
-.mx-live .mx-roll { height: calc(100svh + (var(--n) - 1) * 80svh); }
+.mx-live .mx-roll { height: calc(100svh + (var(--n) - 1) * 40svh); }
 .mx-live .mx-roll__stage { position: sticky; top: 0; height: 100svh; padding: 0; overflow: hidden; }
 .mx-live .mx-roll__label { position: absolute; left: var(--edge); top: calc(var(--ed-head-h) + 24px); margin: 0; z-index: 2; }
 .mx-live .mx-roll__window {
@@ -132,7 +132,7 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/za
 /* The services picture is the big one: as wide as the screen allows without crowding the titles or the note. */
 #services { --pic-w: min(46vw, 820px, calc((100svh - 300px) * 4 / 3)); }
 /* The four service names are long: size them so the longest fits beside the picture. */
-.mx-live #services { --roll-fs: clamp(1.75rem, calc((100vw - var(--pic-w)) / 17.5), 5rem); }
+.mx-live #services { --roll-fs: calc(var(--fs-page-title) * 0.72); }
 .mx-live #services .mx-roll__pics { width: var(--pic-w); }
 .mx-live #services .mx-roll__note { right: var(--edge); width: var(--pic-w); max-width: 52ch; top: calc(var(--roll-line) + var(--pic-w) * 0.375 + 20px); font-size: var(--fs-small); }
 
@@ -152,7 +152,7 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/za
 .mx-roll__art g.is-on { display: inline; }
 
 @media (max-width: 760px) {
-  :root { --roll-fs: clamp(2rem, 1.2rem + 3.6vw, 2.75rem); --roll-line: 34%; }
+  :root { --roll-fs: calc(var(--fs-page-title) * 0.72); --roll-line: 34%; }
   .mx-roll__track h3 { white-space: normal; }
   .mx-live .mx-roll__window { width: calc(100% - var(--roll-x, var(--edge)) - var(--edge)); }
   .mx-live .mx-roll__track h3 { white-space: nowrap; }
@@ -189,8 +189,8 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/za
 .mx-contact { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding-block: calc(var(--ed-head-h) + var(--space-9)) clamp(64px, 8vw, 128px); }
 .mx-contact__fill { position: absolute; inset: 0; background: var(--orange); }
 .mx-contact__body { position: relative; z-index: 1; }
-.mx-contact__lead { font: 500 var(--ed-fs-big) / 1.05 var(--font-title); letter-spacing: -0.02em; color: rgb(18 18 17 / 0.5); }
-.mx-contact h2 { font: 500 var(--ed-fs-huge) / 1 var(--font-title); letter-spacing: -0.035em; margin-bottom: var(--space-6); }
+.mx-contact__lead { font: 500 var(--fs-h2) / 1.1 var(--font-title); letter-spacing: -0.02em; color: rgb(18 18 17 / 0.5); }
+.mx-contact h2 { font: 500 var(--fs-page-title) / 1.04 var(--font-title); letter-spacing: -0.02em; margin-bottom: var(--space-6); }
 .mx-contact__link { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; transition: color 0.2s ease; }
 @media (hover: hover) and (pointer: fine) { .mx-contact__link:hover { color: var(--white); } }
 
@@ -304,7 +304,7 @@ html.tone-orange .ed-nav a[aria-current="page"]:not(.ed-nav__cta), html.tone-ora
 @media (max-width: 900px) { .ed-nav a[href$="about.html"], .ed-nav a[href$="work.html"] { display: none; } }
 
 /* --- Two doors (homepage) ---------------------------------------------------------- */
-.mx-doors__title { font: 500 var(--ed-fs-big) / 1 var(--font-title); letter-spacing: -0.02em; margin-bottom: clamp(32px, 4vw, 64px); }
+.mx-doors__title { font: 500 var(--fs-page-title) / 1.04 var(--font-title); letter-spacing: -0.02em; margin-bottom: clamp(32px, 4vw, 64px); }
 .mx-doors__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
 .mx-door {
   position: relative; display: flex; flex-direction: column; gap: var(--space-5); min-height: clamp(320px, 34vw, 480px);
@@ -420,7 +420,7 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
 
 
 /* --- Why Solertic, Popular starting points, Questions. --- */
-.mx-h2 { font: 500 var(--ed-fs-big) / 1 var(--font-title); letter-spacing: -0.02em; margin-bottom: clamp(40px, 5vw, 72px); }
+.mx-h2 { font: 500 var(--fs-page-title) / 1.04 var(--font-title); letter-spacing: -0.02em; margin-bottom: clamp(40px, 5vw, 72px); }
 /* Why Solertic: four cards, each with an orange line drawing that draws itself in as it arrives
    (js/extras.js) and again under the pointer. */
 .mx-why__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gutter); }
@@ -473,8 +473,8 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
   .mx-faqs__wrap > h2, .mx-faqs__list { grid-column: 1 / -1; }
 }
 /* How it works (home) and How we work (About): size the step names so the longest clears the note. */
-.mx-live #process { --roll-fs: clamp(1.75rem, calc((100vw - min(30vw, 420px)) / 11.5), 7.25rem); }
-.mx-live #how-we-work { --roll-fs: clamp(1.75rem, calc((100vw - min(30vw, 420px)) / 15.5), 7.25rem); }
+.mx-live #process { --roll-fs: var(--fs-page-title); }
+.mx-live #how-we-work { --roll-fs: calc(var(--fs-page-title) * 0.72); }
 
 /* --- From Solertic: the work as a grid, each picture in its own ratio (source/build_gallery.py). ---
    In a row every picture gets flex-grow equal to its width/height, so all of them end up the same
@@ -566,7 +566,7 @@ html:not(.mx-live) .mx-slides__count, html:not(.mx-live) .mx-slides__pause { dis
 /* --- Homepage section titles: one size, the landing title's -------------------------------
    We Work With, What We Do, From Solertic, How It Works, Why Solertic, Popular Starting Points
    and Questions all take the size of "Your Brand, Website, Data and AI. Built by One Team." */
-.mx-home { --home-title: min(clamp(1.75rem, 0.9rem + 2.4vw, 3.5rem), 6.4svh); }
+.mx-home { --home-title: var(--fs-page-title); }
 .mx-home .mx-doors__title, .mx-home .mx-h2, .mx-home .mx-works__title, .mx-home .mx-roll__label {
   font: 500 var(--home-title) / 1.04 var(--font-title); letter-spacing: -0.02em;
 }

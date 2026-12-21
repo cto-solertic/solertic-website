@@ -31,6 +31,7 @@
   --font-text: "Allo", system-ui, sans-serif;
 
   /* Fluid scale: mobile value → desktop value (at the 1512 frame). */
+  --fs-page-title: min(clamp(1.75rem, 0.9rem + 2.4vw, 3.5rem), 6.4svh); /* 28 → 56  every H1 and section title (review Q4) */
   --fs-display: clamp(2.75rem, 1.8rem + 3.9vw, 5.5rem); /* 44 → 88   page titles */
   --fs-h1: clamp(2.25rem, 1.85rem + 1.4vw, 3rem);      /* 36 → 48   section titles */
   --fs-h2: clamp(1.625rem, 1.4rem + 0.75vw, 2rem);     /* 26 → 32   card and lead titles */

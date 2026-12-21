@@ -16,7 +16,7 @@
   --ed-big-w: calc(100vw - 2 * var(--edge));    /* the wordmark at full width */
   --ed-band: calc(var(--ed-big-w) * 702 / 3310 + 2 * var(--ed-pad));
   --ed-r: clamp(10px, 1.2vw, 18px);
-  --ed-fs-statement: clamp(2.1rem, 0.9rem + 4.3vw, 6.25rem);
+  --ed-fs-statement: var(--fs-page-title);
   --ed-fs-huge: clamp(3rem, 0.6rem + 6.6vw, 8.5rem);
   --ed-fs-big: clamp(2rem, 1rem + 3.4vw, 5rem);
   --ed-section: clamp(120px, 14vw, 220px);
@@ -173,8 +173,8 @@ img { display: block; }
 
 /* --- Contact ----------------------------------------------------------------- */
 .ed-contact { padding-bottom: clamp(96px, 10vw, 160px); }
-.ed-contact__lead { font: 500 var(--ed-fs-big) / 1.05 var(--font-title); letter-spacing: -0.02em; color: #b9b6b1; }
-.ed-contact h2 { font: 500 var(--ed-fs-big) / 1.05 var(--font-title); letter-spacing: -0.02em; }
+.ed-contact__lead { font: 500 var(--fs-h2) / 1.1 var(--font-title); letter-spacing: -0.02em; color: #b9b6b1; }
+.ed-contact h2 { font: 500 var(--fs-page-title) / 1.04 var(--font-title); letter-spacing: -0.02em; }
 .ed-contact__link { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.14em; transition: text-decoration-color 0.2s ease; }
 @media (hover: hover) and (pointer: fine) { .ed-contact__link:hover { text-decoration-color: var(--orange); } }
 .ed-contact__note { margin-top: var(--space-6); }

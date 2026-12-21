@@ -27,7 +27,7 @@
 /* The rest: three plain columns under one rule. No motion. */
 .ct-info { padding-top: 0; }
 .ct-cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-8) var(--gutter); padding-top: var(--space-6); border-top: 1px solid rgb(18 18 17 / 0.14); }
-.ct-h { font: 400 var(--fs-small) / 1.3 var(--font-title); color: var(--text-muted); margin-bottom: var(--space-4); }
+.ct-h { font: 500 var(--fs-h2) / 1.1 var(--font-title); margin-bottom: var(--space-4); }
 .ct-email { font: 500 var(--fs-h2) / 1.2 var(--font-title); letter-spacing: -0.01em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; overflow-wrap: anywhere; transition: text-decoration-color 0.2s ease; }
 @media (hover: hover) and (pointer: fine) { .ct-email:hover { text-decoration-color: var(--orange); } }
 .ct-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); font: 300 var(--fs-body) / 1.45 var(--font-text); }
