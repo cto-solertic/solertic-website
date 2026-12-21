@@ -612,3 +612,7 @@ html:not(.mx-live) .mx-slides__count, html:not(.mx-live) .mx-slides__pause { dis
 /* Review H5: a quiet line of named clients (with their written permission), above We Work With. */
 .mx-proof { margin: 0 0 clamp(40px, 5vw, 72px);
   font: 400 var(--fs-small) / 1.5 var(--font-title); color: var(--text-muted); max-width: 70ch; }
+
+/* The homepage glides through its opening itself: no pull-to-refresh or bounce at the edges on phones
+   (in-app browsers such as the Google app refreshed and scrolled at the same time). */
+html.mx-home, html.mx-home body { overscroll-behavior-y: none; }

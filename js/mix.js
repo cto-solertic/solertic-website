@@ -685,7 +685,15 @@
       const KEYS = [' ', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'];
       const hold = e => e.preventDefault();
       const holdKeys = e => { if (KEYS.includes(e.key)) e.preventDefault(); };
-      let gliding = false, lastY = scrollY;
+      let gliding = false, lastY = scrollY, touching = false, lastInput = 0;
+      // A glide starts only from the visitor's own scrolling (wheel, finger, keys), never from momentum
+      // left over after a glide, the bounce at the top, or the browser bar showing and hiding.
+      const input = () => { lastInput = performance.now(); };
+      addEventListener('wheel', input, { passive: true });
+      addEventListener('touchstart', () => { touching = true; input(); }, { passive: true });
+      addEventListener('touchmove', input, { passive: true });
+      addEventListener('touchend', () => { touching = false; input(); }, { passive: true });
+      addEventListener('keydown', e => { if (KEYS.includes(e.key)) input(); });
       const glide = to => {
         gliding = true;
         const from = scrollY, t0 = performance.now(), dur = Math.min(1400, 700 + Math.abs(to - from) * 0.35);
@@ -698,7 +706,7 @@
           if (t < 1) { requestAnimationFrame(step); return; }
           removeEventListener('wheel', hold); removeEventListener('touchmove', hold); removeEventListener('keydown', holdKeys);
           lastY = scrollY;
-          setTimeout(() => { gliding = false; lastY = scrollY; }, 120);
+          setTimeout(() => { gliding = false; lastY = scrollY; lastInput = 0; }, 450);
         };
         requestAnimationFrame(step);
       };
@@ -709,6 +717,7 @@
         const y = scrollY, end = land(), down = y > lastY;
         lastY = y;
         if (y <= 0 || y >= end - 1) return;
+        if (!touching && performance.now() - lastInput > 250) return;
         const full = Math.min(end - 1, Math.round(L.hero.len * 0.85));
         const pts = [0, full, end];
         glide(down ? pts.find(p => p > y + 1) ?? end : [...pts].reverse().find(p => p < y - 1) ?? 0);
