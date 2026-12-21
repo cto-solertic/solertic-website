@@ -70,16 +70,28 @@ def services_used(base, p):
     slug = lambda t: re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
     items = ''.join(f'<li><a href="{base}{side}/#{slug(t)}">{E(t)}</a></li>' for t in lines)
     q = urllib.parse.quote(lines[0])
+    # Review W6: in the Credits section, right under the credits, so the two read as one group.
     return f'''
-  <section class="ed-section" data-tone="light" aria-labelledby="services-title">
-    <div class="ed-wrap cs-row">
+    <div class="ed-wrap cs-row cs-row--services">
       <h2 class="cs-h2" id="services-title">Services used</h2>
       <div class="cs-services">
         <ul class="cs-services__list">{items}</ul>
         <a class="pg-btn" href="{base}contact.html?for={side}&amp;service={q}#brief">Request a quote for this</a>
       </div>
-    </div>
-  </section>'''
+    </div>'''
+
+
+# Review W8: the Solertic lead for each kind of work in a project, from the team on the About page.
+LEADS = [('Brand', 'Brand lead', 'Basit Dehqanmal'), ('Documents', 'Brand lead', 'Basit Dehqanmal'),
+         ('Website', 'Website lead', 'Sami Nazari'), ('Dashboard', 'Data lead', 'Mirwais Farahi')]
+
+
+def lead_credits(p):
+    rows = []
+    for disc, label, name in LEADS:
+        if disc in p['discipline'] and (label, name) not in rows:
+            rows.append((label, name))
+    return rows
 
 
 # Credits rows that are internal notes rather than credits.
@@ -104,7 +116,7 @@ CUR = ' aria-current="page"'
 # the same links by hand). The two audience links carry data-side, so the side a
 # visitor chose is marked (js/site.js); "Request a quote" is the one button.
 NAV = [('about.html', 'About', ''), ('work.html', 'Work', ''), ('business/', 'Businesses and Government', 'business'),
-       ('development/', 'International Development', 'development'), ('insights.html', 'Insights', '')]
+       ('development/', 'International Development', 'development')]
 def nav_html(base, current):
     links = ''.join(f'<a href="{base}{h}"{CUR if t == current else ""}{f' data-side="{sd}"' if sd else ''}>{t}</a>' for h, t, sd in NAV)
     return links + f'<a class="ed-nav__cta" href="{base}contact.html#brief">Request a Quote</a>'
@@ -149,7 +161,7 @@ def head(base, title, desc, image, extra_js=''):
 <meta property="og:image" content="{base}{image}">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="{base}img/logomark.svg" type="image/svg+xml">
-<link rel="preload" href="{base}fonts/AlloSharp.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{base}fonts/AlloSharp.v2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{base}css/tokens.css">
 <link rel="stylesheet" href="{base}css/base.css">
 <link rel="stylesheet" href="{base}css/editorial.css">
@@ -223,7 +235,7 @@ def case_page(p, nxt):
         </div>
         {media}
       </article>''')
-    credits = [(l, v) for l, v in p['credits'] if not DROP_CREDIT.search(v)]
+    credits = lead_credits(p) + [(l, v) for l, v in p['credits'] if not DROP_CREDIT.search(v)]
     credits_html = ''.join(f'<div><dt>{E(l)}</dt><dd>{E(v)}</dd></div>' for l, v in credits)
     labels = ' · '.join([sector(p), ' and '.join(p['discipline']), short_year(dict(p['facts'])['Year'])])
     nk = f'img/work/{nxt["slug"]}/{nxt["slug"]}_card.jpg'
@@ -297,9 +309,8 @@ def case_page(p, nxt):
     <div class="ed-wrap cs-row">
       <h2 class="cs-h2" id="credits-title">Credits</h2>
       <dl class="cs-credits">{credits_html}</dl>
-    </div>
+    </div>{services_used(base, p)}
   </section>
-{services_used(base, p)}
 
   <section class="cs-next" data-tone="light" aria-labelledby="next-title">
     <div class="ed-wrap">

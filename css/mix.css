@@ -198,8 +198,8 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/za
 .mx-contact { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding-block: calc(var(--ed-head-h) + var(--space-9)) clamp(64px, 8vw, 128px); }
 .mx-contact__fill { position: absolute; inset: 0; background: var(--orange); }
 .mx-contact__body { position: relative; z-index: 1; }
-.mx-contact__lead { font: 500 var(--fs-h2) / 1.1 var(--font-title); letter-spacing: -0.02em; color: rgb(18 18 17 / 0.5); }
-.mx-contact h2 { font: 500 var(--fs-page-title) / 1.04 var(--font-title); letter-spacing: -0.02em; margin-bottom: var(--space-6); }
+.mx-contact__lead { font: 500 var(--ed-fs-big) / 1.05 var(--font-title); letter-spacing: -0.02em; color: rgb(18 18 17 / 0.5); }
+.mx-contact h2 { font: 500 var(--ed-fs-huge) / 1 var(--font-title); letter-spacing: -0.035em; margin-bottom: var(--space-6); }
 .mx-contact__link { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; transition: color 0.2s ease; }
 @media (hover: hover) and (pointer: fine) { .mx-contact__link:hover { color: var(--white); } }
 
@@ -608,3 +608,7 @@ html:not(.mx-live) .mx-slides__count, html:not(.mx-live) .mx-slides__pause { dis
   /* What We Do on phones: the row of service names moves down under the intro line. */
   .mx-home.mx-live #services { --svc-top: calc(var(--ed-head-h) + 132px); }
 }
+
+/* Review H5: a quiet line of named clients (with their written permission), above We Work With. */
+.mx-proof { margin: 0 0 clamp(40px, 5vw, 72px);
+  font: 400 var(--fs-small) / 1.5 var(--font-title); color: var(--text-muted); max-width: 70ch; }

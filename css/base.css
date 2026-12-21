@@ -3,8 +3,8 @@
    Needs tokens.css first.
    ========================================================================== */
 
-@font-face { font-family: "Allo"; src: url(../fonts/Allo.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Allo Sharp"; src: url(../fonts/AlloSharp.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Allo"; src: url(../fonts/Allo.v2.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Allo Sharp"; src: url(../fonts/AlloSharp.v2.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 
 /* --- Reset ---------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }

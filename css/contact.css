@@ -17,14 +17,12 @@
 .ct-form .pg-field input:focus-visible, .ct-form .pg-field select:focus-visible, .ct-form .pg-field textarea:focus-visible { outline: none; box-shadow: 0 1.5px 0 var(--orange); }
 .ct-form .pg-field label { color: var(--text-muted); }
 .ct-opt { color: var(--text-muted); }
-/* Review C1: an error under its field. */
-.ct-err { margin-top: 8px; font: 400 var(--fs-small) / 1.4 var(--font-text); color: #b3261e; }
-.ct-form [aria-invalid="true"] { border-bottom-color: #b3261e !important; }
 .ct-form .pg-field textarea { min-height: 120px; }
 .ct-send { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); }
 .ct-send .pg-btn { margin-top: 0; }
 .ct-send .pg-btn:focus-visible { outline: 2px solid var(--black); outline-offset: 3px; }
 .ct-note { flex: 1 1 24ch; font: 300 var(--fs-label) / 1.45 var(--font-text); color: var(--text-muted); max-width: 44ch; }
+.ct-note a { color: var(--text); text-decoration: underline; text-underline-offset: 0.2em; }
 .ct-form .pg-form__status:empty { display: none; }
 
 /* The rest: three plain columns under one rule. No motion. */

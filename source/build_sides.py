@@ -61,21 +61,23 @@ LINE_PICKS = {
   },
 }
 # Under the dashboard pictures on the business page: whose dashboard it is (review B4).
-PICK_NOTE = {('business', 'Data Systems and Dashboards'): 'Shown: the MEAL dashboard we built for OHW, a non-profit.'}
+PICK_NOTE = {('business', 'Data Systems and Dashboards'): 'The MEAL dashboard we built for OHW, a non-profit.'}
 
 # Review B5: how an AI setup works, drawn instead of borrowed project photos.
 AI_DIAGRAM = """<figure class="sd-diagram" aria-label="Your documents and data go to an assistant set up with your rules; your team checks its answers before they are used.">
-  <svg viewBox="0 0 640 300" role="img" aria-hidden="true">
+  <svg viewBox="0 0 780 250" role="img" aria-hidden="true">
     <g fill="none" stroke="currentColor" stroke-width="2">
-      <rect x="20" y="90" width="160" height="120" rx="10"/><rect x="240" y="70" width="160" height="160" rx="10"/><rect x="460" y="90" width="160" height="120" rx="10"/>
-      <path d="M180 150h52M224 142l8 8-8 8M400 150h52M444 142l8 8-8 8"/>
-      <path d="M48 120h104M48 140h84M48 160h104M48 180h64"/>
-      <path d="M268 200h104"/>
-      <path d="M488 150l18 18 34-38"/>
+      <rect x="20" y="20" width="180" height="140" rx="10"/><rect x="300" y="20" width="180" height="140" rx="10"/><rect x="580" y="20" width="180" height="140" rx="10"/>
+      <path d="M210 90h78M280 82l8 8-8 8M490 90h78M560 82l8 8-8 8"/>
+      <path d="M52 56h116M52 80h92M52 104h116M52 128h70"/>
+      <path d="M340 128h100"/>
+      <path d="M636 92l22 22 46-50"/>
     </g>
-    <rect x="300" y="110" width="40" height="40" rx="6" fill="#FF3F00"/>
-    <g font-family="inherit" font-size="15" fill="currentColor" text-anchor="middle">
-      <text x="100" y="240">Your documents and data</text><text x="320" y="258">Assistant, set up with your rules</text><text x="540" y="240">Your team checks the answer</text>
+    <rect x="368" y="50" width="44" height="44" rx="6" fill="#FF3F00"/>
+    <g font-family="inherit" font-size="20" fill="currentColor" text-anchor="middle">
+      <text x="110" y="198">Your documents</text><text x="110" y="224">and data</text>
+      <text x="390" y="198">Assistant, set up</text><text x="390" y="224">with your rules</text>
+      <text x="670" y="198">Your team checks</text><text x="670" y="224">the answer</text>
     </g>
   </svg>
 </figure>"""
@@ -287,7 +289,7 @@ def page(key):
         return f"""
         <section class="sd-sheet sd-block" id="{slug(ln['name'])}" aria-labelledby="{slug(ln['name'])}-title">
          <div class="sd-sheet__in ed-wrap">{intro}
-          <div class="sd-block__head">
+          <div class="sd-block__head{' sd-block__head--diagram' if picks is None else ''}">
             <div class="sd-block__text">
               <h3 class="sd-block__title" id="{slug(ln['name'])}-title">{E(ln['name'])}<span class="sd-sq" aria-hidden="true"></span></h3>
               <p class="sd-block__short">{E(ln.get('short', ''))}</p>

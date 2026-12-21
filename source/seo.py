@@ -122,15 +122,6 @@ def structured(page, s, title, desc, img_url):
     return f'<script type="application/ld+json">{data}</script>'
 
 
-def lastmod(page):
-    """The day the page last changed: today if it differs from the last commit, else that commit's date."""
-    dirty = subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', page], cwd=ROOT).returncode != 0
-    tracked = subprocess.run(['git', 'ls-files', '--error-unmatch', page], cwd=ROOT, capture_output=True).returncode == 0
-    if dirty or not tracked:
-        return date.today().isoformat()
-    return subprocess.check_output(['git', 'log', '-1', '--format=%cs', '--', page], cwd=ROOT, text=True).strip()
-
-
 ICONS = ('<link rel="icon" href="{b}favicon.ico" sizes="32x32">\n'
          '<link rel="apple-touch-icon" href="{b}apple-touch-icon.png">\n'
          '<link rel="manifest" href="{b}site.webmanifest">')
@@ -189,7 +180,7 @@ def write_llms():
         t = html.unescape(re.search(r'<title>(.*?)</title>', s, re.S).group(1)).strip()
         return t.replace(' | Solertic', '').replace('Solertic | ', ''), meta(s, 'name', 'description') or ''
     home_t, home_d = info('index.html')
-    groups = [('Main pages', [p for p in pages() if not p.startswith('work/')]),
+    groups = [('Main pages', [p for p in pages() if not p.startswith('work/') and p not in HIDDEN]),
               ('Case studies', [p for p in pages() if p.startswith('work/')])]
     out = ['# Solertic', '', f'> {home_d}', '',
            'Solertic is one team for brand, websites, data and AI. Every service has a published scope and a fixed price. '
@@ -203,6 +194,40 @@ def write_llms():
         out += [f"- {x['description']}" for x in service_items(key)]
         out.append('')
     (ROOT / 'llms.txt').write_text('\n'.join(out))
+
+
+# Review K4: Cloudflare Web Analytics (no cookies, no personal data). The token is public by design.
+BEACON = ('<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
+          'data-cf-beacon=\'{"token": "943f53f4b0b749f0858d7ea09bc33bae"}\'></script><!-- End Cloudflare Web Analytics -->')
+
+
+def analytics(f):
+    s = f.read_text()
+    s = re.sub(r'<!-- Cloudflare Web Analytics -->.*?<!-- End Cloudflare Web Analytics -->\n?', '', s, flags=re.S)
+    s = s.replace('</body>', BEACON + '\n</body>', 1)
+    f.write_text(s)
+
+
+# Review G3, X6: the legal name and the Privacy and How We Use AI pages in every footer.
+def legal_footer(f):
+    s = f.read_text()
+    m = re.search(r'<link rel="icon" href="([^"]*)img/logomark\.svg"', s)
+    b = m.group(1) if m else ''
+    s = re.sub(r'<p class="ft__copy">[^<]*</p>', '<p class="ft__copy">© 2026 Solertic Inc.</p>', s)
+    s = re.sub(r'<a href="[^"]*privacy">Privacy</a><a href="[^"]*ai-use">How We Use AI</a>', '', s)
+    s = re.sub(r'(<nav class="ft__nav" aria-label="Footer">.*?)(\s*</nav>)',
+               lambda m2: m2.group(1) + f'<a href="{b}privacy">Privacy</a><a href="{b}ai-use">How We Use AI</a>' + m2.group(2), s, count=1, flags=re.S)
+    f.write_text(s)
+
+
+# Review I1: Insights stays out of the menu, the footer, search and the sitemap until something is published there.
+HIDDEN = {'insights.html'}
+
+
+def hide_links(f):
+    s = f.read_text()
+    s = re.sub(r'\s*<a [^>]*href="[^"]*insights(?:\.html)?"[^>]*>Insights</a>', '', s)
+    f.write_text(s)
 
 
 def run():
@@ -229,14 +254,12 @@ def run():
             f'<link rel="canonical" href="{url_for(page)}">',
             f'<meta property="og:type" content="{kind}">',
             '<meta property="og:site_name" content="Solertic">',
-            '<meta property="og:locale" content="en_CA">',
             f'<meta property="og:url" content="{url_for(page)}">',
             f'<meta property="og:title" content="{e(title)}">',
             f'<meta property="og:description" content="{e(desc)}">',
             f'<meta property="og:image" content="{img_url}">',
             '<meta name="twitter:card" content="summary_large_image">',
-            f'<meta name="twitter:title" content="{e(title)}">',
-            f'<meta name="twitter:description" content="{e(desc)}">',
+            *(['<meta name="robots" content="noindex">'] if page in HIDDEN else []),
             structured(page, s, title, desc, img_url),
             '<!-- /seo -->',
         ])
@@ -247,9 +270,12 @@ def run():
     for page in [*pages(), '404.html']:
         add_icons(ROOT / page)
         clean_links(ROOT / page)
+        hide_links(ROOT / page)
+        legal_footer(ROOT / page)
+        analytics(ROOT / page)
         version_assets(ROOT / page)
 
-    urls = '\n'.join(f'  <url><loc>{url_for(p)}</loc><lastmod>{lastmod(p)}</lastmod></url>' for p in pages())
+    urls = '\n'.join(f'  <url><loc>{url_for(p)}</loc><lastmod>{date.today().isoformat()}</lastmod></url>' for p in pages() if p not in HIDDEN)
     (ROOT / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '\n</urlset>\n')

@@ -15,7 +15,7 @@ html.pg .ed-mark svg { animation: none; }
 
 /* --- Page opening: one big title, the square as its full stop ---------------- */
 .pg-hero { padding: calc(var(--ed-head-h) + clamp(72px, 11vw, 176px)) 0 clamp(64px, 8vw, 128px); }
-.pg-title { font: 500 var(--fs-page-title) / 1.04 var(--font-title); letter-spacing: -0.02em; max-width: 22ch; text-wrap: balance; }
+.pg-title { font: 500 var(--ed-fs-huge) / 0.98 var(--font-title); letter-spacing: -0.035em; max-width: 13ch; text-wrap: balance; }
 .pg-lead { margin-top: clamp(40px, 5vw, 80px); display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter); }
 .pg-lead p { grid-column: 5 / span 6; font: 300 var(--fs-body) / 1.45 var(--font-text); max-width: 42ch; }
 @media (max-width: 760px) { .pg-lead p { grid-column: 1 / -1; } }
@@ -65,7 +65,7 @@ html.pg .ed-mark svg { animation: none; }
 
 /* The orange band: the dot as a section, with the next step on it. */
 .pg-band { background: var(--orange); color: var(--black); padding-block: clamp(96px, 12vw, 200px); }
-.pg-band h2 { font: 500 var(--fs-page-title) / 1.04 var(--font-title); letter-spacing: -0.02em; max-width: 22ch; }
+.pg-band h2 { font: 500 var(--ed-fs-huge) / 1 var(--font-title); letter-spacing: -0.035em; max-width: 14ch; }
 .pg-band p { margin-top: var(--space-6); font: 300 var(--fs-body) / 1.45 var(--font-text); max-width: 40ch; }
 
 /* Button: black on orange or white, presses in. */
@@ -532,3 +532,11 @@ ul.pg-card-social {
   .ab-card__photo { grid-row: 1 / span 2; }
   .ab-card__bio { grid-column: 1 / -1; padding: 20px; }
 }
+
+/* Review X6: Privacy Policy and How We Use AI. */
+.lg-doc .ed-wrap { display: grid; gap: clamp(32px, 4vw, 56px); }
+.lg-sec { max-width: 760px; }
+.lg-sec h2 { font: 500 var(--fs-h2) / 1.15 var(--font-title); letter-spacing: -0.01em; margin-bottom: var(--space-4); }
+.lg-sec p { font: 300 var(--fs-body) / 1.6 var(--font-text); max-width: 66ch; }
+.lg-sec p + p { margin-top: var(--space-4); }
+.lg-sec a { color: var(--text); text-decoration: underline; text-underline-offset: 0.2em; }
