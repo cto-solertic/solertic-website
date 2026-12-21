@@ -164,16 +164,20 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/za
   #services {
     --svc-top: calc(var(--ed-head-h) + 84px);
     --svc-fs: min(1.5rem, 5.2vw);
-    --svc-pic: calc(var(--svc-top) + var(--svc-fs) * 1.3 + 22px);
+    --svc-fs: min(1.25rem, 5vw);
+    --svc-list-h: calc(var(--svc-fs) * 1.3 * 4 + 12px);
+    --svc-pic: calc(var(--svc-top) + var(--svc-list-h) + 18px);
     --svc-pic-h: min(calc((100vw - 2 * var(--edge)) * 0.75), calc(100svh - var(--svc-pic) - 150px));
   }
   .mx-live #services .mx-roll__window { top: var(--svc-top); bottom: auto; left: calc(var(--edge) + 18px); right: 0; width: auto; height: auto; -webkit-mask-image: none; mask-image: none; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
   .mx-live #services .mx-roll__window::-webkit-scrollbar { display: none; }
-  .mx-live #services .mx-roll__track { position: static; display: flex; gap: 0 calc(var(--svc-fs) * 0.75); padding-right: var(--edge); transform: none !important; }
-  .mx-live #services .mx-roll__track li { flex: none; display: block; height: auto; opacity: 0.3; transition: opacity 0.25s ease; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  /* Review H3: the four names stacked, so none is cut off at the screen edge. */
+  .mx-live #services .mx-roll__window { left: var(--edge); overflow: visible; }
+  .mx-live #services .mx-roll__track { position: static; display: grid; gap: 4px 0; padding-right: var(--edge); transform: none !important; }
+  .mx-live #services .mx-roll__track li { flex: none; display: block; height: auto; opacity: 0.5; transition: opacity 0.25s ease; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .mx-live #services .mx-roll__track li.is-on { opacity: 1; }
   .mx-live #services .mx-roll__track h3 { font-size: var(--svc-fs); line-height: 1.3; letter-spacing: -0.02em; white-space: nowrap; }
-  .mx-live #services .mx-roll__marker { top: calc(var(--svc-top) + var(--svc-fs) * 0.68); width: 9px; height: 9px; margin-top: -4.5px; }
+  .mx-live #services .mx-roll__marker { display: none; }
   .mx-live #services .mx-roll__pics { left: var(--edge); right: var(--edge); top: var(--svc-pic); bottom: auto; width: auto; height: var(--svc-pic-h); aspect-ratio: auto; transform: none; }
   .mx-live #services .mx-roll__strip { position: absolute; inset: 0; transform: none !important; }
   .mx-live #services .mx-roll__strip > * { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; opacity: 0; transition: opacity 0.35s ease; }
