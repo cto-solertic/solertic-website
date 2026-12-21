@@ -24,3 +24,57 @@ Solertic is one team for brand, websites, data and AI. Every service has a publi
 - [PurpleBird: Brand and Website](https://solertic.com/work/purplebird-brand): A restaurant accounting brand that stands apart from navy and grey. PurpleBird Advisory and Consulting is a restaurant-only accounting and advisory firm.
 - [SnapSolutions: Brand and Website](https://solertic.com/work/snapsolutions-platform): Consulting services you can browse, compare and book online. Adroit Associates, a development consulting firm with offices in Kabul, Washington, D.C.
 - [Zaytoun International Market: Brand and Website](https://solertic.com/work/zaytoun-brand): An Afghan grocery's brand, from olive logo to pistachio pouch. Zaytoun International Market is a grocery store on Bethel Road in Columbus, Ohio, built…
+
+## Services and packages: Businesses and Government
+
+- Logo and Brand Identity: A professional logo and identity your team can apply without a designer in the room. Best for: Owner, marketing lead, communications officer. From CAD 1,920 / USD 1,360, before tax. Timeline: 2 to 3 weeks.
+- Brand Refresh and Templates: The brand people already know, sharpened and ready for everyday use. Best for: Marketing lead, office manager. From CAD 1,520 / USD 1,080, before tax. Timeline: 2 weeks.
+- Social and Marketing Design: A month of on-brand graphics, ready to post on schedule. Best for: Owner, marketing coordinator. From CAD 520 / USD 360 a month, before tax. Timeline: Monthly.
+- Reports and Accessible Documents: Reports and public documents that read well and pass an accessibility check. Best for: Clerk, communications officer, operations lead. From CAD 960 / USD 680, before tax. Timeline: 1 to 2 weeks.
+- Launch Kit: For new businesses, new programs and organizations changing their name. CAD 2,720 / USD 1,920, before tax. Timeline: 3 weeks.
+- Refresh and Templates: For brands that look dated or inconsistent. CAD 3,120 / USD 2,200, before tax. Timeline: 3 weeks.
+- Website Design and Build: A clear, fast website that turns visitors into inquiries and that staff can update themselves. Best for: Owner, marketing lead, communications officer. From CAD 3,600 / USD 2,520, before tax. Timeline: 4 to 6 weeks.
+- Online Stores: A Shopify store set up to take orders from day one. Best for: Owner, retail manager. From CAD 4,000 / USD 2,800, before tax. Timeline: 4 to 6 weeks.
+- Website Care Plans: Updates, backups and fixes handled every month, so you never have to think about them. Best for: Owner, office manager, IT contact. From CAD 119 / USD 84 a month, before tax. Timeline: Monthly.
+- Accessibility Audit and Fixes: Know where your site fails WCAG, then fix it, with a test report to show. Best for: Clerk, communications officer, HR or compliance lead, owner. From CAD 2,000 / USD 1,400, before tax. Timeline: 2 to 4 weeks.
+- Starter Website + Care: For small businesses, non-profits and small public sector organizations with no website, or one nobody can update. CAD 3,920 / USD 2,760, before tax. Timeline: 4 weeks.
+- Accessibility Check and Fix: For businesses, non-profits and public sector organizations facing an accessibility filing or deadline. CAD 4,720 / USD 3,320, before tax. Timeline: 4 weeks.
+- Business Dashboards: One screen that shows sales, costs and targets, updated automatically. Best for: Owner, finance lead, operations manager. From CAD 3,360 / USD 2,360, before tax. Timeline: 3 to 4 weeks.
+- Automated Reporting: Your monthly report builds itself and arrives on time. Best for: Finance lead, operations manager, department head. From CAD 2,240 / USD 1,560, before tax. Timeline: 2 to 3 weeks.
+- Data Connections and Cleanup: Your systems feed one clean, documented dataset. Best for: Operations manager, IT contact. From CAD 1,600 / USD 1,120, before tax. Timeline: 2 to 3 weeks.
+- Public Dashboards: Publish your numbers in an accessible dashboard the public can use and trust. Best for: Clerk, performance or finance lead, communications officer. From CAD 6,000 / USD 4,200, before tax. Timeline: 4 to 6 weeks.
+- Dashboard Starter: For owner-led firms, non-profits and departments that decide from old spreadsheets. CAD 3,920 / USD 2,760, before tax. Timeline: 3 weeks.
+- Reporting Autopilot: For finance, operations and department leads who rebuild the same report by hand. CAD 2,880 / USD 2,000, before tax. Timeline: 3 weeks.
+- Workflow Automation: Repetitive work between your tools, handled automatically, with a log and alerts you can trust. Best for: Owner, operations manager. From CAD 1,720 / USD 1,200, before tax. Timeline: 1 to 2 weeks.
+- AI Website Assistant: A website assistant that answers from your own content around the clock and knows when to hand off to a person. Best for: Owner, customer service lead. From CAD 1,520 / USD 1,080 plus platform fees, before tax. Timeline: 1 to 2 weeks.
+- AI Training for Teams: A half-day session that turns casual AI use into reliable results on your team's real tasks. Best for: Owner, HR lead, department head. From CAD 2,320 / USD 1,640, before tax. Timeline: Half day, booked within 3 weeks.
+- AI Policy and Readiness: A clear AI policy and a ranked plan showing where AI will save your organization time first. Best for: Owner, HR lead, clerk, IT contact. From CAD 2,320 / USD 1,640, before tax. Timeline: 2 to 3 weeks.
+- AI Front Desk: For service businesses, clinics, non-profits and municipal service desks whose inquiries go unanswered after hours. CAD 1,520 / USD 1,080 plus platform fees, before tax. Timeline: 2 weeks.
+- AI Team Kickstart: For teams of 5 to 15 people who want AI to save time without adding risk. CAD 3,120 / USD 2,200, before tax. Timeline: 3 weeks.
+
+## Services and packages: International Development
+
+- Program Branding and Visibility: Project materials that meet your donor's visibility rules. Best for: Communications officer, program manager. From USD 1,440, before tax. Timeline: 2 weeks.
+- Reports and Publications: Reports people finish reading, ready for print and screen. Best for: Communications officer, MEAL manager. From USD 1,920, before tax. Timeline: 2 weeks.
+- Infographics and Factsheets: One clear page that explains a result. Best for: Communications officer, program manager. From USD 280 each, before tax. Timeline: 5 working days.
+- Multilingual Layout: Your publication laid out in each language, including right-to-left scripts. Best for: Communications officer, publications lead. From USD 8 per page (USD 200 minimum), before tax. Timeline: Agreed per document.
+- Report Design Sprint: For NGOs, UN project teams and foundations with a report due. USD 2,800, before tax. Timeline: 10 working days.
+- Visibility Kit: For donor-funded projects at start-up. USD 2,000, before tax. Timeline: 2 weeks.
+- Organization and Project Websites: A credible site for your organization or project, with training for your team. Best for: Communications officer, country director, project manager. From USD 3,600, before tax. Timeline: 30 days.
+- Multilingual, Low-Bandwidth Sites: A site that loads on slow connections in the languages your users read. Best for: Communications officer, program manager. From USD 4,800, before tax. Timeline: 5 to 6 weeks.
+- Knowledge and Resource Portals: A searchable library for your reports, tools and guidance. Best for: Knowledge management lead, MEAL manager. From USD 7,200, before tax. Timeline: 8 weeks.
+- Managed Hosting and Care: Hosting, updates and backups handled for the life of the project. Best for: Communications officer, operations manager. From USD 120 a month, before tax. Timeline: Monthly.
+- Project Website in 30 Days: For projects and local NGOs with no website, or only a page on a partner's site. USD 3,600, before tax. Timeline: 30 days.
+- Resource Portal: For networks, clusters and programs with many publications. USD 7,200, before tax. Timeline: 8 weeks.
+- MEAL Dashboards: Program results on one screen, updated from your data. Best for: MEAL manager, program director. From USD 3,600, before tax. Timeline: 15 working days.
+- Data Collection Systems (KoboToolbox, ODK): Digital forms and a clean data flow, owned by your organization. Best for: MEAL manager, information management officer. From USD 2,400, before tax. Timeline: 3 to 4 weeks.
+- Dashboard Training and Handover: Your team can update and extend the dashboard without us. Best for: MEAL manager, country office data focal point. From USD 960, before tax. Timeline: 1 week.
+- Data Visualization for Reports: Charts and maps that make your findings clear. Best for: Communications officer, researcher, MEAL manager. From USD 720 per set, before tax. Timeline: 1 week.
+- Dashboard in 15 Days: For projects with indicator data in Excel or KoboToolbox that reaches managers late. USD 3,200, before tax. Timeline: 15 working days.
+- Data System Setup: For projects starting data collection on paper or ad hoc forms. USD 6,400, before tax. Timeline: 6 weeks.
+- AI Readiness and Responsible Use: A practical AI policy your staff will follow, built for the data risks of program work. Best for: Director of operations, IT lead, MEAL or safeguarding lead. From USD 2,400, before tax. Timeline: 3 weeks.
+- AI Training for Program Teams: Hands-on sessions that make AI faster and safer for proposals, reports and data. Best for: Program director, HR or learning lead. From USD 1,600, before tax. Timeline: Half day.
+- Reporting Automation: Routine donor and internal reports drafted automatically from your data and approved by a person. Best for: MEAL manager, grants manager. From USD 2,800, before tax. Timeline: 3 to 4 weeks.
+- Knowledge Assistants: An assistant that answers staff questions from your own documents and shows where every answer came from. Best for: Knowledge management lead, program quality lead. From USD 5,200, before tax. Timeline: 8 weeks.
+- Responsible AI Starter: For NGOs and project offices where staff already use AI without written rules. USD 2,400, before tax. Timeline: 3 weeks.
+- Knowledge Assistant Pilot: For organizations with a large body of guidance and reports that staff cannot find. USD 5,200, before tax. Timeline: 8 weeks.

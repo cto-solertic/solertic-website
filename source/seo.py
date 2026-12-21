@@ -48,6 +48,80 @@ def meta(s, attr, name):
     return html.unescape(m.group(1)) if m else None
 
 
+# Review S1, S4: structured data (JSON-LD), made only from what the pages and source/*.json already say.
+ORG = {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'Solertic', 'url': SITE + '/',
+       'logo': SITE + '/img/icon-512.png', 'email': 'hello@solertic.com',
+       'address': {'@type': 'PostalAddress', 'streetAddress': '100 King Street West, Suite 5700', 'addressLocality': 'Toronto',
+                   'addressRegion': 'ON', 'postalCode': 'M5X 1C7', 'addressCountry': 'CA'}}
+
+
+def offers(price):
+    """'From CAD 1,920 / USD 1,360, before tax.' -> one Offer per currency, with the published starting price."""
+    out = []
+    for cur, amt in re.findall(r'(CAD|USD) ([\d,]+)', price):
+        spec = {'@type': 'PriceSpecification', 'priceCurrency': cur, 'valueAddedTaxIncluded': False}
+        spec['minPrice' if 'From' in price else 'price'] = amt.replace(',', '')
+        out.append({'@type': 'Offer', 'priceCurrency': cur, 'price': amt.replace(',', ''), 'priceSpecification': spec,
+                    'description': price.strip()})
+    return out
+
+
+def answer(name, lead, price, timeline, best_for=''):
+    """Review S4: one plain sentence first: what it is, who it is for, the price and the time."""
+    parts = [f'{name}: {lead.strip().rstrip(".")}.']
+    if best_for:
+        parts.append(f'Best for: {best_for.strip().rstrip(".")}.')
+    parts.append(price.strip())
+    parts.append(f'Timeline: {timeline.strip().rstrip(".")}.')
+    return ' '.join(parts)
+
+
+def service_items(key):
+    import json
+    d = json.loads((ROOT / 'source' / 'copy_sides.json').read_text())[key]
+    area = ['CA', 'US'] if key == 'business' else 'Worldwide'
+    items = []
+    for ln in d['lines']:
+        for x in ln['services']:
+            items.append({'@type': 'Service', 'name': x['name'], 'category': ln['name'], 'provider': {'@id': ORG['@id']}, 'areaServed': area,
+                          'description': answer(x['name'], x['tagline'], x['price'], x['timeline'], x.get('best_for', '')), 'offers': offers(x['price'])})
+        for p in ln.get('packages', []):
+            items.append({'@type': 'Service', 'name': p['name'], 'category': ln['name'], 'provider': {'@id': ORG['@id']}, 'areaServed': area,
+                          'description': answer(p['name'], re.split(r'(?<=\.)\s', p['description'])[0], p['price'], p['timeline']),
+                          'offers': offers(p['price'])})
+    return items
+
+
+def structured(page, s, title, desc, img_url):
+    import json
+    graph = [ORG]
+    name = re.sub(r'\s*\|\s*Solertic$', '', title)
+    if page == 'index.html':
+        graph.append({'@type': 'WebSite', '@id': SITE + '/#site', 'name': 'Solertic', 'url': SITE + '/', 'publisher': {'@id': ORG['@id']}})
+    else:
+        crumbs = [('Home', SITE + '/')]
+        if page.startswith('work/'):
+            crumbs.append(('Work', SITE + '/work'))
+        crumbs.append((name, url_for(page)))
+        graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(crumbs)]})
+    faqs = re.findall(r'<details class="mx-faq"><summary>(.*?)</summary>\s*<p>(.*?)</p>', s, re.S)
+    if faqs:
+        clean = lambda v: html.unescape(re.sub(r'<[^>]+>', '', v)).strip()
+        graph.append({'@type': 'FAQPage', 'mainEntity': [
+            {'@type': 'Question', 'name': clean(q), 'acceptedAnswer': {'@type': 'Answer', 'text': clean(a)}} for q, a in faqs]})
+    if page in ('business/index.html', 'development/index.html'):
+        graph.extend(service_items(page.split('/')[0]))
+    if page.startswith('work/'):
+        graph.append({'@type': 'CreativeWork', 'name': name, 'description': desc, 'image': img_url, 'url': url_for(page),
+                      'creator': {'@id': ORG['@id']}})
+    if page == 'about.html':
+        for n, role in re.findall(r'class="ab-member__name">([^<]+)</span>\s*<span class="ab-member__role">([^<]+)<', s):
+            graph.append({'@type': 'Person', 'name': html.unescape(n).strip(), 'jobTitle': html.unescape(role).strip(), 'worksFor': {'@id': ORG['@id']}})
+    data = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False).replace('</', '<\\/')
+    return f'<script type="application/ld+json">{data}</script>'
+
+
 def lastmod(page):
     """The day the page last changed: today if it differs from the last commit, else that commit's date."""
     dirty = subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', page], cwd=ROOT).returncode != 0
@@ -124,6 +198,10 @@ def write_llms():
         out += [f'## {name}', '']
         out += [f'- [{info(p)[0]}]({url_for(p)}): {info(p)[1]}' for p in ps if p != 'index.html']
         out.append('')
+    for key, label in (('business', 'Businesses and Government'), ('development', 'International Development')):
+        out += [f'## Services and packages: {label}', '']
+        out += [f"- {x['description']}" for x in service_items(key)]
+        out.append('')
     (ROOT / 'llms.txt').write_text('\n'.join(out))
 
 
@@ -159,6 +237,7 @@ def run():
             '<meta name="twitter:card" content="summary_large_image">',
             f'<meta name="twitter:title" content="{e(title)}">',
             f'<meta name="twitter:description" content="{e(desc)}">',
+            structured(page, s, title, desc, img_url),
             '<!-- /seo -->',
         ])
         anchor = re.search(r'<meta name="description" content="[^"]*">', s) or re.search(r'</title>', s)
