@@ -292,7 +292,13 @@ html:not(.mx-live) .mx-band { height: 100svh; }
 }
 .ed-nav a.ed-nav__cta:active { transform: scale(0.97); }
 .tone-dark .ed-nav a.ed-nav__cta, .tone-black .ed-nav a.ed-nav__cta { background: var(--white); color: var(--black); }
-@media (hover: hover) and (pointer: fine) { .ed-nav a.ed-nav__cta:hover { background: var(--near-black); } .tone-dark .ed-nav a.ed-nav__cta:hover, .tone-black .ed-nav a.ed-nav__cta:hover { background: var(--silver); } }
+/* Review Q6, G5: the quote button turns orange with black text and lifts 1px on hover, on light and dark
+   headers alike; on the orange header, where orange would vanish, it turns white. */
+@media (hover: hover) and (pointer: fine) {
+  .ed-nav a.ed-nav__cta:hover, .tone-dark .ed-nav a.ed-nav__cta:hover, .tone-black .ed-nav a.ed-nav__cta:hover { background: var(--orange); color: var(--black); transform: translateY(-1px); }
+  .tone-orange .ed-nav a.ed-nav__cta:hover { background: var(--white); color: var(--black); }
+  .ed-nav a.ed-nav__cta:hover:active { transform: translateY(0) scale(0.97); }
+}
 /* Menu links: no underline at rest; a black one draws in on hover; the page you are on
    is underlined in orange. A pressed link turns orange at once, since that is where
    you are going. (On dark grounds the hover line is white; on orange the page line is black.) */
