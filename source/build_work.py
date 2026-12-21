@@ -17,12 +17,13 @@ P = json.load(open(os.path.join(ROOT, 'source', 'projects.json')))
 E = lambda s: html.escape(s, quote=True)
 
 # Work page order, in rows: one big, then two side by side, again and again.
-ORDER = ['cei-brand',
-         'kebabco-brand', 'zaytoun-brand',
-         'ohw-dashboard',
-         'adroit-templates', 'snapsolutions-platform',
-         'purplebird-brand',
-         'ipas-booklet', 'ohw-brand']
+# Review Q5: the brief's Work page order: Tier A first, Tier B three across at the end.
+ORDER = ['ohw-dashboard', 'kebabco-brand',
+         'zaytoun-brand', 'snapsolutions-platform',
+         'purplebird-brand', 'cei-brand',
+         'adroit-templates', 'ohw-brand', 'ipas-booklet']
+KIND = {'ohw-dashboard': 'feature', 'kebabco-brand': 'feature', 'zaytoun-brand': 'pair', 'snapsolutions-platform': 'pair',
+        'purplebird-brand': 'feature', 'cei-brand': 'feature', 'adroit-templates': 'third', 'ohw-brand': 'third', 'ipas-booklet': 'third'}
 BY = {p['slug']: p for p in P}
 
 # Alt text per image, from what each picture shows.
@@ -327,7 +328,7 @@ def case_page(p, nxt):
 # ---------------------------------------------------------------------------------- work index
 def card(p, kind, base=''):
     slug = p['slug']
-    key = 'cover' if kind == 'feature' else 'card'
+    key = 'cover'  # review Q5: the full picture fills every tile (the card copies sat inset in white)
     tag, _, _ = img(base, slug, key, sizes='(max-width: 760px) 100vw, 50vw')
     disc = ' '.join(d.lower().replace(' ', '-') for d in p['discipline'])
     labels = [sector(p), ' and '.join(p['discipline']), short_year(dict(p['facts'])['Year'])]
@@ -345,7 +346,7 @@ def work_page():
     cards = []
     for i, slug in enumerate(ORDER):
         # Every third card, from the first, is big across the page; the two after it share a row.
-        kind = 'feature' if i % 3 == 0 else 'pair'
+        kind = KIND[slug]
         cards.append(card(BY[slug], kind))
     filters = ['Brand', 'Website', 'Dashboard', 'Documents']
     chips = ''.join(f'<button type="button" class="wk-filter" data-filter="{f.lower().replace(" ", "-")}" aria-pressed="false">{f}</button>' for f in filters)

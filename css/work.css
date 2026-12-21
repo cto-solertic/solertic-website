@@ -27,8 +27,10 @@
 
 .wk-list-sec { padding-bottom: var(--ed-section); }
 /* The brief's rhythm: the feature full width, then pairs of a small card beside a large one. */
-.wk-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(56px, 7vw, 112px) var(--gutter); align-items: start; }
-.wk-card { min-width: 0; }
+.wk-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(56px, 7vw, 112px) var(--gutter); align-items: start; }
+.wk-card { min-width: 0; grid-column: span 3; }
+.wk-card--third { grid-column: span 2; }
+.wk-card--third .wk-card__img { aspect-ratio: 4 / 3; }
 .wk-card--feature { grid-column: 1 / -1; }
 .wk-card a { display: grid; gap: var(--space-3); color: inherit; text-decoration: none; }
 .wk-card__img { margin: 0 0 var(--space-3); overflow: hidden; border-radius: 4px; background: var(--silver); aspect-ratio: 762 / 518; }
@@ -50,6 +52,7 @@
 }
 /* Filtered: every card the same size, two across, in page order. */
 .wk-list.is-filtered { grid-template-columns: 1fr 1fr; }
+.wk-list.is-filtered .wk-card--third .wk-card__img { aspect-ratio: 706 / 500; }
 .wk-list.is-filtered .wk-card { grid-column: auto; padding-top: 0; }
 .wk-list.is-filtered .wk-card__img { aspect-ratio: 706 / 500; }
 .wk-list.is-filtered .wk-card__title { font-size: var(--fs-h2); }
