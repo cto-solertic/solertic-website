@@ -119,6 +119,18 @@ def mosaic(picks, base, cls=''):
     return f'<div class="sd-mosaic sd-mosaic--{n} {cls}" data-reveal>{"".join(tiles)}</div>'
 
 
+
+def sprite(doc):
+    """Review B2: each icon drawn once, as a <symbol> after <body>, and used by reference everywhere."""
+    seen = {}
+    def use(m):
+        inner = m.group(1)
+        sid = seen.setdefault(inner, f'hi-{len(seen) + 1}')
+        return f'<svg class="hi" width="24" height="24" aria-hidden="true"><use href="#{sid}"/></svg>'
+    doc = re.sub(r'<svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">(.*?)</svg>', use, doc, flags=re.S)
+    syms = ''.join(f'<symbol id="{sid}" viewBox="0 0 24 24" fill="none">{inner}</symbol>' for inner, sid in seen.items())
+    return re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + f'\n<svg width="0" height="0" style="position:absolute" aria-hidden="true">{syms}</svg>', doc, count=1)
+
 def art(name, table=None):
     paths = ''.join(f'<path class="fill" d="{d[3:]}"/>' if d.startswith('#F ') else f'<path d="{d}"/>' for d in (table or ART).get(name, []))
     return f'<svg class="mx-art" viewBox="0 0 200 120" aria-hidden="true">{paths}</svg>' if paths else ''
@@ -376,5 +388,5 @@ def page(key):
 if __name__ == '__main__':
     for key in SIDES:
         os.makedirs(os.path.join(ROOT, key), exist_ok=True)
-        open(os.path.join(ROOT, key, 'index.html'), 'w').write(page(key))
+        open(os.path.join(ROOT, key, 'index.html'), 'w').write(sprite(page(key)))
     print('built business/ and development/')
