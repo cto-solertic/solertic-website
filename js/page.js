@@ -94,9 +94,41 @@
     const say = (text, state) => { if (!status) return; status.textContent = text; status.dataset.state = state || ''; };
     // Sends the brief to /api/quote. If that cannot work (no server, offline), the brief opens as an
     // email draft instead, so the visitor never loses what they wrote.
+    // Review C1: errors are written beside each field (and read out), not left to the browser's bubbles.
+    form.noValidate = true;
+    const MSG = { name: 'Please add your name.', email: 'Please add an email address, like name@example.org.', brief: 'Please tell us what you need help with.' };
+    const showErrors = () => {
+      let first = null;
+      for (const el of form.querySelectorAll('input, select, textarea')) {
+        if (!el.name || el.type === 'hidden' || el.closest('.ct-trap')) continue;
+        const id = `err-${el.name}`;
+        let p = form.querySelector('#' + id);
+        if (el.checkValidity()) {
+          el.removeAttribute('aria-invalid'); p?.remove();
+          el.setAttribute('aria-describedby', (el.getAttribute('aria-describedby') || '').replace(id, '').trim());
+          if (!el.getAttribute('aria-describedby')) el.removeAttribute('aria-describedby');
+          continue;
+        }
+        if (!p) { p = document.createElement('p'); p.className = 'ct-err'; p.id = id; el.after(p); }
+        p.textContent = MSG[el.name] || el.validationMessage;
+        el.setAttribute('aria-invalid', 'true');
+        if (!(el.getAttribute('aria-describedby') || '').includes(id)) el.setAttribute('aria-describedby', `${el.getAttribute('aria-describedby') || ''} ${id}`.trim());
+        first = first || el;
+      }
+      if (first) { first.focus(); say('Please check the fields marked below.', 'error'); }
+      return !first;
+    };
+    form.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid')) showErrors(); });
+    // Review C3: the page and campaign the visitor arrived from (kept for the visit by js/site.js).
+    try {
+      const src = JSON.parse(sessionStorage.getItem('solertic-source') || '{}');
+      const put = (k, v) => { const el = form.querySelector(`[name="${k}"]`); if (el && v) el.value = v; };
+      put('source', [src.landing, src.referrer && `from ${src.referrer}`].filter(Boolean).join(' '));
+      put('campaign', src.campaign);
+    } catch {}
     form.addEventListener('submit', async e => {
       e.preventDefault();
-      if (!form.reportValidity() || form.classList.contains('is-sending')) return;
+      if (!showErrors() || form.classList.contains('is-sending')) return;
       const data = Object.fromEntries(new FormData(form));
       data.opened = opened;
       form.classList.add('is-sending'); button && (button.disabled = true);

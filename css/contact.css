@@ -17,6 +17,9 @@
 .ct-form .pg-field input:focus-visible, .ct-form .pg-field select:focus-visible, .ct-form .pg-field textarea:focus-visible { outline: none; box-shadow: 0 1.5px 0 var(--orange); }
 .ct-form .pg-field label { color: var(--text-muted); }
 .ct-opt { color: var(--text-muted); }
+/* Review C1: an error under its field. */
+.ct-err { margin-top: 8px; font: 400 var(--fs-small) / 1.4 var(--font-text); color: #b3261e; }
+.ct-form [aria-invalid="true"] { border-bottom-color: #b3261e !important; }
 .ct-form .pg-field textarea { min-height: 120px; }
 .ct-send { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); }
 .ct-send .pg-btn { margin-top: 0; }

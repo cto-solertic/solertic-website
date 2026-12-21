@@ -29,9 +29,9 @@
 <link rel="stylesheet" href="css/editorial.css?v=16ed8cc7">
 <link rel="stylesheet" href="css/mix.css?v=176d836f">
 <link rel="stylesheet" href="css/pages.css?v=0f225bca">
-<link rel="stylesheet" href="css/contact.css?v=70d54fea">
-<script src="js/site.js?v=c6d52ebf" defer></script>
-<script src="js/page.js?v=f4c66026" defer></script>
+<link rel="stylesheet" href="css/contact.css?v=98cd6242">
+<script src="js/site.js?v=8df8926c" defer></script>
+<script src="js/page.js?v=37e0d9c0" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -62,7 +62,8 @@
         <p class="ct-lead">Tell us your deadline and what you have so far. We reply with a fixed scope, a price and a start date, free and with no obligation.</p>
       </div>
 
-      <form class="ct-form" id="brief" data-mailto="hello@solertic.com" data-endpoint="/api/quote" action="mailto:hello@solertic.com" method="post" enctype="text/plain" aria-label="Request a quote">
+      <form class="ct-form" id="brief" data-mailto="hello@solertic.com" data-endpoint="/api/quote" action="/api/quote" method="post" aria-label="Request a quote">
+        <input type="hidden" name="source"><input type="hidden" name="campaign">
         <div class="ct-trap" aria-hidden="true"><label for="f-website">Leave this empty</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <div class="pg-field">
           <label for="f-name">Your name</label>
