@@ -7,6 +7,7 @@ img/work/<slug>/. Edit the JSON (or the docs, then re-extract) and run:
 
     python3 source/build_work.py
 """
+import urllib.parse
 import json, os, re, html, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -36,6 +37,50 @@ ALT = {
   'ohw-brand': {'cover': 'The OHW brand guideline booklet', 'ch01_01': 'The guideline spread on mission and values', 'ch02_01': 'The guideline spread on gradient colors', 'ch03_01': 'The guideline page on photography', 'ch04_01': 'An OHW business card', 'ch04_02': 'OHW letterhead', 'ch04_03': 'An OHW pen', 'ch04_04': 'An OHW roll-up banner', 'ch04_05': 'OHW social media posts'},
   'snapsolutions-platform': {'cover': 'The SnapSolutions platform on a laptop', 'ch03_01': 'The three buying routes on phones', 'ch04_01': 'A SnapSolutions brochure', 'ch04_02': 'SnapSolutions brochures, open', 'ch04_03': 'A SnapSolutions brochure, detail', 'ch04_04': 'A SnapSolutions brochure spread', 'ch04_05': 'The SnapSolutions MEL brochure cover', 'ch04_06': 'A SnapSolutions services post'},
 }
+# Review W1: case-study titles as "Client: Work Type | Solertic".
+CASE_TITLE = {
+    'ipas-booklet': 'Ipas Ethiopia: Research Booklet', 'cei-brand': 'CEI Impact: Brand and Website',
+    'adroit-templates': 'Adroit Associates: Brand and Document Templates', 'kebabco-brand': 'Kebab & Co: Brand and Website',
+    'zaytoun-brand': 'Zaytoun International Market: Brand and Website', 'ohw-dashboard': 'OHW: MEAL Dashboard',
+    'purplebird-brand': 'PurpleBird: Brand and Website', 'ohw-brand': 'OHW: Brand Identity',
+    'snapsolutions-platform': 'SnapSolutions: Brand and Website',
+}
+
+
+def case_desc(p):
+    """Review W1: 140 to 160 characters, made only from the case study's own words."""
+    first = re.split(r'(?<=[.!?])\s', p['brief'].strip())[0]
+    d = f"{p['descriptor']} {first}"
+    if len(d) > 160:
+        d = d[:157].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+    return d
+
+
+# Review W6: the services a case study used, on the page for its audience, with a quote prefilled.
+SERVICE_LINE = {'Brand': 'Brand and Design', 'Documents': 'Brand and Design', 'Website': 'Websites and Managed Care',
+                'Dashboard': 'Data Systems and Dashboards'}
+
+
+def services_used(base, p):
+    side = 'business' if p['sector'] == 'Small business' else 'development'
+    lines = list(dict.fromkeys(SERVICE_LINE[d] for d in p['discipline'] if d in SERVICE_LINE))
+    if not lines:
+        return ''
+    slug = lambda t: re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
+    items = ''.join(f'<li><a href="{base}{side}/#{slug(t)}">{E(t)}</a></li>' for t in lines)
+    q = urllib.parse.quote(lines[0])
+    return f'''
+  <section class="ed-section" data-tone="light" aria-labelledby="services-title">
+    <div class="ed-wrap cs-row">
+      <h2 class="cs-h2" id="services-title">Services used</h2>
+      <div class="cs-services">
+        <ul class="cs-services__list">{items}</ul>
+        <a class="pg-btn" href="{base}contact.html?for={side}&amp;service={q}#brief">Request a quote for this</a>
+      </div>
+    </div>
+  </section>'''
+
+
 # Credits rows that are internal notes rather than credits.
 DROP_CREDIT = re.compile(r'(?i)stock|derived from client|in charge of|developed by solertic|screenshots of')
 
@@ -183,7 +228,7 @@ def case_page(p, nxt):
     nk = f'img/work/{nxt["slug"]}/{nxt["slug"]}_card.jpg'
     nw, nh = dims(os.path.join(ROOT, nk))
     title = f"{p['title']}: {p['descriptor'].rstrip('.')}"
-    return head(base, f"{p['title']}, a Solertic case study", p['descriptor'], f'img/work/{slug}/{slug}_card.jpg') + header(base, 'Work') + f'''
+    return head(base, f"{CASE_TITLE.get(slug, p['title'])} | Solertic", case_desc(p), f'img/work/{slug}/{slug}_card.jpg') + header(base, 'Work') + f'''
 
 <main id="main">
   <section class="pg-hero cs-hero" data-tone="light" aria-labelledby="page-title">
@@ -253,6 +298,7 @@ def case_page(p, nxt):
       <dl class="cs-credits">{credits_html}</dl>
     </div>
   </section>
+{services_used(base, p)}
 
   <section class="cs-next" data-tone="light" aria-labelledby="next-title">
     <div class="ed-wrap">

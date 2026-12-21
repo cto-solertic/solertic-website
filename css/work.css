@@ -130,6 +130,10 @@
 
 /* Credits */
 .cs-credits { margin: 0; display: grid; gap: var(--space-5); }
+/* Review W6: the services a project used, and a quote for the same. */
+.cs-services { display: grid; gap: var(--space-6); justify-items: start; }
+.cs-services__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); font: 400 var(--fs-body) / 1.4 var(--font-text); }
+.cs-services__list a { color: var(--text); text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
 .cs-credits > div { display: grid; grid-template-columns: minmax(8em, 1fr) 3fr; gap: var(--gutter); }
 .cs-credits dt { font: 400 var(--fs-small) / 1.45 var(--font-title); color: var(--text-muted); }
 .cs-credits dd { margin: 0; font: 400 var(--fs-small) / 1.45 var(--font-title); }
