@@ -28,7 +28,7 @@ html.pg .ed-mark svg { animation: none; }
 
 /* --- Shared blocks -------------------------------------------------------------- */
 .pg-live [data-scrub] .w { opacity: var(--o, 0.16); transition: opacity 0.18s linear; }
-.pg-h2 { font: 500 var(--fs-h1) / 1.05 var(--font-title); letter-spacing: -0.015em; }
+.pg-h2 { font: 500 var(--fs-page-title) / 1.04 var(--font-title); letter-spacing: -0.015em; }
 .pg-figure { margin: 0; aspect-ratio: 1436 / 720; overflow: hidden; border-radius: 4px; background: var(--near-black); }
 .pg-figure img { width: 100%; height: 100%; object-fit: cover; }
 .pg-live .pg-figure { clip-path: inset(0 var(--ri, 0%) round 4px); }
@@ -228,8 +228,8 @@ html:not(.mx-live) .pg-partners .mx-roll__pics { display: none; }
 .pg-brief .pg-form { grid-column: 7 / -1; }
 @media (max-width: 1000px) { .pg-brief__info, .pg-brief .pg-form { grid-column: 1 / -1; } .pg-live .pg-brief__info { position: static; } }
 /* The contact steps are longer phrases: a smaller roll size keeps them clear of the notes. */
-.pg-steps-roll { --roll-fs: clamp(2.25rem, 0.8rem + 4.2vw, 5.5rem); }
-@media (max-width: 760px) { .pg-steps-roll { --roll-fs: clamp(1.75rem, 1rem + 3vw, 2.25rem); } }
+.pg-steps-roll { --roll-fs: calc(var(--fs-page-title) * 0.72); }
+
 /* Room after the last card, so it holds on screen before the stack moves on. */
 .pg-live .pg-stack { padding-bottom: 28svh; }
 /* Phones: the partner's role and line sit above their tile. */
@@ -420,7 +420,7 @@ ul.pg-card-social {
 }
 .pg-people--compact .pg-tile { font-size: clamp(3rem, 1rem + 6vw, 8rem); }
 /* The four values are long: size them so the longest fits beside the picture. */
-.mx-live .pg-principles { --roll-fs: clamp(1.75rem, calc((100vw - min(34vw, 540px)) / 16), 5rem); }
+.mx-live .pg-principles { --roll-fs: calc(var(--fs-page-title) * 0.72); }
 @media (max-width: 900px) { .ab-split > h2, .ab-list { grid-column: 1 / -1; } }
 
 
@@ -467,7 +467,7 @@ ul.pg-card-social {
 @media (hover: hover) and (pointer: fine) { .in-card a:hover .in-card__media img { scale: 1.025; } }
 .in-empty { display: grid; gap: var(--space-4); padding: clamp(32px, 5vw, 72px); border-radius: var(--ed-r, 16px); background: var(--silver); }
 .in-list:has(.in-card) .in-empty { display: none; }
-.in-empty__title { font: 500 var(--fs-h1) / 1.05 var(--font-title); letter-spacing: -0.015em; }
+.in-empty__title { font: 500 var(--fs-h2) / 1.1 var(--font-title); letter-spacing: -0.015em; }
 .in-empty p:not(.in-empty__title):not(.in-empty__links) { font: 300 var(--fs-body) / 1.45 var(--font-text); max-width: 52ch; }
 .in-empty__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); }
 .in-empty__links .pg-btn { margin-top: var(--space-4); }
@@ -532,3 +532,11 @@ ul.pg-card-social {
   .ab-card__photo { grid-row: 1 / span 2; }
   .ab-card__bio { grid-column: 1 / -1; padding: 20px; }
 }
+
+/* Review X6: Privacy Policy and How We Use AI. */
+.lg-doc .ed-wrap { display: grid; gap: clamp(32px, 4vw, 56px); }
+.lg-sec { max-width: 760px; }
+.lg-sec h2 { font: 500 var(--fs-h2) / 1.15 var(--font-title); letter-spacing: -0.01em; margin-bottom: var(--space-4); }
+.lg-sec p { font: 300 var(--fs-body) / 1.6 var(--font-text); max-width: 66ch; }
+.lg-sec p + p { margin-top: var(--space-4); }
+.lg-sec a { color: var(--text); text-decoration: underline; text-underline-offset: 0.2em; }

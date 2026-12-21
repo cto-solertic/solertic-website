@@ -2,6 +2,20 @@
 // markup is on the page, so pages include this one file and nothing else.
 document.documentElement.classList.remove('no-js');
 
+// Review C3: remember, for this visit, the first page seen, the site that sent the visitor and any
+// campaign tags (utm_*), so a quote request can say where it came from. Nothing leaves the browser
+// until the visitor sends the form.
+try {
+  if (!sessionStorage.getItem('solertic-source')) {
+    const q = new URLSearchParams(location.search);
+    const campaign = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
+      .filter(k => q.get(k)).map(k => `${k.slice(4)}=${q.get(k)}`).join(', ');
+    let referrer = '';
+    try { const r = new URL(document.referrer); if (r.hostname !== location.hostname) referrer = r.hostname; } catch {}
+    sessionStorage.setItem('solertic-source', JSON.stringify({ landing: location.pathname, referrer, campaign }));
+  }
+} catch {}
+
 // Header: mobile menu and the hairline once the page scrolls.
 for (const header of document.querySelectorAll('.site-header')) {
   const button = header.querySelector('.menu-button');

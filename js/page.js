@@ -94,6 +94,13 @@
     const say = (text, state) => { if (!status) return; status.textContent = text; status.dataset.state = state || ''; };
     // Sends the brief to /api/quote. If that cannot work (no server, offline), the brief opens as an
     // email draft instead, so the visitor never loses what they wrote.
+    // Review C3: the page and campaign the visitor arrived from (kept for the visit by js/site.js).
+    try {
+      const src = JSON.parse(sessionStorage.getItem('solertic-source') || '{}');
+      const put = (k, v) => { const el = form.querySelector(`[name="${k}"]`); if (el && v) el.value = v; };
+      put('source', [src.landing, src.referrer && `from ${src.referrer}`].filter(Boolean).join(' '));
+      put('campaign', src.campaign);
+    } catch {}
     form.addEventListener('submit', async e => {
       e.preventDefault();
       if (!form.reportValidity() || form.classList.contains('is-sending')) return;

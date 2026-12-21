@@ -59,7 +59,7 @@
   if (steps && steps.hasAttribute('data-pin')) {
     const tick = () => {
       const r = steps.getBoundingClientRect(), p = -r.top / Math.max(1, r.height - innerHeight);
-      steps.classList.toggle('is-2', p > 0.3);
+      steps.classList.toggle('is-2', p > 0.4);
     };
     addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true });
     tick();

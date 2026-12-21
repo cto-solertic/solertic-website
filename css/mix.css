@@ -13,7 +13,7 @@
 @property --logo-dot { syntax: "<color>"; inherits: true; initial-value: #ff3f00; }
 
 :root {
-  --roll-fs: clamp(2.5rem, 0.9rem + 5.4vw, 7.25rem);
+  --roll-fs: calc(var(--fs-page-title) * 0.72);
   --roll-row: calc(var(--roll-fs) * 1.12);
   --roll-line: 50%;
 }
@@ -70,8 +70,13 @@
   background:
     linear-gradient(to right, rgb(0 0 0 / 0.26), rgb(0 0 0 / 0.14) 38%, rgb(0 0 0 / 0) 62%),
     linear-gradient(to top, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.18) 50%, rgb(0 0 0 / 0.1) 80%, rgb(0 0 0 / 0.26)); }
+/* Review H1: on phones the headline sits over most of the slide, so the veil is deeper there. */
+@media (max-width: 760px) {
+  .dot__reel::after, html:not(.mx-live) .mx-hero__panel::after { background:
+    linear-gradient(to top, rgb(0 0 0 / 0.8), rgb(0 0 0 / 0.62) 45%, rgb(0 0 0 / 0.3) 75%, rgb(0 0 0 / 0.35)); }
+}
 /* Without motion: one picture, still. */
-html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/zaytoun-brand/l/23.jpg) center / cover no-repeat; }
+html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/zaytoun-brand/l/23.webp) center / cover no-repeat; }
 .mx-intro { overflow: hidden; }
 
 /* --- Rolls: pinned, titles move up through one line ------------------------- */
@@ -88,7 +93,7 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/za
 
 .mx-services { --n: 4; }
 .mx-process { --n: 4; }
-.mx-live .mx-roll { height: calc(100svh + (var(--n) - 1) * 80svh); }
+.mx-live .mx-roll { height: calc(100svh + (var(--n) - 1) * 40svh); }
 .mx-live .mx-roll__stage { position: sticky; top: 0; height: 100svh; padding: 0; overflow: hidden; }
 .mx-live .mx-roll__label { position: absolute; left: var(--edge); top: calc(var(--ed-head-h) + 24px); margin: 0; z-index: 2; }
 .mx-live .mx-roll__window {
@@ -132,7 +137,7 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/za
 /* The services picture is the big one: as wide as the screen allows without crowding the titles or the note. */
 #services { --pic-w: min(46vw, 820px, calc((100svh - 300px) * 4 / 3)); }
 /* The four service names are long: size them so the longest fits beside the picture. */
-.mx-live #services { --roll-fs: clamp(1.75rem, calc((100vw - var(--pic-w)) / 17.5), 5rem); }
+.mx-live #services { --roll-fs: calc(var(--fs-page-title) * 0.72); }
 .mx-live #services .mx-roll__pics { width: var(--pic-w); }
 .mx-live #services .mx-roll__note { right: var(--edge); width: var(--pic-w); max-width: 52ch; top: calc(var(--roll-line) + var(--pic-w) * 0.375 + 20px); font-size: var(--fs-small); }
 
@@ -152,7 +157,7 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/za
 .mx-roll__art g.is-on { display: inline; }
 
 @media (max-width: 760px) {
-  :root { --roll-fs: clamp(2rem, 1.2rem + 3.6vw, 2.75rem); --roll-line: 34%; }
+  :root { --roll-fs: calc(var(--fs-page-title) * 0.72); --roll-line: 34%; }
   .mx-roll__track h3 { white-space: normal; }
   .mx-live .mx-roll__window { width: calc(100% - var(--roll-x, var(--edge)) - var(--edge)); }
   .mx-live .mx-roll__track h3 { white-space: nowrap; }
@@ -164,16 +169,20 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/za
   #services {
     --svc-top: calc(var(--ed-head-h) + 84px);
     --svc-fs: min(1.5rem, 5.2vw);
-    --svc-pic: calc(var(--svc-top) + var(--svc-fs) * 1.3 + 22px);
+    --svc-fs: min(1.25rem, 5vw);
+    --svc-list-h: calc(var(--svc-fs) * 1.3 * 4 + 12px);
+    --svc-pic: calc(var(--svc-top) + var(--svc-list-h) + 18px);
     --svc-pic-h: min(calc((100vw - 2 * var(--edge)) * 0.75), calc(100svh - var(--svc-pic) - 150px));
   }
   .mx-live #services .mx-roll__window { top: var(--svc-top); bottom: auto; left: calc(var(--edge) + 18px); right: 0; width: auto; height: auto; -webkit-mask-image: none; mask-image: none; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
   .mx-live #services .mx-roll__window::-webkit-scrollbar { display: none; }
-  .mx-live #services .mx-roll__track { position: static; display: flex; gap: 0 calc(var(--svc-fs) * 0.75); padding-right: var(--edge); transform: none !important; }
-  .mx-live #services .mx-roll__track li { flex: none; display: block; height: auto; opacity: 0.3; transition: opacity 0.25s ease; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  /* Review H3: the four names stacked, so none is cut off at the screen edge. */
+  .mx-live #services .mx-roll__window { left: var(--edge); overflow: visible; }
+  .mx-live #services .mx-roll__track { position: static; display: grid; gap: 4px 0; padding-right: var(--edge); transform: none !important; }
+  .mx-live #services .mx-roll__track li { flex: none; display: block; height: auto; opacity: 0.5; transition: opacity 0.25s ease; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .mx-live #services .mx-roll__track li.is-on { opacity: 1; }
   .mx-live #services .mx-roll__track h3 { font-size: var(--svc-fs); line-height: 1.3; letter-spacing: -0.02em; white-space: nowrap; }
-  .mx-live #services .mx-roll__marker { top: calc(var(--svc-top) + var(--svc-fs) * 0.68); width: 9px; height: 9px; margin-top: -4.5px; }
+  .mx-live #services .mx-roll__marker { display: none; }
   .mx-live #services .mx-roll__pics { left: var(--edge); right: var(--edge); top: var(--svc-pic); bottom: auto; width: auto; height: var(--svc-pic-h); aspect-ratio: auto; transform: none; }
   .mx-live #services .mx-roll__strip { position: absolute; inset: 0; transform: none !important; }
   .mx-live #services .mx-roll__strip > * { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; opacity: 0; transition: opacity 0.35s ease; }
@@ -283,7 +292,13 @@ html:not(.mx-live) .mx-band { height: 100svh; }
 }
 .ed-nav a.ed-nav__cta:active { transform: scale(0.97); }
 .tone-dark .ed-nav a.ed-nav__cta, .tone-black .ed-nav a.ed-nav__cta { background: var(--white); color: var(--black); }
-@media (hover: hover) and (pointer: fine) { .ed-nav a.ed-nav__cta:hover { background: var(--near-black); } .tone-dark .ed-nav a.ed-nav__cta:hover, .tone-black .ed-nav a.ed-nav__cta:hover { background: var(--silver); } }
+/* Review Q6, G5: the quote button turns orange with black text and lifts 1px on hover, on light and dark
+   headers alike; on the orange header, where orange would vanish, it turns white. */
+@media (hover: hover) and (pointer: fine) {
+  .ed-nav a.ed-nav__cta:hover, .tone-dark .ed-nav a.ed-nav__cta:hover, .tone-black .ed-nav a.ed-nav__cta:hover { background: var(--orange); color: var(--black); transform: translateY(-1px); }
+  .tone-orange .ed-nav a.ed-nav__cta:hover { background: var(--white); color: var(--black); }
+  .ed-nav a.ed-nav__cta:hover:active { transform: translateY(0) scale(0.97); }
+}
 /* Menu links: no underline at rest; a black one draws in on hover; the page you are on
    is underlined in orange. A pressed link turns orange at once, since that is where
    you are going. (On dark grounds the hover line is white; on orange the page line is black.) */
@@ -299,12 +314,12 @@ html .ed-nav a[aria-current="page"]:not(.ed-nav__cta), html .ed-nav a:not(.ed-na
 }
 html.tone-orange .ed-nav a[aria-current="page"]:not(.ed-nav__cta), html.tone-orange .ed-nav a:not(.ed-nav__cta):active { background-image: linear-gradient(var(--black) 0 0); }
 /* Narrower screens: Contact goes (the button covers it), then the gaps tighten. */
-@media (max-width: 1180px) { .ed-nav a[href$="contact.html"]:not(.ed-nav__cta) { display: none; } }
+@media (max-width: 1180px) { .ed-nav a[href$="contact"]:not(.ed-nav__cta) { display: none; } }
 @media (max-width: 1000px) { .ed-nav { gap: 14px; } .ed-nav a.ed-nav__cta { padding: 0 12px; } }
-@media (max-width: 900px) { .ed-nav a[href$="about.html"], .ed-nav a[href$="work.html"] { display: none; } }
+@media (max-width: 900px) { .ed-nav a[href$="about"], .ed-nav a[href$="work"] { display: none; } }
 
 /* --- Two doors (homepage) ---------------------------------------------------------- */
-.mx-doors__title { font: 500 var(--ed-fs-big) / 1 var(--font-title); letter-spacing: -0.02em; margin-bottom: clamp(32px, 4vw, 64px); }
+.mx-doors__title { font: 500 var(--fs-page-title) / 1.04 var(--font-title); letter-spacing: -0.02em; margin-bottom: clamp(32px, 4vw, 64px); }
 .mx-doors__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
 .mx-door {
   position: relative; display: flex; flex-direction: column; gap: var(--space-5); min-height: clamp(320px, 34vw, 480px);
@@ -420,7 +435,7 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
 
 
 /* --- Why Solertic, Popular starting points, Questions. --- */
-.mx-h2 { font: 500 var(--ed-fs-big) / 1 var(--font-title); letter-spacing: -0.02em; margin-bottom: clamp(40px, 5vw, 72px); }
+.mx-h2 { font: 500 var(--fs-page-title) / 1.04 var(--font-title); letter-spacing: -0.02em; margin-bottom: clamp(40px, 5vw, 72px); }
 /* Why Solertic: four cards, each with an orange line drawing that draws itself in as it arrives
    (js/extras.js) and again under the pointer. */
 .mx-why__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gutter); }
@@ -473,30 +488,38 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
   .mx-faqs__wrap > h2, .mx-faqs__list { grid-column: 1 / -1; }
 }
 /* How it works (home) and How we work (About): size the step names so the longest clears the note. */
-.mx-live #process { --roll-fs: clamp(1.75rem, calc((100vw - min(30vw, 420px)) / 11.5), 7.25rem); }
-.mx-live #how-we-work { --roll-fs: clamp(1.75rem, calc((100vw - min(30vw, 420px)) / 15.5), 7.25rem); }
+.mx-live #process { --roll-fs: var(--fs-page-title); }
+.mx-live #how-we-work { --roll-fs: calc(var(--fs-page-title) * 0.72); }
 
 /* --- From Solertic: the work as a grid, each picture in its own ratio (source/build_gallery.py). ---
    In a row every picture gets flex-grow equal to its width/height, so all of them end up the same
    height and none is cropped. Rows of two are the featured work; rows of three are smaller. */
 .mx-works__title { font: 500 var(--ed-fs-big) / 1 var(--font-title); letter-spacing: -0.02em; margin-bottom: clamp(40px, 5vw, 72px); }
 .mx-works__title sup { font-size: 0.32em; letter-spacing: 0; vertical-align: top; position: relative; top: 0.15em; margin-left: 0.2em; }
-.mx-works__grid { display: grid; gap: clamp(28px, 3.4vw, 56px); }
-.mx-works__row { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(16px, 2vw, 32px); align-items: flex-start; }
-.mx-works__item { flex: var(--r) 1 0; min-width: 0; }
+.mx-works__grid { display: grid; gap: clamp(28px, 3.4vw, 56px); container-type: inline-size; }
+/* Review Q5: a 12-column grid; a row's tiles share one height, set as a share of the grid's width. */
+.mx-works__row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(16px, 2vw, 32px); }
+.mx-works__item { grid-column: span var(--span); min-width: 0; }
 .mx-works__item a { display: block; color: inherit; text-decoration: none; border-radius: 4px; }
-.mx-works__item img { display: block; width: 100%; height: auto; border-radius: 4px; background: var(--stone); transition: translate 0.4s var(--ease-out); }
+.mx-works__item img { display: block; width: 100%; height: calc(var(--rh) * 100cqw); object-fit: cover; border-radius: 4px; background: var(--stone); transition: translate 0.4s var(--ease-out); }
+.mx-works__item .ed-gallery__cap b { font-weight: 500; }
+.mx-works__kind { color: var(--text-muted); }
 .mx-works__item a:focus-visible { outline: 2px solid var(--black); outline-offset: 4px; }
 @media (hover: hover) and (pointer: fine) {
   .mx-works__item a:hover img { translate: 0 -6px; }
   .mx-works__item a:hover .ed-gallery__cap::after { opacity: 1; translate: 0 0; }
 }
-.mx-works__more { display: table; margin: clamp(40px, 5vw, 72px) 0 0; }
-/* Phones: the first piece of every row runs full width; the rest share the line under it. */
+/* Phones: Tier A full width, Tier B two to a row. */
 @media (max-width: 760px) {
-  .mx-works__row { flex-wrap: wrap; row-gap: clamp(28px, 7vw, 40px); }
-  .mx-works__item:first-child { flex-basis: 100%; }
+  .mx-works__grid, .mx-works__row { gap: clamp(24px, 7vw, 36px) 12px; }
+  .mx-works__grid { display: block; }
+  .mx-works__row { margin-top: clamp(24px, 7vw, 36px); }
+  .mx-works__row:first-child { margin-top: 0; }
+  .mx-works__item[data-tier="A"] { grid-column: 1 / -1; }
+  .mx-works__item[data-tier="B"] { grid-column: span 6; }
+  .mx-works__item img { height: auto; aspect-ratio: 4 / 3; }
 }
+.mx-works__more { display: table; margin: clamp(40px, 5vw, 72px) 0 0; }
 
 /* Each roll spaces its titles by its own title size (a --roll-row set on :root would use the
    root's larger size, leaving big gaps between smaller titles). */
@@ -566,7 +589,7 @@ html:not(.mx-live) .mx-slides__count, html:not(.mx-live) .mx-slides__pause { dis
 /* --- Homepage section titles: one size, the landing title's -------------------------------
    We Work With, What We Do, From Solertic, How It Works, Why Solertic, Popular Starting Points
    and Questions all take the size of "Your Brand, Website, Data and AI. Built by One Team." */
-.mx-home { --home-title: min(clamp(1.75rem, 0.9rem + 2.4vw, 3.5rem), 6.4svh); }
+.mx-home { --home-title: var(--fs-page-title); }
 .mx-home .mx-doors__title, .mx-home .mx-h2, .mx-home .mx-works__title, .mx-home .mx-roll__label {
   font: 500 var(--home-title) / 1.04 var(--font-title); letter-spacing: -0.02em;
 }
@@ -585,3 +608,7 @@ html:not(.mx-live) .mx-slides__count, html:not(.mx-live) .mx-slides__pause { dis
   /* What We Do on phones: the row of service names moves down under the intro line. */
   .mx-home.mx-live #services { --svc-top: calc(var(--ed-head-h) + 132px); }
 }
+
+/* Review H5: a quiet line of named clients (with their written permission), above We Work With. */
+.mx-proof { margin: 0 0 clamp(40px, 5vw, 72px);
+  font: 400 var(--fs-small) / 1.5 var(--font-title); color: var(--text-muted); max-width: 70ch; }

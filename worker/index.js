@@ -12,7 +12,7 @@
 const TO = 'hello@solertic.com';
 const FROM = { email: 'website@mail.solertic.com', name: 'Solertic website' };
 const FOR = { business: 'Businesses and Government', development: 'International Development' };
-const LIMITS = { name: 120, email: 200, org: 200, country: 120, for: 40, brief: 5000, when: 200, budget: 200 };
+const LIMITS = { name: 120, email: 200, org: 200, country: 120, for: 40, brief: 5000, when: 200, budget: 200, source: 300, campaign: 300 };
 const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
 const MAX_BODY = 32 * 1024;
 
@@ -84,6 +84,8 @@ async function quote(request, env) {
     `For: ${FOR[f.for] || 'Not sure yet'}`,
     `Deadline: ${f.when || '-'}`,
     `Budget range: ${f.budget || '-'}`,
+    `Came from: ${f.source || '-'}`,
+    `Campaign: ${f.campaign || '-'}`,
     '',
     f.brief,
     '',
@@ -100,10 +102,37 @@ async function quote(request, env) {
   return json({ ok: true });
 }
 
+// Review C2: the form also works without JavaScript. A plain form post is checked exactly like the
+// JSON one (it is passed through quote()), and the answer is a short page instead of JSON.
+// Turnstile needs JavaScript, so while TURNSTILE_SECRET is set such a post is refused with the email address.
+const E = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const answerPage = (title, text, status) => new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${E(title)} | Solertic</title>
+<link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"></head>
+<body style="padding:clamp(24px,6vw,96px);max-width:60ch"><h1 style="font:500 var(--fs-page-title)/1.04 var(--font-title)">${E(title)}</h1>
+<p style="margin-top:24px">${text}</p><p style="margin-top:24px"><a href="/">Back to solertic.com</a></p></body></html>`,
+  { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+
+async function formPost(request, env) {
+  let data;
+  try { data = Object.fromEntries([...(await request.formData())].filter(([, v]) => typeof v === 'string')); }
+  catch { return answerPage('The Form Could Not Be Read', 'Please email your brief to <a href="mailto:hello@solertic.com">hello@solertic.com</a>.', 400); }
+  const headers = { 'content-type': 'application/json' };
+  for (const h of ['origin', 'cf-connecting-ip']) if (request.headers.get(h)) headers[h] = request.headers.get(h);
+  const res = await quote(new Request(request.url, { method: 'POST', headers, body: JSON.stringify(data) }), env);
+  const body = await res.json().catch(() => ({}));
+  if (res.ok && body.ok) return answerPage('Thank You', 'Your brief is with us, and we will reply by email.', 200);
+  return answerPage('Your Brief Was Not Sent', `${E(body.error || 'Something went wrong.')} You can email it to <a href="mailto:hello@solertic.com">hello@solertic.com</a> instead.`, res.status);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === '/api/quote') return quote(request, env);
+    if (url.pathname === '/api/quote') {
+      const type = request.headers.get('content-type') || '';
+      if (request.method === 'POST' && /application\/x-www-form-urlencoded|multipart\/form-data/.test(type)) return formPost(request, env);
+      return quote(request, env);
+    }
     return env.ASSETS.fetch(request);
   },
 };

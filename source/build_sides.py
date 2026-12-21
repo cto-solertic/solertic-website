@@ -38,6 +38,50 @@ NOTES = {
 }
 SHORT = {'Brand and Design': 'Brand', 'Websites and Managed Care': 'Websites', 'Data Systems and Dashboards': 'Data', 'AI Integration and Automation': 'AI'}
 # The picture set beside each service line (sets in source/build_reel.py).
+# Review B4: each service line shows work for the page's own audience (the brief's table).
+# None = the AI diagram instead of project photos, until there is an AI case (review B5).
+LINE_PICKS = {
+  'business': {
+    'Brand and Design': [('kebabco-brand', 'cover'), ('zaytoun-brand', 'cover'), ('purplebird-brand', 'ch02_01'),
+                         ('kebabco-brand', 'ch02_02'), ('zaytoun-brand', 'ch02_05')],
+    'Websites and Managed Care': [('kebabco-brand', 'ch04_01'), ('purplebird-brand', 'ch03_02'), ('zaytoun-brand', 'ch04_02'),
+                                  ('purplebird-brand', 'ch03_01'), ('zaytoun-brand', 'ch04_03')],
+    'Data Systems and Dashboards': [('ohw-dashboard', 'ch03_01'), ('ohw-dashboard', 'ch03_03'), ('ohw-dashboard', 'cover'),
+                                    ('ohw-dashboard', 'ch04_01'), ('ohw-dashboard', 'ch02_01')],
+    'AI Integration and Automation': None,
+  },
+  'development': {
+    'Brand and Design': [('cei-brand', 'cover'), ('ohw-brand', 'ch01_01'), ('ipas-booklet', 'ch02_03'),
+                         ('adroit-templates', 'ch01_01'), ('cei-brand', 'ch02_01')],
+    'Websites and Managed Care': [('cei-brand', 'ch04_01'), ('snapsolutions-platform', 'cover'), ('cei-brand', 'ch04_02'),
+                                  ('snapsolutions-platform', 'ch03_01'), ('snapsolutions-platform', 'ch04_06')],
+    'Data Systems and Dashboards': [('ohw-dashboard', 'ch03_01'), ('ohw-dashboard', 'ch03_03'), ('ohw-dashboard', 'cover'),
+                                    ('ohw-dashboard', 'ch04_01'), ('ohw-dashboard', 'ch02_01')],
+    'AI Integration and Automation': None,
+  },
+}
+# Under the dashboard pictures on the business page: whose dashboard it is (review B4).
+PICK_NOTE = {('business', 'Data Systems and Dashboards'): 'The MEAL dashboard we built for OHW, a non-profit.'}
+
+# Review B5: how an AI setup works, drawn instead of borrowed project photos.
+AI_DIAGRAM = """<figure class="sd-diagram" aria-label="Your documents and data go to an assistant set up with your rules; your team checks its answers before they are used.">
+  <svg viewBox="0 0 780 250" role="img" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="20" y="20" width="180" height="140" rx="10"/><rect x="300" y="20" width="180" height="140" rx="10"/><rect x="580" y="20" width="180" height="140" rx="10"/>
+      <path d="M210 90h78M280 82l8 8-8 8M490 90h78M560 82l8 8-8 8"/>
+      <path d="M52 56h116M52 80h92M52 104h116M52 128h70"/>
+      <path d="M340 128h100"/>
+      <path d="M636 92l22 22 46-50"/>
+    </g>
+    <rect x="368" y="50" width="44" height="44" rx="6" fill="#FF3F00"/>
+    <g font-family="inherit" font-size="20" fill="currentColor" text-anchor="middle">
+      <text x="110" y="198">Your documents</text><text x="110" y="224">and data</text>
+      <text x="390" y="198">Assistant, set up</text><text x="390" y="224">with your rules</text>
+      <text x="670" y="198">Your team checks</text><text x="670" y="224">the answer</text>
+    </g>
+  </svg>
+</figure>"""
+
 LINE_SET = {'Brand and Design': 'svc-brand', 'Websites and Managed Care': 'web', 'Data Systems and Dashboards': 'svc-data', 'AI Integration and Automation': 'svc-ai'}
 
 # Orange line drawings, one per audience, on a 200 x 120 board. "#F " marks the one filled square.
@@ -73,8 +117,9 @@ SIDES = {
     'other': ('development', 'Working in international development?', 'See our development services'),
     # The hero mosaic: the first picture big. ('set', i) picks from a set, ('project', key) from a project.
     # Five strong pieces, the first shown big: sites, the dashboard, brand work at full scale.
-    'hero': [('purplebird-brand', 'ch03_02'), ('ohw-dashboard', 'ch02_01'), ('kebabco-brand', 'cover'),
-             ('zaytoun-brand', 'ch04_02'), ('snapsolutions-platform', 'cover')],
+    # Review B4: business work only (the OHW dashboard is the one data case so far).
+    'hero': [('purplebird-brand', 'ch03_02'), ('kebabco-brand', 'ch04_01'), ('zaytoun-brand', 'ch04_02'),
+             ('ohw-dashboard', 'ch03_01'), ('purplebird-brand', 'ch03_01')],
   },
   'development': {
     'menu': 'International Development',
@@ -114,10 +159,22 @@ def mosaic(picks, base, cls=''):
         f, w, h, alt = reel_pick(where, what)
         d, nn = f.split('/')
         sizes = '(max-width: 760px) 90vw, 30vw' if k == 0 else '(max-width: 760px) 45vw, 15vw'
-        tiles.append(f'<img src="{base}img/reel/{d}/{nn}.jpg" srcset="{base}img/reel/{d}/m/{nn}.jpg 480w, {base}img/reel/{d}/{nn}.jpg 960w, {base}img/reel/{d}/l/{nn}.jpg 1600w" '
+        tiles.append(f'<img src="{base}img/reel/{d}/{nn}.webp" srcset="{base}img/reel/{d}/m/{nn}.webp 480w, {base}img/reel/{d}/{nn}.webp 960w, {base}img/reel/{d}/l/{nn}.webp 1600w" '
                      f'sizes="{sizes}" width="{w}" height="{h}" alt="{E(alt)}" loading="lazy" decoding="async">')
     return f'<div class="sd-mosaic sd-mosaic--{n} {cls}" data-reveal>{"".join(tiles)}</div>'
 
+
+
+def sprite(doc):
+    """Review B2: each icon drawn once, as a <symbol> after <body>, and used by reference everywhere."""
+    seen = {}
+    def use(m):
+        inner = m.group(1)
+        sid = seen.setdefault(inner, f'hi-{len(seen) + 1}')
+        return f'<svg class="hi" width="24" height="24" aria-hidden="true"><use href="#{sid}"/></svg>'
+    doc = re.sub(r'<svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">(.*?)</svg>', use, doc, flags=re.S)
+    syms = ''.join(f'<symbol id="{sid}" viewBox="0 0 24 24" fill="none">{inner}</symbol>' for inner, sid in seen.items())
+    return re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + f'\n<svg width="0" height="0" style="position:absolute" aria-hidden="true">{syms}</svg>', doc, count=1)
 
 def art(name, table=None):
     paths = ''.join(f'<path class="fill" d="{d[3:]}"/>' if d.startswith('#F ') else f'<path d="{d}"/>' for d in (table or ART).get(name, []))
@@ -224,19 +281,21 @@ def page(key):
 
     def block(ln, first=False):
         note = f'\n          <p class="sd-note">{E(NOTES[ln["name"]])}</p>' if ln['name'] in NOTES else ''
-        pics = [(LINE_SET[ln['name']], i) for i in range(len(REEL[LINE_SET[ln['name']]]['files']))]
+        picks = LINE_PICKS[key].get(ln['name'], [])
+        pnote = PICK_NOTE.get((key, ln['name']))
+        media = (AI_DIAGRAM if picks is None else mosaic(picks, base)) + (f'<p class="sd-pick-note">{E(pnote)}</p>' if pnote else '')
         intro = (f'\n          <div class="sd-sheet__intro"><h2 class="sd-sheet__kick" id="lines-title">Services and packages</h2>'
                  f'<p class="sd-intro">{E(PRICE_NOTE)} <a href="#prices">See the price list</a></p></div>') if first else ''
         return f"""
         <section class="sd-sheet sd-block" id="{slug(ln['name'])}" aria-labelledby="{slug(ln['name'])}-title">
          <div class="sd-sheet__in ed-wrap">{intro}
-          <div class="sd-block__head">
+          <div class="sd-block__head{' sd-block__head--diagram' if picks is None else ''}">
             <div class="sd-block__text">
               <h3 class="sd-block__title" id="{slug(ln['name'])}-title">{E(ln['name'])}<span class="sd-sq" aria-hidden="true"></span></h3>
               <p class="sd-block__short">{E(ln.get('short', ''))}</p>
               <p>{E(ln['full'])}</p>
             </div>
-            {mosaic(pics, base)}
+            <div class="sd-block__media">{media}</div>
           </div>
           <div class="sd-packs">{''.join(package(p) for p in ln['packages'])}
           </div>
@@ -376,5 +435,5 @@ def page(key):
 if __name__ == '__main__':
     for key in SIDES:
         os.makedirs(os.path.join(ROOT, key), exist_ok=True)
-        open(os.path.join(ROOT, key, 'index.html'), 'w').write(page(key))
+        open(os.path.join(ROOT, key, 'index.html'), 'w').write(sprite(page(key)))
     print('built business/ and development/')
