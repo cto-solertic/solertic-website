@@ -59,16 +59,24 @@
 /* Landing slides: the most valuable picture gets the big tile; the rest share what is left. */
 .dot__grid--hero { display: grid; gap: 4px; }
 .dot__grid--hero img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; }
-.dot__grid--wide.dot__grid--3 { grid-template: 1fr 1fr / 1.65fr 1fr; }
-.dot__grid--wide.dot__grid--3 img:first-child { grid-row: 1 / -1; }
-.dot__grid--wide.dot__grid--4 { grid-template: 1.15fr 1fr / 1.65fr 0.5fr 0.5fr; }
-.dot__grid--wide.dot__grid--4 img:first-child { grid-row: 1 / -1; }
-.dot__grid--wide.dot__grid--4 img:nth-child(2) { grid-column: 2 / -1; }
-.dot__grid--tall.dot__grid--3 { grid-template: 1.5fr 1fr / 1fr 1fr; }
-.dot__grid--tall.dot__grid--3 img:first-child { grid-column: 1 / -1; }
-.dot__grid--tall.dot__grid--4 { grid-template: 1.5fr 1fr 0.8fr / 1fr 1fr; }
-.dot__grid--tall.dot__grid--4 img:first-child { grid-column: 1 / -1; }
-.dot__grid--tall.dot__grid--4 img:nth-child(2) { grid-column: 1 / -1; }
+/* Wide slides: the first picture fills the left column, the second gets a medium tile, the rest small ones. */
+.dot__grid--wide { grid-template-columns: 2.2fr 1fr 1fr 1fr; }
+.dot__grid--wide img:first-child { grid-column: 1; grid-row: 1 / -1; }
+.dot__grid--wide.dot__grid--5 { grid-template-rows: 1.3fr 1fr; }
+.dot__grid--wide.dot__grid--5 img:nth-child(2) { grid-column: 2 / -1; }
+.dot__grid--wide.dot__grid--6 { grid-template-rows: 1.2fr 1fr; }
+.dot__grid--wide.dot__grid--6 img:nth-child(2) { grid-column: 2 / 4; }
+.dot__grid--wide.dot__grid--7 { grid-template-rows: 1fr 1fr 1fr; }
+.dot__grid--wide.dot__grid--7 img:nth-child(2) { grid-column: 2 / 4; grid-row: 1 / 3; }
+.dot__grid--wide.dot__grid--7 img:nth-child(5) { grid-column: 2; grid-row: 3; }
+/* Tall slides (phones): the first across the top, the second beside a small one, the rest in a row. */
+.dot__grid--tall { grid-template-columns: repeat(12, 1fr); grid-template-rows: 1.5fr 1fr 0.75fr; }
+.dot__grid--tall img:first-child { grid-column: 1 / -1; }
+.dot__grid--tall img:nth-child(2) { grid-column: span 8; }
+.dot__grid--tall img:nth-child(3) { grid-column: span 4; }
+.dot__grid--tall.dot__grid--5 img:nth-child(n+4) { grid-column: span 6; }
+.dot__grid--tall.dot__grid--6 img:nth-child(n+4) { grid-column: span 4; }
+.dot__grid--tall.dot__grid--7 img:nth-child(n+4) { grid-column: span 3; }
 @media (max-width: 760px) { .dot__grid--hero { gap: 3px; } }
 /* The new slide is wiped in over the old one through a mask three times its width: a soft
    edge about a quarter of the slide wide, moved across by the script. */

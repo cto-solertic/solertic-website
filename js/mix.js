@@ -157,7 +157,7 @@
     const imgs = p.pics.map((_, i) => {
       const im = new Image();
       im.alt = ''; im.decoding = 'async';
-      const share = i === 0 ? (wide ? 0.62 : 1) : (wide ? (n === 4 && i === 1 ? 0.38 : 0.19) : 1 / Math.max(1, n - 1));
+      const share = wide ? [0.4, 0.3][i] ?? 0.16 : [1, 0.67][i] ?? 0.34;
       im.src = picUrl(p, i, W * share * dpr);
       grid.append(im);
       return im;

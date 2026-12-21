@@ -7,19 +7,19 @@ import glob, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# In slide order (flagship work first). For each project: picture keys, most important first.
-# Only the pieces that show the work's value: sites, screens, the dashboard, brand systems at full
-# scale. No caps, mugs, pens, badges or business-card close-ups.
+# In slide order (flagship work first). For each project: 5 to 7 picture keys, most important first.
+# The first gets the big tile, the second a medium one, the rest small ones (css/mix.css). Sites,
+# screens, the dashboard and brand systems lead; smaller pieces only ever get the small tiles.
 PICKS = [
-    ('ohw-dashboard', ['ch03_01', 'ch03_03', 'cover', 'ch04_01']),
-    ('kebabco-brand', ['ch04_01', 'cover', 'ch03_08', 'ch02_02']),
-    ('zaytoun-brand', ['ch04_02', 'cover', 'ch02_05', 'ch04_03']),
-    ('snapsolutions-platform', ['cover', 'ch03_01', 'ch04_02']),
-    ('purplebird-brand', ['ch03_02', 'ch03_01', 'cover', 'ch02_01']),
-    ('cei-brand', ['ch04_01', 'cover', 'ch02_01', 'ch04_02']),
-    ('adroit-templates', ['ch02_01', 'ch01_01', 'ch02_02']),
-    ('ohw-brand', ['cover', 'ch01_01', 'ch02_01', 'ch04_04']),
-    ('ipas-booklet', ['cover', 'ch02_01', 'ch03_01']),
+    ('ohw-dashboard', ['ch03_01', 'ch03_03', 'cover', 'ch04_01', 'ch02_01', 'ch03_02', 'ch04_04']),
+    ('kebabco-brand', ['ch04_01', 'cover', 'ch03_08', 'ch02_02', 'ch02_01', 'ch01_01', 'ch03_01']),
+    ('zaytoun-brand', ['ch04_02', 'cover', 'ch02_01', 'ch04_03', 'ch02_02', 'ch02_05', 'ch03_07']),
+    ('snapsolutions-platform', ['cover', 'ch03_01', 'ch04_02', 'ch04_04', 'ch04_05', 'ch04_06']),
+    ('purplebird-brand', ['ch03_02', 'ch03_01', 'cover', 'ch02_01', 'ch02_02', 'ch01_01']),
+    ('cei-brand', ['ch04_01', 'cover', 'ch02_01', 'ch04_02', 'ch03_02', 'ch03_01']),
+    ('adroit-templates', ['ch02_01', 'ch01_01', 'ch02_02', 'cover', 'ch03_01', 'ch04_01']),
+    ('ohw-brand', ['cover', 'ch01_01', 'ch02_01', 'ch03_01', 'ch04_04', 'ch04_05']),
+    ('ipas-booklet', ['cover', 'ch02_01', 'ch03_01', 'ch01_01', 'ch02_02', 'ch02_04']),
 ]
 
 
