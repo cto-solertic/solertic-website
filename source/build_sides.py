@@ -38,6 +38,48 @@ NOTES = {
 }
 SHORT = {'Brand and Design': 'Brand', 'Websites and Managed Care': 'Websites', 'Data Systems and Dashboards': 'Data', 'AI Integration and Automation': 'AI'}
 # The picture set beside each service line (sets in source/build_reel.py).
+# Review B4: each service line shows work for the page's own audience (the brief's table).
+# None = the AI diagram instead of project photos, until there is an AI case (review B5).
+LINE_PICKS = {
+  'business': {
+    'Brand and Design': [('kebabco-brand', 'cover'), ('zaytoun-brand', 'cover'), ('purplebird-brand', 'ch02_01'),
+                         ('kebabco-brand', 'ch02_02'), ('zaytoun-brand', 'ch02_05')],
+    'Websites and Managed Care': [('kebabco-brand', 'ch04_01'), ('purplebird-brand', 'ch03_02'), ('zaytoun-brand', 'ch04_02'),
+                                  ('purplebird-brand', 'ch03_01'), ('zaytoun-brand', 'ch04_03')],
+    'Data Systems and Dashboards': [('ohw-dashboard', 'ch03_01'), ('ohw-dashboard', 'ch03_03'), ('ohw-dashboard', 'cover'),
+                                    ('ohw-dashboard', 'ch04_01'), ('ohw-dashboard', 'ch02_01')],
+    'AI Integration and Automation': None,
+  },
+  'development': {
+    'Brand and Design': [('cei-brand', 'cover'), ('ohw-brand', 'ch01_01'), ('ipas-booklet', 'ch02_03'),
+                         ('adroit-templates', 'ch01_01'), ('cei-brand', 'ch02_01')],
+    'Websites and Managed Care': [('cei-brand', 'ch04_01'), ('snapsolutions-platform', 'cover'), ('cei-brand', 'ch04_02'),
+                                  ('snapsolutions-platform', 'ch03_01'), ('snapsolutions-platform', 'ch04_06')],
+    'Data Systems and Dashboards': [('ohw-dashboard', 'ch03_01'), ('ohw-dashboard', 'ch03_03'), ('ohw-dashboard', 'cover'),
+                                    ('ohw-dashboard', 'ch04_01'), ('ohw-dashboard', 'ch02_01')],
+    'AI Integration and Automation': None,
+  },
+}
+# Under the dashboard pictures on the business page: whose dashboard it is (review B4).
+PICK_NOTE = {('business', 'Data Systems and Dashboards'): 'Shown: the MEAL dashboard we built for OHW, a non-profit.'}
+
+# Review B5: how an AI setup works, drawn instead of borrowed project photos.
+AI_DIAGRAM = """<figure class="sd-diagram" aria-label="Your documents and data go to an assistant set up with your rules; your team checks its answers before they are used.">
+  <svg viewBox="0 0 640 300" role="img" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="20" y="90" width="160" height="120" rx="10"/><rect x="240" y="70" width="160" height="160" rx="10"/><rect x="460" y="90" width="160" height="120" rx="10"/>
+      <path d="M180 150h52M224 142l8 8-8 8M400 150h52M444 142l8 8-8 8"/>
+      <path d="M48 120h104M48 140h84M48 160h104M48 180h64"/>
+      <path d="M268 200h104"/>
+      <path d="M488 150l18 18 34-38"/>
+    </g>
+    <rect x="300" y="110" width="40" height="40" rx="6" fill="#FF3F00"/>
+    <g font-family="inherit" font-size="15" fill="currentColor" text-anchor="middle">
+      <text x="100" y="240">Your documents and data</text><text x="320" y="258">Assistant, set up with your rules</text><text x="540" y="240">Your team checks the answer</text>
+    </g>
+  </svg>
+</figure>"""
+
 LINE_SET = {'Brand and Design': 'svc-brand', 'Websites and Managed Care': 'web', 'Data Systems and Dashboards': 'svc-data', 'AI Integration and Automation': 'svc-ai'}
 
 # Orange line drawings, one per audience, on a 200 x 120 board. "#F " marks the one filled square.
@@ -73,8 +115,9 @@ SIDES = {
     'other': ('development', 'Working in international development?', 'See our development services'),
     # The hero mosaic: the first picture big. ('set', i) picks from a set, ('project', key) from a project.
     # Five strong pieces, the first shown big: sites, the dashboard, brand work at full scale.
-    'hero': [('purplebird-brand', 'ch03_02'), ('ohw-dashboard', 'ch02_01'), ('kebabco-brand', 'cover'),
-             ('zaytoun-brand', 'ch04_02'), ('snapsolutions-platform', 'cover')],
+    # Review B4: business work only (the OHW dashboard is the one data case so far).
+    'hero': [('purplebird-brand', 'ch03_02'), ('kebabco-brand', 'ch04_01'), ('zaytoun-brand', 'ch04_02'),
+             ('ohw-dashboard', 'ch03_01'), ('purplebird-brand', 'ch03_01')],
   },
   'development': {
     'menu': 'International Development',
@@ -236,7 +279,9 @@ def page(key):
 
     def block(ln, first=False):
         note = f'\n          <p class="sd-note">{E(NOTES[ln["name"]])}</p>' if ln['name'] in NOTES else ''
-        pics = [(LINE_SET[ln['name']], i) for i in range(len(REEL[LINE_SET[ln['name']]]['files']))]
+        picks = LINE_PICKS[key].get(ln['name'], [])
+        pnote = PICK_NOTE.get((key, ln['name']))
+        media = (AI_DIAGRAM if picks is None else mosaic(picks, base)) + (f'<p class="sd-pick-note">{E(pnote)}</p>' if pnote else '')
         intro = (f'\n          <div class="sd-sheet__intro"><h2 class="sd-sheet__kick" id="lines-title">Services and packages</h2>'
                  f'<p class="sd-intro">{E(PRICE_NOTE)} <a href="#prices">See the price list</a></p></div>') if first else ''
         return f"""
@@ -248,7 +293,7 @@ def page(key):
               <p class="sd-block__short">{E(ln.get('short', ''))}</p>
               <p>{E(ln['full'])}</p>
             </div>
-            {mosaic(pics, base)}
+            <div class="sd-block__media">{media}</div>
           </div>
           <div class="sd-packs">{''.join(package(p) for p in ln['packages'])}
           </div>

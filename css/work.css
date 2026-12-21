@@ -196,6 +196,11 @@ html:not(.pg-live) .sd-step--2 { margin-top: var(--space-8); }
 .sd-mosaic img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; }
 .sd-mosaic--9 { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); aspect-ratio: 4 / 3; }
 .sd-mosaic--5 { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); aspect-ratio: 2 / 1; }
+/* Review B4, B5: a note on whose work is shown, and the AI diagram in place of photos. */
+.sd-block__media { min-width: 0; }
+.sd-pick-note { margin-top: var(--space-3); font: 400 var(--fs-label) / 1.4 var(--font-title); color: var(--text-muted); }
+.sd-diagram { margin: 0; aspect-ratio: 2 / 1; display: grid; place-items: center; background: var(--silver, #f2f2f2); border-radius: var(--ed-r, 12px); padding: clamp(16px, 3vw, 40px); }
+.sd-diagram svg { width: 100%; height: auto; color: var(--black); }
 .sd-mosaic img:first-child { grid-column: span 2; grid-row: span 2; }
 .pg-live .sd-mosaic { clip-path: inset(0 var(--ri, 0%) round var(--ed-r, 12px)); }
 
