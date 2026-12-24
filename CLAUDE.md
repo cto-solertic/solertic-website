@@ -1,0 +1,52 @@
+# Working on the Solertic website
+
+This file is public (the repo is). Keep secrets, personal details and client-private notes out of it.
+README.md explains the pages and how to build them; DESIGN.md explains the design system.
+
+## Going live
+
+- A push to `main` publishes to solertic.com by itself, in about a minute. Push `main` only when asked
+  to ("push to PROD"). Do not run `wrangler deploy` as well.
+- Until then, work on a branch. Every branch gets a preview at
+  `https://<branch>-solertic-site.adroit-associates.workers.dev`: share that link for review.
+- After a push to `main`, check that the build passed (the check on the commit) and look at solertic.com.
+- Commit as `cto-solertic <364218080+cto-solertic@users.noreply.github.com>`, never a personal address.
+- Never touch the solertic.com mail records (MX, SPF, DKIM): mail runs on Microsoft 365.
+- Never write a secret into the repo. `TURNSTILE_SECRET` lives only on the Worker.
+
+## Building
+
+- `work.html`, `work/*`, `business/`, `development/`, `privacy.html` and `ai-use.html` are generated.
+  Change the text in `source/`, not the pages.
+- After changing any page, CSS or JS, run `python3 -B source/seo.py` last. It writes what every page
+  shares: the header button, closing section, footer, clean links, sharing tags, structured data,
+  analytics, `sitemap.xml`, `llms.txt`, and the `?v=` tags that make browsers pick up new CSS and JS.
+  Commit all the pages it changes.
+- `source/build_hero.py` picks the landing slides: 5 to 7 pictures per project, most important first.
+- Links have no `.html`, so a plain file server cannot follow them. `npx wrangler dev` can.
+- A changed font needs a new file name: fonts are cached for a year.
+
+## Checking
+
+Look at every visual change at 1440x900 and 390x844 before showing it, and with reduced motion on for
+anything that moves. On the homepage, also check the opening: one scroll fills the screen with the
+slides, the next lands on We Work With, and scrolling up goes back the same way.
+
+## Design rules
+
+- Titles in Allo Sharp, text in Allo. Orange #FF3F00, near-black #202220. Keep it minimal.
+- Headings and the header button in Title Case; other buttons in sentence case.
+- No small label above a heading.
+- Small icons come from Hugeicons only, as inline SVG. Big arrows and the FAQ + and − are type characters.
+- The orange dot travels through the page. Do not change how it moves unless asked.
+- Line drawings have no white fills.
+- Landing slide tiles stay landscape, so no picture is enlarged and blurry.
+- Every page but Contact ends with the same closing section (`CLOSING` in `source/seo.py`).
+- Change only the section that was asked about; ask before redesigning anything else.
+
+## Content rules
+
+- Never invent facts, numbers, quotes, clients or links. Plain, direct English.
+- Write "Kebab & Co", "KoboToolbox" and "KoboCollect".
+- Insights stays hidden (`HIDDEN` in `source/seo.py`) until something is published there.
+- The Privacy and How We Use AI pages are drafts in use, not yet reviewed by a lawyer.

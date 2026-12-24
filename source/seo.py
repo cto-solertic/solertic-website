@@ -218,6 +218,7 @@ CLOSING = """  <section class="mx-contact" id="contact" data-tone="orange" data-
 def closing(f, page):
     s = f.read_text()
     s = re.sub(r'\n?  <section class="(?:pg-band|mx-contact)"[^>]*>.*?</section>\n', '\n', s, flags=re.S)
+    s = re.sub(r'\n\s*</main>', '\n</main>', s)  # so running this again adds no blank lines
     if page != 'contact.html':
         m = re.search(r'<link rel="icon" href="([^"]*)img/logomark\.svg"', s)
         b = m.group(1) if m else ''
