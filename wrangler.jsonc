@@ -1,5 +1,5 @@
 // The solertic.com Worker: static site plus the quote form.
-// Deploy from a clean copy of the committed files (see README), never from a working folder.
+// Deployed by Cloudflare from GitHub: a push to main goes live, any other branch gets a preview (see README).
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "solertic-site",
@@ -34,5 +34,10 @@
     { "pattern": "solertic.com", "custom_domain": true },
     { "pattern": "www.solertic.com", "custom_domain": true }
   ],
+  // Branch previews on workers.dev (never indexed). They get none of the settings above on purpose, so a
+  // preview's quote form cannot email hello@solertic.com. The live Worker stays off workers.dev.
+  "workers_dev": false,
+  "preview_urls": true,
+  "previews": {},
   "observability": { "enabled": true }
 }

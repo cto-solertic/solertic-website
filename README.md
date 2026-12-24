@@ -51,7 +51,18 @@ where the solertic.com zone lives:
 - only `POST /api/quote` runs the Worker (`worker/index.js`): it emails the brief to hello@solertic.com
   from website@mail.solertic.com, with the visitor's address as Reply-To
 
-Deploy from a clean copy of the committed files, so nothing private in the working folder goes out:
+Cloudflare deploys it from GitHub (Workers Builds, set on the Worker under Settings > Builds):
+
+- a push to `main` goes live on solertic.com, usually within a couple of minutes
+- a push to any other branch makes a preview at a workers.dev address, never indexed by search engines;
+  its quote form cannot send email
+
+So keep unfinished work on a branch and merge it into `main` when it is ready to go live. To undo a bad
+deploy, use Rollback on the Worker's Deployments tab, then revert the commit so the next push does not
+bring it back.
+
+If the connection is ever down, deploy by hand from a clean copy of the committed files, so nothing
+private in the working folder goes out:
 
     git archive HEAD | tar -x -C /path/to/empty/folder
     cd /path/to/empty/folder && npx wrangler deploy
