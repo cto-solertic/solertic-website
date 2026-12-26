@@ -228,6 +228,8 @@
     'ohw-dashboard': 'OHW, MEAL dashboard', 'snapsolutions-platform': 'SnapSolutions, brand and website',
     'adroit-templates': 'Adroit Associates, brand and documents', 'ohw-brand': 'OHW, brand identity', 'ipas-booklet': 'Ipas Ethiopia, research booklet' };
   const bar = $('.mx-slides__bar'), cap = $('.mx-slides__cap'), num = $('.mx-slides__count'), pauseBtn = $('.mx-slides__pause');
+  // The page's own caption names the still picture shown without motion (css/mix.css); the slides start with OHW.
+  if (cap) { cap.href = 'work/ohw-dashboard'; cap.firstElementChild.textContent = NAMES['ohw-dashboard']; }
   let reelPaused = false, reelHeld = false;
   if (pauseBtn) pauseBtn.addEventListener('click', () => {
     reelPaused = !reelPaused;
