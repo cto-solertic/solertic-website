@@ -57,11 +57,17 @@
 .dot__row img { display: block; min-width: 0; width: 0; height: 100%; object-fit: cover; }
 @media (max-width: 760px) { .dot__grid, .dot__row { gap: 3px; } }
 /* Landing slides: the most valuable picture gets the big tile; the rest share what is left. */
-.dot__grid--hero { display: grid; gap: 4px; }
+/* A set height, not just inset: without it Safari sizes each picture's 100% from the whole grid, not its tile. */
+.dot__grid--hero { display: grid; gap: 4px; bottom: auto; height: 100%; }
 .dot__grid--hero img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; }
 .dot__grid--wide { grid-template: repeat(8, 1fr) / repeat(12, 1fr); }
 .dot__grid--tall { grid-template: repeat(11, 1fr) / repeat(6, 1fr); }
+.dot__grid--top-strip { grid-template: repeat(2, 1fr) / repeat(4, 1fr); }
+.dot__grid--top-short { grid-template: repeat(3, 1fr) / repeat(3, 1fr); }
 @media (max-width: 760px) { .dot__grid--hero { gap: 3px; } }
+/* Phones: the pictures stop above the headline (--pics, set by js/mix.js); the text sits on near-black. */
+.dot__reel--top, .dot__reel--top .dot__slide { background: var(--near-black); }
+.dot__reel--top .dot__grid--hero { height: var(--pics, 50%); }
 /* The new slide is wiped in over the old one through a mask three times its width: a soft
    edge about a quarter of the slide wide, moved across by the script. */
 .dot__slide.is-on {
@@ -81,8 +87,15 @@
   .dot__reel::after, html:not(.mx-live) .mx-hero__panel::after { background:
     linear-gradient(to top, rgb(0 0 0 / 0.8), rgb(0 0 0 / 0.62) 45%, rgb(0 0 0 / 0.3) 75%, rgb(0 0 0 / 0.35)); }
 }
+/* Pictures above the headline: nothing to read over them but the header, once they fill the screen. */
+.dot__reel--top::after { background: linear-gradient(to bottom, rgb(0 0 0 / 0.68), rgb(0 0 0 / 0.5) 56px, rgb(0 0 0 / 0.1) 130px, rgb(0 0 0 / 0.06)); }
 /* Without motion: one picture, still. */
 html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/zaytoun-brand/l/23.webp) center / cover no-repeat; }
+@media (max-width: 760px) and (min-height: 540px) { /* phones: above the headline here too */
+  html:not(.mx-live) .mx-hero__panel { background-color: var(--near-black); background-image: none; overflow: hidden; }
+  html:not(.mx-live) .mx-hero__panel::before { content: ""; position: absolute; inset: 0 0 356px; background: url(../img/reel/zaytoun-brand/l/23.webp) center / cover no-repeat; }
+  html:not(.mx-live) .mx-hero__panel::after { background: none; }
+}
 .mx-intro { overflow: hidden; }
 
 /* --- Rolls: pinned, titles move up through one line ------------------------- */
@@ -129,14 +142,15 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/za
   display: block; position: absolute; right: var(--edge); top: var(--roll-line); width: min(34%, 540px); aspect-ratio: 4 / 3;
   transform: translateY(-50%); overflow: hidden; border-radius: 4px; background: var(--silver);
 }
-.mx-roll__strip { will-change: transform; }
+/* Out of the flow: Safari otherwise stretches the frame to hold every picture, ignoring its 4 / 3 shape. */
+.mx-roll__strip { position: absolute; inset: 0 0 auto; will-change: transform; }
 .mx-roll__strip img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
 /* A project grid card (What we do): same shape as a picture frame, the grid fills it. */
 .mx-roll__grid { position: relative; width: 100%; aspect-ratio: 4 / 3; background: var(--white); overflow: hidden; }
 .mx-roll__grid .dot__grid { gap: 3px; }
 .mx-roll__grid .dot__row { gap: 3px; }
 /* What we do: a few pictures big, the rest small (js/mix.js, mosaic). */
-.dot__mosaic { position: absolute; inset: 0; display: grid; gap: 3px; }
+.dot__mosaic { position: absolute; inset: 0 0 auto; height: 100%; display: grid; gap: 3px; }
 .dot__mosaic img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; }
 /* Shared by About's principles roll. */
 .mx-live .mx-services .mx-roll__note { right: var(--edge); width: min(34%, 540px); top: calc(var(--roll-line) + min(34vw, 540px) * 0.375 + 20px); font-size: var(--fs-small); }
@@ -586,7 +600,7 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
 .mx-slides__cap:focus-visible, .mx-slides__pause:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .mx-slides__bar.is-ink { color: var(--black); text-shadow: none; }
 html:not(.mx-live) .mx-slides__count, html:not(.mx-live) .mx-slides__pause { display: none; }
-@media (max-width: 760px) {
+@media (max-width: 1000px) {
   .mx-home .mx-hero__title { bottom: calc(var(--edge) * 1.7 + 52px); }
   .mx-slides__bar { left: calc(var(--edge) * 2); right: calc(var(--edge) * 2); justify-content: space-between; gap: 12px; }
   .mx-slides__cap { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

@@ -32,6 +32,10 @@ Look at every visual change at 1440x900 and 390x844 before showing it, and with 
 anything that moves. On the homepage, also check the opening: one scroll fills the screen with the
 slides, the next lands on We Work With, and scrolling up goes back the same way.
 
+Chrome's phone mode is not an iPhone. Check layout changes in WebKit (Safari's engine) as well, at
+390x664, the screen left once Safari's bars show: `apt-get install webkit2gtk-driver xvfb` gives one here.
+A grid of pictures at `height: 100%` needs a set height on the grid, or Safari stretches every picture.
+
 ## Design rules
 
 - Titles in Allo Sharp, text in Allo. Orange #FF3F00, near-black #202220. Keep it minimal.

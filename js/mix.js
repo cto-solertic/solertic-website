@@ -161,12 +161,44 @@
     n => [[1, 1, 6, 4], [1, 5, 6, 3], [1, 8, 3, 2], [4, 8, 3, 2], ...(n === 7 ? [[1, 10, 2, 2], [3, 10, 2, 2], [5, 10, 2, 2]] : [[1, 10, 3, 2], [4, 10, 3, 2]])],
     n => [[1, 1, 6, 4], [1, 5, 3, 2], [4, 5, 3, 2], [1, 7, 6, 3], ...(n === 7 ? [[1, 10, 2, 2], [3, 10, 2, 2], [5, 10, 2, 2]] : [[1, 10, 3, 2], [4, 10, 3, 2]])],
   ];
+  // Phones: the text covers the lower half of the panel, so the pictures keep to the space above the
+  // headline (heroZone) and the text sits on plain near-black. Six pictures, every tile about 3:2:
+  // on tall screens a full-width picture, a pair and a row of three; on short ones a 3 x 3 block.
+  const TOP_TALL = [
+    () => [[1, 1, 6, 6], [1, 7, 3, 3], [4, 7, 3, 3], [1, 10, 2, 2], [3, 10, 2, 2], [5, 10, 2, 2]],  // big, pair, three
+    () => [[1, 3, 6, 6], [1, 9, 3, 3], [4, 9, 3, 3], [1, 1, 2, 2], [3, 1, 2, 2], [5, 1, 2, 2]],     // three, big, pair
+    () => [[1, 4, 6, 6], [1, 1, 3, 3], [4, 1, 3, 3], [1, 10, 2, 2], [3, 10, 2, 2], [5, 10, 2, 2]],  // pair, big, three
+  ];
+  const TOP_SHORT = [
+    () => [[1, 1, 2, 2], [3, 1, 1, 1], [3, 2, 1, 1], [1, 3, 1, 1], [2, 3, 1, 1], [3, 3, 1, 1]],     // big left
+    () => [[2, 1, 2, 2], [1, 1, 1, 1], [1, 2, 1, 1], [1, 3, 1, 1], [2, 3, 1, 1], [3, 3, 1, 1]],     // big right
+    () => [[1, 2, 2, 2], [3, 2, 1, 1], [3, 3, 1, 1], [1, 1, 1, 1], [2, 1, 1, 1], [3, 1, 1, 1]],     // smalls on top
+  ];
+  const TOP_STRIP = [ // very short screens (iPhone SE): one big and four small
+    () => [[1, 1, 2, 2], [3, 1, 1, 1], [4, 1, 1, 1], [3, 2, 1, 1], [4, 2, 1, 1]],
+    () => [[3, 1, 2, 2], [1, 1, 1, 1], [2, 1, 1, 1], [1, 2, 1, 1], [2, 2, 1, 1]],
+  ];
+  // The space above the headline, as a share of the panel's height: at rest, and once it fills the
+  // screen. Null on wide screens, and where too little is left (a phone on its side): then the
+  // pictures fill the whole panel.
+  const heroZone = () => {
+    const h1 = $('.mx-hero__title h1'), stage = $('.mx-hero__stage'), box = $('.mx-hero__panel');
+    if (!h1 || !stage || !box || !matchMedia('(max-width: 760px)').matches) return null;
+    const title = h1.parentElement; // offsets, not rects: the opening moves the title as it fades in
+    const end = title.offsetTop + h1.offsetTop - 20;
+    if (end - box.offsetTop < 90) return null;
+    return { rest: (end - box.offsetTop) / box.offsetHeight, full: end / stage.offsetHeight, h: end };
+  };
   const heroGrid = (p, W, H, turn = 0) => {
+    const zone = heroZone();
+    if (zone) H = zone.h;
     const n = Math.min(7, Math.max(6, p.pics.length)), wide = W >= H * 0.9;
-    const set = wide ? WIDE : TALL, cols = wide ? 12 : 6, rows = wide ? 8 : 11;
+    // [layouts, columns, rows, class] for the box's shape
+    const [set, cols, rows, kind] = !zone ? (wide ? [WIDE, 12, 8, 'wide'] : [TALL, 6, 11, 'tall'])
+      : W < H * 1.05 ? [TOP_TALL, 6, 11, 'tall'] : W < H * 1.85 ? [TOP_SHORT, 3, 3, 'top-short'] : [TOP_STRIP, 4, 2, 'top-strip'];
     const tiles = set[turn % set.length](n);
     const grid = document.createElement('div');
-    grid.className = `dot__grid dot__grid--hero dot__grid--${wide ? 'wide' : 'tall'}`;
+    grid.className = `dot__grid dot__grid--hero dot__grid--${kind}`;
     const dpr = Math.min(2, devicePixelRatio || 1);
     const imgs = p.pics.slice(0, tiles.length).map(([w, h], i) => {
       const [c, r, cs, rs] = tiles[i];
@@ -372,6 +404,8 @@
 
   function measure() {
     vh = innerHeight; vw = innerWidth;
+    L.zone = reel && heroZone();
+    if (reel) reel.classList.toggle('dot__reel--top', !!L.zone);
     maxScroll = Math.max(0, html.scrollHeight - vh);
     const heroPin = { start: 0, end: Math.max(1, hero.offsetHeight - vh) };
     L.hero = { len: heroPin.end, r: Math.min(18, Math.max(10, vw * 0.012)) };
@@ -525,6 +559,7 @@
     band.style.visibility = e > 0.999 ? 'hidden' : '';
     // The reel holds through the hero, then gives way to the orange as the dot shrinks away.
     if (reel) {
+      if (L.zone) set(reel, '--pics', `${((L.zone.rest + (L.zone.full - L.zone.rest) * e) * 100).toFixed(2)}%`);
       const k = +(1 - clamp01((sy - L.hero.len) / (vh * 0.35))).toFixed(3);
       if (k !== reelK) { reelK = k; reel.style.opacity = k; reel.style.visibility = k > 0 ? '' : 'hidden'; }
       reelOn = k > 0;
