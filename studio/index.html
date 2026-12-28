@@ -46,6 +46,7 @@ main{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 372px}
 #scene .dark{background:var(--dark)}
 .ban{height:216px}
 .icon{width:116px;height:116px;border-radius:25px;background:var(--main);position:relative}
+#scene.sky .icon{background:var(--dark);--on:var(--light);--dot:var(--dd)}
 #scene .plain{background:none;box-shadow:none}
 #scene.n{width:976px;grid-template-columns:416px 416px}
 #scene.n>div{display:contents}
@@ -168,8 +169,8 @@ textarea{width:100%;height:190px;font:14px/1.5 ui-monospace,monospace;background
 <script>
 {
 const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)],HEX=/^#[0-9a-f]{6}$/i;
-const ROLES={main:'Main color',mid:'Middle color',end:'End color',dot:'Dot and button',big:'Big letters',ink:'Logo and text',on:'Text on main color',dark:'Dark background',light:'Logo on dark',page:'Page background'};
-const mk=(name,main,mid,end,dot,big,ink,on,dark,light,page,mode='flat',i='dot',angle=35)=>({name,main,mid,end,dot,big,ink,on,dark,light,page,mode,i,angle,auto:false,dir:'editorial'});
+const ROLES={main:'Main color',mid:'Middle color',end:'End color',dot:'Dot and button',big:'Big letters',ink:'Logo and text',on:'Text on main color',dark:'Dark background',light:'Logo on dark',dd:'Dot on dark',page:'Page background'};
+const mk=(name,main,mid,end,dot,big,ink,on,dark,light,page,mode='flat',i='dot',angle=35)=>({name,main,mid,end,dot,big,ink,on,dark,light,page,mode,i,angle,auto:false,dir:'editorial',dd:dot,ddAuto:true,sky:false});
 const PRE=[
 mk('Lilac','#CDB8FF','#E0A8F0','#FF9A7A','#FF3F00','#6428E0','#23103F','#23103F','#23103F','#CDB8FF','#F5F0FF'),
 mk('Violet','#6428E0','#A64BE8','#FF3F00','#FF3F00','#CDB8FF','#23103F','#FFFFFF','#23103F','#FFFFFF','#F5F0FF'),
@@ -183,9 +184,9 @@ mk('Blend Pink','#5B21D6','#B63FE0','#FF6DB3','#FF6DB3','#FFFFFF','#23103F','#FF
 mk('Blend Coral','#5B21D6','#D04AB8','#FF8573','#FF8573','#FFFFFF','#23103F','#FFFFFF','#23103F','#FFFFFF','#FCF2F3','grad','grad',205),
 mk('Blend Light','#CDB8FF','#EBB4F2','#FFA9D2','#6428E0','#6428E0','#23103F','#23103F','#23103F','#FFFFFF','#FAF3FF','grad','grad',35),
 mk('Sky','#0A6CFF','#38A9FF','#9BE1FF','#0B2C7A','#FFFFFF','#0B1F45','#FFFFFF','#0B1F45','#FFFFFF','#F0F8FF','grad','grad',205),
-mk('Sky Light','#8CCDFF','#BFE5FF','#E3F5FF','#0A6CFF','#0A6CFF','#0B1F45','#0B1F45','#0B1F45','#FFFFFF','#F3FAFF','grad','dot',205),
 mk('Sky to Lilac','#6CC8FF','#A8C6FF','#D3BBFF','#6428E0','#FFFFFF','#1B1444','#1B1444','#1B1444','#FFFFFF','#F4F6FF','grad','grad',205),
 mk('Lilac Blend','#A585FF','#C9B2FF','#EBE0FF','#5320CF','#5320CF','#23103F','#23103F','#23103F','#FFFFFF','#F8F4FF','grad','full',205));
+PRE.unshift({...mk('Sky Light','#A9D9FF','#CDE9FF','#EAF6FF','#0A5CE6','#0A5CE6','#0B1F45','#0B1F45','#0B1F45','#FFFFFF','#F3FAFF','grad','dot',205),dd:'#5CB8FF',ddAuto:false,sky:true});
 let S={...PRE[0]},sel='main',past=[],next=[],last=0,hsl=[0,0,0],db=null,saved=[],dl=null;
 const KEY='solertic-studio';
 // colour maths
@@ -198,7 +199,7 @@ const con=(a,b)=>{const[x,y]=[lum(a),lum(b)].sort((p,q)=>q-p);return(x+.05)/(y+.
 const stops=()=>S.mode==='grad'?[S.main,S.mid,S.end]:[S.main];
 const worst=(c,l)=>Math.min(...l.map(x=>con(c,x)));
 const best=l=>worst(S.ink,l)>=worst('#FFFFFF',l)?S.ink:'#FFFFFF';
-const clean=o=>{if(!o||typeof o!=='object')return null;const r={...PRE[0]};for(const k in ROLES)if(HEX.test(o[k]))r[k]=o[k].toUpperCase();if(o.mode==='grad'||o.mode==='flat')r.mode=o.mode;if(['dot','full','grad'].includes(o.i))r.i=o.i;if(Number.isFinite(o.angle))r.angle=Math.max(0,Math.min(360,o.angle));r.auto=!!o.auto;if(Object.hasOwn(NAMES,o.dir))r.dir=o.dir;r.name=String(o.name||'').slice(0,40);return r};
+const clean=o=>{if(!o||typeof o!=='object')return null;const r={...PRE[0]};for(const k in ROLES)if(HEX.test(o[k]))r[k]=o[k].toUpperCase();if(o.mode==='grad'||o.mode==='flat')r.mode=o.mode;if(['dot','full','grad'].includes(o.i))r.i=o.i;if(Number.isFinite(o.angle))r.angle=Math.max(0,Math.min(360,o.angle));r.auto=!!o.auto;r.sky=!!o.sky;r.ddAuto=!HEX.test(o.dd)||o.ddAuto!==false;if(Object.hasOwn(NAMES,o.dir))r.dir=o.dir;r.name=String(o.name||'').slice(0,40);return r};
 const blend=(a,b)=>{const x=rgb(a),y=rgb(b);return toHex(x.map((v,i)=>(v+y[i])/2))};
 const igr=()=>S.mode==='grad'?[S.mid,S.main]:[blend(S.dot,S.big),S.big];
 // the three directions: each has its own logo and its own five pieces, and all use the same colors
@@ -221,7 +222,7 @@ modern:{w:[240],parts:()=>[
 `<section class="cover main mo" data-r="main"><svg class="s" width="416" height="352" viewBox="0 0 416 352" aria-hidden="true"><g transform="translate(3.4 4) scale(4.09)">${use('stem','big')}${use('dot','dot')}</g></svg><div>${lg(140,'on')}<h3 class="t" data-r="on">Proposal</h3><p data-r="on">Prepared for Client Name</p></div></section>`,
 `<section class="card mo">${lg(140,'ink')}${WHO}<div class="chipm main" data-r="main"><svg width="46" height="46" viewBox="6 5 88 90" aria-hidden="true">${use('stem','on')}${use('dot','dot')}</svg></div></section>`,
 `<section class="mid main" data-r="main"><svg width="112" height="112" viewBox="6 5 88 90" aria-hidden="true">${use('stem','on')}${use('dot','dot')}</svg></section>`,
-`<section class="ban dark" data-r="dark"><svg width="100%" height="216" viewBox="0 0 620 216" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${[-250,15,280,545].map(x=>`<g transform="translate(${x} -26) scale(2.62)">${use('stem','light')}${use('dot','dot','dd')}</g>`).join('')}</svg></section>`],
+`<section class="ban dark" data-r="dark"><svg width="100%" height="216" viewBox="0 0 620 216" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${[-250,15,280,545].map(x=>`<g transform="translate(${x} -26) scale(2.62)">${use('stem','light')}${use('dot','dd')}</g>`).join('')}</svg></section>`],
 icon:()=>`<div class="icon" data-r="main"><svg width="116" height="116" viewBox="-28 -28 156 156" aria-hidden="true">${use('stem','on')}${use('dot','dot')}</svg></div>`},
 minimal:{w:[170],parts:()=>[
 `<section class="site mi"><nav>${lg(112,'ink')}${NAV}</nav><div class="low"><h2 class="t" data-r="ink">${HEAD}</h2><p data-r="ink">${SUB}</p>${CTA}</div>
@@ -229,7 +230,7 @@ minimal:{w:[170],parts:()=>[
 `<section class="cover main mi" data-r="main">${lg(112,'on')}<svg class="s" width="416" height="340" viewBox="0 0 416 340" aria-hidden="true">${box('big',344,150,40,190)}${box('dot',344,90,40,40)}</svg><div class="low"><h3 class="t" data-r="on">Proposal</h3><p data-r="on">Prepared for Client Name</p></div></section>`,
 `<section class="card mi">${lg(104,'ink')}${WHO}</section>`,
 `<section class="mid main" data-r="main">${lg(124,'on')}</section>`,
-`<section class="ban dark" data-r="dark"><svg width="100%" height="216" viewBox="0 0 620 216" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${[...Array(23)].map((_,i)=>box('light',-196+i*44,118,16,98)).join('')}${box('dot',420,84,16,16,'dd')}</svg></section>`],
+`<section class="ban dark" data-r="dark"><svg width="100%" height="216" viewBox="0 0 620 216" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${[...Array(23)].map((_,i)=>box('light',-196+i*44,118,16,98)).join('')}${box('dd',420,84,16,16)}</svg></section>`],
 icon:()=>`<div class="icon" data-r="main"><svg width="116" height="116" viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(18 -4) scale(.8)">${use('ess','on')}</g>${box('dot',68.5,65.5,10.5,10.5)}</svg></div>`}};
 let shown='';
 const scene=()=>{if(shown===S.dir)return;shown=S.dir;const v=V[S.dir],d=SCENE[S.dir],[a,b,c,e,f]=d.parts();
@@ -241,17 +242,17 @@ const scene=()=>{if(shown===S.dir)return;shown=S.dir;const v=V[S.dir],d=SCENE[S.
 // logo markup: c is the role its letters use
 // on dark, a dot too dark to see borrows a lighter color from the main ones
 const dotDark=()=>con(S.dot,S.dark)>=2.5?null:[S.mode==='grad'?S.mid:S.main,S.main,S.end,S.light].find(x=>con(x,S.dark)>=3)||S.light;
-const word=c=>{if(c==='light'){const f=dotDark();if(f)return`<use href="#let" data-r="light" fill="var(--light)"/><use href="#stem" data-r="${S.i==='dot'?'light':'dot'}" fill="${S.i==='dot'?'var(--light)':f}"/><use href="#dot" data-r="dot" fill="${f}"/>`}
-const L=`var(--${c})`,grad=S.i==='grad',onMain=c==='on',D=onMain&&S.mode==='grad'?L:grad&&!onMain?'url(#ig)':'var(--dot)',T=S.i==='dot'||(onMain&&S.mode==='grad')?L:grad&&!onMain?'url(#ig)':grad?L:'var(--dot)';
+const word=c=>{if(c==='light'){const f=!S.ddAuto||dotDark()?'var(--dd)':0;if(f)return`<use href="#let" data-r="light" fill="var(--light)"/><use href="#stem" data-r="${S.i==='dot'?'light':'dd'}" fill="${S.i==='dot'?'var(--light)':f}"/><use href="#dot" data-r="dd" fill="${f}"/>`}
+const L=`var(--${c})`,grad=S.i==='grad',onMain=c==='on',D=onMain&&S.mode==='grad'?(S.sky?'var(--dot)':L):grad&&!onMain?'url(#ig)':'var(--dot)',T=S.i==='dot'||(onMain&&S.mode==='grad')?L:grad&&!onMain?'url(#ig)':grad?L:'var(--dot)';
 return`<use href="#let" data-r="${c}" fill="${L}"/><use href="#stem" data-r="${T===L?c:'dot'}" fill="${T}"/><use href="#dot" data-r="${D===L?c:'dot'}" fill="${D}"/>`};
 // panel rows
 const row=k=>`<div class="row" id="row-${k}"><div class="top"><input type="color" id="c-${k}" aria-label="${ROLES[k]}: open color picker"><button data-k="${k}" aria-expanded="false">${ROLES[k]}</button><input type="text" id="h-${k}" maxlength="7" spellcheck="false" autocomplete="off" aria-label="${ROLES[k]} color code"></div><div class="more" hidden></div></div>`;
 $('g1').innerHTML=['main','mid','end'].map(row).join('');
-$('g2').innerHTML=['dot','big','ink','on','dark','light','page'].map(row).join('');
+$('g2').innerHTML=['dot','big','ink','on','dark','light','dd','page'].map(row).join('');
 const chip=o=>{const e=document.createElement('span');e.className='chip';const a=document.createElement('i'),b=document.createElement('i'),c=document.createElement('i');a.style.background=o.mode==='grad'?`linear-gradient(90deg,${o.main},${o.mid},${o.end})`:o.main;b.style.background=o.dot;c.style.background=o.ink;e.append(a,b,c);return e};
 PRE.forEach(p=>{const b=document.createElement('button');b.append(chip(p),p.name);b.onclick=()=>{mark(1);S={...p,dir:S.dir};pick(sel,0);draw()};$('presets').append(b)});
 const mark=now=>{const t=Date.now();if(now||t-last>700){past.push(JSON.stringify(S));if(past.length>200)past.shift();next=[]}last=now?0:t};
-const set=(k,v)=>{mark();S[k]=v.toUpperCase();if(k==='on')S.auto=false;draw()};
+const set=(k,v)=>{mark();S[k]=v.toUpperCase();if(k==='on')S.auto=false;if(k==='dd')S.ddAuto=false;draw()};
 const sliders=()=>{const[h,s,l]=hsl,t=$('sH');if(!t)return;$('sH').value=h;$('sS').value=s;$('sL').value=l;
 $('sH').style.setProperty('--t','linear-gradient(90deg,'+[0,60,120,180,240,300,360].map(x=>`hsl(${x} ${Math.max(s,45)}% ${Math.min(75,Math.max(l,40))}%)`)+')');
 $('sS').style.setProperty('--t',`linear-gradient(90deg,hsl(${h} 0% ${l}%),hsl(${h} 100% ${l}%))`);
@@ -267,12 +268,12 @@ function pick(k,scroll=1){
 }
 function draw(){
   scene();
-  if(S.auto)S.on=best(stops());
+  if(S.auto)S.on=best(stops());if(S.ddAuto)S.dd=dotDark()||S.dot;
   const st=document.documentElement.style;
-  for(const k of['dot','big','ink','on','dark','light','page'])st.setProperty('--'+k,S[k]);
+  for(const k of['dot','big','ink','on','dark','light','dd','page'])st.setProperty('--'+k,S[k]);
   st.setProperty('--main',S.mode==='grad'?`linear-gradient(${S.angle}deg,${S.main},${S.mid} 52%,${S.end})`:S.main);
   const[i2,i3]=igr();st.setProperty('--i2',i2);st.setProperty('--i3',i3);
-  st.setProperty('--btn',best([S.dot]));st.setProperty('--dd',dotDark()||S.dot);
+  st.setProperty('--btn',best([S.dot]));$('scene').classList.toggle('sky',S.sky);
   all('.lg').forEach(e=>{const w=+e.dataset.w;const b=V[S.dir].vb;e.innerHTML=`<svg width="${w}" height="${(w*b[3]/b[2]).toFixed(1)}" viewBox="${b.join(' ')}" role="img" aria-label="Solertic logo">${word(e.dataset.c)}</svg>`});
   all('.word').forEach(e=>e.innerHTML=word(e.dataset.c));
   for(const k in ROLES){$('c-'+k).value=S[k].toLowerCase();const h=$('h-'+k);if(document.activeElement!==h)h.value=S[k];h.classList.remove('err')}
@@ -280,7 +281,7 @@ function draw(){
   $('row-main').querySelector('.top button').textContent=g?'Start color':'Main color';
   for(const[id,v]of[['mode',S.mode],['imode',S.i]])all('button',$(id)).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
   $('undo').disabled=!past.length;$('redo').disabled=!next.length;
-  const C=[['Text on the main color',worst(S.on,stops()),4.5],['Text on white',con(S.ink,'#FFFFFF'),4.5],['Logo on dark',con(S.light,S.dark),4.5],['Dot on the main color',worst(S.dot,stops()),1.8]];
+  const C=[['Text on the main color',worst(S.on,stops()),4.5],['Text on white',con(S.ink,'#FFFFFF'),4.5],['Logo on dark',con(S.light,S.dark),4.5],['Dot on the main color',worst(S.dot,stops()),1.8],['Dot on dark',con(S.dd,S.dark),1.8]];
   $('checks').innerHTML=C.map(([t,v,m])=>{const ok=v>=m,mid=m===4.5&&v>=3;return`<li class="${ok?'':'no'}"><span>${t}</span><b>${ok?(m<3?'Stands out':'Easy to read'):mid?'Large text only':m<3?'Blends in':'Hard to read'}</b></li>`}).join('');
   $('out').hidden=true;
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}
@@ -304,7 +305,7 @@ const step=(a,b)=>{if(!a.length)return;b.push(JSON.stringify(S));S=JSON.parse(a.
 $('undo').onclick=()=>step(past,next);$('redo').onclick=()=>step(next,past);
 addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&!/text/.test(e.target.type||'')){e.preventDefault();e.shiftKey?step(next,past):step(past,next)}});
 $('mix').onclick=()=>{mark(1);const R=(a,b)=>a+Math.random()*(b-a),h=R(0,360),h2=(h+[150,180,210,120,240][Math.random()*5|0])%360,light=Math.random()<.6;
-  const H=(a,s,l)=>fromHsl([a%360,s,l]);S.main=light?H(h,R(75,100),R(76,86)):H(h,R(65,90),R(38,50));S.mid=H(h+40,80,65);S.end=H(h2,90,60);S.dot=H(h2,R(88,100),light?R(48,56):R(56,66));S.big=light?H(h,R(65,85),R(38,50)):H(h,90,86);S.ink=S.dark=H(h,55,14);S.light=light?S.main:'#FFFFFF';S.page=H(h,70,97);S.on=best(stops());draw();pick(sel,0)};
+  const H=(a,s,l)=>fromHsl([a%360,s,l]);S.main=light?H(h,R(75,100),R(76,86)):H(h,R(65,90),R(38,50));S.mid=H(h+40,80,65);S.end=H(h2,90,60);S.ddAuto=true;S.sky=false;S.dot=H(h2,R(88,100),light?R(48,56):R(56,66));S.big=light?H(h,R(65,85),R(38,50)):H(h,90,86);S.ink=S.dark=H(h,55,14);S.light=light?S.main:'#FFFFFF';S.page=H(h,70,97);S.on=best(stops());draw();pick(sel,0)};
 const say=t=>$('msg').textContent=t;
 const text=()=>[(S.name?'Based on: '+S.name:'Solertic colors'),'Direction: '+NAMES[S.dir],...Object.keys(ROLES).filter(k=>S.mode==='grad'||(k!=='mid'&&k!=='end')).map(k=>(k==='main'&&S.mode==='grad'?'Start color':ROLES[k])+': '+S[k]),'Main color style: '+(S.mode==='grad'?`gradient, ${S.angle} degrees`:'one color'),LOGO[S.dir][0]+': '+['Dot only',...LOGO[S.dir].slice(1)][['dot','full','grad'].indexOf(S.i)]].join('\n');
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());say('Copied. You can paste the colors anywhere.')}catch{const o=$('out');o.value=text();o.hidden=false;o.focus();o.select();say('Copy the text below.')}};
