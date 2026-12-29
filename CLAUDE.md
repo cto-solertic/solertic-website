@@ -53,7 +53,7 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
 - On the homepage every section fills one screen and one scroll, swipe or key moves one page: the next section, or the
   next step of What We Do, How We Work and (phones) Why Solertic. Layouts are in `css/screens.css`; the pages are `L.pages`
   in `js/mix.js`. A section must stay exactly one screen tall (check 1280x640, 1024x768, 768x1024 and 390x664 too).
-  Reduced motion and phones held sideways scroll normally.
+  Reduced motion and phones held sideways scroll normally. The bar with the section name and Next is hidden for now (top of `css/screens.css`).
 - What We Do: pictures fill the right half of the screen, edge to edge and top to bottom, with a little sky under the menu;
   the services are on the left, well apart, and the line about the one in view opens under its title (on phones too, where
   the pictures sit under the list).
