@@ -143,3 +143,14 @@
 }
 @media (max-width: 760px) and (max-height: 700px) { .mx-home .mx-proof { display: none; } }
 .mx-why__count { display: none; }
+/* How We Work: the step in view is always at full strength, and earlier ones are gone before they reach the intro. */
+.mx-home.mx-live #process .mx-roll__window {
+  -webkit-mask-image: linear-gradient(transparent max(28%, 205px), #000 max(43%, 260px), #000 66%, transparent 88%);
+          mask-image: linear-gradient(transparent max(28%, 205px), #000 max(43%, 260px), #000 66%, transparent 88%);
+}
+@media (max-width: 760px) {
+  .mx-home.mx-live #process .mx-roll__window {
+    -webkit-mask-image: linear-gradient(transparent 188px, #000 212px);
+            mask-image: linear-gradient(transparent 188px, #000 212px);
+  }
+}
