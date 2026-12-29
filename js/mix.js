@@ -233,6 +233,8 @@
       const p = d.find(x => x.slug === card.dataset.grid);
       const r = card.getBoundingClientRect();
       if (p) card.replaceChildren(mosaic(p, r.width || 4, r.height || 3));
+      // Ready to show before the section arrives, so the first scroll to it does not stutter.
+      for (const im of $$('img', card)) im.decode?.().catch(() => {});
     }
   });
 
@@ -510,7 +512,7 @@
       if (L.zone) set(reel, '--pics', `${(L.zone.full * 100).toFixed(2)}%`);
       const k = +(1 - clamp01((sy - L.hero.len) / (vh * 0.35))).toFixed(3);
       if (k !== reelK) { reelK = k; reel.style.opacity = k; reel.style.visibility = k > 0 ? '' : 'hidden'; }
-      wall.run(k > 0);
+      wall.run(k > 0 && !gliding);
       wall.lean(+clamp01(sy / (L.hero.len + vh * 0.35)).toFixed(3));
     }
 
@@ -528,7 +530,7 @@
       const p = clamp01((sy - r.pin.start) / (r.pin.end - r.pin.start));
       const raw = p * (r.n - 1);
       const i = Math.min(r.n - 2, Math.floor(raw));
-      const f = i + inOut(clamp01(raw - i));
+      const f = vh < 480 ? i + inOut(clamp01(raw - i)) : raw; // the pages already rest on each step
       if (!r.flat) {
         let down = 0, at = f * r.row; // how far the open lines push the titles below; where the title in view is
         if (r.lines) {
@@ -687,13 +689,14 @@
   }
   pillNext.addEventListener('click', () => {
     const here = nearest(), i = L.pages.findIndex((p, i) => i > here && p.sec !== L.pages[here].sec);
-    if (i > 0 && !gliding) go(i);
+    if (i > 0) go(i);
   });
 
   // --- Smoothed scroll -------------------------------------------------------------------------
   const SMOOTH = 0.15;
   let sy = scrollY, sv = 0, last = 0, running = false;
   function tick(now) {
+    if (gliding) { running = false; return; } // the glide draws its own frames
     const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000 || 0.016));
     last = now;
     const y = scrollY;
@@ -715,27 +718,40 @@
   // A scroll (wheel, trackpad, swipe or key) moves to the next page in L.pages and nothing in between:
   // the next section, or the next step of a pinned one. Anything else that scrolls (the scrollbar, a link,
   // finding a word) is left alone and then settles on the nearest page.
-  let gliding = false, freeAt = 0;
+  // The move is a spring: it answers at once, lands softly, and a second scroll on the way simply carries on
+  // to the page after. While it runs, it draws each frame itself, so nothing trails behind the page.
+  let gliding = false, aim = 0, turnedAt = 0;
   const nearest = (y = scrollY) => L.pages.reduce((b, p, i) => Math.abs(p.y - y) < Math.abs(L.pages[b].y - y) ? i : b, 0);
+  const glide = { y: 0, v: 0, w: 9, t: 0 };
+  const step = now => {
+    const dt = Math.min(0.034, Math.max(0.001, (now - glide.t) / 1000)), w = glide.w;
+    glide.t = now;
+    const to = L.pages[Math.min(aim, L.pages.length - 1)].y, x = glide.y - to, c = (glide.v + w * x) * dt, k = Math.exp(-w * dt);
+    glide.v = (glide.v - w * c) * k;
+    glide.y = to + (x + c) * k;
+    const done = Math.abs(glide.y - to) < 0.8 && Math.abs(glide.v) < 20;
+    scrollTo({ top: done ? to : glide.y, behavior: 'instant' });
+    sy = scrollY; sv = 0;
+    draw(sy, sy, dt); chrome(sy);
+    if (!done) return requestAnimationFrame(step);
+    gliding = false;
+    request();
+  };
   function go(i) {
-    i = Math.max(0, Math.min(L.pages.length - 1, i));
-    const from = scrollY, to = L.pages[i].y, d = Math.abs(to - from);
-    if (d < 1) return;
+    aim = Math.max(0, Math.min(L.pages.length - 1, i));
+    const d = Math.abs(L.pages[aim].y - scrollY);
+    if (!gliding && d < 1) return;
+    glide.w = d > vh * 2.6 ? 6.5 : d < vh * 0.6 ? 10.5 : 9;
+    if (gliding) return;
     gliding = true;
-    const t0 = performance.now(), dur = d < vh * 0.6 ? 480 : Math.min(1100, 640 + d * 0.3);
-    const step = now => {
-      const t = clamp01((now - t0) / dur);
-      scrollTo({ top: from + (to - from) * inOut(t), behavior: 'instant' });
-      if (t < 1) return requestAnimationFrame(step);
-      gliding = false; freeAt = performance.now() + 60;
-    };
+    Object.assign(glide, { y: scrollY, v: 0, t: performance.now() });
     requestAnimationFrame(step);
   }
   const turn = way => {
-    if (gliding || performance.now() < freeAt) return;
-    // From between two pages, go to the one ahead.
-    const y = scrollY, i = way > 0 ? L.pages.findIndex(p => p.y > y + 2) : L.pages.filter(p => p.y < y - 2).length - 1;
-    if (i >= 0) go(i);
+    // On the way to a page already, count from that one; from between two pages, go to the one ahead.
+    const y = scrollY, i = gliding ? aim + way : way > 0 ? L.pages.findIndex(p => p.y > y + 2) : L.pages.filter(p => p.y < y - 2).length - 1;
+    turnedAt = performance.now();
+    if (i >= 0 && i < L.pages.length) go(i);
   };
   function paging() {
     // A menu or a piece is open, the page is zoomed in, or the screen is too low to hold a section: scroll as usual.
@@ -749,17 +765,25 @@
     };
 
     // A flick of a trackpad goes on sending smaller and smaller scrolls after the fingers have left. Those are
-    // the same scroll: a new one starts after a pause, or when the scrolls grow again, or with a wheel's click.
-    let lastAt = 0, lastD = 0;
+    // the same scroll. A new one is a scroll after a pause, one that grows again once the last has died down,
+    // one the other way, or the next click of a wheel.
+    // (Speed, not size, is compared: a busy browser joins several small scrolls into one big one.)
+    let lastAt = 0, lastD = 0, rate = 0, peak = 0, low = 0, side = 0;
     addEventListener('wheel', e => {
       if (e.ctrlKey || busy() || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      const d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? vh : 1), a = Math.abs(d), now = performance.now();
-      if (!gliding && inner(e.target, d)) { lastAt = now; lastD = a; return; }
+      const d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? vh : 1), a = Math.abs(d), way = Math.sign(d);
+      if (!gliding && inner(e.target, d)) { lastAt = e.timeStamp; return; }
       e.preventDefault();
       if (a < 3) return;
-      const fresh = now - lastAt > 160 || a > lastD * 1.4 + 6 || (a >= 90 && a === lastD);
-      lastAt = now; lastD = a;
-      if (fresh) turn(Math.sign(d));
+      const since = performance.now() - turnedAt, gap = e.timeStamp - lastAt;
+      if (gap > 160) rate = 0;
+      rate += (a / Math.min(50, Math.max(8, gap)) - rate) * 0.4;
+      const fresh = way !== side || (since > 280 && (gap > 160 || (low < peak * 0.5 && rate > low * 1.8 + 0.6)))
+        || (since > 420 && a >= 90 && a === lastD);
+      lastAt = e.timeStamp; lastD = a;
+      if (fresh) { side = way; peak = low = rate; turn(way); }
+      else if (rate > peak) peak = low = rate;
+      else low = Math.min(low, rate);
     }, { passive: false });
 
     let t0 = null;
@@ -770,15 +794,15 @@
       if (!t0.axis && Math.hypot(dx, dy) > 4) t0.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : inner(e.target, dy) ? 'in' : 'y';
       if (t0.axis !== 'y') return;
       if (e.cancelable) e.preventDefault();
-      if (!t0.done && Math.abs(dy) > 32) { t0.done = true; turn(Math.sign(dy)); }
+      if (!t0.done && Math.abs(dy) > 24) { t0.done = true; turn(Math.sign(dy)); }
     }, { passive: false });
 
     addEventListener('keydown', e => {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || busy() || e.target.closest?.('input, select, textarea, [contenteditable]')) return;
       if (e.key === ' ' && e.target.closest?.('a, button, summary')) return;
       const way = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key];
-      if (way) { e.preventDefault(); if (!e.repeat) turn(way); }
-      else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); if (!gliding) go(e.key === 'Home' ? 0 : L.pages.length - 1); }
+      if (way) { e.preventDefault(); if (!e.repeat || performance.now() - turnedAt > 420) turn(way); }
+      else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); go(e.key === 'Home' ? 0 : L.pages.length - 1); }
     });
 
     // Links within the page, and the keyboard's focus, go to the page that holds them.
@@ -786,7 +810,7 @@
     document.addEventListener('click', e => {
       const a = e.target.closest('a[href^="#"]'), el = a && a.hash.length > 1 && document.getElementById(a.hash.slice(1)), i = el ? pageOf(el) : -1;
       if (i < 0 || e.metaKey || e.ctrlKey) return;
-      e.preventDefault(); if (!gliding) go(i);
+      e.preventDefault(); go(i);
       if (a.matches('.skip-link')) { el.tabIndex = -1; el.focus({ preventScroll: true }); }
     });
     let settle = 0;
