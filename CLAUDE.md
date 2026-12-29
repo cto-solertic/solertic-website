@@ -55,7 +55,8 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
   in `js/mix.js`. A section must stay exactly one screen tall (check 1280x640, 1024x768, 768x1024 and 390x664 too).
   Reduced motion and phones held sideways scroll normally.
 - What We Do: pictures fill the right half of the screen, edge to edge and top to bottom, with a little sky under the menu;
-  the services are on the left, well apart. On phones the pictures sit under the names.
+  the services are on the left, well apart, and the line about the one in view opens under its title (on phones too, where
+  the pictures sit under the list).
 - The wall's columns stay about 4 to a desktop screen, so no picture is enlarged and blurry.
 - We Work With is two halves, edge to edge, both on the same sky with a big blue letter (s, r). Pointed at, a half fills
   with the dot's blue and its words and letter turn white.

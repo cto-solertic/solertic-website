@@ -354,6 +354,9 @@
       r.frameH = r.pics ? r.pics.offsetHeight : 0;
       // What we do on phones: titles in a line, pictures that cross-fade (css/mix.css), nothing slides.
       r.flat = r.el.id === 'services' && matchMedia('(max-width: 760px)').matches;
+      // On wide screens the line about each service opens under its title: the room it takes, in px.
+      r.lines = r.el.id === 'services' && !r.flat ? r.rows.map(li => $('p', li).offsetHeight + 14) : null;
+      if (r.flat) for (const li of r.rows) li.style.transform = '';
       if (r.flat) { r.track.style.transform = ''; if (r.strip) r.strip.style.transform = ''; }
     }
     if (gallery) {
@@ -529,7 +532,18 @@
       const i = Math.min(r.n - 2, Math.floor(raw));
       const f = i + inOut(clamp01(raw - i));
       if (!r.flat) {
-        r.track.style.transform = `translate3d(0, ${(-(f * r.row) - r.row / 2).toFixed(1)}px, 0)`;
+        let down = 0, at = f * r.row; // how far the open lines push the titles below; where the title in view is
+        if (r.lines) {
+          r.rows.forEach((li, j) => {
+            const open = Math.max(0, 1 - Math.abs(j - f));
+            li.style.transform = `translate3d(0, ${down.toFixed(1)}px, 0)`;
+            li.style.setProperty('--e', clamp01(open * 2 - 1).toFixed(2)); // one is gone before the next one shows
+            down += r.lines[j] * open;
+          });
+          const i = Math.min(r.n - 1, Math.floor(f)), k = f - i;
+          at += k * (1 - k) * r.lines[i];
+        }
+        r.track.style.transform = `translate3d(0, ${(-at - r.row / 2).toFixed(1)}px, 0)`;
         r.rows.forEach((li, j) => {
           const o = (1 - 0.5 * clamp01(Math.abs(j - f))).toFixed(2);
           if (r.lastO[j] !== o) { r.lastO[j] = o; li.style.setProperty('--o', o); }
