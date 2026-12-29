@@ -84,11 +84,8 @@
 .mx-home .mx-faq { padding-block: clamp(12px, 3.2svh, 36px); }
 @media (min-width: 1001px) { .mx-home .mx-faq summary { font-size: min(var(--fs-h2), 4svh); letter-spacing: -0.01em; } }
 
-/* Contact and footer: a screen each. */
+/* Contact: a screen. The footer's own screen is in mix.css, for every page. */
 .mx-home .mx-contact { box-sizing: border-box; padding-bottom: clamp(84px, 11svh, 128px); }
-.mx-home .ed-footer.ft { min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; }
-.mx-home .ft__row { flex: none; padding: calc(var(--s-top) + 3svh) var(--edge) 32px; }
-.mx-home .ft__addr { padding-bottom: clamp(24px, 6svh, 72px); }
 
 @media (max-height: 760px) and (min-width: 761px) {
   .mx-home .mx-price__side { display: none; }
@@ -147,9 +144,6 @@
   .mx-home .mx-faqs > .ed-wrap { grid-template-rows: auto minmax(0, 1fr); gap: var(--s-gap); }
   .mx-home .mx-faqs__list { align-self: start; max-height: calc(100svh - var(--s-top) - var(--s-end) - 64px); }
   .mx-home .mx-faq summary { font-size: 1.2rem; } .mx-home .mx-faq p { font-size: var(--fs-small); margin-top: 12px; }
-  .mx-home .ft__nav { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: max-content; align-items: start; gap: 12px 16px; }
-  .mx-home .ft__nav a { display: block; height: auto; }
-  .mx-home .ft__row { row-gap: 20px; } .mx-home .ft__addr { padding-bottom: 8px; }
   /* Without paging, Why Solertic is a plain list here. */
   .mx-home .mx-why__grid { grid-template-columns: 1fr; }
   .mx-home .mx-why__item .mx-art { height: 120px; flex: none; }

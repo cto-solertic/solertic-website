@@ -147,6 +147,8 @@
     const run = () => { measureTones(); chrome(scrollY); };
     run();
     addEventListener('scroll', () => chrome(scrollY), { passive: true });
+    // The page can still change height after this (fonts, the team opening), so measure again when it does.
+    new ResizeObserver(run).observe(document.body);
     addEventListener('resize', run);
     return;
   }
@@ -359,7 +361,8 @@
     pages = [];
     if (pager) for (const sec of [...$$('main > section'), $('.ed-footer')]) {
       const page = y => { y = Math.round(Math.min(maxScroll, Math.max(0, y))); const p = pages[pages.length - 1]; if (!p || y > p.y + 2) pages.push({ y, sec }); };
-      const roll = rolls.find(r => r.el === sec), top = docTop(sec), more = sec.offsetHeight - vh, parts = more > 8 ? Math.ceil(more / (vh * 0.8)) : 0;
+      const roll = rolls.find(r => r.el === sec), top = docTop(sec), more = sec.offsetHeight - vh - (sec.contains(footMark) ? parseFloat(getComputedStyle(footMark).paddingBottom) : 0),  // room under the wordmark is no page of its own
+        parts = more > 8 ? Math.ceil(more / (vh * 0.8)) : 0;
       if (roll) for (let k = 0; k < roll.n; k++) page(roll.pin.start + (roll.pin.end - roll.pin.start) * k / (roll.n - 1));
       else for (let k = 0; k <= parts; k++) page(top + (parts ? more * k / parts : 0));
     }

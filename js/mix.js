@@ -450,7 +450,8 @@
       if (sec === hero) page(0, sec);
       else if (roll) for (let k = 0; k < roll.n; k++) page(roll.pin.start + (roll.pin.end - roll.pin.start) * k / (roll.n - 1), sec);
       else {
-        const top = docTop(sec), more = sec.offsetHeight - vh, parts = more > 8 ? Math.ceil(more / (vh * 0.8)) : 0;
+        const top = docTop(sec), more = sec.offsetHeight - vh - (sec.contains(footMark) ? parseFloat(getComputedStyle(footMark).paddingBottom) : 0),  // room under the wordmark is no page of its own
+        parts = more > 8 ? Math.ceil(more / (vh * 0.8)) : 0;
         for (let k = 0; k <= parts; k++) page(top + (parts ? more * k / parts : 0), sec);
       }
     }
