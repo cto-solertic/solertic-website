@@ -142,7 +142,7 @@ def handover():
     out += t('b', 72, 318, 'Your accounts', 6) + p('d', 'M72 344H270M72 366H214', 7)
     # The lock and its key.
     out += p('t1', disc(424, 332, 52), 7) + p('d', disc(424, 332, 42), 8)
-    key = p('k', 'M0 -34a17 17 0 1 1 -.1 0zM0 -24a7 7 0 1 0 .1 0z', 9, ' fill-rule="evenodd"') + p('k', 'M-4 -2H4V32H15V25H11V19H4', 9)
+    key = p('k', 'M0 -34a17 17 0 1 1 -.1 0zM0 -24a7 7 0 1 0 .1 0z', 9, ' fill-rule="evenodd"') + p('k', 'M-3.500 -2H3.500V15H12V21H3.500V25H12V31H-3.500z', 9)
     return out + at(424, 332, key, 'key')
 
 
