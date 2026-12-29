@@ -59,6 +59,7 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
   the services are on the left, well apart, and the line about the one in view opens under its title (on phones too, where
   the pictures sit under the list).
 - The titles in What We Do and How We Work are buttons too: pressing one goes to its step (`goStep` in `js/mix.js`).
+- What We Stand For on About has the layout of How We Work, with its own drawings (`STAND` in `js/sketches.js`).
 - The wall's columns stay about 4 to a desktop screen, so no picture is enlarged and blurry.
 - We Work With is two halves, edge to edge, both on the same sky with a big blue letter (s, r). Pointed at, a half fills
   with the dot's blue and its words and letter turn white.

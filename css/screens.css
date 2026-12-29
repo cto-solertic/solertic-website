@@ -196,9 +196,4 @@
     linear-gradient(rgb(169 217 255 / 0.14), rgb(205 233 255 / 0.14)); }
 }
 
-/* What We Do and How We Work: the titles are buttons. The area to press fills the row, so there are no dead gaps. */
-.mx-roll__btn { position: relative; display: block; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; white-space: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.mx-roll__btn::before { content: ""; position: absolute; left: -12px; right: -24px; top: 50%; height: var(--roll-row); translate: 0 -50%; }
-.mx-roll__btn:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
-@media (hover: hover) and (pointer: fine) { .mx-home.mx-live .mx-roll__track li:not(.is-on):has(.mx-roll__btn:hover) { opacity: 0.85; } }
 @media (max-width: 760px) { .mx-home.mx-live #services .mx-roll__btn::before { height: calc(100% + var(--svc-gap)); } }

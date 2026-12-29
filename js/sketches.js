@@ -1,7 +1,7 @@
-// Line illustrations for "How it works": one per step, above the step's paragraph.
+// Line illustrations for How We Work (homepage) and What We Stand For (About): one per step, above its paragraph.
 // Drawn in the site's icon style: sharp outline, one thin weight, flat line ends, mitred corners,
 // square geometry (after the brand's square dot). Each one draws itself in fast when its step arrives.
-// Used by js/mix.js (homepage) and js/page.js (About, #how-we-work): window.SolerticSketches.attach(sectionEl, noteEl)
+// Used by js/mix.js (homepage) and js/page.js (About, #what-we-stand-for): window.SolerticSketches.attach(sectionEl, noteEl)
 // returns { show(i) }.
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
@@ -61,33 +61,54 @@
     ],
   ];
 
-  // About, "How we work": five steps. Choosing, the written quote and the handover share the homepage's
-  // drawings; the review and the care plan have their own.
-  const REVIEW = [
-    // We build, you review: the site in a browser window, your comments pinned on it, and your approval.
-    'M14 32 H150 V128 H14 Z', 'M14 44 H150', 'M20 38 H24', 'M28 38 H32', 'M36 38 H40',
-    'M24 54 H140 V74 H24 Z', 'M34 62 H84',
-    'M24 84 H78 V118 H24 Z', 'M32 96 H66', 'M32 104 H60',
-    'M88 84 H140 V118 H88 Z', 'M96 96 H130', 'M96 104 H122',
-    'M58 70 H80 V84 H68 L63 89 V84 H58 Z', 'M63 77 H75',
-    'M118 106 H140 V120 H128 L123 125 V120 H118 Z', 'M123 113 H135',
-    'M186 46 A9 9 0 1 0 204 46 A9 9 0 1 0 186 46', 'M174 78 Q195 58 216 78',
-    'M166 96 H224 V124 H192 L184 134 V124 H166 Z', 'M183 110 L190 117 L206 101',
+  // About, "What We Stand For": one per value.
+  const STAND = [
+    // 1. One team, start to finish: brand, website, data and AI around one named lead; under them,
+    //    the project's line from its start to its end.
+    [
+      'M108 46 A12 12 0 1 0 132 46 A12 12 0 1 0 108 46', 'M96 92 Q98 66 120 66 Q142 66 144 92 Z', 'fill:M116 78 H124 V86 H116 Z',
+      'M68 32 H86 V46 H98', 'M172 32 H154 V46 H142', 'M68 98 H86 V84 H94', 'M172 98 H154 V84 H146',
+      'M16 12 H68 V52 H16 Z', 'M28 42 L46 20 L56 28 L38 42 Z', 'M41 26 L51 34',
+      'M172 12 H224 V52 H172 Z', 'M172 22 H224', 'M178 17 H182', 'M186 17 H190', 'M180 32 H204', 'M180 42 H214',
+      'M16 78 H68 V118 H16 Z', 'M26 110 V98 H34 V110', 'M38 110 V90 H46 V110', 'fill:M50 86 H58 V110 H50 Z', 'M24 110 H60',
+      'M172 78 H224 V118 H172 Z', 'M186 88 H210 V108 H186 Z', 'M194 94 L202 98 L194 102 Z', 'M192 82 V88', 'M204 82 V88', 'M192 108 V114', 'M204 108 V114',
+      'M16 136 H28 V148 H16 Z', 'M28 142 H212', 'M88 136 V148', 'M150 136 V148', 'fill:M212 136 H224 V148 H212 Z',
+    ],
+    // 2. Clear scope, fixed price: what is included (ticked) and what is not (crossed), the price on
+    //    its tag, and the lock that keeps it there.
+    [
+      'M20 14 H122 V146 H20 Z', 'M34 30 H82', 'fill:M100 26 H108 V34 H100 Z',
+      'M34 52 L39 57 L48 46', 'M58 52 H106', 'M34 70 L39 75 L48 64', 'M58 70 H98', 'M34 88 L39 93 L48 82', 'M58 88 H104',
+      'M34 104 H108', 'M35 117 L46 128', 'M46 117 L35 128', 'M58 122 H92',
+      'M142 44 L162 22 H226 V66 H162 Z', 'M155 40 H163 V48 H155 Z',
+      'M206 34 H188 V44 H206 V54 H188', 'M197 28 V34', 'M197 54 V60',
+      'M160 102 H214 V146 H160 Z', 'M171 102 V92 A16 16 0 0 1 203 92 V102', 'fill:M182 116 H192 V126 H182 Z', 'M187 126 V136',
+    ],
+    // 3. Proven, not promised: the dated test report, its result line by line, the seal of the second
+    //    specialist who checked it, and a page weighed.
+    [
+      'M18 12 H106 L126 32 V148 H18 Z', 'M106 12 V32 H126', 'M32 28 H78', 'M32 38 H60',
+      'M32 56 L37 61 L46 50', 'M56 56 H112', 'M32 76 L37 81 L46 70', 'M56 76 H102', 'M32 96 L37 101 L46 90', 'M56 96 H108',
+      'M32 134 V122 H42 V134', 'M50 134 V116 H60 V134', 'M68 134 V126 H78 V134', 'fill:M86 112 H96 V134 H86 Z', 'M28 134 H112',
+      'M154 44 A30 30 0 1 0 214 44 A30 30 0 1 0 154 44', 'M162 44 A22 22 0 1 0 206 44 A22 22 0 1 0 162 44',
+      'M174 44 L182 52 L196 36', 'M168 70 V100 L184 90 L200 100 V70',
+      'M144 124 H224 V138 H144 Z', 'fill:M144 124 H172 V138 H144 Z', 'M184 118 V144', 'M204 118 V144',
+    ],
+    // 4. Ready on day one, yours for good: your site running in your own account, day one on the
+    //    calendar, and the key, which stays with you.
+    [
+      'M26 26 H142 V104 H26 Z', 'M12 104 H156 L146 120 H22 Z', 'M70 104 V110 H98 V104',
+      'M38 38 H130 V50 H38 Z', 'M44 44 H62', 'fill:M118 41 H124 V47 H118 Z',
+      'M47 66 A8 8 0 1 0 63 66 A8 8 0 1 0 47 66', 'M40 92 Q42 78 55 78 Q68 78 70 92 Z',
+      'M82 66 H128', 'M82 76 H116', 'M82 88 L87 93 L96 82',
+      'M172 18 H226 V74 H172 Z', 'M172 32 H226', 'M186 12 V24', 'M212 12 V24', 'M192 46 L200 40 V66', 'M192 66 H208',
+      'M166 112 H194 V140 H166 Z', 'fill:M175 121 H185 V131 H175 Z', 'M194 126 H232', 'M214 126 V138', 'M226 126 V136',
+    ],
   ];
-  const CARE = [
-    // Care, if you want it: the site watched and kept up month by month: uptime, security updates,
-    // fixes, and a regular check-in.
-    'M18 24 H144 V108 H18 Z', 'M81 108 V120', 'M61 120 H101',
-    'fill:M28 34 H36 V42 H28 Z', 'M44 38 H92',
-    'M28 72 H56 L64 54 L74 90 L84 62 L90 72 H134',
-    'M194 26 L222 36 V62 Q222 84 194 96 Q166 84 166 62 V36 Z', 'M182 60 L191 69 L208 52',
-    'M214 130 A16 16 0 1 1 198 114', 'M192 108 L198 114 L192 120',
-    'M24 134 H36 V146 H24 Z', 'M42 134 H54 V146 H42 Z', 'M60 134 H72 V146 H60 Z', 'fill:M78 134 H90 V146 H78 Z', 'M78 134 H90 V146 H78 Z', 'M96 134 H108 V146 H96 Z',
-  ];
-  const SETS = { home: ART, about: [ART[0], ART[1], REVIEW, ART[3], CARE] };
+  const SETS = { process: ART, 'what-we-stand-for': STAND };
 
   const attach = (section, note) => {
-    const art = SETS[section.id === 'how-we-work' ? 'about' : 'home'];
+    const art = SETS[section.id] || ART;
     const side = document.createElement('div');
     side.className = 'mx-roll__side';
     note.replaceWith(side);

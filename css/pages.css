@@ -329,14 +329,6 @@ html.pg.tone-black .ed-header { background: var(--navy); }
 .pg-sticky-pair figure { grid-column: 7 / -1; margin: 0; position: sticky; top: calc(var(--ed-head-h) + 32px); border-radius: 4px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--navy); }
 .pg-sticky-pair figure img { width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 900px) { .pg-sticky-pair__text, .pg-sticky-pair figure { grid-column: 1 / -1; } .pg-sticky-pair figure { position: static; aspect-ratio: 16 / 10; } }
-.pg-principles { --n: 4; }
-.mx-live .pg-principles { --roll-x: calc(var(--edge) + var(--roll-fs) * 0.42); }
-html:not(.mx-live) .pg-principles .mx-roll__pics { display: none; }
-.pg-principles .mx-roll__strip img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; height: auto; }
-@media (max-width: 760px) {
-  .mx-live .pg-principles .mx-roll__note { display: block; left: var(--edge); right: var(--edge); top: auto; width: auto; font-size: var(--fs-small); bottom: calc((100vw - 2 * var(--edge)) * 0.625 + var(--edge) + 56px); }
-  .pg-principles .mx-roll__strip img { aspect-ratio: 16 / 10; }
-}
 .pg-team-list { margin-top: clamp(40px, 5vw, 72px); display: grid; }
 .pg-team-list > div { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter); align-items: baseline; padding-block: clamp(20px, 2.4vw, 36px); position: relative; }
 .pg-team-list > div::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: rgb(11 31 69 / 0.14); transform-origin: 0 0; transform: scaleX(var(--d, 1)); }
@@ -420,24 +412,26 @@ ul.pg-card-social {
   .ab-sky .mx-art path { stroke-width: 3; }
 }
 .pg-people--compact .pg-tile { font-size: clamp(3rem, 1rem + 6vw, 8rem); }
-/* The four values are long: size them so the longest fits beside the picture. */
-.mx-live .pg-principles { --roll-fs: calc(var(--fs-page-title) * 0.72); }
 @media (max-width: 900px) { .ab-split > h2, .ab-list { grid-column: 1 / -1; } }
 
 
-/* What we stand for, phones: no roll. Each value is a title with its paragraph under it, in order;
-   the script still runs but its transforms and fades are overridden here. */
+/* The statement above it: lines of even length, so no word is left alone on the last one. */
+[aria-labelledby="manifesto-title"] .ed-statement { text-wrap: balance; }
+
+/* What We Stand For: the layout of How We Work on the homepage. The dot fills the screen, the four values are on
+   the left (each a button), and the one in view has its drawing (js/sketches.js) and its paragraph on the right. */
+.pg-principles { --n: 4; }
+.mx-live .pg-principles { --roll-fs: min(calc(var(--fs-page-title) * 0.72), 3.2vw); --roll-line: max(50%, calc(160px + 3.5 * var(--roll-row))); }
+.mx-live .pg-principles .mx-roll__window { -webkit-mask-image: none; mask-image: none; }
+.mx-live .pg-principles .mx-roll__side { width: min(34%, 500px); }
+.mx-live .pg-principles .mx-roll__side .mx-roll__note { max-width: 44ch; font-size: var(--fs-small); }
+.mx-live .pg-principles .mx-roll__art { width: min(100%, 400px, calc((100svh - 400px) * 1.5)); }
 @media (max-width: 760px) {
-  .mx-live .pg-principles { height: auto; padding-block: var(--ed-section, 96px); }
-  .mx-live .pg-principles .mx-roll__stage { position: static; height: auto; overflow: visible; padding: 0 var(--edge); }
-  .mx-live .pg-principles .mx-roll__label { position: static; margin: 0 0 var(--space-8); font: 500 clamp(2.25rem, 10vw, 3rem) / 1 var(--font-title); letter-spacing: -0.02em; }
-  .mx-live .pg-principles .mx-roll__window { position: static; width: auto; height: auto; overflow: visible; -webkit-mask-image: none; mask-image: none; }
-  .mx-live .pg-principles .mx-roll__track { position: static; transform: none !important; display: grid; gap: var(--space-8); }
-  .mx-live .pg-principles .mx-roll__track li { display: block; height: auto; opacity: 1 !important; }
-  .mx-live .pg-principles .mx-roll__track h3 { white-space: normal; font: 500 var(--fs-h2) / 1.1 var(--font-title); letter-spacing: -0.01em; }
-  .mx-live .pg-principles .mx-roll__track p { position: static; width: auto; height: auto; overflow: visible; clip: auto; margin-top: var(--space-3); font: 300 var(--fs-body) / 1.45 var(--font-text); }
-  .mx-live .pg-principles .mx-roll__note, .mx-live .pg-principles .mx-roll__pics,
-  .mx-live .pg-principles .mx-roll__marker, .mx-live .pg-principles .mx-roll__count { display: none; }
+  .mx-live .pg-principles { --roll-fs: min(1.45rem, 5.6vw); }
+  /* Phones: the list stays still under the heading, so the drawing and the longer text have room. */
+  .mx-live .pg-principles .mx-roll__track { top: 142px; transform: none !important; }
+  .mx-live .pg-principles .mx-roll__side { width: auto; }
+  .mx-live .pg-principles .mx-roll__art { width: min(82%, 300px, calc((100svh - 520px) * 1.5)); }
 }
 
 /* --- Insights: articles, guides and videos. The first card is shown large; filters and the

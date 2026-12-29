@@ -228,10 +228,20 @@
     note.setAttribute('aria-hidden', 'true');
     stage.append(note);
     const rows = $$('.mx-roll__track li', el);
-    // How we work (About): a line drawing above each step's paragraph (js/sketches.js).
+    // What We Stand For (About): a line drawing above each step's paragraph (js/sketches.js).
     const art = el.matches('.mx-process') && window.SolerticSketches ? window.SolerticSketches.attach(el, note) : null;
     return { el, stage, rows, track: $('.mx-roll__track', el), note, art, notes: rows.map(li => $('p', li)?.innerHTML || ''),
       count: $('.mx-roll__count b', el), pics: $('.mx-roll__pics', el), strip: $('.mx-roll__strip', el), on: -1, lastO: [] };
+  });
+
+  // Each title is also a button that goes straight to its step (as on the homepage).
+  const goStep = (r, j) => scrollTo({ top: Math.round(r.pin.start + (r.pin.end - r.pin.start) * j / (r.n - 1)), behavior: 'smooth' });
+  for (const r of rolls) r.rows.forEach((li, j) => {
+    const h = $('h3', li), b = document.createElement('button');
+    b.type = 'button'; b.className = 'mx-roll__btn';
+    b.append(...h.childNodes); h.append(b);
+    b.addEventListener('click', () => goStep(r, j));
+    b.addEventListener('focus', () => { if (b.matches(':focus-visible')) goStep(r, j); });
   });
 
   const cards = $$('.pg-card');
@@ -421,6 +431,7 @@
         const first = r.on < 0;
         r.on = on;
         if (r.count) r.count.textContent = on + 1;
+        r.rows.forEach((li, j) => { li.classList.toggle('is-on', j === on); $('button', li).setAttribute('aria-current', j === on ? 'step' : 'false'); });
         r.art?.show(on);
         if (first) r.note.innerHTML = r.notes[on];
         else {
