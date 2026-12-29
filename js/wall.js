@@ -18,11 +18,11 @@
   wall.className = 'wall'; sheet.className = 'wall__sheet'; wall.append(sheet);
 
   let D = null, cols = [], cw = 0, gap = 0, W = 0, vw = 0, vh = 0, H = 0;
-  let px = 0, py = 0, vx = 0, vy = 0, drag = null, moved = 0, filter = '', on = true, paused = false, over = null, last = 0;
+  let px = 0, py = 0, vx = 0, vy = 0, drag = null, moved = 0, filter = '', on = true, paused = false, over = null, last = 0, away = false, leant = 0;
 
   function hang() {
     if (!D || !vw) return;
-    point(null);
+    point(null); wall.classList.remove('is-hung');
     gap = vw < 760 ? 6 : 10;
     const across = vw < 760 ? 2.3 : vw < 1100 ? 3.4 : 4.4;
     cw = Math.round((vw - gap * Math.floor(across)) / across);
@@ -166,9 +166,12 @@
 
   // --- For js/mix.js ----------------------------------------------------------------------------
   // size: the screen, and how far down the pictures go (phones: to the headline). lean: 0 to 1, the wall
-  // tips back as the page leaves it. run: whether it is on screen.
+  // tips back as the page leaves it. run: whether it is on screen. rest: put away (its pictures are some thirty
+  // layers that a phone would otherwise carry along the whole page), and back without hanging itself again.
   const size = (w, h, tall = h) => { if (w === vw && Math.abs(h - vh) < 120 && Math.abs(tall - H) < 120) return; vw = w; vh = h; H = tall; wall.style.width = `${w}px`; wall.style.height = `${h}px`; hang(); };
-  window.SolerticWall = { el: wall, size, run: v => { on = v; if (!v) point(null); }, lean: k => { sheet.style.transform = k ? `perspective(1400px) rotateX(${(k * 24).toFixed(2)}deg) scale(${(1 - k * 0.1).toFixed(4)})` : ''; } };
+  window.SolerticWall = { el: wall, size, run: v => { if (v !== on) { on = v; if (!v) point(null); } },
+    rest: v => { if (v === away) return; away = v; if (v) wall.classList.add('is-hung'); wall.style.display = v ? 'none' : ''; },
+    lean: k => { if (k === leant) return; leant = k; sheet.style.transform = k ? `perspective(1400px) rotateX(${(k * 24).toFixed(2)}deg) scale(${(1 - k * 0.1).toFixed(4)})` : ''; } };
   if (still) {
     panel.append(wall);
     const fit = () => { const t = $('.mx-hero__title'); size(panel.offsetWidth, panel.offsetHeight, innerWidth <= 760 ? Math.max(200, t.offsetTop) : panel.offsetHeight); };

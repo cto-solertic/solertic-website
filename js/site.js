@@ -143,14 +143,15 @@ addEventListener('load', () => {
   const clear = c => c === 'transparent' || /,\s*0\)$|\/\s*0\)$/.test(c);
   // Blocks with words of their own, and nothing solid between them and the square (a door is solid
   // until it is pointed at, so it is asked again each time).
-  let blocks = [];
+  let blocks = [], secs = [];
   const collect = () => {
     blocks = [...main.querySelectorAll('*')].filter(el => {
       if (!el.matches('.mx-roll__note, .mx-roll__art') && (el instanceof SVGElement || ![...el.childNodes].some(n => n.nodeType === 3 && n.data.trim()))) return false;
       if (el.closest('.mx-hero, .ed-about__mark, [data-dot-hug]')) return false;
       for (let p = el; p && p !== main; p = p.parentElement) if (!p.matches('.mx-door') && !clear(getComputedStyle(p).backgroundColor)) return false;
       return true;
-    }).map(el => ({ el, door: el.closest('.mx-door'), on: false }));
+    }).map(el => ({ el, door: el.closest('.mx-door'), sec: el.closest('main > *'), on: false }));
+    secs = [...new Set(blocks.map(b => b.sec))];
   };
   let dot = null, seen = '', navy = false;
   const tick = () => {
@@ -165,10 +166,13 @@ addEventListener('load', () => {
       const top = foot.getBoundingClientRect().top, over = small && d.top + d.height / 2 > top;
       if (over !== navy) { navy = over; dot.classList.toggle('is-navy', over); }
     }
-    const rects = off ? null : blocks.map(b => b.el.getBoundingClientRect());
+    // Only the sections the square is over are looked at more closely: on a phone, measuring every word on
+    // the page for each frame made scrolling heavy.
+    const near = new Set(off ? [] : secs.filter(s => { const r = s.getBoundingClientRect(); return r.top < Math.min(d.bottom, innerHeight) && r.bottom > Math.max(d.top, 0); }));
+    const rects = off ? null : blocks.map(b => near.has(b.sec) ? b.el.getBoundingClientRect() : null);
     blocks.forEach((b, i) => {
       let on = false;
-      if (rects && !(b.door && !b.door.matches('.is-filled'))) {
+      if (rects && rects[i] && !(b.door && !b.door.matches('.is-filled'))) {
         const r = rects[i];
         // Only the part of the block that is on screen counts.
         const top = Math.max(r.top, 0), bottom = Math.min(r.bottom, innerHeight);

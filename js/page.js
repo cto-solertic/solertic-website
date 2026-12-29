@@ -371,29 +371,34 @@
       const p = s.at + d;
       return { ...s.rest, y: s.rest.y - (p - Math.min(Math.max(p, s.pin.start), s.pin.end)) };
     };
-    let rc, shift;
-    if (sy <= first.at) { rc = follow(first, sy - first.at); shift = shiftOf(first, sy, y); }
-    else if (sy >= last.at) { rc = follow(last, sy - last.at); shift = shiftOf(last, sy, y); }
+    let rc, shift, by; // by: the stop it is resting on, or heading for
+    if (sy <= first.at) { rc = follow(first, sy - first.at); shift = shiftOf(first, sy, y); by = first; }
+    else if (sy >= last.at) { rc = follow(last, sy - last.at); shift = shiftOf(last, sy, y); by = last; }
     else {
       let i = 0;
       while (sy >= stops[i + 1].at) i++;
       const a = stops[i], b = stops[i + 1];
       const len = b.at - a.at, d = sy - a.at;
       const hold = a.hold != null ? Math.min(a.hold, len * 0.85) : Math.min(vh * 0.06, len * 0.1);
-      if (d <= hold) { rc = follow(a, d); shift = shiftOf(a, sy, y); }
+      if (d <= hold) { rc = follow(a, d); shift = shiftOf(a, sy, y); by = a; }
       else {
         const t = clamp01((d - hold) / (len - hold));
         let from = follow(a, hold);
         if (from.y + from.h < 0 || from.y > vh) from = { x: b.rest.x + b.rest.w / 2, y: b.rest.y + b.rest.h / 2, w: 0, h: 0, r: 0 };
         rc = travel(from, b.rest, t);
         shift = lerp(shiftOf(a, sy, y), shiftOf(b, sy, y), t);
+        by = t < 0.5 ? a : b;
       }
     }
-    return { ...rc, y: rc.y + shift, base: rc.y };
+    return { ...rc, y: rc.y + shift, base: rc.y, page: !by.pinned };
   }
 
-  const paint = rc => {
-    dot.style.transform = `translate3d(${rc.x.toFixed(2)}px, ${rc.y.toFixed(2)}px, 0)`;
+  // Resting on something that scrolls, the dot is part of the page and the browser moves the two together, so it
+  // never trembles against the words on a phone. On a pinned stage it is fixed to the screen, like the stage.
+  let onPage = null;
+  const paint = (rc, y) => {
+    if (rc.page !== onPage) { onPage = rc.page; dot.style.position = onPage ? 'absolute' : ''; }
+    dot.style.transform = `translate3d(${rc.x.toFixed(2)}px, ${(rc.y + (onPage ? y : 0)).toFixed(2)}px, 0)`;
     dot.style.width = `${Math.max(0, rc.w).toFixed(2)}px`;
     dot.style.height = `${Math.max(0, rc.h).toFixed(2)}px`;
     // Brand: squares round at 14% of their width, to the nearest whole pixel.
@@ -492,7 +497,7 @@
       const w = rc.w * fx / n, h = rc.h * fy / n;
       rc.x -= (w - rc.w) / 2; rc.y -= (h - rc.h) / 2; rc.w = w; rc.h = h;
     }
-    paint(rc);
+    paint(rc, y);
     const off = offs.some(o => sy > o.a && sy < o.b);
     if (off !== isOff) { dot.style.filter = off ? 'opacity(0)' : ''; isOff = off; }
     if (small !== isAbove) { dot.style.zIndex = small ? 3 : ''; isAbove = small; }

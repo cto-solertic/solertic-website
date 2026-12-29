@@ -494,7 +494,9 @@
     return { ...rc, y: rc.y + shift, base: rc.y };
   }
 
+  let dotBox = { left: 0, top: 0, right: 0, bottom: 0 }; // where it was last drawn: asking the page would make it lay itself out again
   const paint = rc => {
+    dotBox = { left: rc.x, top: rc.y, right: rc.x + rc.w, bottom: rc.y + rc.h };
     dot.style.transform = `translate3d(${rc.x.toFixed(2)}px, ${rc.y.toFixed(2)}px, 0)`;
     dot.style.width = `${Math.max(0, rc.w).toFixed(2)}px`;
     dot.style.height = `${Math.max(0, rc.h).toFixed(2)}px`;
@@ -516,6 +518,7 @@
       const k = +(1 - clamp01((sy - L.hero.len) / (vh * 0.35))).toFixed(3);
       if (k !== reelK) { reelK = k; reel.style.opacity = k; reel.style.visibility = k > 0 ? '' : 'hidden'; }
       wall.run(k > 0 && !gliding);
+      wall.rest(sy > L.hero.len + vh * 2.5);
       wall.lean(+clamp01(sy / (L.hero.len + vh * 0.35)).toFixed(3));
     }
 
@@ -653,15 +656,15 @@
     let t;
     // The About S is white while the dot covers it, navy otherwise.
     if (aboutMark) {
-      const d = dot.getBoundingClientRect(), b = aboutMark.getBoundingClientRect();
+      const d = dotBox, b = aboutMark.getBoundingClientRect();
       const ix = Math.max(0, Math.min(d.right, b.right) - Math.max(d.left, b.left)), iy = Math.max(0, Math.min(d.bottom, b.bottom) - Math.max(d.top, b.top));
       const on = ix * iy > b.width * b.height * 0.8;
       if (on !== markOn) { markOn = on; aboutMark.classList.toggle('is-on', on); }
     }
     // The hero text is navy on the sky over the slides, and on the white page. It turns white only while
     // the dot behind it has gone blue.
-    if (heroText.length) {
-      const d = dot.getBoundingClientRect(), b = heroText[0].getBoundingClientRect();
+    if (heroText.length && y < L.hero.len + vh) {
+      const d = dotBox, b = heroText[0].getBoundingClientRect();
       const ix = Math.max(0, Math.min(d.right, b.right) - Math.max(d.left, b.left)), iy = Math.max(0, Math.min(d.bottom, b.bottom) - Math.max(d.top, b.top));
       const ink = (!reel || reelK < 0.5) && ix * iy > b.width * b.height * 0.6 ? 'light' : 'dark';
       if (ink !== heroInk) { heroInk = ink; for (const el of heroText) el.classList.toggle('is-light', ink === 'light'); }
@@ -723,12 +726,22 @@
   // finding a word) is left alone and then settles on the nearest page.
   // The move is a spring: it answers at once, lands softly, and a second scroll on the way simply carries on
   // to the page after. While it runs, it draws each frame itself, so nothing trails behind the page.
-  let gliding = false, aim = 0, turnedAt = 0;
+  // On a touch screen the page follows the finger first (grab), and the spring takes over when it lets go.
+  let gliding = false, aim = 0, turnedAt = 0, grab = null;
   const nearest = (y = scrollY) => L.pages.reduce((b, p, i) => Math.abs(p.y - y) < Math.abs(L.pages[b].y - y) ? i : b, 0);
   const glide = { y: 0, v: 0, w: 9, t: 0 };
   const step = now => {
     const dt = Math.min(0.034, Math.max(0.001, (now - glide.t) / 1000)), w = glide.w;
     glide.t = now;
+    if (grab) {
+      if (Math.abs(grab.y - glide.y) > 0.1) {
+        glide.y = grab.y;
+        scrollTo({ top: glide.y, behavior: 'instant' });
+        sy = scrollY; sv = 0;
+        draw(sy, sy, dt); chrome(sy);
+      }
+      return requestAnimationFrame(step);
+    }
     const to = L.pages[Math.min(aim, L.pages.length - 1)].y, x = glide.y - to, c = (glide.v + w * x) * dt, k = Math.exp(-w * dt);
     glide.v = (glide.v - w * c) * k;
     glide.y = to + (x + c) * k;
@@ -789,16 +802,49 @@
       else low = Math.min(low, rate);
     }, { passive: false });
 
+    // Touch: the page stays under the finger, up to the page before or after. Let go, and it carries on at the
+    // finger's own speed to the next page, or goes back if the finger hardly moved or turned round.
     let t0 = null;
-    addEventListener('touchstart', e => { t0 = e.touches.length === 1 && !busy() ? { x: e.touches[0].clientX, y: e.touches[0].clientY, axis: '', done: false } : null; }, { passive: true });
+    const speedOf = (now, trail) => { const a = trail.find(p => now - p.t < 90), b = trail[trail.length - 1]; return a && b && b.t - a.t > 4 && now - b.t < 80 ? (a.y - b.y) / (b.t - a.t) * 1000 : 0; };
+    const letGo = now => {
+      const t = t0; t0 = null;
+      if (!t || !grab) return;
+      const v = now === null ? 0 : speedOf(now, t.trail), dy = t.y - t.trail[t.trail.length - 1].y;
+      const way = now === null ? 0 : Math.abs(v) > 200 ? (v * dy > 0 ? Math.sign(v) : 0) : Math.abs(dy) > 50 ? Math.sign(dy) : 0;
+      aim = Math.max(0, Math.min(L.pages.length - 1, t.base + way));
+      const left = L.pages[aim].y - glide.y, d = Math.abs(left);
+      glide.w = d < vh * 0.6 ? 10.5 : 9;
+      glide.v = v * left > 0 ? Math.sign(v) * Math.min(Math.abs(v), glide.w * d) : 0; // never past the page
+      turnedAt = performance.now();
+      grab = null;
+    };
+    addEventListener('touchstart', e => {
+      if (grab) letGo(null);
+      const p = e.touches[0];
+      t0 = e.touches.length === 1 && !busy() ? { x: p.clientX, y: p.clientY, axis: '', trail: [{ t: e.timeStamp, y: p.clientY }] } : null;
+    }, { passive: true });
     addEventListener('touchmove', e => {
-      if (!t0 || e.touches.length > 1) { t0 = null; return; }
-      const dx = t0.x - e.touches[0].clientX, dy = t0.y - e.touches[0].clientY;
-      if (!t0.axis && Math.hypot(dx, dy) > 4) t0.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : inner(e.target, dy) ? 'in' : 'y';
+      if (!t0) return;
+      if (e.touches.length > 1) { letGo(null); t0 = null; return; }
+      const p = e.touches[0], dx = t0.x - p.clientX, dy = t0.y - p.clientY;
+      if (!t0.axis && Math.hypot(dx, dy) > 4) {
+        t0.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : inner(e.target, dy) ? 'in' : 'y';
+        if (t0.axis === 'y') {
+          const y = scrollY, at = i => L.pages[Math.max(0, Math.min(L.pages.length - 1, i))].y;
+          t0.base = gliding ? aim : nearest();
+          t0.from = y + p.clientY; // so nothing jumps when the finger takes hold
+          grab = { y, lo: Math.min(y, at(t0.base - 1)), hi: Math.max(y, at(t0.base + 1)) };
+          if (!gliding) { gliding = true; Object.assign(glide, { y, v: 0, t: performance.now() }); requestAnimationFrame(step); }
+        }
+      }
       if (t0.axis !== 'y') return;
       if (e.cancelable) e.preventDefault();
-      if (!t0.done && Math.abs(dy) > 24) { t0.done = true; turn(Math.sign(dy)); }
+      t0.trail.push({ t: e.timeStamp, y: p.clientY });
+      if (t0.trail.length > 12) t0.trail.shift();
+      grab.y = Math.min(grab.hi, Math.max(grab.lo, t0.from - p.clientY));
     }, { passive: false });
+    addEventListener('touchend', e => letGo(e.timeStamp), { passive: true });
+    addEventListener('touchcancel', () => letGo(null), { passive: true });
 
     addEventListener('keydown', e => {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || busy() || e.target.closest?.('input, select, textarea, [contenteditable]')) return;
