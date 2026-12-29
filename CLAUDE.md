@@ -29,8 +29,8 @@ README.md explains the pages and how to build them; DESIGN.md explains the desig
 ## Checking
 
 Look at every visual change at 1440x900 and 390x844 before showing it, and with reduced motion on for
-anything that moves. On the homepage, also check the opening: one scroll fills the screen with the
-slides, the next lands on We Work With, and scrolling up goes back the same way.
+anything that moves. On the homepage, also check the opening: the slides fill the screen from the
+start, one scroll lands on We Work With, and scrolling up goes back the same way.
 
 Chrome's phone mode is not an iPhone. Check layout changes in WebKit (Safari's engine) as well, at
 390x664, the screen left once Safari's bars show: `apt-get install webkit2gtk-driver xvfb` gives one here.
@@ -48,6 +48,8 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
 - Navy words turn white while the big dot is behind them (`.on-dot`, `js/site.js`).
 - The blue dot travels through the page. Do not change how it moves unless asked.
 - Line drawings have no white fills.
+- The landing slides sit under a smooth sky veil (#A9D9FF to #EAF6FF) with navy words on it, lined up with
+  the logo. Keep every word there at 4.5:1 or more over the darkest picture.
 - Landing slide tiles stay landscape, so no picture is enlarged and blurry.
 - Every page but Contact ends with the same closing section (`CLOSING` in `source/seo.py`).
 - Change only the section that was asked about; ask before redesigning anything else.

@@ -1,7 +1,7 @@
 // Mixed route, the homepage (index.html): the editorial layout, with the blue dot travelling it.
 //
 // One smoothed scroll value (a critically damped spring) drives everything:
-//   - the dot-hero growing to full screen (the opening itself runs by time: see intro)
+//   - the dot-hero, full screen, shrinking away (the opening itself runs by time: see intro)
 //   - words darkening as you read
 //   - two pinned "rolls" whose titles move up through one line (Services, Process)
 //   - the drifting gallery, the opening image, the rising footer wordmark
@@ -178,8 +178,8 @@
     () => [[1, 1, 2, 2], [3, 1, 1, 1], [4, 1, 1, 1], [3, 2, 1, 1], [4, 2, 1, 1]],
     () => [[3, 1, 2, 2], [1, 1, 1, 1], [2, 1, 1, 1], [1, 2, 1, 1], [2, 2, 1, 1]],
   ];
-  // The space above the headline, as a share of the panel's height: at rest, and once it fills the
-  // screen. Null on wide screens, and where too little is left (a phone on its side): then the
+  // The space above the headline, as a share of the screen's height.
+  // Null on wide screens, and where too little is left (a phone on its side): then the
   // pictures fill the whole panel.
   const heroZone = () => {
     const h1 = $('.mx-hero__title h1'), stage = $('.mx-hero__stage'), box = $('.mx-hero__panel');
@@ -187,7 +187,7 @@
     const title = h1.parentElement; // offsets, not rects: the opening moves the title as it fades in
     const end = title.offsetTop + h1.offsetTop - 20;
     if (end - box.offsetTop < 90) return null;
-    return { rest: (end - box.offsetTop) / box.offsetHeight, full: end / stage.offsetHeight, h: end };
+    return { full: end / stage.offsetHeight, h: end };
   };
   const heroGrid = (p, W, H, turn = 0) => {
     const zone = heroZone();
@@ -410,7 +410,7 @@
     if (reel) reel.classList.toggle('dot__reel--top', !!L.zone);
     maxScroll = Math.max(0, html.scrollHeight - vh);
     const heroPin = { start: 0, end: Math.max(1, hero.offsetHeight - vh) };
-    L.hero = { len: heroPin.end, r: Math.min(18, Math.max(10, vw * 0.012)) };
+    L.hero = { len: heroPin.end, hold: heroPin.end * 0.3 };
 
     for (const s of scrubs) { s.top = docTop(s.el); s.h = s.el.offsetHeight; }
     for (const r of rolls) {
@@ -461,8 +461,8 @@
     };
     const pinned = (rect, at, pin, kind) => ({ at, pinned: true, pin, kind, rest: rect });
     stops = []; L.offs = [];
-    stops.push(pinned({ x: panel.offsetLeft, y: panel.offsetTop, w: panel.offsetWidth, h: panel.offsetHeight, r: L.hero.r }, 0, heroPin, 'hero'));
-    stops.push(pinned(full, L.hero.len * 0.85, heroPin, 'expand'));
+    stops.push(pinned({ x: panel.offsetLeft, y: panel.offsetTop, w: panel.offsetWidth, h: panel.offsetHeight, r: 0 }, 0, heroPin, 'hero'));
+    stops.push(pinned(full, L.hero.hold, heroPin, 'expand'));
     const stopsIn = $$('.mx-stop').filter(el => el !== doorStop);
     // It reaches the title as the doors come into view and stays there while they pass.
     if (doorStop) stops.push({ ...free(doorStop, docTop(doorStop) - vh * 0.3), hold: $('.mx-doors__grid').offsetHeight * 0.9 });
@@ -554,14 +554,12 @@
   let prev = null, vel = { x: 0, y: 0 }, isAbove = null, isOff = false;
 
   function draw(sy, y, dt) {
-    // Opening: the dot-hero grows to the full screen as you scroll (the logo is already in the header).
-    const e = inOut(clamp01(sy / (L.hero.len * 0.85)));
-    // The navy ground goes once the dot covers the whole screen, so the page
+    // The dot-hero fills the screen from the start, so the navy ground of the opening can go: the page
     // behind it is white when the dot shrinks away.
-    band.style.visibility = e > 0.999 ? 'hidden' : '';
+    band.style.visibility = 'hidden';
     // The reel holds through the hero, then gives way to the blue as the dot shrinks away.
     if (reel) {
-      if (L.zone) set(reel, '--pics', `${((L.zone.rest + (L.zone.full - L.zone.rest) * e) * 100).toFixed(2)}%`);
+      if (L.zone) set(reel, '--pics', `${(L.zone.full * 100).toFixed(2)}%`);
       const k = +(1 - clamp01((sy - L.hero.len) / (vh * 0.35))).toFixed(3);
       if (k !== reelK) { reelK = k; reel.style.opacity = k; reel.style.visibility = k > 0 ? '' : 'hidden'; }
       reelOn = k > 0;
@@ -678,21 +676,16 @@
       const on = ix * iy > b.width * b.height * 0.8;
       if (on !== markOn) { markOn = on; aboutMark.classList.toggle('is-on', on); }
     }
-    // The hero text is white while the reel or the blue is behind it. Once the dot shrinks off it (white
-    // page) it turns navy, with a navy button.
+    // The hero text is navy on the sky over the slides, and on the white page. It turns white only while
+    // the dot behind it has gone blue.
     if (heroText.length) {
       const d = dot.getBoundingClientRect(), b = heroText[0].getBoundingClientRect();
       const ix = Math.max(0, Math.min(d.right, b.right) - Math.max(d.left, b.left)), iy = Math.max(0, Math.min(d.bottom, b.bottom) - Math.max(d.top, b.top));
-      const ink = !reel || ix * iy > b.width * b.height * 0.97 ? 'light' : 'dark';
-      if (ink !== heroInk) { heroInk = ink; for (const el of heroText) el.classList.toggle('is-ink', ink === 'dark'); }
+      const ink = (!reel || reelK < 0.5) && ix * iy > b.width * b.height * 0.6 ? 'light' : 'dark';
+      if (ink !== heroInk) { heroInk = ink; for (const el of heroText) el.classList.toggle('is-light', ink === 'light'); }
     }
-    if (y < L.hero.len) {
-      // Over the reel the header is white; once the panel shrinks off the top of the screen the
-      // page behind the header is white again, so the header goes dark with it.
-      const d = dot.getBoundingClientRect();
-      const covered = d.top < 8 && d.left < 8 && d.right > vw - 8;
-      t = reel ? (y < L.hero.len * 0.85 || covered ? 'dark' : 'light') : inOut(clamp01(y / (L.hero.len * 0.85))) < 0.82 ? 'dark' : 'blue';
-    }
+    // Over the slides the header sits on the sky: navy, no bar.
+    if (y < L.hero.len) t = 'light';
     else t = L.tones.findLast(r => y + 36 >= r.top && y + 36 < r.bottom)?.tone || 'light';
     if (t !== tone) {
       html.classList.toggle('tone-dark', t === 'dark' || t === 'black'); html.classList.toggle('tone-black', t === 'black');
@@ -709,8 +702,9 @@
       clearTimeout(pillLabel._t);
       pillLabel._t = setTimeout(() => { pillLabel.textContent = label; pillLabel.classList.remove('is-swapping'); }, 150);
     }
-    // Phones: the bar under the slides sits where the pill would, so the pill waits until the hero is past.
-    pill.classList.toggle('is-on', y > L.hero.len * (vw <= 760 ? 1 : 0.7) && y + vh * 0.85 < L.footTop);
+    // Narrow screens: the buttons and the bar under the slides sit where the pill would, so it waits until
+    // the hero is past.
+    pill.classList.toggle('is-on', (vw > 1000 || y > L.hero.len) && y + vh * 0.85 < L.footTop);
   }
   pillNext.addEventListener('click', () => {
     const next = L.places.find(p => p.top > scrollY + 8);
@@ -749,9 +743,8 @@
       d.addEventListener('blur', off);
     }
     addEventListener('scroll', request, { passive: true });
-    // The opening in single scrolls: the first scroll down from the top glides the page by itself until
-    // the slides fill the screen; the next one glides on to We Work With (its client line first).
-    // Scrolling up goes back the same steps. Input waits while it moves.
+    // The opening in single scrolls: a scroll down from the top glides the page by itself to
+    // We Work With (its client line first). Scrolling up goes back the same way. Input waits while it moves.
     const doorsTitle = $('#doors-title'), landAt = $('.mx-proof') || doorsTitle;
     if (doorsTitle) {
       const land = () => Math.max(0, Math.round(docTop(landAt) - (parseFloat(getComputedStyle(html).scrollPaddingTop) || 0) - 24));
@@ -783,7 +776,7 @@
         };
         requestAnimationFrame(step);
       };
-      // Resting points: the top, the slides at full screen, then We Work With. A scroll between two of
+      // Resting points: the slides at the top, then We Work With. A scroll between two of
       // them glides on to the next one in its direction.
       addEventListener('scroll', () => {
         if (gliding) return;
@@ -791,9 +784,7 @@
         lastY = y;
         if (y <= 0 || y >= end - 1) return;
         if (!touching && performance.now() - lastInput > 250) return;
-        const full = Math.min(end - 1, Math.round(L.hero.len * 0.85));
-        const pts = [0, full, end];
-        glide(down ? pts.find(p => p > y + 1) ?? end : [...pts].reverse().find(p => p < y - 1) ?? 0);
+        glide(down ? end : 0);
       }, { passive: true });
     }
     // "From the studio": scrolling down into it and stopping part way, the page moves on quickly by
@@ -868,6 +859,8 @@
       if (menu) menu.style.visibility = 'visible';
       items.forEach((el, j) => A(el, [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 380 + j * 40, easing: EASE }));
     });
+    // The logo turns navy as the sky comes up behind it.
+    at(flyAt + 90, () => html.classList.remove('tone-dark'));
     at(flyAt + 760, () => finish());
 
     function finish() {

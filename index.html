@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://solertic.com/#org", "name": "Solertic", "url": "https://solertic.com/", "logo": "https://solertic.com/img/icon-512.png", "email": "hello@solertic.com", "address": {"@type": "PostalAddress", "streetAddress": "100 King Street West, Suite 5700", "addressLocality": "Toronto", "addressRegion": "ON", "postalCode": "M5X 1C7", "addressCountry": "CA"}}, {"@type": "WebSite", "@id": "https://solertic.com/#site", "name": "Solertic", "url": "https://solertic.com/", "publisher": {"@id": "https://solertic.com/#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who is Solertic for?", "acceptedAnswer": {"@type": "Answer", "text": "Organizations that need design, web, data or AI work done to a fixed scope: small and mid-sized businesses, non-profits, public sector organizations, and development and humanitarian organizations."}}, {"@type": "Question", "name": "Are the prices on this site final?", "acceptedAnswer": {"@type": "Answer", "text": "They are starting prices before tax. We confirm a fixed quote in writing before any work starts."}}, {"@type": "Question", "name": "Who does the work?", "acceptedAnswer": {"@type": "Answer", "text": "One core team of designers, developers and data analysts, joined by vetted specialists when a project needs them. One named lead is responsible for quality and deadlines."}}, {"@type": "Question", "name": "What does “proven work” mean?", "acceptedAnswer": {"@type": "Answer", "text": "Every deliverable is checked by a second specialist before it reaches you. Where we test something, you get the record: a dated WCAG report for accessibility work, a test log for AI assistants and measured page weights for low-bandwidth sites."}}, {"@type": "Question", "name": "Do you use AI in your own work?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, as a tool for drafting and checking. A specialist team member reviews everything we deliver. We do not put confidential client data into public AI tools without your written agreement."}}]}]}</script>
 <!-- /seo -->
-<meta name="theme-color" content="#0b1f45">
+<meta name="theme-color" content="#a9d9ff">
 <link rel="icon" href="img/logomark.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -26,16 +26,15 @@
 <link rel="stylesheet" href="css/tokens.css?v=2e125e0d">
 <link rel="stylesheet" href="css/base.css?v=b6c24042">
 <link rel="stylesheet" href="css/editorial.css?v=18cb702f">
-<link rel="stylesheet" href="css/mix.css?v=7b6d7519">
+<link rel="stylesheet" href="css/mix.css?v=aed19fb6">
 <script>
   // Decide before first paint whether the intro plays (once a session; ?intro replays it).
   (function () {
     var h = document.documentElement;
-    h.classList.add('tone-dark');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]static\b/.test(location.search)) return;
     var seen = false; try { seen = sessionStorage.getItem('solertic-mix-intro') === '1'; } catch (e) {}
     if (!seen || /[?&]intro\b/.test(location.search)) {
-      h.classList.add('mx-intro');
+      h.classList.add('mx-intro', 'tone-dark'); // navy until the sky comes up
       // The opening starts at the top: don't let the browser restore an old scroll position.
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     }
@@ -43,13 +42,13 @@
 </script>
 <script src="js/site.js?v=fc8abb67" defer></script>
 <script src="js/sketches.js?v=dbfe4680" defer></script>
-<script src="js/mix.js?v=d94c40aa" defer></script>
+<script src="js/mix.js?v=6671121b" defer></script>
 <script src="js/extras.js?v=f37b87a7" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- The black ground of the opening screen sits under the travelling dot. -->
+<!-- The ground of the opening screen (navy for the opening, then sky) sits under the travelling dot. -->
 <div class="mx-band" aria-hidden="true"></div>
 
 <header class="ed-header">
@@ -68,8 +67,8 @@
 
 <main id="main">
 
-  <!-- Opening: the dot is the hero. It lifts off the wordmark, holds the title,
-       then grows to the full screen as the wordmark shrinks into the header. -->
+  <!-- Opening: the dot is the hero. It fills the screen with the work, under a veil of sky,
+       then shrinks away to the next title as you scroll. -->
   <section class="mx-hero" data-pill="Solertic" aria-labelledby="hero-title">
     <div class="mx-hero__stage">
       <div class="mx-hero__panel" data-dot="hero" data-reel></div>
