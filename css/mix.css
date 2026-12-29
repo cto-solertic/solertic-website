@@ -518,13 +518,112 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--blue); color: var(
 
 /* --- Why Solertic, Popular starting points, Questions. --- */
 .mx-h2 { font: 500 var(--fs-page-title) / 1.04 var(--font-title); letter-spacing: -0.02em; margin-bottom: clamp(40px, 5vw, 72px); }
-/* Why Solertic: four cards, each with a blue line drawing that draws itself in as it arrives
-   (js/extras.js) and again under the pointer. */
-.mx-why__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gutter); }
-.mx-why__item { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr; column-gap: clamp(20px, 3vw, 48px); row-gap: var(--space-4); align-items: start; padding: clamp(24px, 3vw, 44px); border-radius: var(--ed-r); background: var(--tint); }
-.mx-why__item .mx-art { grid-row: 1 / span 2; width: 100%; height: auto; align-self: center; }
-.mx-why__item h3 { font: 500 var(--fs-h2) / 1.1 var(--font-title); letter-spacing: -0.01em; }
-.mx-why__item p { font: 300 var(--fs-small) / 1.5 var(--font-text); }
+/* Why Solertic: four sheets, light to dark, edge to edge. One is open; the others show only their edge, with
+   their name on it. A scroll slides the next one over (js/mix.js): sideways, or upwards on narrow and upright
+   screens (--up). Without that (reduced motion) they are four open sheets, two by two. */
+.mx-why.ed-section { padding-block: 0; }
+.mx-why > .mx-why__stage > .ed-wrap { position: relative; padding-top: var(--s-top); }
+.mx-why__track { --up: 0; --edge-w: clamp(60px, 6.4vw, 108px); position: relative; overflow: hidden; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mx-why__item { background: var(--bg); color: var(--line); --k: var(--blue); --on-k: var(--white); --line: var(--navy); }
+.mx-why__item--team { --bg: #edf5ff; --t1: #f5faff; --t2: #cfe6ff; --t3: #a6d3ff; }
+.mx-why__item--scope { --bg: #bfe2ff; --t1: #e6f4ff; --t2: #cde8ff; --t3: #8ec9ff; }
+.mx-why__item--proof { --bg: var(--blue); --line: var(--white); --k: var(--white); --on-k: var(--blue); --t1: #1c69ea; --t2: #2f78ee; --t3: #5795f4; }
+.mx-why__item--handover { --bg: var(--navy); --line: var(--white); --t1: #1a3263; --t2: #142a57; --t3: #2c4c86; }
+.mx-why__tab { display: none; }
+.mx-why__body { box-sizing: border-box; height: 100%; padding: clamp(24px, 4.4svh, 56px) var(--edge) clamp(24px, 4.8svh, 60px); display: grid; grid-template: auto 1fr / minmax(0, 1fr); gap: 20px; }
+.mx-why__item h3 { font: 500 clamp(1.9rem, 0.8rem + 2.7vw, 3.6rem) / 1.04 var(--font-title); letter-spacing: -0.025em; text-wrap: balance; }
+.mx-why__words p { font: 300 var(--fs-small) / 1.5 var(--font-text); max-width: 46ch; }
+.mx-why__words .mx-why__lead { font-size: clamp(1.125rem, 0.85rem + 0.75vw, 1.5rem); line-height: 1.36; max-width: 34ch; margin-bottom: 0.8em; text-wrap: pretty; }
+.mx-why__art { display: block; width: 100%; height: 100%; max-height: 520px; overflow: visible; }
+.mx-why__pause { right: 0; } .mx-why__pause:not(:focus-visible) { opacity: 0; pointer-events: none; }
+.mx-why:not(.is-deck) .mx-why__pause { display: none; }
+
+/* The drawings. */
+.mx-why__art path { fill: none; stroke: var(--line); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+.mx-why__art .t1 { fill: var(--t1); } .mx-why__art .t2 { fill: var(--t2); } .mx-why__art .t3 { fill: var(--t3); }
+.mx-why__art .d { stroke-opacity: 0.45; stroke-width: 1.2; }
+.mx-why__art .k { fill: var(--k); stroke: none; }
+.mx-why__art .kl { stroke: var(--k); stroke-width: 2; }
+.mx-why__item--handover .mx-why__art .k { fill: #2f78ee; }
+.mx-why__art .c { stroke: var(--on-k); stroke-width: 2.2; } .mx-why__art .c--fill { fill: var(--on-k); stroke: none; }
+.mx-why__art .glass { fill: var(--t3); fill-opacity: 0.35; stroke: none; }
+.mx-why__art text { fill: var(--line); font: 400 16px var(--font-text); }
+.mx-why__art .b { font: 500 20px var(--font-title); letter-spacing: -0.01em; } .mx-why__art .s { font-size: 14px; opacity: 0.72; }
+.mx-why__art .big { fill: var(--on-k); font: 500 38px var(--font-title); letter-spacing: -0.02em; } .mx-why__art .under { fill: var(--on-k); font-size: 14px; }
+.mx-why__art .fly { stroke: var(--k); stroke-width: 11; stroke-dasharray: 0.001 2; stroke-dashoffset: 0.001; opacity: 0; }
+
+.mx-why.is-deck { height: calc(100svh + 3 * 55svh); }
+.is-deck .mx-why__stage { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; overflow: hidden; }
+.is-deck .mx-why__track { flex: 1; min-height: 0; display: block; }
+.is-deck .mx-why__item { position: absolute; top: 0; left: 0; height: 100%; width: calc(100% - 3 * var(--edge-w) + 1px); overflow: hidden; will-change: transform; }
+.is-deck .mx-why__tab { position: absolute; inset: 0 auto 0 0; z-index: 2; width: var(--edge-w); padding: clamp(20px, 3.4svh, 36px) 0 clamp(20px, 3.4svh, 36px); border: 0; background: none; color: inherit; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; align-items: center; opacity: 1; transition: opacity 0.25s ease 0.12s; }
+.is-deck .mx-why__tab span { writing-mode: vertical-rl; rotate: 180deg; order: 2; white-space: nowrap; font: 500 clamp(1.05rem, 0.7rem + 0.7vw, 1.5rem) / 1 var(--font-title); letter-spacing: -0.01em; }
+.is-deck .mx-why__tab i { font: 400 1.8rem / 1 var(--font-title); transition: rotate 0.4s var(--ease-out); }
+.is-deck .is-on .mx-why__tab { opacity: 0; pointer-events: none; transition: opacity 0.12s ease; }
+.is-deck .is-on .mx-why__tab:focus-visible { opacity: 1; }
+.is-deck .mx-why__tab:focus-visible { outline: 2px solid currentColor; outline-offset: -8px; }
+.is-deck .mx-why__body { opacity: 0; transition: opacity 0.2s ease; }
+.is-deck .is-on .mx-why__body { opacity: 1; transition: opacity 0.35s ease 0.08s; }
+@media (hover: hover) and (pointer: fine) { .is-deck .mx-why__tab:hover i { rotate: 90deg; } }
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) {
+  .is-deck .mx-why__body { grid-template: auto 1fr / minmax(0, 0.72fr) minmax(0, 1fr); gap: 20px clamp(24px, 3.4vw, 72px); }
+  .is-deck .mx-why__words { align-self: end; }
+  .is-deck .mx-why__art { grid-area: 1 / 2 / 3; align-self: center; max-height: 600px; min-height: 0; height: 100%; }
+}
+/* Upright and narrow screens: the edges lie on top of each other, and the name stays as the title of the open sheet. */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .mx-why__track { --up: 1; --edge-w: clamp(46px, 7svh, 72px); grid-template-columns: minmax(0, 1fr); }
+  .is-deck .mx-why__item { width: 100%; height: calc(100% - 3 * var(--edge-w) + 1px); }
+  .is-deck .mx-why__tab, .is-deck .is-on .mx-why__tab { inset: 0 0 auto; width: 100%; height: var(--edge-w); padding: 0 var(--edge); flex-direction: row; opacity: 1; }
+  .is-deck .mx-why__tab span { writing-mode: horizontal-tb; rotate: none; order: 0; font-size: clamp(1.2rem, 5vw, 2.1rem); }
+  .is-deck .mx-why__tab i { font-size: 1.6rem; transition: opacity 0.2s ease; } .is-deck .is-on .mx-why__tab i { opacity: 0; }
+  .is-deck .mx-why__body { padding: calc(var(--edge-w) + 2px) var(--edge) clamp(10px, 2svh, 28px); grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: clamp(8px, 1.8svh, 28px); }
+  .is-deck .mx-why__item h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .mx-why__words p { max-width: 62ch; line-height: 1.4; } .mx-why__words .mx-why__lead { max-width: 48ch; margin-bottom: 0.45em; }
+  .is-deck .mx-why__art { min-height: 0; }
+}
+@media (max-width: 760px) {
+  .is-deck .mx-why__words p { font-size: clamp(14px, 2.05svh, 17px); } .is-deck .mx-why__words .mx-why__lead { font-size: clamp(15px, 2.3svh, 19px); line-height: 1.32; }
+  .mx-why__art path { stroke-width: 2; }
+}
+
+/* They draw themselves in the first time a sheet opens... */
+.is-deck .mx-why__art path:not(.fly, .glass) { stroke-dasharray: 1; stroke-dashoffset: 1; fill-opacity: 0; }
+.is-deck .mx-why__art text { opacity: 0; }
+.is-running .is-on .mx-why__art path:not(.fly, .glass) { animation: why-line 0.7s cubic-bezier(0.5, 0, 0.1, 1) calc(var(--i) * 55ms + 0.15s) both, why-tint 0.5s ease calc(var(--i) * 55ms + 0.4s) both; }
+.is-running .is-on .mx-why__art text { animation: why-text 0.5s ease calc(var(--i) * 55ms + 0.35s) both; }
+.is-running .is-on .mx-why__art .s { --o: 0.72; }
+@keyframes why-line { to { stroke-dashoffset: 0; } }
+@keyframes why-tint { to { fill-opacity: 1; } }
+@keyframes why-text { from { opacity: 0; } to { opacity: var(--o, 1); } }
+
+/* ...then keep moving gently. */
+.mx-why__art :is(.part, .pop, .needle, .found, .key, .price) { transform-box: fill-box; transform-origin: center; }
+.is-running .is-on .fly { animation: why-fly 4.8s cubic-bezier(0.45, 0, 0.4, 1) calc(var(--i) * 1.2s + 1.2s) infinite; }
+.is-running .is-on .fly--out { animation: why-out 1.2s cubic-bezier(0.45, 0, 0.4, 1) 1.9s infinite; }
+.is-running .is-on .part { animation: why-part 4.8s ease calc(var(--n) * 1.2s + 2.3s) infinite; }
+@keyframes why-fly { 0% { opacity: 1; stroke-dashoffset: 0; } 20% { opacity: 1; stroke-dashoffset: -0.9; } 23%, 100% { opacity: 0; stroke-dashoffset: -0.95; } }
+@keyframes why-out { 0%, 20% { opacity: 0; stroke-dashoffset: 0; } 30% { opacity: 1; } 70% { opacity: 1; stroke-dashoffset: -0.9; } 80%, 100% { opacity: 0; stroke-dashoffset: -0.95; } }
+@keyframes why-part { 0%, 24%, 100% { transform: none; } 8% { transform: scale(1.07); } }
+.is-running .is-on .pop { animation: why-pop 0.5s var(--ease-out) 0.9s backwards; }
+@keyframes why-pop { from { transform: scale(0.4); } }
+.is-running .is-on .mx-why__art .week { animation: why-week 6s ease calc(var(--n) * 0.45s + 1s) infinite both; }
+@keyframes why-week { 0%, 88%, 100% { fill-opacity: 0; } 5%, 80% { fill-opacity: 1; } }
+.is-running .is-on .price { animation: why-price 5s var(--ease-out) 1.6s infinite; }
+@keyframes why-price { 0%, 62%, 82%, 100% { transform: none; } 70% { transform: scale(1.05); } }
+.is-running .is-on .search { animation: why-search 8s cubic-bezier(0.6, 0, 0.2, 1) 1.2s infinite; }
+@keyframes why-search { 0%, 18%, 100% { transform: none; } 30%, 48% { transform: translate(34px, 134px); } 60%, 82% { transform: translate(68px, 268px); } }
+.is-running .is-on .found { animation: why-found 8s ease calc(var(--n) * 2.4s + 1.2s) infinite; }
+@keyframes why-found { 0%, 14%, 100% { transform: none; } 5% { transform: scale(1.3); } }
+.is-running .is-on .needle { animation: why-needle 4s ease-in-out 1.2s infinite alternate; transform-box: view-box; transform-origin: 0 10px; }
+@keyframes why-needle { from { transform: rotate(-14deg); } to { transform: rotate(26deg); } }
+.is-running .is-on .rise { animation: why-rise 5s ease-in-out infinite alternate; }
+.is-running .is-on .rise--2 { animation-delay: -1.7s; } .is-running .is-on .rise--3 { animation-delay: -3.4s; }
+@keyframes why-rise { from { transform: translateY(5px); } to { transform: translateY(-9px); } }
+.mx-why__art .key { transform-box: view-box; transform-origin: 0 0; }
+.is-running .is-on .key { animation: why-key 5s cubic-bezier(0.6, 0, 0.2, 1) 1.4s infinite; }
+@keyframes why-key { 0%, 20%, 90%, 100% { transform: none; } 45%, 65% { transform: rotate(90deg); } }
+.is-paused .mx-why__art * { animation-play-state: paused !important; }
 .mx-art { overflow: visible; }
 .mx-art path { fill: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: butt; stroke-linejoin: miter; }
 .mx-art path.fill { fill: var(--blue); stroke: none; }
@@ -564,9 +663,9 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--blue); color: var(
 .mx-faq summary::after { content: "+"; color: var(--blue); }
 .mx-faq[open] summary::after { content: "\2212"; }
 .mx-faq p { margin-top: var(--space-4); font: 300 var(--fs-body) / 1.55 var(--font-text); max-width: 60ch; }
-@media (max-width: 1100px) { .mx-why__item { grid-template-columns: 1fr; } .mx-why__item .mx-art { grid-row: auto; max-width: 260px; } .mx-start__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 1100px) { .mx-start__grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 760px) {
-  .mx-why__grid, .mx-start__grid { grid-template-columns: 1fr; }
+  .mx-start__grid { grid-template-columns: 1fr; }
   .mx-faqs__wrap > h2, .mx-faqs__list { grid-column: 1 / -1; }
 }
 /* How it works (home) and How we work (About): size the step names so the longest clears the note. */
@@ -606,16 +705,6 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--blue); color: var(
 /* Each roll spaces its titles by its own title size (a --roll-row set on :root would use the
    root's larger size, leaving big gaps between smaller titles). */
 .mx-roll { --roll-row: calc(var(--roll-fs) * 1.16); }
-
-/* Line drawings in ink with blue accents (Why Solertic). .acc: blue line; .fill: blue shape;
-   .cut: a white mark on a blue shape. */
-.mx-art--ink path { stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.mx-art--ink path.acc { stroke: var(--blue); stroke-width: 2; }
-.mx-art--ink path.fill { fill: var(--blue); stroke: none; }
-.mx-art--ink path.cut { fill: none; stroke: var(--white); stroke-width: 1.8; }
-.mx-art--ink path.cut:is([d*=" Z"]) { fill: var(--white); stroke: none; }
-.js-art .mx-art--ink path.cut { stroke-dasharray: none; stroke-dashoffset: 0; opacity: 0; transition: opacity 0.3s ease calc(var(--i, 0) * 60ms + 0.15s); }
-.js-art .is-drawn .mx-art--ink path.cut { opacity: 1; }
 
 /* Phones: room under the footer wordmark, so it sits above the browser's own bottom bar. */
 @media (max-width: 760px) {

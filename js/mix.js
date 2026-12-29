@@ -307,8 +307,20 @@
     b.append(...h.childNodes); h.append(b);
     b.addEventListener('click', () => pager.toStep(r.el, j));
   });
-  // Why Solertic on phones: one card at a time, in a pinned stage (css/screens.css).
-  const deck = $('.mx-why') && { el: $('.mx-why'), stage: $('.mx-why .ed-wrap'), cards: $$('.mx-why__item'), count: $('.mx-why__count b'), on: -1, live: false };
+  // Why Solertic: four sheets, one open at a time (css/mix.css). Each one waits at the far side with only its edge
+  // showing, and slides over the one before it with the scroll: sideways, or upwards on narrow screens. Only
+  // transforms change. Pressing an edge opens that sheet.
+  const deck = $('.mx-why') && { el: $('.mx-why'), stage: $('.mx-why__stage'), track: $('.mx-why__track'), cards: $$('.mx-why__item'), at: [], on: -1, live: false, run: null, paused: false };
+  if (deck) {
+    deck.cards.forEach((c, j) => $('.mx-why__tab', c).addEventListener('click', () => pager.toStep(deck.el, j)));
+    const b = $('.mx-why__pause', deck.el);
+    b.addEventListener('click', () => {
+      deck.paused = !deck.paused;
+      b.setAttribute('aria-pressed', String(deck.paused));
+      b.setAttribute('aria-label', deck.paused ? 'Play the drawings' : 'Pause the drawings');
+      deck.el.classList.toggle('is-paused', deck.paused);
+    });
+  }
   // The two doors: the dot rests as their title's full stop and fills the door under the pointer.
   const doorStop = $('.mx-doors__stop'), doors = $$('.mx-door');
   let doorOn = null, doorLast = null, doorK = 0, doorX = null;
@@ -339,10 +351,15 @@
     L.zone = reel && heroZone();
     if (reel) { reel.classList.toggle('dot__reel--top', !!L.zone); wall.size(html.clientWidth, vh, L.zone ? L.zone.h + 24 : vh); }
     if (deck) {
-      deck.live = matchMedia('(max-width: 760px)').matches;
+      deck.live = vh >= 480; // phones held sideways scroll freely: there the sheets are a plain list
       deck.el.classList.toggle('is-deck', deck.live);
       deck.pin = pinOf(deck.el);
-      if (!deck.live) deck.on = -1;
+      deck.at = [];
+      if (deck.live) {
+        deck.up = getComputedStyle(deck.track).getPropertyValue('--up').trim() === '1';
+        deck.edge = $('.mx-why__tab', deck.cards[0])[deck.up ? 'offsetHeight' : 'offsetWidth'];
+        deck.size = deck.track[deck.up ? 'clientHeight' : 'clientWidth'];
+      } else { deck.on = -1; for (const c of deck.cards) { c.style.transform = ''; c.classList.remove('is-on'); } }
     }
     maxScroll = Math.max(0, html.scrollHeight - vh);
     // Where the scroll rests at the footer. On phones the footer can be a little taller than the screen, by the
@@ -580,11 +597,18 @@
     }
 
     if (deck?.live) {
-      const on = Math.round(clamp01((sy - deck.pin.start) / (deck.pin.end - deck.pin.start)) * (deck.cards.length - 1));
+      const n = deck.cards.length, f = clamp01((sy - deck.pin.start) / (deck.pin.end - deck.pin.start)) * (n - 1), on = Math.round(f);
+      deck.cards.forEach((c, j) => {
+        const x = Math.round(lerp(deck.size - (n - j) * deck.edge, j * deck.edge, j ? clamp01(f - j + 1) : 1));
+        if (deck.at[j] !== x) { deck.at[j] = x; c.style.transform = deck.up ? `translate3d(0, ${x}px, 0)` : `translate3d(${x}px, 0, 0)`; }
+      });
       if (on !== deck.on) {
-        deck.on = on; deck.count.textContent = on + 1;
-        deck.cards.forEach((c, j) => { c.classList.toggle('is-on', j === on); c.classList.toggle('is-past', j < on); });
+        deck.on = on;
+        deck.cards.forEach((c, j) => { c.classList.toggle('is-on', j === on); $('.mx-why__tab', c).setAttribute('aria-current', j === on ? 'step' : 'false'); });
       }
+      // The drawings start, and keep moving, only while the section is in view.
+      const run = sy > deck.pin.start - vh * 0.45 && sy < deck.pin.end + vh * 0.6;
+      if (run !== deck.run) { deck.run = run; deck.el.classList.toggle('is-running', run); }
     }
 
     if (L.gal) {
@@ -728,7 +752,7 @@
     pages: () => L.pages, vh: () => vh,
     frame: dt => { sy = scrollY; sv = 0; draw(sy, sy, dt); chrome(sy); },
     end: request,
-    stepOf: el => { const r = rolls.find(r => r.el.contains(el)), i = r ? r.rows.findIndex(li => li.contains(el)) : -1; return i < 0 ? null : { sec: r.el, i }; },
+    stepOf: el => { if (deck?.live && deck.el.contains(el)) { const i = deck.cards.findIndex(c => c.contains(el)); return { sec: deck.el, i: i < 0 ? Math.max(0, deck.on) : i }; } const r = rolls.find(r => r.el.contains(el)), i = r ? r.rows.findIndex(li => li.contains(el)) : -1; return i < 0 ? null : { sec: r.el, i }; },
   });
 
   function start() {

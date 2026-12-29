@@ -10,8 +10,8 @@
    ========================================================================== */
 
 .mx-home { scroll-padding-top: 0; --s-top: calc(var(--ed-head-h) + clamp(12px, 3.6svh, 40px)); --s-end: clamp(32px, 5.6svh, 56px); --s-gap: clamp(16px, 3.4svh, 40px); }
-.mx-home :is(.mx-doors, .mx-works, .mx-why, .mx-start, .mx-faqs) { box-sizing: border-box; min-height: 100svh; padding-block: var(--s-top) var(--s-end); display: flex; flex-direction: column; }
-.mx-home :is(.mx-works, .mx-why, .mx-start, .mx-faqs) > .ed-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.mx-home :is(.mx-doors, .mx-works, .mx-start, .mx-faqs) { box-sizing: border-box; min-height: 100svh; padding-block: var(--s-top) var(--s-end); display: flex; flex-direction: column; }
+.mx-home :is(.mx-works, .mx-start, .mx-faqs) > .ed-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .mx-home :is(.mx-h2, .mx-works__title, .mx-doors__title) { margin-bottom: var(--s-gap); }
 
 
@@ -58,18 +58,6 @@
 .mx-home .mx-doors:not(.has-motion) .mx-doors__pause { display: none; }
 .mx-home .mx-works__more { position: absolute; right: 0; top: calc(var(--home-title) * 0.3); margin: 0; }
 
-/* Why Solertic: four cards side by side, the drawing over the words. */
-.mx-home .mx-why__grid { flex: 1; min-height: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 20px); }
-.mx-home .mx-why__item { display: flex; flex-direction: column; gap: clamp(8px, 1.4svh, 14px); padding: clamp(16px, 1.8vw, 30px); min-height: 0; }
-.mx-home .mx-why__item .mx-art { flex: 1 1 60px; min-height: 60px; height: 0; width: 100%; max-width: none; max-height: 240px; margin-block: auto; padding-block: 8px; box-sizing: border-box; }
-.mx-home .mx-why__item h3 { font-size: min(var(--fs-h2), 2.2vw); text-wrap: balance; }
-@media (min-width: 761px) and (orientation: landscape) {  /* drawings, names and words each start on one line */
-  .mx-home .mx-why__grid { grid-template-rows: minmax(60px, 1fr) auto auto; row-gap: 0; }
-  .mx-home .mx-why__item { display: grid; grid-row: 1 / span 3; grid-template: subgrid / 1fr; }
-  .mx-home .mx-why__item .mx-art { grid-row: auto; height: 0; min-height: 100%; }
-  .mx-home .mx-why__item h3 { margin-block: 12px; }
-}
-.mx-home .mx-why__item p { font-size: min(var(--fs-small), 2.05svh); }
 
 /* Popular Starting Points: six cards in two rows. */
 .mx-home .mx-start__grid { flex: 1; min-height: 0; grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 20px); }
@@ -95,8 +83,6 @@
   .mx-home .mx-price__side { display: none; }
   .mx-home .mx-price h3 { font-size: 1.25rem; }
   .mx-home .mx-price__text { font-size: var(--fs-label); }
-  .mx-home .mx-why__item h3 { font-size: min(1.25rem, 2vw); }
-  .mx-home .mx-why__item p { font-size: max(13px, 2.2svh); line-height: 1.42; }
 }
 /* Wide screens: every section starts on the logo's left edge. */
 .mx-home main .ed-wrap { width: calc(100% - 2 * var(--edge)); }
@@ -107,12 +93,10 @@
   .mx-home .mx-price h3 { font-size: 1.25rem; }
   .mx-home .mx-price__text { font-size: var(--fs-label); }
   .mx-home .mx-price__main { font-size: min(2rem, 4.4svh); }
-  .mx-home .mx-why__item h3 { font-size: 1.25rem; }
   .mx-home .mx-works__kind { display: none; }
 }
 /* Tall and narrow (tablets held upright): two across. */
 @media (max-width: 1000px) and (min-width: 761px) and (orientation: portrait) {
-  .mx-home .mx-why__grid { grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
   .mx-home .mx-works__grid { --item: 46vw; }
   .mx-home .mx-start__grid { grid-template: repeat(3, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
 }
@@ -147,22 +131,7 @@
   .mx-home .mx-faqs > .ed-wrap { grid-template-rows: auto minmax(0, 1fr); gap: var(--s-gap); }
   .mx-home .mx-faqs__list { align-self: start; max-height: calc(100svh - var(--s-top) - var(--s-end) - 64px); }
   .mx-home .mx-faq summary { font-size: 1.2rem; } .mx-home .mx-faq p { font-size: var(--fs-small); margin-top: 12px; }
-  /* Without paging, Why Solertic is a plain list here. */
-  .mx-home .mx-why__grid { grid-template-columns: 1fr; }
-  .mx-home .mx-why__item .mx-art { height: 120px; flex: none; }
-  .mx-home .mx-why__item h3 { font-size: var(--fs-h2); } .mx-home .mx-why__item p { font-size: var(--fs-small); }
-  .mx-home .mx-why__count { display: none; }
-  /* With it, one reason at a time: a scroll turns to the next (js/mix.js), as in What We Do. */
-  .mx-home .mx-why.is-deck { display: block; height: calc(100svh + 3 * 40svh); padding: 0; }
-  .mx-home .is-deck > .ed-wrap { position: sticky; top: 0; height: 100svh; box-sizing: border-box; padding-block: var(--s-top) var(--s-end); }
-  .mx-home .is-deck .mx-why__grid { position: relative; display: block; }
-  .mx-home .is-deck .mx-why__item { position: absolute; inset: 0; opacity: 0; visibility: hidden; transform: translateY(40px); transition: opacity 0.3s ease, transform 0.5s var(--ease-out), visibility 0s 0.3s; }
-  .mx-home .is-deck .mx-why__item.is-past { transform: translateY(-40px); }
-  .mx-home .is-deck .mx-why__item.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity 0.35s ease 0.1s, transform 0.55s var(--ease-out) 0.05s, visibility 0s; }
-  .mx-home .is-deck .mx-why__item .mx-art { flex: 1 1 80px; height: 0; }
-  .mx-home .is-deck .mx-why__count { display: block; margin-top: 14px; font: 400 var(--fs-label) / 1 var(--font-title); font-variant-numeric: tabular-nums; }
 }
-.mx-why__count { display: none; }
 /* The list moves so that the title in view is always on the same line, and that line is low enough for the first
    title to stay under the intro when the last one is in view: all four can be seen and pressed at every step. */
 .mx-home.mx-live :is(#services, #process) .mx-roll__window { -webkit-mask-image: none; mask-image: none; }
