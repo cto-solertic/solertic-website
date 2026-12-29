@@ -539,7 +539,7 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--blue); color: var(
 .mx-why__art { grid-area: 3 / 1; align-self: end; display: block; width: min(100%, 33svh, 340px); height: auto; overflow: visible; }
 @media (max-width: 1000px) and (min-width: 761px) and (orientation: portrait) {
   .mx-why__track { --pad: var(--edge); grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
-  .mx-why__item h3 { font-size: 1.75rem; min-height: 0; } .mx-why__item h3 br { display: none; } .mx-why__text { min-height: 0; } .mx-why__art { width: min(100%, 18svh); }
+  .mx-why__item h3 { font-size: 1.75rem; min-height: 0; } .mx-why__item h3 br { display: none; } .mx-why__text { min-height: 0; } .mx-why__art { width: min(100%, 12svh); }
 }
 
 /* The drawings: hairlines and one solid piece, in the color of the words (source/build_why.py). */
