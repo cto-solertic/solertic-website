@@ -51,7 +51,7 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
 - The open wall sits under a smooth sky veil (#A9D9FF to #EAF6FF) with navy words on it, lined up with
   the logo. Keep every word there at 4.5:1 or more over the darkest picture.
 - On the homepage every section fills one screen and one scroll, swipe or key moves one page: the next section, or the
-  next step of What We Do, How We Work and Why Solertic. Layouts are in `css/screens.css`; the pages are `L.pages`
+  next step of What We Do, How We Work and (phones) Why Solertic. Layouts are in `css/screens.css`; the pages are `L.pages`
   in `js/mix.js`, and the paging itself is `js/paging.js`, which About uses too. A section must stay exactly one screen tall (check 1280x640, 1024x768, 768x1024 and 390x664 too).
   The move is a spring (`glide` in `js/paging.js`) that a second scroll can carry on. Keep it light: nothing big may be redrawn on each frame.
   On touch screens the page stays under the finger (`grab`), then the spring carries on at the finger's speed.
@@ -70,9 +70,9 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
   places. In each, symbols circle something in the middle, and the two must look different: a public building on a square track
   with square frames for one, a turning globe with round ones for the other. The symbols are our own, drawn in fine lines with small details (`ICONS`); no extra line outside the dotted track. They draw themselves in, then keep moving gently
   (`source/build_doors.py`, `js/doors.js`). Pointed at, a half fills with the dot's blue and its words and lines turn white.
-- Why Solertic is four sheets, edge to edge, from pale blue to navy. One is open and the others show only their edge with their
-  name; each scroll slides the next one over, sideways, or upwards on phones and upright tablets, and pressing an edge opens it (`deck` in `js/mix.js`).
-  Each has its own detailed drawing (`source/build_why.py`). The quote in it is a real package, read from `source/copy_sides.json`: run the script after a price changes.
+- Why Solertic is four columns side by side on one screen, edge to edge, in our blues from pale to navy, with short text. Sheets that took four scrolls
+  were too much. On phones one opens at a time and the next slides up over it (`deck` in `js/mix.js`). Each has a simple drawing in which one thing
+  moves (`source/build_why.py`). The quote shows a real package, read from `source/copy_sides.json`: run the script after a price changes.
 - From Solertic is two rows that go round, the top one right and the bottom one left (`source/build_gallery.py`, `js/mix.js`).
   They keep moving under the pointer, and stop with the pause button.
 - Every page but Contact ends with the same closing section (`CLOSING` in `source/seo.py`).

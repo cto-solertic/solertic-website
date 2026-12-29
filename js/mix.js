@@ -307,11 +307,12 @@
     b.append(...h.childNodes); h.append(b);
     b.addEventListener('click', () => pager.toStep(r.el, j));
   });
-  // Why Solertic: four sheets, one open at a time (css/mix.css). Each one waits at the far side with only its edge
-  // showing, and slides over the one before it with the scroll: sideways, or upwards on narrow screens. Only
-  // transforms change. Pressing an edge opens that sheet.
+  // Why Solertic: four columns on one screen. On phones they are sheets, one open at a time (css/mix.css): each one waits
+  // at the bottom with only its name showing, and slides up over the one before it with the scroll. Only
+  // transforms change. Pressing a name opens that sheet.
   const deck = $('.mx-why') && { el: $('.mx-why'), stage: $('.mx-why__stage'), track: $('.mx-why__track'), cards: $$('.mx-why__item'), at: [], on: -1, live: false, run: null, paused: false };
   if (deck) {
+    deck.el.classList.add('is-moving-art');
     deck.cards.forEach((c, j) => $('.mx-why__tab', c).addEventListener('click', () => pager.toStep(deck.el, j)));
     const b = $('.mx-why__pause', deck.el);
     b.addEventListener('click', () => {
@@ -351,14 +352,13 @@
     L.zone = reel && heroZone();
     if (reel) { reel.classList.toggle('dot__reel--top', !!L.zone); wall.size(html.clientWidth, vh, L.zone ? L.zone.h + 24 : vh); }
     if (deck) {
-      deck.live = vh >= 480; // phones held sideways scroll freely: there the sheets are a plain list
+      deck.live = matchMedia('(max-width: 760px)').matches;
       deck.el.classList.toggle('is-deck', deck.live);
       deck.pin = pinOf(deck.el);
       deck.at = [];
       if (deck.live) {
-        deck.up = getComputedStyle(deck.track).getPropertyValue('--up').trim() === '1';
-        deck.edge = $('.mx-why__tab', deck.cards[0])[deck.up ? 'offsetHeight' : 'offsetWidth'];
-        deck.size = deck.track[deck.up ? 'clientHeight' : 'clientWidth'];
+        deck.edge = $('.mx-why__tab', deck.cards[0]).offsetHeight;
+        deck.size = deck.track.clientHeight;
       } else { deck.on = -1; for (const c of deck.cards) { c.style.transform = ''; c.classList.remove('is-on'); } }
     }
     maxScroll = Math.max(0, html.scrollHeight - vh);
@@ -600,15 +600,17 @@
       const n = deck.cards.length, f = clamp01((sy - deck.pin.start) / (deck.pin.end - deck.pin.start)) * (n - 1), on = Math.round(f);
       deck.cards.forEach((c, j) => {
         const x = Math.round(lerp(deck.size - (n - j) * deck.edge, j * deck.edge, j ? clamp01(f - j + 1) : 1));
-        if (deck.at[j] !== x) { deck.at[j] = x; c.style.transform = deck.up ? `translate3d(0, ${x}px, 0)` : `translate3d(${x}px, 0, 0)`; }
+        if (deck.at[j] !== x) { deck.at[j] = x; c.style.transform = `translate3d(0, ${x}px, 0)`; }
       });
       if (on !== deck.on) {
         deck.on = on;
         deck.cards.forEach((c, j) => { c.classList.toggle('is-on', j === on); $('.mx-why__tab', c).setAttribute('aria-current', j === on ? 'step' : 'false'); });
       }
-      // The drawings start, and keep moving, only while the section is in view.
+    }
+    // The drawings start, and keep moving, only while the section is in view.
+    if (deck) {
       const run = sy > deck.pin.start - vh * 0.45 && sy < deck.pin.end + vh * 0.6;
-      if (run !== deck.run) { deck.run = run; deck.el.classList.toggle('is-running', run); }
+      if (run !== deck.run) { deck.run = run; deck.el.classList.toggle('is-running', run); if (run) deck.el.classList.add('is-seen'); }
     }
 
     if (L.gal) {
