@@ -70,12 +70,15 @@ window.SolerticPaging = o => {
     // the same scroll. A new one is a scroll after a pause, one that grows again once the last has died down,
     // one the other way, or the next click of a wheel.
     // (Speed, not size, is compared: a busy browser joins several small scrolls into one big one.)
-    let lastAt = 0, lastD = 0, rate = 0, peak = 0, low = 0, side = 0;
+    let lastAt = 0, lastD = 0, rate = 0, peak = 0, low = 0, side = 0, inside = false;
     addEventListener('wheel', e => {
       if (e.ctrlKey || busy() || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       const d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? o.vh() : 1), a = Math.abs(d), way = Math.sign(d);
-      if (!gliding && inner(e.target, d)) { lastAt = e.timeStamp; return; }
+      if (!gliding && inner(e.target, d)) { lastAt = e.timeStamp; inside = true; return; }
       e.preventDefault();
+      // The rest of a flick that reached the end of it does not turn the page: that takes a new scroll.
+      if (inside && e.timeStamp - lastAt < 200) { lastAt = e.timeStamp; return; }
+      inside = false;
       if (a < 3) return;
       const since = performance.now() - turnedAt, gap = e.timeStamp - lastAt;
       if (gap > 160) rate = 0;
