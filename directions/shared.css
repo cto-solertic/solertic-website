@@ -1,0 +1,60 @@
+/* Shared by the three landing page directions (source/build_directions.py). Colors and type: css/tokens.css. */
+:root { --sky-1: #a9d9ff; --sky-2: #cde9ff; --sky-3: #eaf6ff; --top: 72px; --muted: #53617a; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+html { background: var(--white); -webkit-text-size-adjust: 100%; }
+body { overflow-x: clip; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul[role=list], ol[role=list] { list-style: none; padding: 0; }
+h1, h2, h3 { font-family: var(--font-title); font-weight: 500; letter-spacing: -0.025em; line-height: 1.02; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+i { font-style: normal; }
+.dotted { fill: var(--dot, var(--blue)); }
+.big { display: block; overflow: visible; }
+.skip { position: fixed; left: 16px; top: -80px; z-index: 99; padding: 12px 16px; background: var(--navy); color: #fff; }
+.skip:focus { top: 12px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 6px; background: var(--blue); color: #fff; font: 400 var(--fs-small) / 1 var(--font-title); text-decoration: none; transition: background-color 0.2s ease, transform 0.16s var(--ease); }
+.btn:active { transform: scale(0.97); }
+.btn--w { background: #fff; color: var(--navy); }
+@media (hover: hover) { .btn:hover { background: var(--navy); } .btn--w:hover { background: var(--sky-2); } }
+.lnk { font: 400 var(--fs-small) / 1.2 var(--font-title); text-underline-offset: 0.3em; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+
+/* Header */
+.top { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--top); display: flex; align-items: center; gap: clamp(16px, 2vw, 32px); padding: 0 var(--edge); color: var(--navy); }
+.logo { margin-right: auto; }
+.logo svg { display: block; width: clamp(112px, 9vw, 140px); height: auto; aspect-ratio: 3310 / 702; }
+.top__nav { display: flex; gap: clamp(16px, 2vw, 32px); font: 400 var(--fs-label) / 1 var(--font-title); }
+.top__nav a { text-decoration: none; padding: 14px 0; background: linear-gradient(currentColor 0 0) 0 calc(100% - 8px) / 0 1.5px no-repeat; transition: background-size 0.25s var(--ease); }
+@media (hover: hover) { .top__nav a:hover { background-size: 100% 1.5px; } }
+.top__cta { min-height: 40px; padding: 0 16px; font-size: var(--fs-label); }
+.menu { display: none; }
+@media (max-width: 1000px) {
+  .top { gap: 8px; }
+  .top__nav { display: none; }
+  .menu { display: block; }
+  .menu summary { list-style: none; display: flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 6px; background: #fff; color: var(--navy); font: 400 var(--fs-label) / 1 var(--font-title); cursor: pointer; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu nav { position: fixed; inset: var(--top) 0 auto; display: grid; padding: 24px var(--edge) 40px; background: #fff; color: var(--navy); }
+  .menu nav a { padding: 10px 0; font: 500 1.75rem / 1.1 var(--font-title); letter-spacing: -0.02em; text-decoration: none; }
+  .top:has(.menu[open]) { background: #fff; color: var(--navy); }
+}
+
+/* Footer */
+.foot { position: relative; background: var(--navy); color: #fff; --logo-dot: var(--light-blue); overflow: hidden; }
+.foot__row { display: grid; grid-template-columns: 3fr 6fr 2fr auto; gap: 24px var(--gutter); padding: clamp(64px, 8vw, 128px) var(--edge) clamp(56px, 7vw, 112px); font: 400 var(--fs-label) / 1.5 var(--font-text); color: var(--on-navy); }
+.foot nav { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.foot a { color: #fff; text-decoration: none; }
+@media (hover: hover) { .foot a:hover { color: var(--light-blue); } }
+.foot__mark { display: block; width: 100%; height: auto; aspect-ratio: 3310 / 702; }
+@media (max-width: 900px) { .foot__row { grid-template-columns: 1fr; } .foot nav { flex-direction: column; } }
+
+/* The page that lists the three */
+.pickone { padding: calc(var(--top) + clamp(40px, 6vw, 96px)) var(--edge) 96px; color: var(--navy); }
+.pickone h1 { font-size: clamp(2.25rem, 1rem + 4vw, 4.5rem); }
+.pickone ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 48px var(--gutter); margin-top: clamp(40px, 5vw, 80px); }
+.pickone a { display: block; text-decoration: none; }
+.pickone img { width: 100%; height: auto; transition: translate 0.4s var(--ease); }
+.pickone h2 { margin-top: 20px; font-size: var(--fs-h2); }
+.pickone p { margin-top: 8px; font: 300 var(--fs-small) / 1.45 var(--font-text); max-width: 40ch; }
+@media (hover: hover) { .pickone a:hover img { translate: 0 -6px; } .pickone a:hover h2 { color: var(--blue); } }
