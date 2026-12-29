@@ -415,23 +415,51 @@ ul.pg-card-social {
 @media (max-width: 900px) { .ab-split > h2, .ab-list { grid-column: 1 / -1; } }
 
 
-/* The statement above it: lines of even length, so no word is left alone on the last one. */
-[aria-labelledby="manifesto-title"] .ed-statement { text-wrap: balance; }
-
 /* What We Stand For: the layout of How We Work on the homepage. The dot fills the screen, the four values are on
    the left (each a button), and the one in view has its drawing (js/sketches.js) and its paragraph on the right. */
 .pg-principles { --n: 4; }
-.mx-live .pg-principles { --roll-fs: min(calc(var(--fs-page-title) * 0.72), 3.2vw); --roll-line: max(50%, calc(160px + 3.5 * var(--roll-row))); }
+.mx-live .pg-principles { --roll-fs: min(var(--fs-page-title), 3.9vw); --roll-line: max(50%, calc(172px + 3.5 * var(--roll-row))); }
 .mx-live .pg-principles .mx-roll__window { -webkit-mask-image: none; mask-image: none; }
-.mx-live .pg-principles .mx-roll__side { width: min(34%, 500px); }
-.mx-live .pg-principles .mx-roll__side .mx-roll__note { max-width: 44ch; font-size: var(--fs-small); }
-.mx-live .pg-principles .mx-roll__art { width: min(100%, 400px, calc((100svh - 400px) * 1.5)); }
+.mx-live .pg-principles .mx-roll__side { width: min(36%, 520px); }
+.mx-live .pg-principles .mx-roll__side .mx-roll__note { max-width: none; }
+.mx-live .pg-principles .mx-roll__art { width: min(100%, 400px, calc((100svh - 420px) * 1.5)); }
+@media (max-height: 760px) and (min-width: 761px) { .mx-live .pg-principles .mx-roll__side .mx-roll__note { font-size: var(--fs-small); } }
 @media (max-width: 760px) {
-  .mx-live .pg-principles { --roll-fs: min(1.45rem, 5.6vw); }
+  .mx-live .pg-principles { --roll-fs: min(1.55rem, 6.4vw); }
   /* Phones: the list stays still under the heading, so the drawing and the longer text have room. */
   .mx-live .pg-principles .mx-roll__track { top: 142px; transform: none !important; }
   .mx-live .pg-principles .mx-roll__side { width: auto; }
-  .mx-live .pg-principles .mx-roll__art { width: min(82%, 300px, calc((100svh - 520px) * 1.5)); }
+  .mx-live .pg-principles .mx-roll__side .mx-roll__note { font-size: var(--fs-small); }
+  .mx-live .pg-principles .mx-roll__art { width: min(82%, 300px, calc((100svh - 544px) * 1.5)); }
+}
+
+/* --- About at the homepage's sizes: every title is --fs-page-title, the text under it --fs-body (phones: --fs-small),
+   and each section fills one screen with the homepage's room at the top and bottom (css/screens.css). --- */
+html.pg-about { scroll-padding-top: 0; }
+.pg-about { --s-top: calc(var(--ed-head-h) + clamp(12px, 3.6svh, 40px)); --s-end: clamp(32px, 5.6svh, 56px); --s-gap: clamp(16px, 3.4svh, 40px); --s-lead: 12px; }
+.pg-about :is(.pg-title, .pg-h2, .ab-where h2, .mx-roll__label) { margin: 0; max-width: none; font: 500 var(--fs-page-title) / 1.04 var(--font-title); letter-spacing: -0.02em; }
+.pg-about :is(.pg-hero-b p, .ab-lead, .ab-where p) { max-width: 60ch; font: 300 var(--fs-body) / 1.4 var(--font-text); }
+.pg-about :is(.pg-hero, .ab-people, .ab-where) { box-sizing: border-box; min-height: 100svh; padding-block: var(--s-top) var(--s-end); display: flex; flex-direction: column; }
+.pg-about :is(.pg-hero, .ab-people, .ab-where) > .ed-wrap { flex: 1; width: calc(100% - 2 * var(--edge)); max-width: none; margin-inline: auto; padding-inline: 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+.pg-about .pg-hero-b { display: block; margin: var(--s-lead) 0 0; }
+.pg-about .ed-statement { margin: auto 0 0; padding-top: var(--s-gap); max-width: 24ch; font-size: var(--ed-fs-big); line-height: 1.05; letter-spacing: -0.02em; text-indent: 0; text-wrap: balance; }
+.pg-about.mx-live .ed-statement { animation: ab-rise 1s var(--ease-out) 0.45s backwards; }
+@keyframes ab-rise { from { opacity: 0; transform: translateY(32px); } }
+.pg-about :is(.pg-hero-b p, .ab-where p) { margin: 0; }
+.pg-about .ed-wrap > .ab-lead { margin: var(--s-lead) 0 0; max-width: 92ch; }
+.pg-about .ab-team-wrap { margin-top: auto; padding-top: var(--s-gap); }
+.pg-about .ab-team { grid-template-columns: repeat(5, 1fr); }
+.pg-about .ab-where h2 { margin-bottom: var(--s-lead); }
+.pg-about .ab-where__text p + p { margin-top: 0.4em; }
+.pg-about .ab-sky { width: min(100%, calc((100svh - 340px) * 3.52)); margin: auto auto 0; padding-top: 0; }
+.pg-about .mx-contact { box-sizing: border-box; padding-bottom: clamp(84px, 11svh, 128px); }
+@media (min-width: 761px) and (max-height: 760px), (min-width: 761px) and (max-width: 1000px) { .pg-about .ab-member__photo { aspect-ratio: 1; } }
+@media (max-width: 1000px) { .pg-about .ab-team { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) {
+  .pg-about :is(.pg-hero-b p, .ab-lead, .ab-where p) { font-size: var(--fs-small); }
+  .pg-about .ab-team { grid-template-columns: repeat(2, 1fr); }
+  .pg-about .ab-where { min-height: 0; }
+  .pg-about .ab-sky { width: 100%; padding-top: 48px; }
 }
 
 /* --- Insights: articles, guides and videos. The first card is shown large; filters and the

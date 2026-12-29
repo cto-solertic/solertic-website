@@ -176,7 +176,7 @@
       const w = teamWrap.getBoundingClientRect(), ph = btn.querySelector('.ab-member__photo').getBoundingClientRect();
       const narrow = matchMedia('(max-width: 760px)').matches;
       const gap = parseFloat(getComputedStyle(teamWrap.firstElementChild).columnGap) || 0;
-      const width = narrow ? w.width : Math.min(w.width, ph.width * 2 + gap);
+      const width = narrow ? w.width : Math.min(w.width, Math.max(ph.width * 2 + gap, 860));
       const left = narrow ? 0 : Math.min(ph.left - w.left, w.width - width);
       card.style.left = `${left}px`;
       card.style.top = `${ph.top - w.top}px`;
