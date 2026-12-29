@@ -85,7 +85,7 @@
     });
   }
 
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]static\b/.test(location.search)) return;
+  if (!html.classList.contains('mo')) return;
 
   // --- Pictures open once, as they come into view --------------------------------------
   // Only pictures still below the screen are closed first, so nothing on screen flickers.

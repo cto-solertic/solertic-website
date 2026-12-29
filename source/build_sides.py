@@ -115,11 +115,12 @@ SIDES = {
     'meta_title': 'Design, Web, Data and AI for Businesses and Government | Solertic',
     'desc': 'One team for brand, websites, dashboards and AI, for businesses and government in Canada and the United States. Fixed prices in CAD and USD.',
     'other': ('development', 'Working in international development?', 'See our development services'),
-    # The hero mosaic: the first picture big. ('set', i) picks from a set, ('project', key) from a project.
+    # The opening's two moving columns. ('set', i) picks from a set, ('project', key) from a project.
     # Five strong pieces, the first shown big: sites, the dashboard, brand work at full scale.
     # Review B4: business work only (the OHW dashboard is the one data case so far).
     'hero': [('purplebird-brand', 'ch03_02'), ('kebabco-brand', 'ch04_01'), ('zaytoun-brand', 'ch04_02'),
-             ('ohw-dashboard', 'ch03_01'), ('purplebird-brand', 'ch03_01')],
+             ('ohw-dashboard', 'ch03_01'), ('purplebird-brand', 'ch03_01'),
+             ('zaytoun-brand', 'ch02_01'), ('kebabco-brand', 'cover'), ('ohw-dashboard', 'cover'), ('zaytoun-brand', 'cover')],
   },
   'development': {
     'menu': 'International Development',
@@ -127,7 +128,8 @@ SIDES = {
     'desc': 'One team for reports, websites, MEAL dashboards and responsible AI, for NGOs, UN agencies and donor-funded projects. Fixed prices in USD.',
     'other': ('business', 'Working with a business or public body?', 'See our business services'),
     'hero': [('ohw-dashboard', 'ch02_01'), ('ipas-booklet', 'ch02_03'), ('snapsolutions-platform', 'cover'),
-             ('ohw-brand', 'ch01_01'), ('cei-brand', 'ch04_01')],
+             ('ohw-brand', 'ch01_01'), ('cei-brand', 'ch04_01'), ('ohw-dashboard', 'ch03_01'),
+             ('adroit-templates', 'ch01_01'), ('ipas-booklet', 'cover'), ('cei-brand', 'cover')],
   },
 }
 
@@ -149,6 +151,19 @@ def reel_pick(where, what):
     keys = [re.sub(rf'^{proj}_', '', os.path.splitext(os.path.basename(p))[0])
             for p in sorted(glob.glob(os.path.join(ROOT, 'img', 'work', proj, '*.jpg'))) if not re.search(r'_(card|m)\.jpg$', p)]
     return f, w, h, ALT.get(proj, {}).get(keys[n - 1], '')
+
+
+def stream(picks, base):
+    """The opening's two columns of work that keep moving (css/site.css .stream, js/motion.js). Every third
+    picture is tall. The pictures carry their alt text once; the script's second copy is hidden."""
+    cols = [[], []]
+    for k, (where, what) in enumerate(picks):
+        f, w, h, alt = reel_pick(where, what)
+        d, nn = f.split('/')
+        tall = ' class="tall"' if k % 4 in (0, 3) else ''
+        cols[k % 2].append(f'<img{tall} src="{base}img/reel/{d}/{nn}.webp" srcset="{base}img/reel/{d}/m/{nn}.webp 480w, {base}img/reel/{d}/{nn}.webp 960w, {base}img/reel/{d}/l/{nn}.webp 1600w" '
+                           f'sizes="(max-width: 760px) 44vw, 24vw" width="{w}" height="{h}" alt="{E(alt)}" decoding="async">')
+    return '<div class="stream sd-stream">' + ''.join(f'<div class="stream__col"><div class="stream__in">{"".join(c)}</div></div>' for c in cols) + '</div>'
 
 
 def mosaic(picks, base, cls=''):
@@ -353,7 +368,7 @@ def page(key):
         <h1 class="pg-title sd-title" id="page-title">{E(h['headline'].rstrip('.'))}</h1>
         <p class="sd-actions"><a class="pg-btn" href="{quote_url()}">{E(btn1)} <span aria-hidden="true">{ARR_R}</span></a><a class="sd-link" href="#services">{E(btn2)} <span aria-hidden="true">{ARR_D}</span></a></p>
       </div>
-      {mosaic(d['hero'], base, 'sd-mosaic--hero')}
+      {stream(d['hero'], base)}
     </div>
   </section>
 

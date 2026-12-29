@@ -353,6 +353,10 @@ def card(p, kind, base=''):
         </li>'''
 
 def work_page():
+    pic = lambda p: f'<img src="img/work/{p["slug"]}/{p["slug"]}_card.webp" alt="" width="762" height="518" decoding="async">'
+    ps = json.load(open(os.path.join(ROOT, 'source', 'projects.json')))
+    stream = ('<div class="stream wk-stream" aria-hidden="true">'
+              + ''.join(f'<div class="stream__col"><div class="stream__in">{"".join(pic(p) for p in ps[n::2])}</div></div>' for n in (0, 1)) + '</div>')
     cards = []
     for i, slug in enumerate(ORDER):
         # Every third card, from the first, is big across the page; the two after it share a row.
@@ -365,6 +369,7 @@ def work_page():
 <main id="main">
   <section class="pg-hero wk-hero" aria-labelledby="page-title">
     <div class="sky">
+      {stream}
       <span class="sky__letter sky__letter--e" aria-hidden="true"><svg viewBox="0 0 453 511"><use href="img/brand.svg#letter-e"/></svg></span>
       <div class="pg-hero__text">
         <h1 class="pg-title" id="page-title">Select work</h1>

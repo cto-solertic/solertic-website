@@ -28,8 +28,11 @@ README.md explains the pages and how to build them; DESIGN.md explains the desig
 ## Checking
 
 Look at every visual change at 1440x900 and 390x844 before showing it, and with reduced motion on for
-anything that moves. On the homepage, also check the opening: as you scroll, the dot on the big i
-grows into a window until the picture fills the screen, and scrolling up closes it the same way.
+anything that moves. On the homepage, also check the opening (the dot on the big i opens until the work
+fills the screen, projects take turns, and scrolling up closes it) and What We Do (it holds the screen
+while four live scenes pass; on phones they follow one another).
+Motion is switched by the class `mo` on `<html>`, never by a `prefers-reduced-motion` query in the CSS: the
+visitor's system decides, unless they use the footer's switch or a link with `?motion` (or `?motion=off`).
 
 Chrome's phone mode is not an iPhone. Check layout changes in WebKit (Safari's engine) as well, at
 390x664, the screen left once Safari's bars show: `apt-get install webkit2gtk-driver xvfb` gives one here.

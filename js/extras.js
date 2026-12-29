@@ -103,7 +103,7 @@
     const card = teamWrap.querySelector('.ab-card'), cardImg = card.querySelector('.ab-card__photo img');
     const cName = card.querySelector('.ab-card__name'), cRole = card.querySelector('.ab-card__role span'), cBio = card.querySelector('.ab-card__bio');
     const btns = [...teamWrap.querySelectorAll('.ab-member__btn')];
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = !html.classList.contains('mo');
     let openBtn = null, anim = null;
     const place = btn => {
       const w = teamWrap.getBoundingClientRect(), ph = btn.querySelector('.ab-member__photo').getBoundingClientRect();
@@ -166,7 +166,7 @@
     addEventListener('resize', () => { if (openBtn) place(openBtn); });
   }
 
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!html.classList.contains('mo')) return;
   const EASE = 'cubic-bezier(0.23, 1, 0.32, 1)';
 
   // --- Drawings ------------------------------------------------------------------------------

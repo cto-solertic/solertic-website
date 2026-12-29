@@ -48,10 +48,28 @@
 .pg-field :is(input, select, textarea):focus { outline: 2px solid var(--blue); outline-offset: -1px; border-color: var(--blue); }
 
 /* --- About: values on blue, the team's lead, where we are ------------------------------- */
-.ab-values { margin: clamp(48px, 6vw, 96px) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 5vw, 88px) var(--gutter); }
-.ab-values h3 { font-size: var(--fs-h1); line-height: 1.06; letter-spacing: -0.02em; }
-.ab-values p { margin-top: 16px; max-width: 46ch; }
-@media (max-width: 760px) { .ab-values { grid-template-columns: 1fr; } }
+.ab-values { margin: clamp(48px, 6vw, 96px) 0 0; padding: 0; list-style: none; }
+.ab-values li { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px var(--gutter); align-items: baseline; padding-block: clamp(32px, 3.6vw, 60px); }
+.ab-values li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--white); transform-origin: 0 50%; }
+.mo .ab-values li.is-armed::before { transform: scaleX(0); transition: transform 1.2s var(--ease-out); }
+.mo .ab-values li.is-armed.is-in::before { transform: none; }
+.ab-values h3 { grid-column: 1 / span 7; font-size: var(--ed-fs-big); line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
+.ab-values p { grid-column: 8 / -1; max-width: 46ch; }
+@media (max-width: 900px) { .ab-values h3, .ab-values p { grid-column: 1 / -1; } }
+
+/* About's opening: the team stands on the bottom edge of the sky, in front of the S. */
+.ab-hero .pg-hero__text { min-height: clamp(600px, calc(100svh - var(--ed-head-h) - var(--edge) - 8px), 860px); justify-content: flex-start; width: 50%; }
+.ab-hero .sky__letter--s { top: 5%; right: 5%; width: 38%; }
+.ab-row { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; }
+.ab-row img { flex: none; width: min(26%, 43svh); height: auto; margin-inline: -3.2%; }
+.ab-row img:nth-child(odd) { z-index: 1; }
+.mo .ab-row img { animation: ab-up 1.1s var(--ease-out) calc(0.35s + var(--i) * 90ms) both; }
+@keyframes ab-up { from { transform: translateY(100%); } }
+@media (max-width: 960px) {
+  .ab-hero .pg-hero__text { width: auto; min-height: 0; padding-bottom: 82%; }
+  .ab-hero .sky__letter--s { top: auto; bottom: 0; right: 4%; width: 56%; margin-bottom: -10%; }
+  .ab-row img { width: 40%; margin-inline: -10%; }
+}
 .ab-lead { margin-top: var(--space-5); max-width: 60ch; }
 .ab-where { padding-top: 0; }
 .ab-where .ed-wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-8) var(--gutter); align-items: end; }

@@ -261,6 +261,23 @@ def hide_links(f):
     f.write_text(s)
 
 
+# Motion: one line in the head decides, before anything is drawn, whether the page moves. The visitor's
+# system decides unless they chose with the switch in the footer or a link with ?motion (or ?motion=off).
+MOTION_HEAD = """<!-- motion --><script>(()=>{let m=null;try{const q=new URLSearchParams(location.search);if(q.has('motion'))localStorage.setItem('solertic-motion',q.get('motion')==='off'?'off':'on');m=localStorage.getItem('solertic-motion')}catch{}if(m==='on'||(m!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('mo')})()</script><!-- /motion -->"""
+MOTION_SWITCH = '<button class="ft__motion" type="button" hidden>Motion is <span>on</span></button>'
+
+
+def motion(f):
+    s = f.read_text()
+    s = re.sub(r'<!-- motion -->.*?<!-- /motion -->\n?', '', s, flags=re.S)
+    s = re.sub(r'<script src="[^"]*js/motion\.js[^"]*" defer></script>\n?', '', s)
+    s = re.sub(r'\s*<button class="ft__motion".*?</button>', '', s, flags=re.S)
+    s = s.replace('<!-- /seo -->', '<!-- /seo -->\n' + MOTION_HEAD, 1) if '<!-- /seo -->' in s else s.replace('</title>', '</title>\n' + MOTION_HEAD, 1)
+    s = re.sub(r'(<script src="([^"]*)js/site\.js[^"]*" defer></script>)', r'\1\n<script src="\2js/motion.js" defer></script>', s, count=1)
+    s = re.sub(r'(<p class="ft__copy">[^<]*</p>)', r'\1\n      ' + MOTION_SWITCH, s, count=1)
+    f.write_text(s)
+
+
 def run():
     import titlecase
     titlecase.run()  # every heading in Title Case, before the tags are read
@@ -306,6 +323,7 @@ def run():
         closing(ROOT / page, page)
         legal_footer(ROOT / page)
         analytics(ROOT / page)
+        motion(ROOT / page)
         version_assets(ROOT / page)
 
     urls = '\n'.join(f'  <url><loc>{url_for(p)}</loc><lastmod>{date.today().isoformat()}</lastmod></url>' for p in pages() if p not in HIDDEN)

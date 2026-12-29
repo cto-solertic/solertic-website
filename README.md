@@ -79,7 +79,7 @@ here changes its MX records.
 Tokens, base styles and the logo symbols are shared (`css/tokens.css`, `css/base.css`,
 `img/brand.svg`), and so are the header, menu, closing section and footer (`css/site.css`). The homepage
 adds `css/home.css` and `js/home.js`; every other page adds `css/pages.css`, and the work, business and
-development pages add `css/work.css`. `js/extras.js` runs on every page and `js/page.js` on
+development pages add `css/work.css`. `js/motion.js` and `js/extras.js` run on every page and `js/page.js` on
 every page but the homepage. The rules are in [DESIGN.md](DESIGN.md).
 
 ## Images

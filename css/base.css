@@ -99,10 +99,9 @@ p { text-wrap: pretty; }
 .skip-link { position: absolute; left: var(--edge); top: -100px; z-index: 100; padding: var(--space-3) var(--space-4); background: var(--navy); color: var(--white); font: 400 var(--fs-label) / 1 var(--font-title); }
 .skip-link:focus { top: var(--space-3); }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  html { scroll-behavior: auto; }
-}
+/* html.mo is set in the head: motion is on unless the visitor's system or the footer's switch says no. */
+html:not(.mo) *, html:not(.mo) *::before, html:not(.mo) *::after { animation: none !important; transition: none !important; }
+html:not(.mo) { scroll-behavior: auto; }
 
 /* Small icons: Hugeicons (source/hugeicons.py), inline SVG in the text colour. Large arrows and
    the question + and − stay the typeface's own glyphs, which are sharper at that size. */
