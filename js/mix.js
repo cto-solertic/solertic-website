@@ -255,8 +255,10 @@
   // Phones: the What we do titles sit in a line; tapping one goes to it.
   for (const r of rolls) r.rows.forEach((li, j) => li.addEventListener('click', () => {
     if (!r.flat || !r.pin) return;
-    scrollTo({ top: r.pin.start + (r.pin.end - r.pin.start) * j / Math.max(1, r.n - 1) + 2, behavior: 'smooth' });
+    const i = L.pages.findIndex(p => p.sec === r.el); if (i >= 0 && !gliding) go(i + j);
   }));
+  // Why Solertic on phones: one card at a time, in a pinned stage (css/screens.css).
+  const deck = $('.mx-why') && { el: $('.mx-why'), stage: $('.mx-why .ed-wrap'), cards: $$('.mx-why__item'), count: $('.mx-why__count b'), on: -1, live: false };
   // The two doors: the dot rests as their title's full stop and fills the door under the pointer.
   const doorStop = $('.mx-doors__stop'), doors = $$('.mx-door');
   let doorOn = null, doorLast = null, doorK = 0;
@@ -286,6 +288,12 @@
     vh = innerHeight; vw = innerWidth;
     L.zone = reel && heroZone();
     if (reel) { reel.classList.toggle('dot__reel--top', !!L.zone); wall.size(html.clientWidth, vh, L.zone ? L.zone.h + 24 : vh); }
+    if (deck) {
+      deck.live = matchMedia('(max-width: 760px)').matches;
+      deck.el.classList.toggle('is-deck', deck.live);
+      deck.pin = pinOf(deck.el);
+      if (!deck.live) deck.on = -1;
+    }
     maxScroll = Math.max(0, html.scrollHeight - vh);
     const heroPin = { start: 0, end: Math.max(1, hero.offsetHeight - vh) };
     L.hero = { len: heroPin.end, hold: heroPin.end * 0.3 };
@@ -342,8 +350,8 @@
     stops.push(pinned({ x: panel.offsetLeft, y: panel.offsetTop, w: panel.offsetWidth, h: panel.offsetHeight, r: 0 }, 0, heroPin, 'hero'));
     stops.push(pinned(full, L.hero.hold, heroPin, 'expand'));
     const stopsIn = $$('.mx-stop').filter(el => el !== doorStop);
-    // It reaches the title as the doors come into view and stays there while they pass.
-    if (doorStop) stops.push({ ...free(doorStop, docTop(doorStop) - vh * 0.3), hold: $('.mx-doors__grid').offsetHeight * 0.9 });
+    // It is on each title when that section fills the screen.
+    if (doorStop) stops.push(free(doorStop, docTop(doorStop.closest('section'))));
     L.doors = doors.map(el => ({ el, x: el.getBoundingClientRect().left, top: docTop(el), w: el.offsetWidth, h: el.offsetHeight, r: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0 }));
     // About: the dot settles behind the S (which turns white on it), then goes on to the statement's full stop.
     if (aboutMark) stops.push({ ...free(aboutMark, docTop(aboutMark) - vh * 0.55), hold: vh * 0.2 });
@@ -362,24 +370,37 @@
       const gRect = { ...gr, r: gr.w * 0.14 };
       stops.push(pinned(gRect, L.gal.start + (L.gal.end - L.gal.start) * 0.06, L.gal), pinned(gRect, L.gal.end, L.gal));
     } else {
-      // From Solertic: the dot is the title's full stop and rides up with it for a while; then it
-      // fades out while the picture grid passes, so it never sits on a picture, and comes back for
-      // the next section.
-      const t = free(worksStop, docTop(worksStop) - vh * 0.6), hold = vh * 0.3;
-      stops.push({ ...t, hold });
-      const grid = $('.mx-works__grid');
-      if (grid) (L.offs ||= []).push({ a: t.at + hold, b: docTop(grid) + grid.offsetHeight - vh * 0.08 });
+      stops.push(free(worksStop, docTop(worksStop.closest('section'))));
     }
     const pro = rolls[1];
     stops.push(pinned(full, pro.pin.start, pro.pin), pinned(full, pro.pin.end, pro.pin));
     // Why Solertic, Popular starting points and Questions: the dot rests as each title's full stop.
-    for (const el of stopsIn.filter(el => el !== statement && el !== worksStop)) stops.push(free(el, docTop(el) - vh * 0.6));
+    for (const el of stopsIn.filter(el => el !== statement && el !== worksStop)) {
+      if (deck?.live && deck.el.contains(el)) {
+        const r = inStage(el, deck.stage), rest = { ...r, r: r.w * 0.14 };
+        stops.push(pinned(rest, deck.pin.start, deck.pin), pinned(rest, deck.pin.end, deck.pin));
+      } else stops.push(free(el, docTop(el.closest('section'))));
+    }
     const contact = $('.mx-contact');
     // The dot holds the whole contact section until it is mostly scrolled past.
     stops.push({ ...free(contact, docTop(contact), 0), hold: Math.max(0, contact.offsetHeight - vh * 0.45) });
     const svg = $('svg', footMark);
     const svgTop = docTop(footMark) + parseFloat(getComputedStyle(footMark).paddingTop) - maxScroll;
     stops.push({ at: maxScroll, pinned: false, rest: wordmarkDot(svg.getBoundingClientRect().left, svgTop, svg.getBoundingClientRect().width) });
+
+    // The pages: where the scroll rests. One for each section; one for each step of a pinned section;
+    // and, if a section is taller than the screen, as many as it takes to read all of it.
+    L.pages = [];
+    const page = (y, sec) => { y = Math.round(Math.min(maxScroll, Math.max(0, y))); const p = L.pages[L.pages.length - 1]; if (!p || y > p.y + 2) L.pages.push({ y, sec }); };
+    for (const sec of [...$$('main > section'), $('.ed-footer')]) {
+      const roll = rolls.find(r => r.el === sec) || (deck?.live && deck.el === sec ? { pin: deck.pin, n: deck.cards.length } : null);
+      if (sec === hero) page(0, sec);
+      else if (roll) for (let k = 0; k < roll.n; k++) page(roll.pin.start + (roll.pin.end - roll.pin.start) * k / (roll.n - 1), sec);
+      else {
+        const top = docTop(sec), more = sec.offsetHeight - vh, parts = more > 8 ? Math.ceil(more / (vh * 0.8)) : 0;
+        for (let k = 0; k <= parts; k++) page(top + (parts ? more * k / parts : 0), sec);
+      }
+    }
 
     for (let i = 1; i < stops.length; i++) stops[i].at = Math.max(stops[i].at, stops[i - 1].at + 1);
     stops[stops.length - 1].at = Math.max(stops[stops.length - 1].at, maxScroll);
@@ -487,6 +508,14 @@
       }
     }
 
+    if (deck?.live) {
+      const on = Math.round(clamp01((sy - deck.pin.start) / (deck.pin.end - deck.pin.start)) * (deck.cards.length - 1));
+      if (on !== deck.on) {
+        deck.on = on; deck.count.textContent = on + 1;
+        deck.cards.forEach((c, j) => { c.classList.toggle('is-on', j === on); c.classList.toggle('is-past', j < on); });
+      }
+    }
+
     if (L.gal) {
       const p = clamp01((sy - L.gal.start) / (L.gal.end - L.gal.start));
       for (const it of items) {
@@ -586,8 +615,8 @@
     pill.classList.toggle('is-on', (vw > 1240 || y > L.hero.len) && y + vh * 0.85 < L.footTop);
   }
   pillNext.addEventListener('click', () => {
-    const next = L.places.find(p => p.top > scrollY + 8);
-    if (next) scrollTo({ top: next.top, behavior: 'smooth' });
+    const here = nearest(), i = L.pages.findIndex((p, i) => i > here && p.sec !== L.pages[here].sec);
+    if (i > 0 && !gliding) go(i);
   });
 
   // --- Smoothed scroll -------------------------------------------------------------------------
@@ -611,6 +640,98 @@
   const request = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); } };
   const remeasure = () => { measure(); sy = scrollY; sv = 0; prev = null; vel = { x: 0, y: 0 }; draw(sy, scrollY, 0); chrome(scrollY); };
 
+  // --- Pages: one scroll, one screen ------------------------------------------------------------
+  // A scroll (wheel, trackpad, swipe or key) moves to the next page in L.pages and nothing in between:
+  // the next section, or the next step of a pinned one. Anything else that scrolls (the scrollbar, a link,
+  // finding a word) is left alone and then settles on the nearest page.
+  let gliding = false, freeAt = 0;
+  const nearest = (y = scrollY) => L.pages.reduce((b, p, i) => Math.abs(p.y - y) < Math.abs(L.pages[b].y - y) ? i : b, 0);
+  function go(i) {
+    i = Math.max(0, Math.min(L.pages.length - 1, i));
+    const from = scrollY, to = L.pages[i].y, d = Math.abs(to - from);
+    if (d < 1) return;
+    gliding = true;
+    const t0 = performance.now(), dur = d < vh * 0.6 ? 480 : Math.min(1100, 640 + d * 0.3);
+    const step = now => {
+      const t = clamp01((now - t0) / dur);
+      scrollTo({ top: from + (to - from) * inOut(t), behavior: 'instant' });
+      if (t < 1) return requestAnimationFrame(step);
+      gliding = false; freeAt = performance.now() + 60;
+    };
+    requestAnimationFrame(step);
+  }
+  const turn = way => {
+    if (gliding || performance.now() < freeAt) return;
+    // From between two pages, go to the one ahead.
+    const y = scrollY, i = way > 0 ? L.pages.findIndex(p => p.y > y + 2) : L.pages.filter(p => p.y < y - 2).length - 1;
+    if (i >= 0) go(i);
+  };
+  function paging() {
+    // A menu or a piece is open, the page is zoomed in, or the screen is too low to hold a section: scroll as usual.
+    const busy = () => vh < 480 || html.matches('.has-piece, .menu-open') || (window.visualViewport && visualViewport.scale > 1.05);
+    // Something under the pointer that still scrolls that way (a long answer in Questions) goes first.
+    const inner = (el, way) => {
+      for (; el && el !== document.body; el = el.parentElement) {
+        if (el.scrollHeight > el.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(el).overflowY) && (way > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 2 : el.scrollTop > 2)) return true;
+      }
+      return false;
+    };
+
+    // A flick of a trackpad goes on sending smaller and smaller scrolls after the fingers have left. Those are
+    // the same scroll: a new one starts after a pause, or when the scrolls grow again, or with a wheel's click.
+    let lastAt = 0, lastD = 0;
+    addEventListener('wheel', e => {
+      if (e.ctrlKey || busy() || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      const d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? vh : 1), a = Math.abs(d), now = performance.now();
+      if (!gliding && inner(e.target, d)) { lastAt = now; lastD = a; return; }
+      e.preventDefault();
+      if (a < 3) return;
+      const fresh = now - lastAt > 160 || a > lastD * 1.4 + 6 || (a >= 90 && a === lastD);
+      lastAt = now; lastD = a;
+      if (fresh) turn(Math.sign(d));
+    }, { passive: false });
+
+    let t0 = null;
+    addEventListener('touchstart', e => { t0 = e.touches.length === 1 && !busy() ? { x: e.touches[0].clientX, y: e.touches[0].clientY, axis: '', done: false } : null; }, { passive: true });
+    addEventListener('touchmove', e => {
+      if (!t0 || e.touches.length > 1) { t0 = null; return; }
+      const dx = t0.x - e.touches[0].clientX, dy = t0.y - e.touches[0].clientY;
+      if (!t0.axis && Math.hypot(dx, dy) > 4) t0.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : inner(e.target, dy) ? 'in' : 'y';
+      if (t0.axis !== 'y') return;
+      if (e.cancelable) e.preventDefault();
+      if (!t0.done && Math.abs(dy) > 32) { t0.done = true; turn(Math.sign(dy)); }
+    }, { passive: false });
+
+    addEventListener('keydown', e => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || busy() || e.target.closest?.('input, select, textarea, [contenteditable]')) return;
+      if (e.key === ' ' && e.target.closest?.('a, button, summary')) return;
+      const way = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key];
+      if (way) { e.preventDefault(); if (!e.repeat) turn(way); }
+      else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); if (!gliding) go(e.key === 'Home' ? 0 : L.pages.length - 1); }
+    });
+
+    // Links within the page, and the keyboard's focus, go to the page that holds them.
+    const pageOf = el => { const sec = el.closest('main > section, .ed-footer'); return sec ? L.pages.findIndex(p => p.sec === sec) : el.id === 'main' ? 0 : -1; };
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]'), el = a && a.hash.length > 1 && document.getElementById(a.hash.slice(1)), i = el ? pageOf(el) : -1;
+      if (i < 0 || e.metaKey || e.ctrlKey) return;
+      e.preventDefault(); if (!gliding) go(i);
+      if (a.matches('.skip-link')) { el.tabIndex = -1; el.focus({ preventScroll: true }); }
+    });
+    let settle = 0;
+    const rest = (ms = 220) => { clearTimeout(settle); settle = setTimeout(() => { if (!gliding && !busy()) go(nearest()); }, ms); };
+    addEventListener('scroll', () => { if (!gliding) rest(); }, { passive: true });
+    const reach = el => {
+      if (gliding) return void setTimeout(() => { if (document.activeElement === el) reach(el); }, 120);
+      const i = pageOf(el); if (i < 0 || busy()) return;
+      const r = el.getBoundingClientRect(), mid = r.top + scrollY + r.height / 2 - vh / 2, sec = L.pages[i].sec;
+      let best = i; L.pages.forEach((p, k) => { if (p.sec === sec && Math.abs(p.y - mid) < Math.abs(L.pages[best].y - mid)) best = k; });
+      go(best);
+    };
+    document.addEventListener('focusin', e => { if (e.target.matches(':focus-visible') && !e.target.closest('.piece')) reach(e.target); });
+    rest(400);
+  }
+
   function start() {
     remeasure();
     // The International Development half is blue already, so it goes navy by itself (css/mix.css).
@@ -623,50 +744,7 @@
       d.addEventListener('blur', off);
     }
     addEventListener('scroll', request, { passive: true });
-    // The opening in single scrolls: a scroll down from the top glides the page by itself to
-    // We Work With (its client line first). Scrolling up goes back the same way. Input waits while it moves.
-    const doorsTitle = $('#doors-title'), landAt = $('.mx-proof') || doorsTitle;
-    if (doorsTitle) {
-      const land = () => Math.max(0, Math.round(docTop(landAt) - (parseFloat(getComputedStyle(html).scrollPaddingTop) || 0) - 24));
-      const KEYS = [' ', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'];
-      const hold = e => e.preventDefault();
-      const holdKeys = e => { if (KEYS.includes(e.key)) e.preventDefault(); };
-      let gliding = false, lastY = scrollY, touching = false, lastInput = 0;
-      // A glide starts only from the visitor's own scrolling (wheel, finger, keys), never from momentum
-      // left over after a glide, the bounce at the top, or the browser bar showing and hiding.
-      const input = () => { lastInput = performance.now(); };
-      addEventListener('wheel', input, { passive: true });
-      addEventListener('touchstart', () => { touching = true; input(); }, { passive: true });
-      addEventListener('touchmove', input, { passive: true });
-      addEventListener('touchend', () => { touching = false; input(); }, { passive: true });
-      addEventListener('keydown', e => { if (KEYS.includes(e.key)) input(); });
-      const glide = to => {
-        gliding = true;
-        const from = scrollY, t0 = performance.now(), dur = Math.min(1400, 700 + Math.abs(to - from) * 0.35);
-        addEventListener('wheel', hold, { passive: false });
-        addEventListener('touchmove', hold, { passive: false });
-        addEventListener('keydown', holdKeys);
-        const step = now => {
-          const t = Math.min(1, (now - t0) / dur);
-          scrollTo({ top: from + (to - from) * inOut(t), behavior: 'instant' });
-          if (t < 1) { requestAnimationFrame(step); return; }
-          removeEventListener('wheel', hold); removeEventListener('touchmove', hold); removeEventListener('keydown', holdKeys);
-          lastY = scrollY;
-          setTimeout(() => { gliding = false; lastY = scrollY; lastInput = 0; }, 450);
-        };
-        requestAnimationFrame(step);
-      };
-      // Resting points: the slides at the top, then We Work With. A scroll between two of
-      // them glides on to the next one in its direction.
-      addEventListener('scroll', () => {
-        if (gliding) return;
-        const y = scrollY, end = land(), down = y > lastY;
-        lastY = y;
-        if (y <= 0 || y >= end - 1) return;
-        if (!touching && performance.now() - lastInput > 250) return;
-        glide(down ? end : 0);
-      }, { passive: true });
-    }
+    paging();
     // "From the studio": scrolling down into it and stopping part way, the page moves on quickly by
     // itself until the gallery fills the screen with its title in the middle.
     if (gallery && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

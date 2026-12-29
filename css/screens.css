@@ -1,0 +1,145 @@
+/* ==========================================================================
+   Homepage: every section fills the screen, and one scroll goes to the next
+   (the paging itself is in js/mix.js). Loads after mix.css.
+
+   --s-top is the room under the header, --s-end the room the pill needs.
+   A section that cannot fit (large text, a very short window) grows, and the
+   paging then goes through it part by part, so nothing is ever cut off.
+   ========================================================================== */
+
+.mx-home { scroll-padding-top: 0; --s-top: calc(var(--ed-head-h) + clamp(12px, 3.6svh, 40px)); --s-end: 84px; --s-gap: clamp(16px, 3.4svh, 40px); }
+.mx-home :is(.mx-doors, .mx-works, .mx-why, .mx-start, .mx-faqs) { box-sizing: border-box; min-height: 100svh; padding-block: var(--s-top) var(--s-end); display: flex; flex-direction: column; }
+.mx-home :is(.mx-works, .mx-why, .mx-start, .mx-faqs) > .ed-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.mx-home :is(.mx-h2, .mx-works__title, .mx-doors__title) { margin-bottom: var(--s-gap); }
+
+/* We Work With: the client line and the title, then the two halves take the rest. */
+.mx-home .mx-doors { padding-bottom: 0; }
+.mx-home .mx-proof { margin-bottom: clamp(16px, 3.4svh, 40px); }
+.mx-home .mx-doors__grid { flex: 1; min-height: 0; }
+.mx-home .mx-door { min-height: 0; padding-top: clamp(20px, 4svh, 64px); }
+
+/* From Solertic: eight projects in two rows of four; the pictures share the height that is left. */
+.mx-home .mx-works__grid { flex: 1; min-height: 0; display: grid; grid-template: repeat(2, minmax(150px, 1fr)) / repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2.2svh, 24px) clamp(12px, 1.4vw, 24px); container-type: normal; }
+.mx-home .mx-works__row { display: contents; }
+.mx-home .mx-works__item, .mx-home .mx-works__item[data-tier] { grid-column: auto; min-height: 0; }
+/* The picture is out of the flow, so its own size never pushes the rows past the screen. */
+.mx-home .mx-works__item { position: relative; }
+.mx-home .mx-works__item a { position: absolute; inset: 0; }
+.mx-home .mx-works__item img { position: absolute; inset: 0 0 28px; width: 100%; height: calc(100% - 28px); aspect-ratio: auto; }
+.mx-home .mx-works__item .ed-gallery__cap { position: absolute; left: 0; bottom: 0; max-width: 100%; margin: 0; white-space: nowrap; }
+.mx-home .mx-works__kind { overflow: hidden; text-overflow: ellipsis; }
+.mx-home .mx-works > .ed-wrap { position: relative; }
+.mx-home .mx-works__more { position: absolute; right: 0; top: calc(var(--home-title) * 0.3); margin: 0; }
+
+/* Why Solertic: four cards side by side, the drawing over the words. */
+.mx-home .mx-why__grid { flex: 1; min-height: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 20px); }
+.mx-home .mx-why__item { display: flex; flex-direction: column; gap: clamp(8px, 1.4svh, 14px); padding: clamp(16px, 1.8vw, 30px); min-height: 0; }
+.mx-home .mx-why__item .mx-art { flex: 1 1 60px; min-height: 60px; height: 0; width: 100%; max-width: none; max-height: 240px; margin-block: auto; padding-block: 8px; box-sizing: border-box; }
+.mx-home .mx-why__item h3 { font-size: min(var(--fs-h2), 2.2vw); text-wrap: balance; }
+@media (min-width: 761px) and (orientation: landscape) {  /* drawings, names and words each start on one line */
+  .mx-home .mx-why__grid { grid-template-rows: minmax(60px, 1fr) auto auto; row-gap: 0; }
+  .mx-home .mx-why__item { display: grid; grid-row: 1 / span 3; grid-template: subgrid / 1fr; }
+  .mx-home .mx-why__item .mx-art { grid-row: auto; height: 0; min-height: 100%; }
+  .mx-home .mx-why__item h3 { margin-block: 12px; }
+}
+.mx-home .mx-why__item p { font-size: min(var(--fs-small), 2.05svh); }
+
+/* Popular Starting Points: six cards in two rows. */
+.mx-home .mx-start__grid { flex: 1; min-height: 0; grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 20px); }
+.mx-home .mx-price { gap: clamp(4px, 1svh, 10px); padding: clamp(12px, 2.4svh, 26px) clamp(16px, 1.9vw, 30px); display: grid; grid-template: auto auto auto 1fr auto / 1fr auto; align-items: end; }
+.mx-home .mx-price > * { grid-column: 1 / -1; margin: 0; }
+.mx-home .mx-price__text { align-self: start; line-height: 1.4; }
+.mx-home .mx-price__amount { grid-row: 4; padding: 0; border: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.mx-home .mx-price__main { font-size: min(var(--fs-h1), 5.4svh); }
+.mx-home .mx-price__time { grid-area: 5 / 1; }
+.mx-home .mx-price__go { grid-area: 5 / 2; }
+.mx-home .mx-start__note { margin-top: clamp(8px, 1.6svh, 20px); }
+.mx-home .mx-start { --s-end: clamp(64px, 8svh, 76px); }
+
+/* Questions: the list beside the title, in the middle of the screen. A long answer scrolls inside it. */
+.mx-home .mx-faqs > .ed-wrap { display: grid; grid-template-rows: minmax(0, 1fr); }
+.mx-home .mx-faqs__list { align-self: center; max-height: calc(100svh - var(--s-top) - var(--s-end)); overflow-y: auto; scrollbar-width: thin; }
+.mx-home .mx-faq { padding-block: clamp(12px, 3.2svh, 36px); }
+@media (min-width: 1001px) { .mx-home .mx-faq summary { font-size: min(var(--fs-h2), 4svh); letter-spacing: -0.01em; } }
+
+/* Contact and footer: a screen each. */
+.mx-home .mx-contact { box-sizing: border-box; padding-bottom: clamp(84px, 11svh, 128px); }
+.mx-home .ed-footer.ft { min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; }
+.mx-home .ft__row { flex: none; padding: calc(var(--s-top) + 3svh) var(--edge) 32px; }
+.mx-home .ft__addr { padding-bottom: clamp(24px, 6svh, 72px); }
+
+@media (max-height: 760px) and (min-width: 761px) {
+  .mx-home .mx-price__side { display: none; }
+  .mx-home .mx-price h3 { font-size: 1.25rem; }
+  .mx-home .mx-price__text { font-size: var(--fs-label); }
+  .mx-home .mx-why__item h3 { font-size: min(1.25rem, 2vw); }
+  .mx-home .mx-why__item p { font-size: max(13px, 2.2svh); line-height: 1.42; }
+}
+/* Wide screens: every section starts on the logo's left edge. */
+.mx-home main .ed-wrap { width: calc(100% - 2 * var(--edge)); }
+/* Phones held sideways scroll freely (js/mix.js), without the pill over the words. */
+@media (max-height: 479px) { .mx-home .ed-pill { display: none; } }
+@media (max-width: 1100px) and (min-width: 761px) {
+  .mx-home .mx-price__side { display: none; }
+  .mx-home .mx-price h3 { font-size: 1.25rem; }
+  .mx-home .mx-price__text { font-size: var(--fs-label); }
+  .mx-home .mx-price__main { font-size: min(2rem, 4.4svh); }
+  .mx-home .mx-why__item h3 { font-size: 1.25rem; }
+  .mx-home .mx-works__kind { display: none; }
+}
+/* Tall and narrow (tablets held upright): two across. */
+@media (max-width: 1000px) and (min-width: 761px) and (orientation: portrait) {
+  .mx-home .mx-why__grid { grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
+  .mx-home .mx-works__grid { grid-template: repeat(4, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
+  .mx-home .mx-start__grid { grid-template: repeat(3, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
+}
+
+/* --- Phones ------------------------------------------------------------------ */
+@media (max-width: 760px) {
+  .mx-home { --s-top: calc(var(--ed-head-h) + 12px); --s-end: 24px; --s-gap: clamp(12px, 2.4svh, 24px); }
+  .mx-home .ed-pill { display: none; }  /* a swipe turns the page, and the words need the room */
+  .mx-home .mx-proof { font-size: var(--fs-label); margin-bottom: clamp(12px, 2.2svh, 24px); }
+  .mx-home .mx-doors__grid { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .mx-home .mx-door { padding-block: clamp(16px, 3svh, 32px); }
+  .mx-home .mx-door__name { font-size: min(2.2rem, 4.6svh); }
+  .mx-home .mx-door__text { margin-top: 10px; line-height: 1.4; max-width: 36ch; padding-bottom: 10px; }
+  .mx-home .mx-door__letter { height: 56%; }
+  .mx-home .mx-door--development .mx-door__letter { height: 50%; }
+  /* From Solertic: two across, names only. */
+  .mx-home .mx-works__grid { grid-template: repeat(4, minmax(70px, 1fr)) / repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+  .mx-home .mx-works__kind { display: none; }
+  .mx-home .mx-works__item .ed-gallery__cap b { overflow: hidden; text-overflow: ellipsis; }
+  .mx-home .mx-works__item .ed-gallery__cap::after { display: none; }
+  /* Popular Starting Points: a price list, one line for the name and price, one for the time. */
+  .mx-home .mx-start__grid { grid-template: repeat(6, minmax(0, 1fr)) / 1fr; gap: 8px; }
+  .mx-home .mx-price { grid-template: auto auto / 1fr auto; align-content: center; align-items: baseline; gap: 4px 12px; padding: 8px 16px; }
+  .mx-home .mx-price :is(.mx-price__side, .mx-price__text, .mx-price__alt) , .mx-home .mx-price > :is(.mx-price__side, .mx-price__text) { display: none; }
+  .mx-home .mx-price h3 { grid-area: 1 / 1; font-size: min(1.15rem, 4.7vw); }
+  .mx-home .mx-price__amount { grid-area: 1 / 2; }
+  .mx-home .mx-price__main { font-size: min(1.15rem, 4.7vw); }
+  .mx-home .mx-price__time { grid-area: 2 / 1; } .mx-home .mx-price__go { grid-area: 2 / 2; justify-self: end; font-size: 0; }  /* the arrow is enough: the row is the link */
+  .mx-home .mx-price__go span { font-size: 1rem; }
+  .mx-home.mx-live #services { --svc-pic-h: min(calc((100vw - 2 * var(--edge)) * 1.1), calc(100svh - var(--svc-pic) - 116px)); }
+  .mx-home .mx-faqs > .ed-wrap { grid-template-rows: auto minmax(0, 1fr); gap: var(--s-gap); }
+  .mx-home .mx-faqs__list { align-self: start; max-height: calc(100svh - var(--s-top) - var(--s-end) - 64px); }
+  .mx-home .mx-faq summary { font-size: 1.2rem; } .mx-home .mx-faq p { font-size: var(--fs-small); margin-top: 12px; }
+  .mx-home .ft__nav { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: max-content; align-items: start; gap: 12px 16px; }
+  .mx-home .ft__nav a { display: block; height: auto; }
+  .mx-home .ft__row { row-gap: 20px; } .mx-home .ft__addr { padding-bottom: 8px; }
+  /* Without paging, Why Solertic is a plain list here. */
+  .mx-home .mx-why__grid { grid-template-columns: 1fr; }
+  .mx-home .mx-why__item .mx-art { height: 120px; flex: none; }
+  .mx-home .mx-why__item h3 { font-size: var(--fs-h2); } .mx-home .mx-why__item p { font-size: var(--fs-small); }
+  .mx-home .mx-why__count { display: none; }
+  /* With it, one reason at a time: a scroll turns to the next (js/mix.js), as in What We Do. */
+  .mx-home .mx-why.is-deck { display: block; height: calc(100svh + 3 * 40svh); padding: 0; }
+  .mx-home .is-deck > .ed-wrap { position: sticky; top: 0; height: 100svh; box-sizing: border-box; padding-block: var(--s-top) var(--s-end); }
+  .mx-home .is-deck .mx-why__grid { position: relative; display: block; }
+  .mx-home .is-deck .mx-why__item { position: absolute; inset: 0; opacity: 0; visibility: hidden; transform: translateY(40px); transition: opacity 0.3s ease, transform 0.5s var(--ease-out), visibility 0s 0.3s; }
+  .mx-home .is-deck .mx-why__item.is-past { transform: translateY(-40px); }
+  .mx-home .is-deck .mx-why__item.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity 0.35s ease 0.1s, transform 0.55s var(--ease-out) 0.05s, visibility 0s; }
+  .mx-home .is-deck .mx-why__item .mx-art { flex: 1 1 80px; height: 0; }
+  .mx-home .is-deck .mx-why__count { display: block; margin-top: 14px; font: 400 var(--fs-label) / 1 var(--font-title); font-variant-numeric: tabular-nums; }
+}
+@media (max-width: 760px) and (max-height: 700px) { .mx-home .mx-proof { display: none; } }
+.mx-why__count { display: none; }

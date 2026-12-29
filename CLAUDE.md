@@ -50,6 +50,10 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
 - Line drawings have no white fills.
 - The open wall sits under a smooth sky veil (#A9D9FF to #EAF6FF) with navy words on it, lined up with
   the logo. Keep every word there at 4.5:1 or more over the darkest picture.
+- On the homepage every section fills one screen and one scroll, swipe or key moves one page: the next section, or the
+  next step of What We Do, How We Work and (phones) Why Solertic. Layouts are in `css/screens.css`; the pages are `L.pages`
+  in `js/mix.js`. A section must stay exactly one screen tall (check 1280x640, 1024x768, 768x1024 and 390x664 too).
+  Reduced motion and phones held sideways scroll normally.
 - The wall's columns stay about 4 to a desktop screen, so no picture is enlarged and blurry.
 - We Work With is two halves, edge to edge: sky with a big blue s, blue with a big white r. Pointed at, the dot
   fills the sky half and the blue half goes navy.
