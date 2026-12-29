@@ -276,11 +276,11 @@ html:not(.mx-live) .mx-band { height: 100svh; }
   background: var(--navy); color: var(--white);
   /* A whole screen on every page, so at the end nothing shows above it and the header is navy too.
      lvh: on phones the browser's bars slide away, and the screen gets taller. */
-  box-sizing: border-box; min-height: 100vh; min-height: 100lvh; display: flex; flex-direction: column; justify-content: space-between;
+  box-sizing: border-box; min-height: 100vh; min-height: 100lvh; display: flex; flex-direction: column; justify-content: flex-end;
 }
 .ft__row {
   display: flex; gap: var(--space-6) clamp(28px, 4.6vw, 96px); align-items: flex-start;
-  flex: none; padding: calc(var(--ed-head-h) + clamp(28px, 6svh, 72px)) var(--edge) 32px;
+  flex: none; padding: calc(var(--ed-head-h) + 28px) var(--edge) clamp(36px, 7svh, 80px);  /* the words sit just above the wordmark */
   font: 400 var(--fs-label) / 1.4 var(--font-text);
 }
 .ft__who { margin-right: auto; display: grid; gap: 20px; }
@@ -363,36 +363,42 @@ html:is(.tone-dark, .tone-black) .ed-nav a[aria-current="page"]:not(.ed-nav__cta
 /* --- Two doors (homepage) ---------------------------------------------------------- */
 .mx-doors__title { font: 500 var(--fs-page-title) / 1.04 var(--font-title); letter-spacing: -0.02em; margin-bottom: clamp(32px, 4vw, 64px); }
 .mx-doors__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
-/* Two halves, edge to edge, each with a big letter of the wordmark: sky with a blue s, blue with a white r.
-   Pointed at, the dot fills the sky half (blue, with white words); the blue half goes navy. */
+/* Two halves, edge to edge, on the same sky, each with a drawing across its whole bottom (source/build_doors.py).
+   Pointed at, a half fills with the dot's blue; its words and drawing turn white. */
 .mx-doors { padding-bottom: 0; }
 .mx-doors__grid { gap: 0; }
 .mx-door {
   position: relative; display: flex; flex-direction: column; container-type: inline-size; overflow: hidden;
-  min-height: clamp(460px, calc(100svh - 330px), 820px); padding: clamp(28px, 4vw, 64px) var(--edge) 92px;  /* the buttons clear the pill */
+  min-height: clamp(460px, calc(100svh - 330px), 820px); padding: clamp(28px, 4vw, 64px) var(--edge) 0;
   color: var(--navy); text-decoration: none;
 }
-.mx-door > :not(.mx-door__letter) { position: relative; z-index: 1; }
+.mx-door > * { position: relative; z-index: 1; }
 .mx-door::before { content: ""; position: absolute; inset: 0; background: linear-gradient(200deg, #a9d9ff, #cde9ff 50%, #eaf6ff); transition: opacity 0.3s ease; }
 .mx-door--development { margin-left: -1px; }
 .mx-door__name { font: 500 min(clamp(2.2rem, 1rem + 3.4vw, 4.25rem), 11.5cqi) / 1.02 var(--font-title); letter-spacing: -0.03em; white-space: nowrap; }
 .mx-door__text { margin-top: clamp(14px, 1.5vw, 22px); font: 300 var(--fs-small) / 1.45 var(--font-text); max-width: 34ch; }
-.mx-door__meta { margin-top: auto; align-self: flex-start; display: flex; gap: 10px; align-items: center; min-height: 48px; padding: 0 18px; border-radius: var(--radius-control); background: var(--white); color: var(--navy); font: 400 var(--fs-small) / 1.2 var(--font-title); }
+.mx-door__meta { margin-top: clamp(16px, 2.6svh, 28px); flex: none; align-self: flex-start; display: flex; gap: 10px; align-items: center; min-height: 48px; padding: 0 18px; border-radius: var(--radius-control); background: var(--white); color: var(--navy); font: 400 var(--fs-small) / 1.2 var(--font-title); }
 .mx-door__arrow { font-size: 1.2em; transition: translate 0.35s var(--ease-out); }
-.mx-door__letter { position: absolute; right: -5%; bottom: -12%; height: 74%; width: auto; color: var(--blue); pointer-events: none; transition: translate 0.8s var(--ease-out), color 0.16s ease; }
-.mx-door--development .mx-door__letter { height: 62%; }
+.mx-door__scene {
+  --a: #a3cff8; --b: #6fb0f5; --b2: #3f8af0; --c: var(--blue); --d: #eaf6ff;
+  display: block; flex: 1 1 0; min-height: 0; height: 0; max-height: max(58cqi, min(90cqi, 34svh)); max-width: none; width: calc(100% + 2 * var(--edge) + 2px); margin: auto calc(-1 * var(--edge)) 0; pointer-events: none;
+}
+.mx-door__scene path { transition: fill 0.16s ease; }
+.mx-door__scene .a { fill: var(--a); } .mx-door__scene .b { fill: var(--b); } .mx-door__scene .b2 { fill: var(--b2); } .mx-door__scene .c { fill: var(--c); } .mx-door__scene .d { fill: var(--d); }
+.mx-door__scene g { transition: translate 0.8s var(--ease-out); }
 .mx-door:focus-visible { outline: 3px solid var(--white); outline-offset: -8px; }
 /* Without the engine the sky half turns blue itself; with it, the dot fills it. */
 @media (hover: hover) and (pointer: fine) {
   .mx-door:hover .mx-door__arrow { translate: 6px 0; }
-  .mx-live .mx-door:hover .mx-door__letter { translate: 0 -5%; }
+  /* The far things rise a little more than the near ones. */
+  .mx-live .mx-door:hover .mx-scene__far { translate: 0 -10px; } .mx-live .mx-door:hover .mx-scene__mid { translate: 0 -4px; }
   html:not(.mx-live) .mx-door:hover::before { opacity: 0; }
   html:not(.mx-live) .mx-door:hover { background: var(--blue); color: var(--white); }
 }
 .mx-door.is-filled::before, html:not(.mx-live) .mx-door:focus-visible::before { opacity: 0; }
 html:not(.mx-live) .mx-door:focus-visible { background: var(--blue); color: var(--white); }
-.mx-door:has(.on-dot) .mx-door__letter, html:not(.mx-live) .mx-door:is(:hover, :focus-visible) .mx-door__letter { color: var(--white); }
-@media (max-width: 760px) { .mx-doors__grid { grid-template-columns: 1fr; } .mx-door { min-height: 440px; padding-bottom: 32px; } .mx-door--development { margin-left: 0; } .mx-door__letter { height: 60%; } .mx-door--development .mx-door__letter { height: 40%; right: -8%; } }
+.mx-door:has(.on-dot) .mx-door__scene, html:not(.mx-live) .mx-door:is(:hover, :focus-visible) .mx-door__scene { --a: #2f78ee; --b: #6ba6f7; --b2: #a9cdfb; --c: var(--white); --d: var(--blue); }
+@media (max-width: 760px) { .mx-doors__grid { grid-template-columns: 1fr; } .mx-door { min-height: 440px; } .mx-door--development { margin-left: 0; } }
 
 /* From the studio: each card links to its case study, with the project's name under it. */
 .ed-gallery__items a { display: block; color: inherit; text-decoration: none; border-radius: 4px; }

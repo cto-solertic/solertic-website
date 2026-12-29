@@ -65,12 +65,12 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
 - Where We Are has small blue jays that circle the CN Tower, with a pause button (`js/birds.js`).
 - What We Stand For on About has the layout of How We Work, with its own drawings (`STAND` in `js/sketches.js`).
 - The wall's columns stay about 4 to a desktop screen, so no picture is enlarged and blurry.
-- We Work With is two halves, edge to edge, both on the same sky with a big blue letter (s, r). Pointed at, a half fills
-  with the dot's blue and its words and letter turn white.
+- We Work With is two halves, edge to edge, both on the same sky: the words, the button under them, and a flat drawing across
+  the whole bottom (`source/build_doors.py`). Pointed at, a half fills with the dot's blue and its words and drawing turn white.
 - From Solertic is two rows that go round, the top one right and the bottom one left (`source/build_gallery.py`, `js/mix.js`).
   They keep moving under the pointer, and stop with the pause button.
 - Every page but Contact ends with the same closing section (`CLOSING` in `source/seo.py`).
-- The footer has the address with the copyright under it on the left, and the links in columns (`FOOT_LINKS` in `source/seo.py`).
+- The footer has the address with the copyright under it on the left, and the links in columns (`FOOT_LINKS` in `source/seo.py`), all just above the big wordmark.
 - The footer fills the whole screen on every page, so at the end the header and footer are one navy, with nothing above them.
 - Change only the section that was asked about; ask before redesigning anything else.
 
