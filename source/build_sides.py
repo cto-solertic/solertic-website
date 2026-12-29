@@ -6,7 +6,7 @@ source/copy_sides.json, made by source/extract_copy.py from the .docx. Templates
 out until there is a place to buy them.
 
 Layout, top to bottom: a held opening (the headline, then the supporting line) beside a mosaic of
-the work; who we work with, cards that stick and pile up (the orange dot rests on each one's square);
+the work; who we work with, one panel each;
 then, under a sticky menu, the service lines and the monthly plans as sheets: each slides up over the
 last, which steps back and blurs (js/extras.js), and the dot stays out of the way while they move.
 Inside a sheet: its title, text and mosaic, its packages and services as cards that turn over to show
@@ -73,7 +73,7 @@ AI_DIAGRAM = """<figure class="sd-diagram" aria-label="Your documents and data g
       <path d="M340 128h100"/>
       <path d="M636 92l22 22 46-50"/>
     </g>
-    <rect x="368" y="50" width="44" height="44" rx="6" fill="#FF3F00"/>
+    <rect x="368" y="50" width="44" height="44" rx="6" fill="#0A5CE6"/>
     <g font-family="inherit" font-size="20" fill="currentColor" text-anchor="middle">
       <text x="110" y="198">Your documents</text><text x="110" y="224">and data</text>
       <text x="390" y="198">Assistant, set up</text><text x="390" y="224">with your rules</text>
@@ -84,7 +84,7 @@ AI_DIAGRAM = """<figure class="sd-diagram" aria-label="Your documents and data g
 
 LINE_SET = {'Brand and Design': 'svc-brand', 'Websites and Managed Care': 'web', 'Data Systems and Dashboards': 'svc-data', 'AI Integration and Automation': 'svc-ai'}
 
-# Orange line drawings, one per audience, on a 200 x 120 board. "#F " marks the one filled square.
+# Line drawings, one per audience, on a 200 x 120 board. "#F " marks the one filled square.
 ART = {
   'Small and mid-sized businesses': ['M34 30 H166 L160 50 H40 Z', 'M40 50 V104 H160 V50', 'M52 64 H78 V84 H52 Z', 'M122 64 H148 V84 H122 Z', 'M90 70 H110 V104 H90 Z', '#F M94 36 H106 V44 H94 Z'],
   'Non-profits and associations': ['M46 36 H62 V52 H46 Z', 'M92 28 H108 V44 H92 Z', 'M138 36 H154 V52 H138 Z', 'M54 52 V72', 'M100 44 V72', 'M146 52 V72', 'M40 72 H160', 'M70 80 H130 V104 H70 Z', '#F M94 86 H106 V98 H94 Z'],
@@ -95,7 +95,7 @@ ART = {
   'Foundations and donor-funded projects': ['M50 16 H122 V104 H50 Z', 'M64 34 H108', 'M64 48 H108', 'M64 62 H94', 'M128 70 A18 18 0 1 0 164 70 A18 18 0 1 0 128 70', 'M136 84 L132 108 L146 100 L160 108 L156 84', '#F M140 64 H152 V76 H140 Z'],
 }
 
-# Orange line drawings for the monthly plans (same board and style).
+# Line drawings for the monthly plans (same board and style).
 PLAN_ART = {
   'Website Care: Essential': ['M30 24 H170 V96 H30 Z', 'M30 40 H170', '#F M38 29 H46 V35 H38 Z', 'M84 66 L96 78 L120 54'],
   'Website Care: Plus': ['M24 24 H134 V96 H24 Z', 'M24 40 H134', 'M54 80 L86 56 L94 64 L62 88 Z', 'M146 92 A24 24 0 0 1 194 92', 'M170 92 L182 74', '#F M32 29 H40 V35 H32 Z'],
@@ -219,9 +219,9 @@ def page(key):
     menu += '<a href="#plans">Plans</a><a href="#questions">Questions</a><a href="#prices">Price list</a>'
 
     who = ''.join(f"""
-        <article class="pg-card sd-aud" data-art style="--i:{i}">
+        <article class="sd-aud" data-art>
           <div class="sd-aud__text">
-            <h3><span class="sq" data-dot data-dot-sticky></span>{E(w['name']).replace('-', '\u2011')}</h3>
+            <h3>{E(w['name']).replace('-', '\u2011')}</h3>
             <p class="sd-aud__head">{E(w['headline'])}</p>
             <p>{E(w['description'])}</p>
             <p class="sd-for"><span>Good starting points</span> {link_list(w['good_starting_points'])}</p>
@@ -291,7 +291,7 @@ def page(key):
          <div class="sd-sheet__in ed-wrap">{intro}
           <div class="sd-block__head{' sd-block__head--diagram' if picks is None else ''}">
             <div class="sd-block__text">
-              <h3 class="sd-block__title" id="{slug(ln['name'])}-title">{E(ln['name'])}<span class="sd-sq" aria-hidden="true"></span></h3>
+              <h3 class="sd-block__title" id="{slug(ln['name'])}-title">{E(ln['name'])}</h3>
               <p class="sd-block__short">{E(ln.get('short', ''))}</p>
               <p>{E(ln['full'])}</p>
             </div>
@@ -346,30 +346,28 @@ def page(key):
     out = head(base, d['meta_title'], d['desc'], 'img/work/cei-brand/cei-brand_card.jpg', f'\n<script src="{base}js/extras.js" defer></script>') + header(base, d['menu']) + f"""
 
 <main id="main">
-  <!-- The opening holds for a screen: first the headline and the buttons, then, as you scroll,
-       the supporting line takes over in large type (js/extras.js); then the page moves on. -->
-  <section class="pg-hero sd-hero" data-pin data-tone="light" aria-labelledby="page-title">
-    <div class="pin-stage">
-      <div class="ed-wrap sd-hero__grid">
-        <div class="sd-hero__text">
-          <div class="sd-step sd-step--1">
-            <h1 class="pg-title sd-title" id="page-title">{E(h['headline'].rstrip('.'))}<span class="mx-stop" data-dot data-dot-to="0.28"></span></h1>
-            <p class="sd-actions"><a class="pg-btn" href="{quote_url()}">{E(btn1)} <span aria-hidden="true">{ARR_R}</span></a><a class="sd-link" href="#services">{E(btn2)} <span aria-hidden="true">{ARR_D}</span></a></p>
-          </div>
-          <div class="sd-step sd-step--2">
-            <p class="sd-hero__big">{E(h['supporting_text'].rstrip('.'))}<span class="mx-stop" data-dot data-dot-from="0.34"></span></p>
-            <p class="sd-other">{E(other_q)} <a href="{base}{other_key}/" data-side-pick="{other_key}">{E(other_link)} <span aria-hidden="true">{ARR_R}</span></a></p>
-          </div>
-        </div>
-        {mosaic(d['hero'], base, 'sd-mosaic--hero')}
+  <!-- Opening: the headline and the work, on the sky; then the supporting line in large type. -->
+  <section class="pg-hero sd-hero" aria-labelledby="page-title">
+    <div class="sky sd-hero__grid">
+      <div class="sd-hero__text">
+        <h1 class="pg-title sd-title" id="page-title">{E(h['headline'].rstrip('.'))}</h1>
+        <p class="sd-actions"><a class="pg-btn" href="{quote_url()}">{E(btn1)} <span aria-hidden="true">{ARR_R}</span></a><a class="sd-link" href="#services">{E(btn2)} <span aria-hidden="true">{ARR_D}</span></a></p>
       </div>
+      {mosaic(d['hero'], base, 'sd-mosaic--hero')}
     </div>
   </section>
 
-  <section class="ed-section pg-tight" data-tone="light" aria-labelledby="who-title">
+  <section class="ed-section" aria-label="What to expect">
     <div class="ed-wrap">
-      <h2 class="pg-h2 pg-h2--spaced" id="who-title">Who we work with<span class="mx-stop" data-dot></span></h2>
-      <div class="pg-stack sd-auds">{who}
+      <p class="ed-statement sd-hero__big">{E(h['supporting_text'])}</p>
+      <p class="sd-other">{E(other_q)} <a href="{base}{other_key}/" data-side-pick="{other_key}">{E(other_link)} <span aria-hidden="true">{ARR_R}</span></a></p>
+    </div>
+  </section>
+
+  <section class="ed-section pg-tight" aria-labelledby="who-title">
+    <div class="ed-wrap">
+      <h2 class="pg-h2 pg-h2--spaced" id="who-title">Who we work with</h2>
+      <div class="sd-auds">{who}
       </div>
     </div>
   </section>
@@ -378,12 +376,11 @@ def page(key):
   <div class="sd-scope">
   <nav class="sd-menu" aria-label="On this page"><div class="sd-menu__in">{menu}</div></nav>
 
-  <!-- Each service line, then the plans: a sheet that slides up over the one before, which steps
-       back and blurs (js/extras.js). The orange dot stays out of the way here (data-dot-off). -->
-  <div class="sd-sheets" id="services" data-tone="light" data-dot-off>{lines}
+  <!-- Each service line, then the monthly plans. -->
+  <div class="sd-sheets" id="services">{lines}
     <section class="sd-sheet" id="plans" aria-labelledby="plans-title">
      <div class="sd-sheet__in ed-wrap">
-      <div class="sd-sheet__intro"><h2 class="sd-block__title" id="plans-title">{E(c['plans']['title'])}<span class="sd-sq" aria-hidden="true"></span></h2>
+      <div class="sd-sheet__intro"><h2 class="sd-block__title" id="plans-title">{E(c['plans']['title'])}</h2>
       <p class="sd-intro">{E(c['plans']['intro'])}</p></div>
       <div class="sd-plans sd-plans--{len(c['plans']['items'])}">{plans}
       </div>
@@ -391,23 +388,23 @@ def page(key):
     </section>
   </div>
 
-  <section class="ed-section" id="questions" data-tone="light" aria-labelledby="faq-title">
+  <section class="ed-section" id="questions" aria-labelledby="faq-title">
     <div class="ed-wrap mx-faqs__wrap">
-      <h2 class="mx-h2" id="faq-title">Questions<span class="mx-stop" data-dot></span></h2>
+      <h2 class="mx-h2" id="faq-title">Questions</h2>
       <div class="mx-faqs__list">{faq}
       </div>
     </div>
   </section>
 
-  <!-- The price list: the title holds on the left with the dot small on its square; a row pops
-       out in place to show what it is (js/extras.js). -->
-  <section class="ed-section sd-prices" id="prices" data-tone="light" aria-labelledby="prices-title">
+  <!-- The price list: the title holds on the left; a row opens
+       in place to show what it is (js/extras.js). -->
+  <section class="ed-section sd-prices" id="prices" aria-labelledby="prices-title">
     <div class="ed-wrap sd-prices__grid">
       <div class="sd-prices__side">
-        <h2 class="pg-h2" id="prices-title">Price list<span class="mx-stop" data-dot data-dot-stick></span></h2>
+        <h2 class="pg-h2" id="prices-title">Price list</h2>
         <p class="sd-intro">{E(PRICE_NOTE)} Choose a row to see what it includes.</p>
       </div>
-      <div class="sd-plist" data-dot-off="(max-width: 900px)">
+      <div class="sd-plist">
         <p class="sd-plist__head" aria-hidden="true">{th('PackageIcon', 'Service or package')}{th('Layers01Icon', 'Service line')}{th('Clock01Icon', 'Timeline')}{th('Tag01Icon', 'Price, before tax')}</p>
         <ul class="sd-plist__rows">{rows}
         </ul>
@@ -416,9 +413,9 @@ def page(key):
   </section>
   </div>
 
-  <section class="pg-band" data-dot="section" data-dot-at="0.4" data-tone="orange" aria-labelledby="band-title">
+  <section class="pg-band" aria-labelledby="band-title">
     <div class="ed-wrap">
-      <h2 id="band-title">Tell us what you need<span class="mx-stop"></span></h2>
+      <h2 id="band-title">Tell us what you need</h2>
       <p>Tell us your deadline and what you have so far. We reply with a fixed scope, a price and a start date.</p>
       <a class="pg-btn" href="{quote_url()}">Request a quote <span aria-hidden="true">{ARR_R}</span></a>
     </div>

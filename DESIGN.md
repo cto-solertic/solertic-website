@@ -1,68 +1,62 @@
 # Solertic website design system
 
-Every page is built from the same tokens and components. Press **G** on any page to show the
-12-column grid.
+The brand is **Sky Light**: white space, one smooth sky, and letters cropped from the wordmark.
 
 ## Files
 
 | File | What it holds |
 | --- | --- |
-| `css/tokens.css` | Palette, role tokens, surfaces, type scale, space, layout, motion. The only place raw values live. |
-| `css/base.css` | Fonts, reset, type classes (`.t-*`), layout primitives (`.container`, `.grid`, `.stack`, `.section`). |
-| `js/site.js` | Menu, header hairline, carousels, marquee pause, grid overlay. One script for every page. |
-| `css/editorial.css`, `css/mix.css`, `js/mix.js` | The homepage: editorial layout, the travelling orange square, the vertical rolls and the opening. |
-| `img/brand.svg` | Wordmark and logomark as symbols. They take their colour from the surface. |
-| `css/pages.css`, `js/page.js`, `js/extras.js` | Inner pages: layout, the travelling square, and the drawings, sheets and price list. |
-| `worker/index.js`, `wrangler.jsonc` | The Cloudflare Worker that serves solertic.com and sends the quote form. |
+| `css/tokens.css` | Palette, role tokens, surfaces, type scale, space, motion. The only place raw values live. |
+| `css/base.css` | Fonts, reset, type classes, layout primitives. |
+| `css/site.css` | What every page shares: header, menu, sky, buttons, questions, closing section, footer. |
+| `css/home.css`, `js/home.js` | The homepage and its opening. |
+| `css/pages.css` | Inner pages: page openings, section titles, fields, About, Insights, legal pages. |
+| `css/work.css`, `css/contact.css` | Work, case studies and the two audience pages; Contact. |
+| `js/page.js`, `js/extras.js` | Inner pages: pictures opening, the quote form. Every page: menu, cards that turn, price rows, drawings. |
+| `img/brand.svg` | Wordmark, S and single letters as symbols. They take their colour from the surface. |
 
-Load order: `tokens.css`, `base.css`, `editorial.css`, `mix.css`, then the page's own styles; scripts with `defer`.
+Load order: `tokens.css`, `base.css`, `site.css`, then the page's own styles; scripts with `defer`.
+
+## Colour
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--blue` | `#0A5CE6` | The dot, buttons, big letters, one full section |
+| `--light-blue` | `#5CB8FF` | The dot and the closing underline on navy, nowhere else |
+| `--navy` | `#0B1F45` | Logo, text, the closing section and footer |
+| `--mist` | `#F3FAFF` | Quiet panels |
+| `--sky` | `#A9D9FF` to `#CDE9FF` to `#EAF6FF` | One panel per page, with white around it |
+
+Use roles (`--surface`, `--text`, `--text-muted`, `--line`), and change a section's colours with
+`data-surface="mist | blue | navy"`.
 
 ## Rules
 
-1. **No raw values in pages.** Use tokens (`var(--space-6)`, `var(--text-muted)`) and classes. A page's own `<style>` block is for one-off layout only; once a second page needs it, move it to `pages.css`.
-2. **Colour by role, not by name.** Components use `--surface`, `--text`, `--text-muted`, `--line`, `--accent`, `--on-accent`. To change a section's colours, set `data-surface="white | silver | ink | orange"` on it.
-3. **Orange is for fills and big marks.** Never orange text at body size on white (contrast fails). One primary orange button per view.
-4. **Type by role.** `.t-display` for page titles, `.t-h1` for section titles, `.t-h2` for card and lead titles, `.t-h3` for small titles. Allo Sharp Medium for titles, Allo Light for text. Keep headings in order (one `h1` per page) and use the class to set the size.
-5. **Sections own their spacing, and there is plenty of it.** `.section` (96 → 160px) or `.section--lg` (120 → 240px); screen sections pad 48 → 128px top and bottom. Children don't add outer margins. Use `.stack` for vertical rhythm inside.
-   **Sections are sized to the screen.** On landscape windows (761px wide and 560px tall or more), a section should read as one screen under the header:
-   - `.section--fit`: exactly one screen. Mark the part that should take the leftover height with `.fill` (an image frame, a carousel). Images inside are cropped, never squashed. Use it for heroes, carousels and image-led calls to action.
-   - `.section--screen`: at least one screen, content centred. Add `.section--spread` to pin the first block to the top and the last to the bottom. Use it for text-led sections and single rows of cards.
-   - `.section--screens` with one `.screen` block per screen, for a section with more than one screen of content (Branding: one row of cards per screen). The title lives in the first screen; a `.fill` row in a screen stretches its card images to the height left.
-   - Content is top-aligned in every screen, never centred. No carousels: show what fits side by side.
-   On phones and portrait tablets these fall back to normal flow and images keep their ratios.
-6. **Everything sits on the grid.** 12 columns; edges grow to 64px and gutters to 32px on large screens, content up to 1436px. Cards: small = 5 columns, large and half = 6, quarter (`.card-grid--4`) = 3. Under 760px everything is one column.
-7. **Most sections open with a section head:** title on 7 columns, one empty column, intro on the last 4. No small labels above titles.
-8. **When a frame crops, say what to keep.** If the subject sits in a corner (the wordmark in the hero), add `.media--keep-top-left`.
-9. **Media slots have fixed ratios** (`.media--small`, `--large`, `--half`, `--tile`, `--feature`, `--hero`). They match the Case Study Structure brief; export images at 2×.
-10. **Logo:** always the `brand.svg` symbol inside `.logo` or `.site-footer__mark`. At least 80px wide; below that use the logomark. On `orange` it turns all black automatically.
-11. **Squares round at 14% of their width** (`--radius-square`), never a fixed pixel value. Controls use `--radius-control` (6px).
-12. **Motion:** the hero enters once on load; nothing fades in on scroll. Buttons press (`scale(0.97)`), linked cards lift 2px and their image zooms 1.025, hover effects only on real pointers (`@media (hover: hover) and (pointer: fine)`). Interface transitions stay under 300ms with `--ease-out`. Anything moving for more than 5s has a pause button. All motion stops under reduced-motion.
-13. **Accessibility:** every image has real alt text (or `alt=""` with `aria-hidden` when decorative), focus rings stay visible, touch targets are 44px or more.
+1. **The sky is smooth and appears once per page.** No patterns, squares or glows on it.
+2. **The dot belongs to the i.** Never beside the S, after a title, or loose. On blue the logo is all white.
+3. **Big letters are cropped by the edge of their panel.** Use the `#letter-*` symbols, one per page:
+   i on the homepage, S on About, e on Work, c on Contact, t on Not Found.
+4. **One navy block per page:** the closing section and footer together. Blue is the other strong section.
+5. **Titles in Allo Sharp Medium, text in Allo Regular.** One `h1` per page, headings in order, no small
+   label above a heading.
+6. **Square corners on panels and pictures.** Buttons and fields use `--radius-control` (6px).
+7. **Motion:** the homepage opening is the one big move. Elsewhere the letter rises once on load, pictures
+   open as they arrive, line drawings draw once, and controls answer in under 300ms. Nothing moves under
+   reduced motion or with `?static`.
+8. **Accessibility:** real alt text (or `alt=""` when decorative), visible focus, touch targets of 44px.
+9. **Logo in markup:** with `<use href="img/brand.svg#wordmark"/>` the outer `<svg>` takes
+   `viewBox="0 0 3310 702"`, because the symbol carries its own `0 14` offset.
 
-14. **Logo files in markup.** When a page uses `<use href="img/brand.svg#wordmark"/>`, the outer `<svg>` takes `viewBox="0 0 3310 702"`: the symbol carries its own `0 14` offset, so repeating it shifts the logo and clips the letters. Only an inline copy of the paths uses `0 14 3310 702`. The logo is the December 2026 revision; `source/build_logo.py` brings a designer's export into these units (and the i dot to `2639.4, 19.4`, 145.3 square, which `js/mix.js` and `js/page.js` use to land the travelling square on it).
-15. **Brand book (Visual Identity, Dec 2026):** the square is 141 units with a 20-unit radius (14% of its width), rounded to a whole pixel on screen. Keep 3x the square clear around the wordmark, except in the footer: there, by design, the wordmark runs edge to edge on pure black (#000), sitting on the bottom edge, as in the Idea Board footer. Dark grounds are near black `#202220`; `#121211` is for the wordmark.
+## The homepage opening
 
-## Inner pages (about.html, contact.html)
-
-Inner pages load `tokens.css`, `base.css`, `editorial.css`, `mix.css`, then `css/pages.css`, and `js/page.js` instead of `js/mix.js`. Put `class="pg"` on `<html>`. The motion is declared in the markup; `js/page.js` lists every attribute at its top. In short:
-
-- **The travelling square:** every `[data-dot]` is a stop, in page order. With no value it is a small square (a title's full stop, a bullet). `data-dot="section"` fills a section, `"panel"` fills a panel such as the contact form, and `"logo"` is the square on the footer wordmark (always last).
-- **Pinned stages:** `[data-pin]` holds the screen while its content moves. Stops inside it are held for the whole pin. `[data-roll]` is the vertical roll from the homepage (titles move up through one line, pictures or tiles move down). `data-scrub="pin"` darkens a statement as the pin runs.
-- **Stacked cards:** `.pg-stack > .pg-card` cards stick and pile up. A covered card steps back from its bullet. A bullet with `data-dot-sticky` holds the square while its card is stuck.
-- **Smaller pieces:** `.pg-odo` (digits roll up to a number), `.pg-do [data-peek]` (a picture under the cursor, real pointers only), `[data-reveal]` (a picture opens from the middle), `.pg-band` (an orange section).
-- **Opening:** `.pg-hero--full` with one `.pg-title` ending in its square. The words rise once and the square drops in last.
-- **Without motion:** reduced motion or `?static` draws every stop in place (orange squares, orange band and form) and lays rolls out as lists. The form works either way.
+`js/home.js` finds the dot on the big i and lays a window over it. Scrolling opens the window until the
+picture fills the screen; scrolling back closes it. The picture is the first figure in `.hm-win`. Without
+motion, the picture simply follows the title.
 
 ## Adding a page
 
-1. Copy an inner page such as `about.html` and replace its `<main>`.
-2. Set the title and description, then run `python3 -B source/seo.py` for the sharing tags and sitemap; mark the current nav link with `aria-current="page"`.
-3. Build it from sections. Reach for an existing component first.
-4. Check it at 375px, 1024×768, 1512×900 and a portrait tablet, and with **G** on. Each section should read as one screen on the landscape sizes.
-
-The header and footer are copied into each page. When a page links back to the homepage, use `./#section` links. If the site grows past a handful of pages, a small build step can include them instead.
-
-## Placeholders still to replace
-
-- `hello@solertic.com` (homepage, template, footer).
-- Branding cards show the Solertic identity; swap in client work as it is cleared.
+1. Copy `about.html` and replace its `<main>`. Keep the sky opening with one letter.
+2. Set the title and description, then run `python3 -B source/seo.py`: it writes the closing section,
+   footer, sharing tags and sitemap.
+3. Build it from the parts above before making a new one.
+4. Check it at 390x844, 820x1100 and 1440x900, and in Safari's engine at 390x664.

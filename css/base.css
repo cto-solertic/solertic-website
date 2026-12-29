@@ -20,7 +20,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-::selection { background: var(--orange); color: var(--black); }
+::selection { background: var(--blue); color: var(--white); }
 
 /* --- Type styles ------------------------------------------------------------
    Use the class that matches the role, not the tag: an h2 can look like .t-h1.
@@ -96,7 +96,7 @@ p { text-wrap: pretty; }
 
 /* Utilities */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.skip-link { position: absolute; left: var(--edge); top: -100px; z-index: 100; padding: var(--space-3) var(--space-4); background: var(--black); color: var(--white); font: 400 var(--fs-label) / 1 var(--font-title); }
+.skip-link { position: absolute; left: var(--edge); top: -100px; z-index: 100; padding: var(--space-3) var(--space-4); background: var(--navy); color: var(--white); font: 400 var(--fs-label) / 1 var(--font-title); }
 .skip-link:focus { top: var(--space-3); }
 
 @media (prefers-reduced-motion: reduce) {

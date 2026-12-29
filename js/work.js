@@ -16,8 +16,7 @@
     list.classList.toggle('is-filtered', filter !== 'all');
     for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filter === filter));
     count.textContent = filter === 'all' ? '' : `${shown} project${shown === 1 ? '' : 's'}`;
-    // Positions changed: let the page engine re-measure its stops and reveals.
-    window.dispatchEvent(new Event('resize'));
+    for (const f of list.querySelectorAll('.is-closed')) f.classList.remove('is-closed');
   }
 
   for (const b of buttons) b.addEventListener('click', () => apply(b.dataset.filter));

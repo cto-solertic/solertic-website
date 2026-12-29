@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://solertic.com/contact">
 <meta property="og:title" content="Request a Quote | Solertic">
 <meta property="og:description" content="Tell us what you need and your deadline. We reply with a fixed scope, price and start date.">
-<meta property="og:image" content="https://solertic.com/img/hero.jpg">
+<meta property="og:image" content="https://solertic.com/img/feature.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://solertic.com/#org", "name": "Solertic", "url": "https://solertic.com/", "logo": "https://solertic.com/img/icon-512.png", "email": "hello@solertic.com", "address": {"@type": "PostalAddress", "streetAddress": "100 King Street West, Suite 5700", "addressLocality": "Toronto", "addressRegion": "ON", "postalCode": "M5X 1C7", "addressCountry": "CA"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://solertic.com/"}, {"@type": "ListItem", "position": 2, "name": "Request a Quote", "item": "https://solertic.com/contact"}]}]}</script>
 <!-- /seo -->
@@ -22,14 +22,13 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/AlloSharp.v2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/tokens.css?v=8358bb1d">
-<link rel="stylesheet" href="css/base.css?v=e347ed07">
-<link rel="stylesheet" href="css/editorial.css?v=a571bc36">
-<link rel="stylesheet" href="css/mix.css?v=abf194fe">
-<link rel="stylesheet" href="css/pages.css?v=ef9e1f94">
-<link rel="stylesheet" href="css/contact.css?v=9ab6c86e">
+<link rel="stylesheet" href="css/tokens.css?v=31bbaa3e">
+<link rel="stylesheet" href="css/base.css?v=b6c24042">
+<link rel="stylesheet" href="css/site.css?v=e9e677a8">
+<link rel="stylesheet" href="css/pages.css?v=e970419f">
+<link rel="stylesheet" href="css/contact.css?v=11e7d951">
 <script src="js/site.js?v=8df8926c" defer></script>
-<script src="js/page.js?v=7bf37ca7" defer></script>
+<script src="js/page.js?v=cf8743aa" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -52,10 +51,11 @@
   <!-- Request a quote: the title and a short note on the left, the form on the right.
        The form stays white and plain; there is no server, so it writes the email in
        the visitor's own email app (without JavaScript, the browser's mailto form does). -->
-  <section class="pg-hero ct-hero" data-tone="light" aria-labelledby="page-title">
-    <div class="ed-wrap ct-grid">
-      <div class="ct-intro">
-        <h1 class="pg-title ct-title" id="page-title">Tell Us What You Need<span class="mx-stop ct-stop"></span></h1>
+  <section class="pg-hero ct-hero" aria-labelledby="page-title">
+    <div class="ct-grid">
+      <div class="ct-intro sky">
+        <span class="sky__letter sky__letter--c" aria-hidden="true"><svg viewBox="0 0 444.2 511.2"><use href="img/brand.svg#letter-c"/></svg></span>
+        <h1 class="pg-title ct-title" id="page-title">Tell Us What You Need</h1>
         <p class="ct-lead">Tell us your deadline and what you have so far. We reply with a fixed scope, a price and a start date, free and with no obligation.</p>
       </div>
 
@@ -109,7 +109,7 @@
   </section>
 
   <!-- The rest, plain: no motion, just how to reach us. -->
-  <section class="ed-section ct-info" data-tone="light" aria-label="More ways to reach us">
+  <section class="ed-section ct-info" aria-label="More ways to reach us">
     <div class="ed-wrap ct-cols">
       <div>
         <h2 class="ct-h">Write to Us Directly</h2>
@@ -123,17 +123,19 @@
   </section>
 </main>
 
-<footer class="ed-footer ft" data-tone="black">
+<footer class="ft" data-surface="navy">
   <div class="ft__row">
-    <p class="ft__addr">100 King Street West, Suite 5700, Toronto, ON M5X 1C7, Canada.</p>
-    <p class="ft__copy">© 2026 Solertic Inc.</p>
     <nav class="ft__nav" aria-label="Footer">
       <a href="about">About</a><a href="work">Work</a><a href="business/">Businesses and Government</a><a href="development/">International Development</a><a href="./#services">Services</a><a href="contact">Contact</a><a href="privacy">Privacy</a><a href="ai-use">How We Use AI</a>
     </nav>
-    <p class="ft__more"><a href="mailto:hello@solertic.com">hello@solertic.com</a></p>
+    <div class="ft__contact">
+      <p class="ft__more"><a href="mailto:hello@solertic.com">hello@solertic.com</a></p>
+      <p class="ft__addr">100 King Street West, Suite 5700, Toronto, ON M5X 1C7, Canada.</p>
+      <p class="ft__copy">© 2026 Solertic Inc.</p>
+    </div>
     <a class="ft__end" href="#main">Back to top <span aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M12 5.5V19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M18 11C18 11 13.5811 5.00001 12 5C10.4188 4.99999 6 11 6 11" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span></a>
   </div>
-  <div class="ed-footer__mark ft__mark" data-tone="black" data-dot="logo">
+  <div class="ft__mark">
     <svg viewBox="0 0 3310 702" role="img" aria-label="Solertic"><use href="img/brand.svg#wordmark"/></svg>
   </div>
 </footer>

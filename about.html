@@ -22,14 +22,13 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/AlloSharp.v2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/tokens.css?v=8358bb1d">
-<link rel="stylesheet" href="css/base.css?v=e347ed07">
-<link rel="stylesheet" href="css/editorial.css?v=a571bc36">
-<link rel="stylesheet" href="css/mix.css?v=abf194fe">
-<link rel="stylesheet" href="css/pages.css?v=ef9e1f94">
+<link rel="stylesheet" href="css/tokens.css?v=31bbaa3e">
+<link rel="stylesheet" href="css/base.css?v=b6c24042">
+<link rel="stylesheet" href="css/site.css?v=e9e677a8">
+<link rel="stylesheet" href="css/pages.css?v=e970419f">
 <script src="js/site.js?v=8df8926c" defer></script>
-<script src="js/page.js?v=7bf37ca7" defer></script>
-<script src="js/extras.js?v=91ac865b" defer></script>
+<script src="js/page.js?v=cf8743aa" defer></script>
+<script src="js/extras.js?v=f6a699dc" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -48,51 +47,45 @@
 </header>
 
 <main id="main">
-  <!-- Opening: the title, then who we are beside it. -->
-  <section class="pg-hero" data-tone="light" aria-labelledby="page-title">
-    <div class="ed-wrap">
-      <h1 class="pg-title pg-title--spaced" id="page-title">About Solertic<span class="mx-stop" data-dot data-dot-at="0.42"></span></h1>
-      <div class="pg-hero-b">
-        <p>Solertic is a design, development and AI company. We work with businesses and public sector organizations in Canada and the United States, and with development and humanitarian organizations internationally.</p>
+  <!-- Opening: the title and who we are, on the sky beside a cropped S. -->
+  <section class="pg-hero" aria-labelledby="page-title">
+    <div class="sky">
+      <span class="sky__letter sky__letter--s" aria-hidden="true"><svg viewBox="0 0 462 701.2"><use href="img/brand.svg#letter-s"/></svg></span>
+      <div class="pg-hero__text">
+        <h1 class="pg-title" id="page-title">About Solertic</h1>
+        <p class="pg-hero__lead">Solertic is a design, development and AI company. We work with businesses and public sector organizations in Canada and the United States, and with development and humanitarian organizations internationally.</p>
       </div>
     </div>
   </section>
 
-  <section class="ed-section pg-tight" data-tone="light" aria-labelledby="manifesto-title">
+  <section class="ed-section" aria-labelledby="manifesto-title">
     <div class="ed-wrap">
       <h2 class="visually-hidden" id="manifesto-title">Why We Started</h2>
       <p class="ed-statement" data-scrub>We started Solertic because many organizations need good design, a working website, clear data and sensible use of AI, and do not have a large agency budget or an in-house team for each. Our answer is one team that covers all four, with a clear scope and a fixed price for every service.</p>
     </div>
   </section>
 
-  <!-- What we stand for: the four values roll up through one line; the square marks it. -->
-  <section class="mx-roll mx-services pg-principles" data-pin data-roll data-dot-off="(max-width: 760px)" data-tone="light" aria-labelledby="pr-title">
-    <div class="mx-roll__stage">
-      <h2 class="mx-roll__label" id="pr-title">What We Stand For</h2>
-      <span class="mx-roll__marker" data-dot></span>
-      <div class="mx-roll__window">
-        <ol class="mx-roll__track" role="list">
-          <li><h3>One Team, Start to Finish</h3><p>Your brand, website, data and AI are handled by one core team of designers, developers and data analysts, joined by vetted specialists when a project needs them. One named lead is responsible for quality and deadlines, so you never manage several vendors.</p></li>
-          <li><h3>Clear Scope, Fixed Price</h3><p>We publish what is included, what is not, how long it takes and what it costs. Before work starts, you get a written quote that confirms all of it. Anything outside the scope is quoted separately before we do it.</p></li>
-          <li><h3>Proven, Not Promised</h3><p>Every deliverable is checked by a second specialist before it reaches you. Accessibility work comes with a dated WCAG test report, AI assistants with a test log, and low-bandwidth sites with measured page weights. We show evidence instead of making claims like “compliant” or “guaranteed”.</p></li>
-          <li><h3>Ready on Day One, Yours for Good</h3><p>Work is built in accounts you own. At handover you receive the files, a short guide and a training session, so your team can run it from day one and carry on without us.</p></li>
-        </ol>
-      </div>
-      <div class="mx-roll__pics" aria-hidden="true">
-        <div class="mx-roll__strip"><!-- in reverse: the strip moves down while the words move up --><img src="img/t1.webp" width="594" height="580" alt="" loading="lazy"><img src="img/t5.webp" width="594" height="580" alt="" loading="lazy"><img src="img/p3.webp" width="1412" height="1000" alt="" loading="lazy"><img src="img/t3.webp" width="594" height="580" alt="" loading="lazy"></div>
-      </div>
-      <p class="mx-roll__count" aria-hidden="true"><b>1</b> / 4</p>
+  <!-- What we stand for: four values, plainly, on blue. -->
+  <section class="ed-section" data-surface="blue" aria-labelledby="pr-title">
+    <div class="ed-wrap">
+      <h2 class="pg-h2" id="pr-title">What We Stand For</h2>
+      <ul class="ab-values" role="list">
+        <li><h3>One Team, Start to Finish</h3><p>Your brand, website, data and AI are handled by one core team of designers, developers and data analysts, joined by vetted specialists when a project needs them. One named lead is responsible for quality and deadlines, so you never manage several vendors.</p></li>
+        <li><h3>Clear Scope, Fixed Price</h3><p>We publish what is included, what is not, how long it takes and what it costs. Before work starts, you get a written quote that confirms all of it. Anything outside the scope is quoted separately before we do it.</p></li>
+        <li><h3>Proven, Not Promised</h3><p>Every deliverable is checked by a second specialist before it reaches you. Accessibility work comes with a dated WCAG test report, AI assistants with a test log, and low-bandwidth sites with measured page weights. We show evidence instead of making claims like “compliant” or “guaranteed”.</p></li>
+        <li><h3>Ready on Day One, Yours for Good</h3><p>Work is built in accounts you own. At handover you receive the files, a short guide and a training session, so your team can run it from day one and carry on without us.</p></li>
+      </ul>
     </div>
   </section>
 
   <!-- The team: a grid of portraits. Choosing one opens a card in place, over the others: the
        portrait on the left, the name, title and bio on the right (js/extras.js, Team). -->
-  <section class="ed-section" data-tone="light" aria-labelledby="team-title">
+  <section class="ed-section" aria-labelledby="team-title">
     <div class="ed-wrap">
-      <h2 class="pg-h2" id="team-title">The Team<span class="mx-stop" data-dot></span></h2>
+      <h2 class="pg-h2" id="team-title">The Team</h2>
       <p class="ab-lead">The team is led by a CEO, a CTO and a COO, with core staff in data analytics, machine learning, web development, and brand and design. Vetted specialists join when a project needs them, and one named lead is responsible for quality and deadlines on every project.</p>
       <div class="ab-team-wrap">
-      <ul class="ab-team" role="list" data-dot-off>
+      <ul class="ab-team" role="list">
         <li class="ab-member">
           <button class="ab-member__btn" type="button" aria-expanded="false" aria-controls="ab-card" data-slug="anosha-nazari">
             <span class="ab-member__photo"><img src="img/team/anosha-nazari-bw.webp" width="720" height="900" alt="" loading="lazy" decoding="async"></span>
@@ -134,7 +127,7 @@
           <div class="ab-card__text">
             <button class="ab-card__close" type="button" aria-label="Close"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M18.9991 19L5 5.00098" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M19 5L5.00092 18.999" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></button>
             <h3 class="ab-card__name" id="ab-card-name">Anosha Nazari</h3>
-            <p class="ab-card__role"><i class="sq" aria-hidden="true"></i><span></span></p>
+            <p class="ab-card__role"><span></span></p>
             <div class="ab-card__bio"></div>
           </div>
         </div>
@@ -143,7 +136,7 @@
   </section>
 
   <!-- Where we are: the address, with the skyline drawn in lines. First Canadian Place (100 King Street West) is marked. -->
-  <section class="ed-section ab-where" data-tone="light" aria-labelledby="where-title">
+  <section class="ed-section ab-where" aria-labelledby="where-title">
     <div class="ed-wrap">
       <div class="ab-where__text" data-draw>
         <h2 id="where-title">Where We Are</h2>
@@ -151,7 +144,7 @@
         <p>Part of our team works from Columbus, Ohio, in the United States.</p>
       </div>
       <figure class="ab-sky" data-art>
-        <svg class="mx-art" viewBox="0 0 1200 340" role="img" aria-label="A line drawing of the Toronto skyline, with our building, First Canadian Place, marked in orange">
+        <svg class="mx-art" viewBox="0 0 1200 340" role="img" aria-label="A line drawing of the Toronto skyline, with our building, First Canadian Place, marked in blue">
             <path d="M0 300H1200"/>
             <path d="M20 300V262H58V300"/>
             <path d="M64 300V244H98V300"/>
@@ -185,32 +178,33 @@
             <path d="M560 328H980"/>
             <path class="pin" d="M597 136V108"/>
         </svg>
-        <i class="sq ab-sky__pin" data-dot aria-hidden="true"></i>
+        
       </figure>
     </div>
   </section>
 
-  <section class="mx-contact" id="contact" data-tone="orange" data-pill="Contact" aria-labelledby="contact-title" data-dot="section">
-    <div class="mx-contact__fill"></div>
-    <div class="ed-wrap mx-contact__body">
-      <p class="mx-contact__lead">Tell us what you need.</p>
-      <h2 id="contact-title"><a class="mx-contact__link" href="contact#brief">Get a Quote<span class="mx-contact__arrow" aria-hidden="true">→</span></a></h2>
-      <p class="ed-body">We reply with a fixed scope and competitive price in less than 24 hours.</p>
+  <section class="close" id="contact" data-surface="navy" aria-labelledby="contact-title">
+    <div class="ed-wrap">
+      <p class="close__lead">Tell us what you need.</p>
+      <h2 id="contact-title"><a class="close__link" href="contact#brief">Get a Quote<span class="close__arrow" aria-hidden="true">→</span></a></h2>
+      <p class="close__note">We reply with a fixed scope and competitive price in less than 24 hours.</p>
     </div>
   </section>
 </main>
 
-<footer class="ed-footer ft" data-tone="black">
+<footer class="ft" data-surface="navy">
   <div class="ft__row">
-    <p class="ft__addr">100 King Street West, Suite 5700, Toronto, ON M5X 1C7, Canada.</p>
-    <p class="ft__copy">© 2026 Solertic Inc.</p>
     <nav class="ft__nav" aria-label="Footer">
       <a href="about">About</a><a href="work">Work</a><a href="business/">Businesses and Government</a><a href="development/">International Development</a><a href="./#services">Services</a><a href="contact">Contact</a><a href="privacy">Privacy</a><a href="ai-use">How We Use AI</a>
     </nav>
-    <p class="ft__more"><a href="mailto:hello@solertic.com">hello@solertic.com</a></p>
+    <div class="ft__contact">
+      <p class="ft__more"><a href="mailto:hello@solertic.com">hello@solertic.com</a></p>
+      <p class="ft__addr">100 King Street West, Suite 5700, Toronto, ON M5X 1C7, Canada.</p>
+      <p class="ft__copy">© 2026 Solertic Inc.</p>
+    </div>
     <a class="ft__end" href="#main">Back to top <span aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M12 5.5V19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M18 11C18 11 13.5811 5.00001 12 5C10.4188 4.99999 6 11 6 11" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span></a>
   </div>
-  <div class="ed-footer__mark ft__mark" data-tone="black" data-dot="logo">
+  <div class="ft__mark">
     <svg viewBox="0 0 3310 702" role="img" aria-label="Solertic"><use href="img/brand.svg#wordmark"/></svg>
   </div>
 </footer>

@@ -196,7 +196,7 @@ def write_llms():
     (ROOT / 'llms.txt').write_text('\n'.join(out))
 
 
-# The header button reads "Get a Quote" everywhere (its "In Less Than 24 Hours" note is in css/mix.css).
+# The header button reads "Get a Quote" everywhere (its "In Less Than 24 Hours" note is in css/site.css).
 def quote_button(f):
     s = f.read_text()
     s = re.sub(r'(<a class="ed-nav__cta"[^>]*>)[^<]*(</a>)', r'\1Get a Quote\2', s)
@@ -204,12 +204,11 @@ def quote_button(f):
 
 
 # Every page but Contact ends with the homepage's closing section, the only version of it.
-CLOSING = """  <section class="mx-contact" id="contact" data-tone="orange" data-pill="Contact" aria-labelledby="contact-title"{sec}>
-    <div class="mx-contact__fill"{fill}></div>
-    <div class="ed-wrap mx-contact__body">
-      <p class="mx-contact__lead">Tell us what you need.</p>
-      <h2 id="contact-title"><a class="mx-contact__link" href="{b}contact#brief">Get a Quote<span class="mx-contact__arrow" aria-hidden="true">→</span></a></h2>
-      <p class="ed-body">We reply with a fixed scope and competitive price in less than 24 hours.</p>
+CLOSING = """  <section class="close" id="contact" data-surface="navy" aria-labelledby="contact-title">
+    <div class="ed-wrap">
+      <p class="close__lead">Tell us what you need.</p>
+      <h2 id="contact-title"><a class="close__link" href="{b}contact#brief">Get a Quote<span class="close__arrow" aria-hidden="true">→</span></a></h2>
+      <p class="close__note">We reply with a fixed scope and competitive price in less than 24 hours.</p>
     </div>
   </section>
 """
@@ -217,13 +216,12 @@ CLOSING = """  <section class="mx-contact" id="contact" data-tone="orange" data-
 
 def closing(f, page):
     s = f.read_text()
-    s = re.sub(r'\n?  <section class="(?:pg-band|mx-contact)"[^>]*>.*?</section>\n', '\n', s, flags=re.S)
+    s = re.sub(r'\n?  <section class="(?:pg-band|close)"[^>]*>.*?</section>\n', '\n', s, flags=re.S)
     s = re.sub(r'\n\s*</main>', '\n</main>', s)  # so running this again adds no blank lines
     if page != 'contact.html':
         m = re.search(r'<link rel="icon" href="([^"]*)img/logomark\.svg"', s)
         b = m.group(1) if m else ''
-        home = page == 'index.html'
-        block = CLOSING.format(b=b, sec='' if home else ' data-dot="section"', fill=' data-dot="full"' if home else '')
+        block = CLOSING.format(b=b)
         s = s.replace('</main>', '\n' + block + '</main>', 1)
     f.write_text(s)
 

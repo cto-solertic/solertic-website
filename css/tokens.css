@@ -6,32 +6,32 @@
    ========================================================================== */
 
 :root {
-  /* --- Brand palette (from the Brand Package, Dec 2026) ------------------ */
-  --orange: #ff3f00;
-  --black: #121211;       /* logo black, used as "ink" */
-  --near-black: #202220;
-  --silver: #f2f2f2;
-  --stone: #e4e4e1;       /* second grey, used inside images and as a hairline on silver */
-  --warm-gray: #6f6b66;
+  /* --- Brand palette: Sky Light (Dec 2026) -------------------------------- */
+  --blue: #0a5ce6;        /* the i's dot, buttons and the big cropped letters */
+  --light-blue: #5cb8ff;  /* the i's dot on navy */
+  --navy: #0b1f45;        /* the wordmark, text and the one dark section of a page */
   --white: #ffffff;
+  --mist: #f3faff;        /* quiet panels */
+  --haze: #ddeefb;        /* image grounds, pressed panels */
+  --sky-1: #a9d9ff; --sky-2: #cde9ff; --sky-3: #eaf6ff;
+  /* The sky: smooth, no pattern, once per page, with white around it. */
+  --sky: linear-gradient(205deg, var(--sky-1), var(--sky-2) 52%, var(--sky-3));
 
   /* --- Roles (the default surface is white) ------------------------------ */
   --surface: var(--white);
-  --surface-raised: var(--silver);   /* image grounds, quiet panels */
-  --text: var(--black);
-  /* Muted text is see-through ink, not a flat gray: on white it reads as the warm gray, and where the
-     orange dot passes behind it, it darkens with it instead of vanishing (flat gray on orange is 1.5:1). */
-  --text-muted: rgb(18 18 17 / 0.66);
-  --line: rgb(18 18 17 / 0.14);
-  --accent: var(--orange);           /* fills and large marks; never small text on white */
-  --on-accent: var(--black);
+  --surface-raised: var(--mist);
+  --text: var(--navy);
+  --text-muted: #53617a;
+  --line: rgb(11 31 69 / 0.14);
+  --accent: var(--blue);
+  --on-accent: var(--white);
 
   /* --- Type ---------------------------------------------------------------- */
   --font-title: "Allo Sharp", "Allo", system-ui, sans-serif;
   --font-text: "Allo", system-ui, sans-serif;
 
   /* Fluid scale: mobile value → desktop value (at the 1512 frame). */
-  --fs-page-title: min(clamp(1.75rem, 0.9rem + 2.4vw, 3.5rem), 6.4svh); /* 28 → 56  every H1 and section title (review Q4) */
+  --fs-page-title: clamp(2.125rem, 1.35rem + 2.6vw, 4rem); /* 34 → 64  every section title */
   --fs-display: clamp(2.75rem, 1.8rem + 3.9vw, 5.5rem); /* 44 → 88   page titles */
   --fs-h1: clamp(2.25rem, 1.85rem + 1.4vw, 3rem);      /* 36 → 48   section titles */
   --fs-h2: clamp(1.625rem, 1.4rem + 0.75vw, 2rem);     /* 26 → 32   card and lead titles */
@@ -44,7 +44,7 @@
   --lh-text: 1.45;
   --tracking-title: -0.015em;
   --weight-title: 500;
-  --weight-text: 300;
+  --weight-text: 400;
   --measure: 32em;   /* longest comfortable line of body text */
 
   /* --- Space (4px base) ---------------------------------------------------- */
@@ -90,29 +90,13 @@
 }
 
 /* --- Surfaces ------------------------------------------------------------
-   Put data-surface on any section to switch its colours. Everything inside
+   Put data-surface on a section to switch its colours. Everything inside
    (text, lines, buttons, logo) follows the role tokens. */
 [data-surface] { background: var(--surface); color: var(--text); }
-
-[data-surface="white"] {
-  --surface: var(--white); --surface-raised: var(--silver);
-  --text: var(--black); --text-muted: rgb(18 18 17 / 0.66);
-  --line: rgb(18 18 17 / 0.14); --accent: var(--orange); --on-accent: var(--black);
-}
-[data-surface="silver"] {
-  --surface: var(--silver); --surface-raised: var(--white);
-  --text: var(--black); --text-muted: rgb(18 18 17 / 0.66);
-  --line: var(--stone); --accent: var(--orange); --on-accent: var(--black);
-}
-[data-surface="ink"] {
-  --surface: var(--black); --surface-raised: var(--near-black);
-  --text: var(--white); --text-muted: #a9a59f;
-  --line: rgb(255 255 255 / 0.16); --accent: var(--orange); --on-accent: var(--black);
+[data-surface="mist"] { --surface: var(--mist); --surface-raised: var(--white); }
+[data-surface="blue"], [data-surface="navy"] {
+  --text: var(--white); --line: rgb(255 255 255 / 0.24); --accent: var(--white); --on-accent: var(--navy);
   color-scheme: dark;
 }
-[data-surface="orange"] {
-  /* Brand rule: no orange-dot logo on orange, so the accent becomes black. */
-  --surface: var(--orange); --surface-raised: #ff5a24;
-  --text: var(--black); --text-muted: rgb(18 18 17 / 0.72);
-  --line: rgb(18 18 17 / 0.22); --accent: var(--black); --on-accent: var(--white);
-}
+[data-surface="blue"] { --surface: var(--blue); --surface-raised: #1f6bea; --text-muted: #dcebff; --logo-dot: var(--white); }
+[data-surface="navy"] { --surface: var(--navy); --surface-raised: #16305f; --text-muted: #a9bad3; --logo-dot: var(--light-blue); }

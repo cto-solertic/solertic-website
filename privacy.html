@@ -22,14 +22,13 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/AlloSharp.v2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/tokens.css?v=8358bb1d">
-<link rel="stylesheet" href="css/base.css?v=e347ed07">
-<link rel="stylesheet" href="css/editorial.css?v=a571bc36">
-<link rel="stylesheet" href="css/mix.css?v=abf194fe">
-<link rel="stylesheet" href="css/pages.css?v=ef9e1f94">
-<link rel="stylesheet" href="css/work.css?v=9aeae839">
+<link rel="stylesheet" href="css/tokens.css?v=31bbaa3e">
+<link rel="stylesheet" href="css/base.css?v=b6c24042">
+<link rel="stylesheet" href="css/site.css?v=e9e677a8">
+<link rel="stylesheet" href="css/pages.css?v=e970419f">
+<link rel="stylesheet" href="css/work.css?v=9d083ab4">
 <script src="js/site.js?v=8df8926c" defer></script>
-<script src="js/page.js?v=7bf37ca7" defer></script>
+<script src="js/page.js?v=cf8743aa" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -42,12 +41,14 @@
   </nav>
 </header>
 <main id="main">
-  <section class="pg-hero" data-tone="light" aria-labelledby="page-title">
-    <div class="ed-wrap">
-      <h1 class="pg-title pg-title--spaced" id="page-title">Privacy Policy<span class="mx-stop" data-dot data-dot-at="0.42"></span></h1>
+  <section class="pg-hero pg-hero--short" aria-labelledby="page-title">
+    <div class="sky">
+      <div class="pg-hero__text">
+      <h1 class="pg-title" id="page-title">Privacy Policy</h1>
+      </div>
     </div>
   </section>
-  <section class="ed-section lg-doc" data-tone="light" aria-label="Privacy Policy">
+  <section class="ed-section lg-doc" aria-label="Privacy Policy">
     <div class="ed-wrap">
       <section class="lg-sec">
         <h2>Who We Are</h2>
@@ -84,26 +85,27 @@
     </div>
   </section>
 
-  <section class="mx-contact" id="contact" data-tone="orange" data-pill="Contact" aria-labelledby="contact-title" data-dot="section">
-    <div class="mx-contact__fill"></div>
-    <div class="ed-wrap mx-contact__body">
-      <p class="mx-contact__lead">Tell us what you need.</p>
-      <h2 id="contact-title"><a class="mx-contact__link" href="contact#brief">Get a Quote<span class="mx-contact__arrow" aria-hidden="true">→</span></a></h2>
-      <p class="ed-body">We reply with a fixed scope and competitive price in less than 24 hours.</p>
+  <section class="close" id="contact" data-surface="navy" aria-labelledby="contact-title">
+    <div class="ed-wrap">
+      <p class="close__lead">Tell us what you need.</p>
+      <h2 id="contact-title"><a class="close__link" href="contact#brief">Get a Quote<span class="close__arrow" aria-hidden="true">→</span></a></h2>
+      <p class="close__note">We reply with a fixed scope and competitive price in less than 24 hours.</p>
     </div>
   </section>
 </main>
-<footer class="ed-footer ft" data-tone="black">
+<footer class="ft" data-surface="navy">
   <div class="ft__row">
-    <p class="ft__addr">100 King Street West, Suite 5700, Toronto, ON M5X 1C7, Canada.</p>
-    <p class="ft__copy">© 2026 Solertic Inc.</p>
     <nav class="ft__nav" aria-label="Footer">
       <a href="about">About</a><a href="work">Work</a><a href="business/">Businesses and Government</a><a href="development/">International Development</a><a href="./#services">Services</a><a href="contact">Contact</a><a href="privacy">Privacy</a><a href="ai-use">How We Use AI</a>
     </nav>
-    <p class="ft__more"><a href="mailto:hello@solertic.com">hello@solertic.com</a></p>
+    <div class="ft__contact">
+      <p class="ft__more"><a href="mailto:hello@solertic.com">hello@solertic.com</a></p>
+      <p class="ft__addr">100 King Street West, Suite 5700, Toronto, ON M5X 1C7, Canada.</p>
+      <p class="ft__copy">© 2026 Solertic Inc.</p>
+    </div>
     <a class="ft__end" href="#main">Back to top <span aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M12 5.5V19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M18 11C18 11 13.5811 5.00001 12 5C10.4188 4.99999 6 11 6 11" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span></a>
   </div>
-  <div class="ed-footer__mark ft__mark" data-tone="black" data-dot="logo">
+  <div class="ft__mark">
     <svg viewBox="0 0 3310 702" role="img" aria-label="Solertic"><use href="img/brand.svg#wordmark"/></svg>
   </div>
 </footer>

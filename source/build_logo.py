@@ -1,8 +1,9 @@
 """Bring a revised logo SVG (as the designer exports it) into the site's logo coordinates.
 
-The site measures its wordmark in font units (1,000 per em): the homepage animates it letter by
-letter and the travelling orange square lands exactly on the i dot, so js/mix.js, js/page.js and
-js/dot.js know the dot's place in those units. A designer export comes in its own small artboard
+The site measures its wordmark in font units (1,000 per em): the homepage draws its big i from it
+and opens a window exactly over the i dot, so js/home.js knows the dot's place in those
+units. The single letters (#letter-s and so on) in img/brand.svg are carried over as they are: if a
+letter's shape changes, redraw its symbol too. A designer export comes in its own small artboard
 units, so this script finds the scale and offset by lining up letters that did not move between
 versions (o, e, t, c) and rewrites every path in absolute font-unit coordinates.
 
@@ -131,7 +132,7 @@ if __name__ == '__main__':
     parts = shapes(word_svg)
     letters = [(bbox(p), p, fill) for kind, p, fill in parts if kind == 'path']
     letters.sort(key=lambda t: t[0][0])
-    dot = [t for t in letters if t[2] and t[2].lower() == '#ff3f00'][0]
+    dot = [t for t in letters if t[2] and t[2].lower() in ('#ff3f00', '#0a5ce6')][0]
     ink = [t for t in letters if t is not dot]
     names = ['S', 'o', 'l', 'e', 'r', 't', 'i', 'c']
     assert len(ink) == 8, len(ink)
@@ -177,20 +178,21 @@ if __name__ == '__main__':
 
     vb = f'{x0} {y0} {W} {H}'
     img = os.path.join(ROOT, 'img')
+    singles = re.findall(r'<symbol id="letter-.*?</symbol>\n', open(os.path.join(img, 'brand.svg')).read(), re.S)
     open(os.path.join(img, 'brand.svg'), 'w').write(
         '<svg xmlns="http://www.w3.org/2000/svg">\n'
         f'<symbol id="wordmark" viewBox="{vb}"><path fill="currentColor" d="{allink}"/>'
-        f'<path style="fill:var(--logo-dot,#ff3f00)" d="{dot_d}"/></symbol>\n'
-        f'<symbol id="logomark" viewBox="0 0 1000 1000"><rect width="1000" height="1000" rx="{m_rx}" style="fill:var(--logo-tile,#ff3f00)"/>'
-        f'<path style="fill:var(--logo-s,#f2f2f2);stroke:var(--logo-s,#f2f2f2)" stroke-width="{m_sw}" stroke-linejoin="round" d="{s_d}"/></symbol>\n</svg>\n')
-    for name, ink_c, dot_c in (('wordmark.svg', '#121211', '#ff3f00'), ('wordmark-white.svg', '#f2f2f2', '#ff3f00')):
+        f'<path style="fill:var(--logo-dot,#0a5ce6)" d="{dot_d}"/></symbol>\n'
+        f'<symbol id="logomark" viewBox="0 0 1000 1000"><rect width="1000" height="1000" rx="{m_rx}" style="fill:var(--logo-tile,#0b1f45)"/>'
+        f'<path style="fill:var(--logo-s,#ffffff);stroke:var(--logo-s,#ffffff)" stroke-width="{m_sw}" stroke-linejoin="round" d="{s_d}"/></symbol>\n' + ''.join(singles) + '</svg>\n')
+    for name, ink_c, dot_c in (('wordmark.svg', '#0b1f45', '#0a5ce6'), ('wordmark-white.svg', '#ffffff', '#5cb8ff')):
         open(os.path.join(img, name), 'w').write(
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" role="img" aria-label="Solertic">'
             f'<path fill="{ink_c}" d="{allink}"/><path fill="{dot_c}" d="{dot_d}"/></svg>\n')
     open(os.path.join(img, 'logomark.svg'), 'w').write(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-label="Solertic">'
-        f'<rect width="1000" height="1000" rx="{m_rx}" fill="#ff3f00"/><path fill="#f2f2f2"{S_STROKE('#f2f2f2')} d="{s_d}"/></svg>\n')
-    for name, c in (('s-black.svg', '#121211'), ('s-white.svg', '#f2f2f2')):
+        f'<rect width="1000" height="1000" rx="{m_rx}" fill="#0b1f45"/><path fill="#ffffff"{S_STROKE('#ffffff')} d="{s_d}"/></svg>\n')
+    for name, c in (('s-black.svg', '#0b1f45'), ('s-white.svg', '#ffffff')):
         open(os.path.join(img, name), 'w').write(
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{s_vb}" role="img" aria-label="Solertic"><path fill="{c}"{S_STROKE(c)} d="{s_d}"/></svg>\n')
     json.dump({'viewBox': [x0, y0, W, H], 'dot': geo['dot'], 'letters': [ink_d[n] for n in names], 'dotPath': dot_d},
