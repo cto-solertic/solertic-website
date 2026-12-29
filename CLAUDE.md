@@ -68,7 +68,7 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
 - We Work With is two halves, edge to edge, both on the same sky: the words, the button under them, and a drawing across
   the whole bottom: fine navy lines, light blue tints, one solid blue. They are infographics of familiar symbols, no scenes of
   places. In each, symbols circle something in the middle, and the two must look different: a public building on a square track
-  with square frames for one, a turning globe with round ones for the other. They draw themselves in, then keep moving gently
+  with square frames for one, a turning globe with round ones for the other. The symbols are our own, drawn in fine lines with small details (`ICONS`); no extra line outside the dotted track. They draw themselves in, then keep moving gently
   (`source/build_doors.py`, `js/doors.js`). Pointed at, a half fills with the dot's blue and its words and lines turn white.
 - From Solertic is two rows that go round, the top one right and the bottom one left (`source/build_gallery.py`, `js/mix.js`).
   They keep moving under the pointer, and stop with the pause button.

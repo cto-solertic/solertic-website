@@ -9,9 +9,10 @@ Both are infographics made of familiar symbols that circle something in the midd
 Fine navy lines, light blue tints, and one solid blue for accents. Each is 1200 x 300 and stands on the bottom of its
 card. A card shows as much of the middle as its width allows, so what matters stands between x = 300 and x = 900.
 js/doors.js turns the globe, moves the symbols and starts the motion; css/mix.css has the colours, so a card can turn blue and the drawing
-can follow. doors.json holds the coastlines (Natural Earth, public domain, simplified) and the icons (Hugeicons).
+can follow. doors.json holds the coastlines (Natural Earth, public domain, simplified). The icons are drawn here, in the
+style of the drawings: fine lines, a tint or two, and one solid blue detail each.
 
-Classes: t1, t2, t3 = a tint with a line round it; l = a line; f = a fine, lighter line; k = solid blue; kl = a blue line.
+Classes: t1, t2, t3 = a tint with a line round it; l = a line; f = a fine, lighter line; k = solid blue; kl = a blue line; d = a small detail (left out on phones).
 Run it, then source/seo.py.
 """
 import json
@@ -49,6 +50,37 @@ def g(cls, *paths):
     return f'<g class="{cls}">' + ''.join(paths) + '</g>'
 
 
+# --- The icons, about 34 wide, each round (0, 0) -------------------------------------------------------------
+def scallops(turns):
+    return ''.join(f'M{-16+i*6.4:.1f} -6h6.4v2.800a3.2 3.2 0 0 1 -6.4 0z' for i in turns)
+
+
+PERSON = lambda x, y, k: f'M{x-9*k:g} {y}v{-4.500*k:g}a{9*k:g} {9*k:g} 0 0 1 {18*k:g} 0v{4.500*k:g}z'
+ICONS = {
+    'shop': [('t2', 'M-13 -1V14.500H13V-1z'), ('t1', 'M-12.500 -15.500h25L16 -6H-16z'), ('d', 'M-7.500 -15.500L-9.600 -6M-2.500 -15.500L-3.200 -6M2.500 -15.500L3.200 -6M7.500 -15.500L9.600 -6'),
+             ('t1', scallops((1, 3))), ('k', scallops((0, 2, 4))), ('t3', top(2.5, 3, 7.5, 11.5, 1.5)), ('t1', rr(-10, 3, 9, 6.5, 1)), ('d', 'M-5.500 3v6.500M8 8.500v1.500'), ('l', 'M-16 14.500H16')],
+    'briefcase': [('l', 'M-6 -9v-2.500q0 -3 3 -3h6q3 0 3 3v2.500'), ('t2', rr(-16, -9, 32, 23, 4)), ('t3', 'M-16 -1v-4q0 -4 4 -4h24q4 0 4 4v4Q8 4 0 4T-16 -1z'),
+                  ('k', rr(-3, 1, 6, 5.5, 1.5)), ('d', 'M-12 10.500h24M-11 -9v2.500M11 -9v2.500')],
+    'office': [('t3', top(2, -5, 12, 19.5, 2)), ('t2', top(-13, -16, 17, 30.5, 2.5)), ('l', ''.join(rr(x, y, 3.4, 3.4, .6) for x in (-9.6, -2.8) for y in (-12, -5.6, .8))),
+               ('k', top(-7, 8, 5, 6.5, 1.5)), ('d', 'M7 -1h4M7 3h4M7 7h4M-4.500 -16v-2.500'), ('l', 'M-16.500 14.500H16.500')],
+    'nonprofit': [('k', 'M2 0C-6 -5.500 -6.500 -12.500 -2.300 -14.200C0 -15 1.500 -13.500 2 -12C2.500 -13.500 4 -15 6.300 -14.200C10.500 -12.500 10 -5.500 2 0z'),
+                  ('t2', 'M-11 4.500C-7 1.500 -4 2 -1 4.500H4.500C7.500 4.500 7.500 8.500 4.500 8.500H8L13.500 5.300C16.500 3.800 18.200 7 15.700 8.900L7.500 14.500C5.500 15.700 3 15.700 1 15.200L-6 13.200H-11z'),
+                  ('l', 'M4.500 8.500H-1.500'), ('t3', rr(-16.5, 3, 5.5, 12, 1.2)), ('d', 'M-14 11.800v.6')],
+    'growth': [('d', 'M-14 -9H15M-14 -2.500H15M-14 4H15'), ('t2', top(-11, 5, 5.2, 9, 1) + top(-3.4, 1, 5.2, 13, 1)), ('t3', top(4.2, -3.5, 5.2, 17.5, 1)),
+               ('kl', 'M-11.500 -.500L-3.500 -6L2.500 -4L13 -14'), ('kl', 'M8 -14.500H13.500V-9'), ('l', 'M-15.500 -15.500V14H16')],
+    'health': [('t3', 'M0 15C-21 2 -18 -13.500 -8.500 -13.500C-4.500 -13.500 -1.500 -11.500 0 -8.500C1.500 -11.500 4.500 -13.500 8.500 -13.500C18 -13.500 21 2 0 15z'),
+               ('d', 'M-12 -5.500C-11.800 -8 -10.500 -9.300 -8.500 -9.600'), ('kl', 'M-13.500 1.500H-6L-3 -4L1 7L4 -1L5.500 1.500H13.500')],
+    'education': [('t1', 'M-17 -8.500V13C-11 11 -4 11.500 0 14.500C4 11.500 11 11 17 13V-8.500'), ('t2', 'M0 -9C-4 -12.500 -10 -13 -15 -11.500V10C-10 8.500 -4 9 0 12.500z'), ('t3', 'M0 -9C4 -12.500 10 -13 15 -11.500V10C10 8.500 4 9 0 12.500z'),
+                  ('d', 'M-11.500 -6.500C-8.500 -7 -6 -6.500 -3.500 -5M-11.500 -2C-8.500 -2.500 -6 -2 -3.500 -.500M-11.500 2.500C-8.500 2 -6 2.500 -3.500 4M3.500 4C6 2.500 8.500 2 11.500 2.500'), ('k', 'M7 -12V-2.500L9.500 -4.700L12 -2.500V-12.200C10.300 -12.500 8.700 -12.400 7 -12z')],
+    'water': [('t2', 'M-2 -16.500C5 -8 10 -2 10 4.500A12 12 0 0 1 -14 4.500C-14 -2 -9 -8 -2 -16.500z'), ('t3', 'M-13.900 3Q-10.900 .500 -8 3T-2 3T4 3T9.900 3A12 12 0 1 1 -13.900 3z'),
+              ('d', 'M-9.500 8.500A8.500 8.500 0 0 0 -5 12.300M-6.500 -5.500L-4.500 -8.500'), ('k', 'M12 -14.500C14.500 -11.300 16 -9.500 16 -7.500A4 4 0 0 1 8 -7.500C8 -9.500 9.500 -11.300 12 -14.500z')],
+    'farming': [('l', 'M0 10.500V-4'), ('t3', 'M0 3C-10 4 -15 -2 -15.500 -9C-7 -10 0 -6.500 0 3z'), ('t2', 'M0 -4C0 -12 6 -16.500 15 -16C15.500 -8 10 -3 0 -4z'),
+                ('d', 'M-11.500 -5.500C-7 -4.500 -3 -1.500 0 3M11 -12.500C7 -11 3 -8 0 -4'), ('k', 'M-14 15C-10 9 10 9 14 15z'), ('l', 'M-16.500 15H16.500')],
+    'community': [('t2', disc(-11.5, -5, 3.7) + disc(11.5, -5, 3.7) + PERSON(-10.5, 13, .72) + PERSON(10.5, 13, .72)), ('t3', PERSON(0, 14, 1)), ('t1', disc(0, -8.5, 5.4)),
+                  ('k', 'M0 11.500C-4.500 8.500 -4.700 5 -2.200 4.500C-1.200 4.300 -.400 4.900 0 5.700C.4 4.900 1.200 4.300 2.200 4.500C4.700 5 4.500 8.500 0 11.500z')],
+}
+
+
 # --- What goes round ------------------------------------------------------------------------------------------
 CX, CY, ORBIT, RIM, CORNER = 600, 330, 268, 212, 90  # js/doors.js has the same numbers
 
@@ -75,18 +107,18 @@ def symbols(where, length, frame, keys):
     out, n = '', len(keys) * 2
     for i in range(n):
         x, y, a = where(length * i / n)
-        icon = ''.join(p('kl', d, x) for d in DATA['icons'][keys[i % len(keys)]])
+        icon = ''.join(p(k, d, x) for k, d in ICONS[keys[i % len(keys)]])
         out += (f'<g class="orb" transform="translate({x:.1f} {y:.1f})"><g transform="rotate({a:.1f})">'
                 + p('l', f'M0 20V{ORBIT-RIM}', x) + p('k', disc(0, ORBIT - RIM, 4), x) + '</g>'
-                + p('t1', frame, x) + f'<g transform="translate(-14.4 -14.4) scale(1.2)">{icon}</g></g>')
+                + p('t1', frame, x) + f'<g class="icon">{icon}</g></g>')
     return out
 
 
 def tracks(shape, dots):
-    """Wide, faint bands to the sides of the card, the dotted track, and an outer line that goes the other way.
+    """Wide, faint bands to the sides of the card, and the dotted track.
     pathLength is a whole number of dashes, so there is no seam where the line meets itself."""
     bands = ''.join(f'<path class="ring" d="{shape(q)}"/>' for q in (660, 540, 420, 320))
-    return g('mx-scene__far', bands), f'<path class="mv-orbit" pathLength="{dots*11}" d="{shape(ORBIT)}"/><path class="mv-arc" pathLength="2100" d="{shape(312)}"/>'
+    return g('mx-scene__far', bands), f'<path class="mv-orbit" pathLength="{dots*11}" d="{shape(ORBIT)}"/>'
 
 
 # --- Businesses and Government ---------------------------------------------------------------------------
@@ -113,7 +145,7 @@ def business():
     far, track = tracks(square, 181)
     plate = p('t1', square(RIM), 390)
     length = 8 * (ORBIT - CORNER) + 2 * math.pi * CORNER
-    return far + track + plate + building() + g('orbs orbs--square', symbols(on_square, length, rr(-25, -25, 50, 50, 12), ('shop', 'briefcase', 'office', 'nonprofit', 'growth')))
+    return far + track + plate + building() + g('orbs orbs--square', symbols(on_square, length, rr(-27, -27, 54, 54, 13), ('shop', 'briefcase', 'office', 'nonprofit', 'growth')))
 
 
 # --- International Development -----------------------------------------------------------------------------
@@ -205,7 +237,7 @@ def development():
     far, track = tracks(lambda q: f'M{CX} {CY-q}a{q} {q} 0 0 1 0 {2*q}a{q} {q} 0 0 1 0 {-2*q}z', 153)
     ball = p('t1', disc(CX, CY, R), 390) + p('f globe__lines', meridians(START), 420) + p('f', parallels(), 400)
     ball += p('t3 globe__land', globe_land(START), 430) + p('l', disc(CX, CY, R), 390)
-    return far + track + ball + g('orbs', symbols(on_circle, 2 * math.pi * ORBIT, disc(0, 0, 26), ('health', 'education', 'water', 'farming', 'community')))
+    return far + track + ball + g('orbs', symbols(on_circle, 2 * math.pi * ORBIT, disc(0, 0, 28), ('health', 'education', 'water', 'farming', 'community')))
 
 
 def svg(body):

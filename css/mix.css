@@ -384,7 +384,7 @@ html:is(.tone-dark, .tone-black) .ed-nav a[aria-current="page"]:not(.ed-nav__cta
 .mx-door__meta { margin-top: clamp(16px, 2.6svh, 28px); flex: none; align-self: flex-start; display: flex; gap: 10px; align-items: center; min-height: 48px; padding: 0 18px; border-radius: var(--radius-control); background: var(--white); color: var(--navy); font: 400 var(--fs-small) / 1.2 var(--font-title); }
 .mx-door__arrow { font-size: 1.2em; transition: translate 0.35s var(--ease-out); }
 .mx-door__scene {
-  --t1: #e6f4ff; --t2: #cbe6ff; --t3: #a6d3ff; --line: var(--navy); --k: var(--blue); --w: 1.25;
+  --t1: #e6f4ff; --t2: #cbe6ff; --t3: #a6d3ff; --line: var(--navy); --k: var(--blue); --w: 1.1;
   display: block; flex: 1 1 0; min-height: 0; height: 0; max-height: 58cqi; max-width: none; width: calc(100% + 2 * var(--edge) + 2px); margin: auto calc(-1 * var(--edge)) 0; pointer-events: none; overflow: visible; z-index: 1;
 }
 .mx-door__scene path { fill: none; stroke: var(--line); stroke-width: var(--w); stroke-linejoin: round; stroke-linecap: round; transition: fill 0.25s ease, stroke 0.25s ease, stroke-opacity 0.8s ease; }
@@ -395,26 +395,24 @@ html:is(.tone-dark, .tone-black) .ed-nav a[aria-current="page"]:not(.ed-nav__cta
 .mx-scene__far { transition: translate 0.8s var(--ease-out); }
 .mx-door__scene .kl { stroke: var(--k); stroke-width: calc(var(--w) * 1.5); }
 .mx-door__scene .ring { fill: var(--t1); fill-opacity: 0.22; stroke: none; }
+.mx-door__scene .icon path { stroke-width: calc(var(--w) * 0.8); } .mx-door__scene .icon .d { stroke-width: calc(var(--w) * 0.64); stroke-opacity: 0.75; }
 .mx-door__scene .mv-orbit { stroke-dasharray: 2 9; stroke-opacity: 0.55; }
-.mx-door__scene .mv-arc { stroke-dasharray: 150 270; stroke-opacity: 0.35; }
 .mx-door__scene .col { fill: var(--t3); stroke: none; fill-opacity: 0; }
 /* The lines draw in, a sweep from left to right; the tints follow (js/doors.js). */
-.to-draw .mx-door__scene path:not(.mv-arc, .mv-orbit, .ring, .col) { stroke-dasharray: 1; stroke-dashoffset: 1; fill-opacity: 0; }
-.to-draw .mx-door__scene :is(.mv-orbit, .mv-arc, .ring) { stroke-opacity: 0; fill-opacity: 0; }
+.to-draw .mx-door__scene path:not(.mv-orbit, .ring, .col) { stroke-dasharray: 1; stroke-dashoffset: 1; fill-opacity: 0; }
+.to-draw .mx-door__scene :is(.mv-orbit, .ring) { stroke-opacity: 0; fill-opacity: 0; }
 .mx-door__scene .ring { transition: fill 0.25s ease, fill-opacity 1.2s ease 0.3s; }
-.is-drawing .mx-door__scene path:not(.mv-arc, .mv-orbit, .ring, .col) { stroke-dasharray: 1; animation: door-line 1s cubic-bezier(0.5, 0, 0.1, 1) calc(var(--i) * 0.9s) both, door-tint 0.7s ease calc(var(--i) * 0.9s + 0.55s) both; }
+.is-drawing .mx-door__scene path:not(.mv-orbit, .ring, .col) { stroke-dasharray: 1; animation: door-line 1s cubic-bezier(0.5, 0, 0.1, 1) calc(var(--i) * 0.9s) both, door-tint 0.7s ease calc(var(--i) * 0.9s + 0.55s) both; }
 @keyframes door-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes door-tint { from { fill-opacity: 0; } }
 /* Then they keep moving, slowly (js/doors.js turns the globe and moves the symbols). They stop where they are when paused or off screen. */
 .has-motion .mv-orbit { animation: door-orbit 15.71s linear infinite; }  /* at the pace of the symbols (PACE in js/doors.js) */
-.has-motion .mv-arc { animation: door-arc 28s linear infinite; }
 .has-motion .col { animation: door-col 6s ease-in-out calc(var(--n) * 0.45s) infinite; }
-.has-motion:not(.is-moving) .mx-door__scene :is(.mv-arc, .mv-orbit, .col) { animation-play-state: paused; }
+.has-motion:not(.is-moving) .mx-door__scene :is(.mv-orbit, .col) { animation-play-state: paused; }
 @keyframes door-orbit { to { stroke-dashoffset: -440; } }
-@keyframes door-arc { to { stroke-dashoffset: 420; } }
 @keyframes door-col { 0%, 45%, 100% { fill-opacity: 0; } 20% { fill-opacity: 1; } }
-@media (max-width: 1100px) { .mx-door__scene { --w: 1.7; max-height: 53cqi; } }
-@media (max-width: 760px) { .mx-door__scene { --w: 2.3; max-height: 58cqi; } .mx-door__scene .f { display: none; } }
+@media (max-width: 1100px) { .mx-door__scene { --w: 1.5; max-height: 53cqi; } }
+@media (max-width: 760px) { .mx-door__scene { --w: 2.1; max-height: 58cqi; } .mx-door__scene :is(.f, .d) { display: none; } }
 .mx-door:focus-visible { outline: 3px solid var(--white); outline-offset: -8px; }
 /* Without the engine the sky half turns blue itself; with it, the dot fills it. */
 @media (hover: hover) and (pointer: fine) {
