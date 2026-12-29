@@ -25,20 +25,16 @@
 /* What We Do: the pictures fill the right half, edge to edge; the services, set apart, are on the left,
    with a line about the one in view under its title. A little sky at the top keeps the menu readable over any picture. */
 @media (min-width: 761px) {
-  .mx-home.mx-live #services { --roll-fs: min(calc(var(--fs-page-title) * 0.72), 3vw); --roll-row: min(clamp(40px, 8.8svh, 104px), 22svh - 94px); }
+  .mx-home.mx-live #services { --roll-fs: min(calc(var(--fs-page-title) * 0.72), 3vw); --roll-row: clamp(40px, min(8.4svh, 20.5svh - 84px), 104px); }
   .mx-home.mx-live #services .mx-roll__pics { inset: 0 0 0 50%; width: auto; aspect-ratio: auto; transform: none; border-radius: 0; }
   .mx-home.mx-live #services .mx-roll__grid { height: 100svh; aspect-ratio: auto; }
   .mx-home.mx-live #services .mx-roll__pics::after { content: ""; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(to bottom, rgb(205 233 255 / 0.96), rgb(205 233 255 / 0.9) 60px, rgb(205 233 255 / 0.5) 110px, rgb(205 233 255 / 0) 190px); }
-  .mx-home.mx-live #services .mx-roll__window { width: auto; right: 50%;
-    -webkit-mask-image: linear-gradient(transparent var(--svc-fade), #000 calc(var(--svc-fade) + 72px), #000 88%, transparent 95%);
-            mask-image: linear-gradient(transparent var(--svc-fade), #000 calc(var(--svc-fade) + 72px), #000 88%, transparent 95%); }
-  .mx-home.mx-live #services { --svc-fade: max(19%, 200px); }
+  .mx-home.mx-live #services .mx-roll__window { width: auto; right: 50%; }
   .mx-home.mx-live #services .mx-roll__intro { max-width: calc(50vw - 2 * var(--edge)); }
   /* Each line sits under its own title. Only the one in view shows; js/mix.js moves the titles below out of its way. */
   .mx-home.mx-live #services .mx-roll__track p { top: calc(50% + var(--roll-fs) * 0.5 + 10px); left: 0; width: min(42ch, calc(50vw - 2 * var(--edge) - var(--roll-fs) * 0.42)); height: auto; margin: 0; overflow: visible; clip: auto; font-size: var(--fs-small); opacity: var(--e, 0); }
 }
-@media (min-width: 761px) and (max-width: 1240px) { .mx-home.mx-live #services { --svc-fade: 206px; } }  /* the intro takes two lines */
 
 /* From Solertic: two rows of work, edge to edge, that share the height that is left. The top one moves right
    and the bottom one left, in a loop (js/mix.js). Without motion, each is a strip to scroll sideways. */
@@ -175,18 +171,18 @@
   .mx-home .is-deck .mx-why__count { display: block; margin-top: 14px; font: 400 var(--fs-label) / 1 var(--font-title); font-variant-numeric: tabular-nums; }
 }
 .mx-why__count { display: none; }
-/* How We Work: the step in view is always at full strength, and earlier ones are gone before they reach the intro. */
-.mx-home.mx-live #process .mx-roll__window {
-  -webkit-mask-image: linear-gradient(transparent max(28%, 205px), #000 max(43%, 260px), #000 66%, transparent 88%);
-          mask-image: linear-gradient(transparent max(28%, 205px), #000 max(43%, 260px), #000 66%, transparent 88%);
-}
-@media (max-width: 760px) {
-  .mx-home.mx-live #process .mx-roll__window {
-    -webkit-mask-image: linear-gradient(transparent 188px, #000 212px);
-            mask-image: linear-gradient(transparent 188px, #000 212px);
-  }
-}
+/* The list moves so that the title in view is always on the same line, and that line is low enough for the first
+   title to stay under the intro when the last one is in view: all four can be seen and pressed at every step. */
+.mx-home.mx-live :is(#services, #process) .mx-roll__window { -webkit-mask-image: none; mask-image: none; }
 .mx-home.mx-live #services .mx-roll__note { display: none; }  /* the lines are under the titles instead */
+@media (min-width: 761px) {
+  .mx-home.mx-live #services { --list-top: 194px; --roll-line: max(50%, calc(var(--list-top) + 3.5 * var(--roll-row))); }
+  .mx-home.mx-live #process { --roll-line: max(50%, calc(196px + 3.5 * var(--roll-row))); }
+  .mx-home.mx-live #process .mx-roll__intro { max-width: none; }
+}
+@media (min-width: 761px) and (max-width: 1240px) { .mx-home.mx-live #services { --list-top: 212px; } }  /* the intro takes two lines */
+@media (max-height: 820px) and (min-width: 761px) { .mx-home.mx-live #services .mx-roll__count { display: none; } }
+@media (max-width: 760px) { .mx-home.mx-live #process { --roll-fs: min(1.55rem, 6.4vw); --roll-line: calc(190px + 3.5 * var(--roll-row)); } }
 
 /* The sky over the wall is drawn once, at the size of the screen, and only cut off as the dot shrinks: drawn
    again at every size it made the first scroll stutter. */
@@ -199,3 +195,10 @@
     linear-gradient(to top, rgb(234 246 255 / 0.92), rgb(222 241 255 / 0.72) 14%, rgb(205 233 255 / 0) 42%),
     linear-gradient(rgb(169 217 255 / 0.14), rgb(205 233 255 / 0.14)); }
 }
+
+/* What We Do and How We Work: the titles are buttons. The area to press fills the row, so there are no dead gaps. */
+.mx-roll__btn { position: relative; display: block; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; white-space: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mx-roll__btn::before { content: ""; position: absolute; left: -12px; right: -24px; top: 50%; height: var(--roll-row); translate: 0 -50%; }
+.mx-roll__btn:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+@media (hover: hover) and (pointer: fine) { .mx-home.mx-live .mx-roll__track li:not(.is-on):has(.mx-roll__btn:hover) { opacity: 0.85; } }
+@media (max-width: 760px) { .mx-home.mx-live #services .mx-roll__btn::before { height: calc(100% + var(--svc-gap)); } }

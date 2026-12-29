@@ -300,11 +300,14 @@
       // How a project runs: a hand-drawn sketch above each step's paragraph (js/sketches.js).
       art: el.matches('.mx-process') && window.SolerticSketches ? window.SolerticSketches.attach(el, note) : null };
   });
-  // Phones: the What we do titles sit in a line; tapping one goes to it.
-  for (const r of rolls) r.rows.forEach((li, j) => li.addEventListener('click', () => {
-    if (!r.flat || !r.pin) return;
-    const i = L.pages.findIndex(p => p.sec === r.el); if (i >= 0 && !gliding) go(i + j);
-  }));
+  // What We Do and How We Work: each title is also a button that goes straight to its step.
+  const goStep = (r, j) => { const i = L.pages.findIndex(p => p.sec === r.el); if (i >= 0) go(i + j); };
+  for (const r of rolls) r.rows.forEach((li, j) => {
+    const h = $('h3', li), b = document.createElement('button');
+    b.type = 'button'; b.className = 'mx-roll__btn';
+    b.append(...h.childNodes); h.append(b);
+    b.addEventListener('click', () => goStep(r, j));
+  });
   // Why Solertic on phones: one card at a time, in a pinned stage (css/screens.css).
   const deck = $('.mx-why') && { el: $('.mx-why'), stage: $('.mx-why .ed-wrap'), cards: $$('.mx-why__item'), count: $('.mx-why__count b'), on: -1, live: false };
   // The two doors: the dot rests as their title's full stop and fills the door under the pointer.
@@ -555,7 +558,7 @@
         const first = r.on < 0;
         r.on = on;
         // The title in view, and its picture (the strip runs in reverse order).
-        r.rows.forEach((li, j) => li.classList.toggle('is-on', j === on));
+        r.rows.forEach((li, j) => { li.classList.toggle('is-on', j === on); $('button', li).setAttribute('aria-current', j === on ? 'step' : 'false'); });
         // Phones: the title row is wider than the screen, so slide the title in view to the left.
         if (r.flat) { const win = r.track.parentElement, li = r.rows[on]; win.scrollTo({ left: Math.max(0, li.offsetLeft - r.rows[0].offsetLeft), behavior: first ? 'auto' : 'smooth' }); }
         if (r.strip) [...r.strip.children].forEach((c, j) => c.classList.toggle('is-on', j === r.n - 1 - on));
@@ -819,6 +822,8 @@
     const reach = el => {
       if (gliding) return void setTimeout(() => { if (document.activeElement === el) reach(el); }, 120);
       const i = pageOf(el); if (i < 0 || busy()) return;
+      const roll = rolls.find(r => r.el.contains(el)), step = roll ? roll.rows.findIndex(li => li.contains(el)) : -1;
+      if (step >= 0) return goStep(roll, step);
       const r = el.getBoundingClientRect(), mid = r.top + scrollY + r.height / 2 - vh / 2, sec = L.pages[i].sec;
       let best = i; L.pages.forEach((p, k) => { if (p.sec === sec && Math.abs(p.y - mid) < Math.abs(L.pages[best].y - mid)) best = k; });
       go(best);
