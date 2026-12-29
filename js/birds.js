@@ -1,8 +1,8 @@
 // About, Where We Are: small blue jays fly through the section from one side to the other and circle the CN Tower
-// on the way. They only fly while the section is on screen, and the button pauses them. With reduced motion a few
+// on the way. They only fly while the section is on screen. With reduced motion a few
 // stay in the air by the tower, still.
 (() => {
-  const sec = document.querySelector('.ab-where'), sky = sec?.querySelector('.ab-sky svg'), button = sec?.querySelector('.ab-birds__pause');
+  const sec = document.querySelector('.ab-where'), sky = sec?.querySelector('.ab-sky svg');
   if (!sky) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]static\b/.test(location.search);
   const TOWER = { x: 300 / 1200, y: 100 / 340 }; // its pod, on the drawing
@@ -71,9 +71,9 @@
     return;
   }
 
-  let seen = false, paused = false, running = false, last = 0;
+  let seen = false, running = false, last = 0;
   const tick = now => {
-    if (!seen || paused || document.hidden) { running = false; return; }
+    if (!seen || document.hidden) { running = false; return; }
     requestAnimationFrame(tick);
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     for (const b of flock) {
@@ -88,14 +88,7 @@
       place(b, b.gone);
     }
   };
-  const start = () => { layer.classList.toggle('is-still', !seen || paused); if (!running && seen && !paused) { running = true; last = performance.now(); requestAnimationFrame(tick); } };
-  sec.classList.add('has-birds');
-  button?.addEventListener('click', () => {
-    paused = !paused;
-    button.setAttribute('aria-pressed', String(paused));
-    button.setAttribute('aria-label', paused ? 'Play the birds' : 'Pause the birds');
-    start();
-  });
+  const start = () => { layer.classList.toggle('is-still', !seen); if (!running && seen) { running = true; last = performance.now(); requestAnimationFrame(tick); } };
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; start(); }, { threshold: 0.05 }).observe(sec);
   document.addEventListener('visibilitychange', start);
   let w0 = W;

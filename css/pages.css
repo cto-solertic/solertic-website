@@ -515,9 +515,7 @@ html.pg-about { scroll-padding-top: 0; }
 .ab-birds.is-still .ab-bird__wing { animation-play-state: paused; }
 .ab-bird.is-gliding .ab-bird__wing { animation: none; }
 @keyframes ab-flap { from { transform: scaleY(1); } to { transform: scaleY(-0.6); } }
-.ab-birds__pause { display: none; }
-.has-birds .ab-birds__pause { position: absolute; z-index: 2; right: 0; top: 0; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius-control); background: none; color: var(--navy); cursor: pointer; }
-@media (prefers-reduced-motion: reduce) { .ab-bird__wing { animation: none; } .has-birds .ab-birds__pause { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ab-bird__wing { animation: none; } }
 @media (max-width: 760px) {
   .pg-about :is(.pg-hero-b p, .ab-lead, .ab-where p) { font-size: var(--fs-small); }
   .pg-about .ed-statement { margin-left: 0; font-size: var(--ed-fs-big); }

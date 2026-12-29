@@ -52,6 +52,10 @@
 .mx-home .mx-works__pause { display: none; }
 .mx-home.mx-live .mx-works__pause { position: absolute; right: calc(7.5rem + 12px); top: calc(var(--home-title) * 0.3 - 11px); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius-control); background: none; color: var(--navy); cursor: pointer; }
 .mx-home .mx-works > .ed-wrap { position: relative; }
+.mx-home .mx-doors > .ed-wrap { position: relative; }
+/* Only seen when a keyboard reaches it. */
+.mx-home.mx-live .mx-doors__pause { right: 0; } .mx-home .mx-doors__pause:not(:focus-visible) { opacity: 0; pointer-events: none; }
+.mx-home .mx-doors:not(.has-motion) .mx-doors__pause { display: none; }
 .mx-home .mx-works__more { position: absolute; right: 0; top: calc(var(--home-title) * 0.3); margin: 0; }
 
 /* Why Solertic: four cards side by side, the drawing over the words. */

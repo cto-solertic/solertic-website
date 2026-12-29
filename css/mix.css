@@ -363,8 +363,8 @@ html:is(.tone-dark, .tone-black) .ed-nav a[aria-current="page"]:not(.ed-nav__cta
 /* --- Two doors (homepage) ---------------------------------------------------------- */
 .mx-doors__title { font: 500 var(--fs-page-title) / 1.04 var(--font-title); letter-spacing: -0.02em; margin-bottom: clamp(32px, 4vw, 64px); }
 .mx-doors__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
-/* Two halves, edge to edge, on the same sky, each with a drawing across its whole bottom (source/build_doors.py).
-   Pointed at, a half fills with the dot's blue; its words and drawing turn white. */
+/* Two halves, edge to edge, on the same sky, each with a line drawing across its whole bottom (source/build_doors.py).
+   Pointed at, a half fills with the dot's blue; its words and lines turn white. */
 .mx-doors { padding-bottom: 0; }
 .mx-doors__grid { gap: 0; }
 .mx-door {
@@ -380,24 +380,52 @@ html:is(.tone-dark, .tone-black) .ed-nav a[aria-current="page"]:not(.ed-nav__cta
 .mx-door__meta { margin-top: clamp(16px, 2.6svh, 28px); flex: none; align-self: flex-start; display: flex; gap: 10px; align-items: center; min-height: 48px; padding: 0 18px; border-radius: var(--radius-control); background: var(--white); color: var(--navy); font: 400 var(--fs-small) / 1.2 var(--font-title); }
 .mx-door__arrow { font-size: 1.2em; transition: translate 0.35s var(--ease-out); }
 .mx-door__scene {
-  --a: #a3cff8; --b: #6fb0f5; --b2: #3f8af0; --c: var(--blue); --d: #eaf6ff;
+  --t1: #e6f4ff; --t2: #cbe6ff; --t3: #a6d3ff; --line: var(--navy); --k: var(--blue); --w: 1.25;
   display: block; flex: 1 1 0; min-height: 0; height: 0; max-height: max(58cqi, min(90cqi, 34svh)); max-width: none; width: calc(100% + 2 * var(--edge) + 2px); margin: auto calc(-1 * var(--edge)) 0; pointer-events: none;
 }
-.mx-door__scene path { transition: fill 0.16s ease; }
-.mx-door__scene .a { fill: var(--a); } .mx-door__scene .b { fill: var(--b); } .mx-door__scene .b2 { fill: var(--b2); } .mx-door__scene .c { fill: var(--c); } .mx-door__scene .d { fill: var(--d); }
-.mx-door__scene g { transition: translate 0.8s var(--ease-out); }
+.mx-door__scene path { fill: none; stroke: var(--line); stroke-width: var(--w); stroke-linejoin: round; stroke-linecap: round; transition: fill 0.16s ease, stroke 0.16s ease; }
+.mx-door__scene .t1 { fill: var(--t1); } .mx-door__scene .t2 { fill: var(--t2); } .mx-door__scene .t3 { fill: var(--t3); }
+.mx-door__scene .f { stroke-opacity: 0.32; stroke-width: calc(var(--w) * 0.8); }
+.mx-door__scene .k { fill: var(--k); stroke: none; }
+.mx-scene__far path { stroke-opacity: 0.55; } .mx-scene__far .f { stroke-opacity: 0.22; }
+.mx-scene__far { transition: translate 0.8s var(--ease-out); }
+.mv-ride { visibility: hidden; }
+/* The lines draw in, a sweep from left to right; the tints follow (js/doors.js). */
+.to-draw .mx-door__scene path { stroke-dasharray: 1; stroke-dashoffset: 1; fill-opacity: 0; }
+.is-drawing .mx-door__scene path { stroke-dasharray: 1; animation: door-line 1s cubic-bezier(0.45, 0, 0.15, 1) calc(var(--i) * 0.9s) both, door-tint 0.6s ease calc(var(--i) * 0.9s + 0.55s) both; }
+@keyframes door-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes door-tint { from { fill-opacity: 0; } to { fill-opacity: 1; } }
+/* Then a few things keep moving, slowly. They stop where they are when paused or off screen. */
+.has-motion .mv-ride { visibility: visible; animation: door-ride 26s linear infinite; }
+.has-motion .mv-ride--car { animation-duration: 21s; animation-delay: -4s; }
+.has-motion .mv-cloud { animation: door-drift 16s ease-in-out infinite alternate; } .has-motion .mv-cloud--b { animation-duration: 21s; animation-direction: alternate-reverse; }
+.has-motion .mv-birds { animation: door-birds 24s linear infinite; }
+.has-motion .mv-flag { transform-box: fill-box; transform-origin: 0 50%; animation: door-flag 1.7s ease-in-out infinite alternate; }
+.has-motion .mv-hand { animation: door-turn 24s linear infinite; }
+.has-motion .mv-spin { animation: door-turn 9s linear infinite; }
+.has-motion .mv-drop { animation: door-drop 2.2s ease-in infinite; }
+.has-motion .mv-wave { animation: door-wave 2.6s ease-out calc(var(--n) * 0.28s) infinite; }
+.has-motion:not(.is-moving) .mx-door__scene g { animation-play-state: paused; }
+@keyframes door-ride { from { transform: translateX(-190px); } to { transform: translateX(1290px); } }
+@keyframes door-drift { from { transform: translateX(-16px); } to { transform: translateX(26px); } }
+@keyframes door-birds { from { transform: translate(-420px, 26px); } to { transform: translate(460px, -34px); } }
+@keyframes door-flag { from { transform: skewY(-5deg); } to { transform: skewY(7deg) scaleX(0.92); } }
+@keyframes door-turn { to { transform: rotate(360deg); } }
+@keyframes door-drop { 0%, 30% { transform: none; opacity: 0; } 40% { transform: none; opacity: 1; } 85% { transform: translateY(24px); opacity: 1; } 90%, 100% { transform: translateY(26px); opacity: 0; } }
+@keyframes door-wave { 0% { opacity: 0.15; } 25% { opacity: 1; } 70%, 100% { opacity: 0.15; } }
+@media (max-width: 1100px) { .mx-door__scene { --w: 1.7; } }
+@media (max-width: 760px) { .mx-door__scene { --w: 2.3; } .mx-door__scene .f { display: none; } }
 .mx-door:focus-visible { outline: 3px solid var(--white); outline-offset: -8px; }
 /* Without the engine the sky half turns blue itself; with it, the dot fills it. */
 @media (hover: hover) and (pointer: fine) {
   .mx-door:hover .mx-door__arrow { translate: 6px 0; }
-  /* The far things rise a little more than the near ones. */
-  .mx-live .mx-door:hover .mx-scene__far { translate: 0 -10px; } .mx-live .mx-door:hover .mx-scene__mid { translate: 0 -4px; }
+  .mx-live .mx-door:hover .mx-scene__far { translate: 0 -8px; }  /* the far things rise a little */
   html:not(.mx-live) .mx-door:hover::before { opacity: 0; }
   html:not(.mx-live) .mx-door:hover { background: var(--blue); color: var(--white); }
 }
 .mx-door.is-filled::before, html:not(.mx-live) .mx-door:focus-visible::before { opacity: 0; }
 html:not(.mx-live) .mx-door:focus-visible { background: var(--blue); color: var(--white); }
-.mx-door:has(.on-dot) .mx-door__scene, html:not(.mx-live) .mx-door:is(:hover, :focus-visible) .mx-door__scene { --a: #2f78ee; --b: #6ba6f7; --b2: #a9cdfb; --c: var(--white); --d: var(--blue); }
+.mx-door:has(.on-dot) .mx-door__scene, html:not(.mx-live) .mx-door:is(:hover, :focus-visible) .mx-door__scene { --t1: #1c69ea; --t2: #2f78ee; --t3: #5795f4; --line: var(--white); --k: var(--white); }
 @media (max-width: 760px) { .mx-doors__grid { grid-template-columns: 1fr; } .mx-door { min-height: 440px; } .mx-door--development { margin-left: 0; } }
 
 /* From the studio: each card links to its case study, with the project's name under it. */
