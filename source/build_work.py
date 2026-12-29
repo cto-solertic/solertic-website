@@ -98,7 +98,6 @@ def lead_credits(p):
 DROP_CREDIT = re.compile(r'(?i)stock|derived from client|in charge of|developed by solertic|screenshots of')
 
 def dims(path):
-    """Width and height of a picture (Pillow, so it runs on any computer)."""
     from PIL import Image
     with Image.open(path) as im:
         return im.size
@@ -133,20 +132,18 @@ def header(base, current):
 </header>'''
 
 def footer(base):
-    return f'''<footer class="ft" data-surface="navy">
+    return f'''<footer class="ed-footer ft" data-tone="black">
   <div class="ft__row">
     <p class="ft__line">Solertic. Your brand, website, data and AI, built by one team. Serving Canada, the United States and international development organizations.</p>
+    <p class="ft__addr">100 King Street West, Suite 5700, Toronto, ON M5X 1C7, Canada.</p>
+    <p class="ft__copy">© Solertic</p>
     <nav class="ft__nav" aria-label="Footer">
       <a href="{base}about.html">About</a><a href="{base}work.html">Work</a><a href="{base}business/">Businesses and Government</a><a href="{base}development/">International Development</a><a href="{base}./#services">Services</a><a href="{base}insights.html">Insights</a><a href="{base}contact.html">Contact</a>
     </nav>
-    <div class="ft__contact">
-      <p class="ft__more"><a href="mailto:hello@solertic.com">hello@solertic.com</a></p>
-      <p class="ft__addr">100 King Street West, Suite 5700, Toronto, ON M5X 1C7, Canada.</p>
-      <p class="ft__copy">© Solertic</p>
-    </div>
+    <p class="ft__more"><a href="mailto:hello@solertic.com">hello@solertic.com</a></p>
     <a class="ft__end" href="#main">Back to top <span aria-hidden="true">{ARR_U}</span></a>
   </div>
-  <div class="ft__mark">
+  <div class="ed-footer__mark ft__mark" data-tone="black" data-dot="logo">
     <svg viewBox="0 0 3310 702" role="img" aria-label="Solertic"><use href="{base}img/brand.svg#wordmark"/></svg>
   </div>
 </footer>'''
@@ -167,7 +164,8 @@ def head(base, title, desc, image, extra_js=''):
 <link rel="preload" href="{base}fonts/AlloSharp.v2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{base}css/tokens.css">
 <link rel="stylesheet" href="{base}css/base.css">
-<link rel="stylesheet" href="{base}css/site.css">
+<link rel="stylesheet" href="{base}css/editorial.css">
+<link rel="stylesheet" href="{base}css/mix.css">
 <link rel="stylesheet" href="{base}css/pages.css">
 <link rel="stylesheet" href="{base}css/work.css">
 <script src="{base}js/site.js" defer></script>
@@ -232,7 +230,7 @@ def case_page(p, nxt):
         chapters.append(f'''
       <article class="cs-chapter" aria-labelledby="ch{c['n']}-title">
         <div class="cs-row">
-          <h3 id="ch{c['n']}-title">{E(c['title'])}</h3>
+          <h3 id="ch{c['n']}-title"><small><i class="sq" data-dot aria-hidden="true"></i>0{c['n']}</small>{E(c['title'])}</h3>
           <p>{E(c['text'])}</p>
         </div>
         {media}
@@ -246,18 +244,21 @@ def case_page(p, nxt):
     return head(base, f"{CASE_TITLE.get(slug, p['title'])} | Solertic", case_desc(p), f'img/work/{slug}/{slug}_card.jpg') + header(base, 'Work') + f'''
 
 <main id="main">
-  <section class="pg-hero cs-hero" aria-labelledby="page-title">
-    <div class="sky">
-      <h1 class="pg-title cs-title" id="page-title">{E(p['title'])}</h1>
+  <section class="pg-hero cs-hero" data-tone="light" aria-labelledby="page-title">
+    <div class="ed-wrap">
+      <h1 class="pg-title cs-title" id="page-title">{E(p['title'])}<span class="mx-stop" data-dot data-dot-at="0.42"></span></h1>
       <div class="cs-hero__foot">
         <p class="cs-lead">{E(p['descriptor'])}</p>
         <p class="cs-labels">{E(labels)}</p>
       </div>
-      <figure class="cs-fig cs-fig--hero">{hero}</figure>
     </div>
   </section>
 
-  <section class="ed-section cs-facts-sec" aria-labelledby="facts-title">
+  <section class="cs-cover" data-tone="light" aria-label="Cover">
+    <div class="ed-wrap"><figure class="cs-fig cs-fig--hero" data-reveal>{hero}</figure></div>
+  </section>
+
+  <section class="ed-section cs-facts-sec" data-tone="light" aria-labelledby="facts-title">
     <div class="ed-wrap">
       <h2 class="visually-hidden" id="facts-title">Project facts</h2>
       <dl class="cs-facts">
@@ -266,14 +267,14 @@ def case_page(p, nxt):
     </div>
   </section>
 
-  <section class="ed-section pg-tight" aria-labelledby="brief-title">
+  <section class="ed-section pg-tight" data-tone="light" aria-labelledby="brief-title">
     <div class="ed-wrap cs-row">
       <h2 class="cs-h2" id="brief-title">The brief</h2>
       <p class="cs-body">{E(p['brief'])}</p>
     </div>
   </section>
 
-  <section class="ed-section cs-idea" aria-labelledby="idea-title">
+  <section class="ed-section cs-idea" data-tone="light" aria-labelledby="idea-title">
     <div class="ed-wrap">
       <h2 class="visually-hidden" id="idea-title">The idea</h2>
       <p class="ed-statement cs-statement" data-scrub>{E(p['idea_line'])}</p>
@@ -284,34 +285,34 @@ def case_page(p, nxt):
     </div>
   </section>
 
-  <section class="ed-section cs-chapters" aria-labelledby="work-title">
+  <section class="ed-section cs-chapters" data-tone="light" aria-labelledby="work-title">
     <div class="ed-wrap">
-      <h2 class="pg-h2" id="work-title">The work</h2>{''.join(chapters)}
+      <h2 class="pg-h2" id="work-title">The work<span class="mx-stop" data-dot></span></h2>{''.join(chapters)}
     </div>
   </section>
 
-  <section class="ed-section pg-tight" aria-labelledby="how-title">
+  <section class="ed-section pg-tight" data-tone="light" aria-labelledby="how-title">
     <div class="ed-wrap cs-row">
       <h2 class="cs-h2" id="how-title">How we built it</h2>
       <p class="cs-body">{E(p['how'])}</p>
     </div>
   </section>
 
-  <section class="ed-section cs-outcome" data-surface="blue" aria-labelledby="outcome-title">
+  <section class="ed-section cs-outcome" data-tone="dark" aria-labelledby="outcome-title">
     <div class="ed-wrap">
-      <h2 class="cs-h2" id="outcome-title">Outcome</h2>
+      <h2 class="cs-h2" id="outcome-title">Outcome<span class="mx-stop" data-dot></span></h2>
       <p class="cs-outcome__text" data-scrub>{E(p['outcome'])}</p>
     </div>
   </section>
 
-  <section class="ed-section" aria-labelledby="credits-title">
+  <section class="ed-section" data-tone="light" aria-labelledby="credits-title">
     <div class="ed-wrap cs-row">
       <h2 class="cs-h2" id="credits-title">Credits</h2>
       <dl class="cs-credits">{credits_html}</dl>
     </div>{services_used(base, p)}
   </section>
 
-  <section class="cs-next" aria-labelledby="next-title">
+  <section class="cs-next" data-tone="light" aria-labelledby="next-title">
     <div class="ed-wrap">
       <a class="cs-next__link" href="{nxt['slug']}.html">
         <span class="cs-next__label" id="next-title">Next project</span>
@@ -321,9 +322,9 @@ def case_page(p, nxt):
     </div>
   </section>
 
-  <section class="pg-band" aria-labelledby="band-title">
+  <section class="pg-band" data-dot="section" data-tone="blue" aria-labelledby="band-title">
     <div class="ed-wrap">
-      <h2 id="band-title">Tell us about your project</h2>
+      <h2 id="band-title">Tell us about your project<span class="mx-stop"></span></h2>
       <p>What you need, roughly when, and who it is for. A partner reads every brief and answers with questions or a time for an intake call.</p>
       <a class="pg-btn" href="{base}contact.html">Start a project <span aria-hidden="true">{ARR_R}</span></a>
     </div>
@@ -348,15 +349,11 @@ def card(p, kind, base=''):
             <figure class="wk-card__img" data-reveal>{tag}</figure>
             <h2 class="wk-card__title">{E(p['title'])}<span class="wk-card__arrow" aria-hidden="true">→</span></h2>
             <p class="wk-card__desc">{E(p['descriptor'])}</p>
-            <p class="wk-card__labels">{''.join(f'<span>{E(l)}</span>' for l in labels)}</p>
+            <p class="wk-card__labels"><i class="sq" data-dot aria-hidden="true"></i>{''.join(f'<span>{E(l)}</span>' for l in labels)}</p>
           </a>
         </li>'''
 
 def work_page():
-    pic = lambda p: f'<img src="img/work/{p["slug"]}/{p["slug"]}_card.webp" alt="" width="762" height="518" decoding="async">'
-    ps = json.load(open(os.path.join(ROOT, 'source', 'projects.json')))
-    stream = ('<div class="stream wk-stream" aria-hidden="true">'
-              + ''.join(f'<div class="stream__col"><div class="stream__in">{"".join(pic(p) for p in ps[n::2])}</div></div>' for n in (0, 1)) + '</div>')
     cards = []
     for i, slug in enumerate(ORDER):
         # Every third card, from the first, is big across the page; the two after it share a row.
@@ -367,23 +364,19 @@ def work_page():
     return head('', 'Work: Solertic case studies', 'Brand identities, websites, apps and document systems Solertic has designed and built.', 'img/work/cei-brand/cei-brand_card.jpg', '\n<script src="js/work.js" defer></script>') + header('', 'Work') + f'''
 
 <main id="main">
-  <section class="pg-hero wk-hero" aria-labelledby="page-title">
-    <div class="sky">
-      {stream}
-      <span class="sky__letter sky__letter--e" aria-hidden="true"><svg viewBox="0 0 453 511"><use href="img/brand.svg#letter-e"/></svg></span>
-      <div class="pg-hero__text">
-        <h1 class="pg-title" id="page-title">Select work</h1>
-        <p class="pg-hero__lead">Brand identities, websites, apps and document systems, designed and built by the same team.</p>
-      </div>
-    </div>
+  <section class="pg-hero wk-hero" data-tone="light" aria-labelledby="page-title">
     <div class="ed-wrap">
+      <h1 class="pg-title" id="page-title">Select work<span class="mx-stop" data-dot data-dot-at="0.42"></span></h1>
+      <div class="cs-hero__foot">
+        <p class="cs-lead">Brand identities, websites, apps and document systems, designed and built by the same team.</p>
         <div class="wk-filters" role="group" aria-label="Filter by discipline">
           <button type="button" class="wk-filter" data-filter="all" aria-pressed="true">All</button>{chips}
         </div>
+      </div>
     </div>
   </section>
 
-  <section class="wk-list-sec" aria-label="Projects">
+  <section class="wk-list-sec" data-tone="light" aria-label="Projects">
     <div class="ed-wrap">
       <ul class="wk-list" role="list">{''.join(cards)}
       </ul>
@@ -391,9 +384,9 @@ def work_page():
     </div>
   </section>
 
-  <section class="pg-band" aria-labelledby="band-title">
+  <section class="pg-band" data-dot="section" data-tone="blue" aria-labelledby="band-title">
     <div class="ed-wrap">
-      <h2 id="band-title">Tell us about your project</h2>
+      <h2 id="band-title">Tell us about your project<span class="mx-stop"></span></h2>
       <p>What you need, roughly when, and who it is for. A partner reads every brief and answers with questions or a time for an intake call.</p>
       <a class="pg-btn" href="contact.html">Start a project <span aria-hidden="true">{ARR_R}</span></a>
     </div>

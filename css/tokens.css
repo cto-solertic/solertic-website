@@ -6,24 +6,26 @@
    ========================================================================== */
 
 :root {
-  /* --- Brand palette: Sky Light (Dec 2026) -------------------------------- */
-  --blue: #0a5ce6;        /* the i's dot, buttons and the big cropped letters */
-  --light-blue: #5cb8ff;  /* the i's dot on navy */
-  --navy: #0b1f45;        /* the wordmark, text and the one dark section of a page */
+  /* --- Brand palette (Sky Light, Dec 2026) ------------------ */
+  --blue: #0a5ce6;        /* the dot, big marks, sections and hovers; white sits on it */
+  --light-blue: #5cb8ff;  /* the dot on navy, only there */
+  --navy: #0b1f45;        /* the logo, text and dark sections */
+  --navy-soft: #1a3468;   /* a navy button under the pointer */
+  --tint: #edf6ff;        /* quiet panels and image grounds */
+  --tint-deep: #d6eafb;   /* a panel under the pointer, a hairline on tint */
+  --on-navy: #a9bad3;     /* quiet text on navy */
+  --on-blue: #c6defd;     /* quiet big text on blue */
   --white: #ffffff;
-  --mist: #f3faff;        /* quiet panels */
-  --haze: #ddeefb;        /* image grounds, pressed panels */
-  --sky-1: #a9d9ff; --sky-2: #cde9ff; --sky-3: #eaf6ff;
-  /* The sky: smooth, no pattern, once per page, with white around it. */
-  --sky: linear-gradient(205deg, var(--sky-1), var(--sky-2) 52%, var(--sky-3));
 
   /* --- Roles (the default surface is white) ------------------------------ */
   --surface: var(--white);
-  --surface-raised: var(--mist);
+  --surface-raised: var(--tint);   /* image grounds, quiet panels */
   --text: var(--navy);
-  --text-muted: #53617a;
+  /* Muted text is see-through ink, not a flat gray: on white it reads as a gray navy. Where the
+     blue dot passes behind words, js/extras.js turns them white (.on-dot). */
+  --text-muted: rgb(11 31 69 / 0.66);
   --line: rgb(11 31 69 / 0.14);
-  --accent: var(--blue);
+  --accent: var(--blue);           /* fills and large marks; never small text on white */
   --on-accent: var(--white);
 
   /* --- Type ---------------------------------------------------------------- */
@@ -31,7 +33,7 @@
   --font-text: "Allo", system-ui, sans-serif;
 
   /* Fluid scale: mobile value → desktop value (at the 1512 frame). */
-  --fs-page-title: clamp(2.125rem, 1.35rem + 2.6vw, 4rem); /* 34 → 64  every section title */
+  --fs-page-title: min(clamp(1.75rem, 0.9rem + 2.4vw, 3.5rem), 6.4svh); /* 28 → 56  every H1 and section title (review Q4) */
   --fs-display: clamp(2.75rem, 1.8rem + 3.9vw, 5.5rem); /* 44 → 88   page titles */
   --fs-h1: clamp(2.25rem, 1.85rem + 1.4vw, 3rem);      /* 36 → 48   section titles */
   --fs-h2: clamp(1.625rem, 1.4rem + 0.75vw, 2rem);     /* 26 → 32   card and lead titles */
@@ -44,7 +46,7 @@
   --lh-text: 1.45;
   --tracking-title: -0.015em;
   --weight-title: 500;
-  --weight-text: 400;
+  --weight-text: 300;
   --measure: 32em;   /* longest comfortable line of body text */
 
   /* --- Space (4px base) ---------------------------------------------------- */
@@ -90,13 +92,30 @@
 }
 
 /* --- Surfaces ------------------------------------------------------------
-   Put data-surface on a section to switch its colours. Everything inside
+   Put data-surface on any section to switch its colours. Everything inside
    (text, lines, buttons, logo) follows the role tokens. */
 [data-surface] { background: var(--surface); color: var(--text); }
-[data-surface="mist"] { --surface: var(--mist); --surface-raised: var(--white); }
-[data-surface="blue"], [data-surface="navy"] {
-  --text: var(--white); --line: rgb(255 255 255 / 0.24); --accent: var(--white); --on-accent: var(--navy);
+
+[data-surface="white"] {
+  --surface: var(--white); --surface-raised: var(--tint);
+  --text: var(--navy); --text-muted: rgb(11 31 69 / 0.66);
+  --line: rgb(11 31 69 / 0.14); --accent: var(--blue); --on-accent: var(--white);
+}
+[data-surface="tint"] {
+  --surface: var(--tint); --surface-raised: var(--white);
+  --text: var(--navy); --text-muted: rgb(11 31 69 / 0.66);
+  --line: var(--tint-deep); --accent: var(--blue); --on-accent: var(--white);
+}
+[data-surface="navy"] {
+  --surface: var(--navy); --surface-raised: var(--navy-soft);
+  --text: var(--white); --text-muted: var(--on-navy);
+  --line: rgb(255 255 255 / 0.16); --accent: var(--light-blue); --on-accent: var(--navy);
   color-scheme: dark;
 }
-[data-surface="blue"] { --surface: var(--blue); --surface-raised: #1f6bea; --text-muted: #dcebff; --logo-dot: var(--white); }
-[data-surface="navy"] { --surface: var(--navy); --surface-raised: #16305f; --text-muted: #a9bad3; --logo-dot: var(--light-blue); }
+[data-surface="blue"] {
+  /* On blue the logo is all white, and so are the accents. */
+  --surface: var(--blue); --surface-raised: #2a72ea;
+  --text: var(--white); --text-muted: var(--on-blue);
+  --line: rgb(255 255 255 / 0.3); --accent: var(--white); --on-accent: var(--navy);
+  color-scheme: dark;
+}

@@ -1,9 +1,8 @@
 """Bring a revised logo SVG (as the designer exports it) into the site's logo coordinates.
 
-The site measures its wordmark in font units (1,000 per em): the homepage draws its big i from it
-and opens a window exactly over the i dot, so js/home.js knows the dot's place in those
-units. The single letters (#letter-s and so on) in img/brand.svg are carried over as they are: if a
-letter's shape changes, redraw its symbol too. A designer export comes in its own small artboard
+The site measures its wordmark in font units (1,000 per em): the homepage animates it letter by
+letter and the travelling blue square lands exactly on the i dot, so js/mix.js, js/page.js and
+js/dot.js know the dot's place in those units. A designer export comes in its own small artboard
 units, so this script finds the scale and offset by lining up letters that did not move between
 versions (o, e, t, c) and rewrites every path in absolute font-unit coordinates.
 
@@ -174,17 +173,17 @@ if __name__ == '__main__':
     S_STROKE = lambda c: f' stroke="{c}" stroke-width="{m_sw}" stroke-linejoin="round"' if m_sw else ''
     s_d = write(s_path, mk, 0, 0)
     sb = bbox(s_path); sb = [v * mk for v in sb]
-    s_vb = f'{sb[0]:.1f} {sb[1]:.1f} {sb[2]-sb[0]:.1f} {sb[3]-sb[1]:.1f}'
+    # Room all round for the outline (26.2 thick), so the letter's edges are never cut.
+    s_vb = f'{sb[0]-13.1:.1f} {sb[1]-13.1:.1f} {sb[2]-sb[0]+26.2:.1f} {sb[3]-sb[1]+26.2:.1f}'
 
     vb = f'{x0} {y0} {W} {H}'
     img = os.path.join(ROOT, 'img')
-    singles = re.findall(r'<symbol id="letter-.*?</symbol>\n', open(os.path.join(img, 'brand.svg')).read(), re.S)
     open(os.path.join(img, 'brand.svg'), 'w').write(
         '<svg xmlns="http://www.w3.org/2000/svg">\n'
         f'<symbol id="wordmark" viewBox="{vb}"><path fill="currentColor" d="{allink}"/>'
         f'<path style="fill:var(--logo-dot,#0a5ce6)" d="{dot_d}"/></symbol>\n'
         f'<symbol id="logomark" viewBox="0 0 1000 1000"><rect width="1000" height="1000" rx="{m_rx}" style="fill:var(--logo-tile,#0b1f45)"/>'
-        f'<path style="fill:var(--logo-s,#ffffff);stroke:var(--logo-s,#ffffff)" stroke-width="{m_sw}" stroke-linejoin="round" d="{s_d}"/></symbol>\n' + ''.join(singles) + '</svg>\n')
+        f'<path style="fill:var(--logo-s,#ffffff);stroke:var(--logo-s,#ffffff)" stroke-width="{m_sw}" stroke-linejoin="round" d="{s_d}"/></symbol>\n</svg>\n')
     for name, ink_c, dot_c in (('wordmark.svg', '#0b1f45', '#0a5ce6'), ('wordmark-white.svg', '#ffffff', '#5cb8ff')):
         open(os.path.join(img, name), 'w').write(
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" role="img" aria-label="Solertic">'

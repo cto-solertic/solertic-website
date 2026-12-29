@@ -22,17 +22,15 @@ README.md explains the pages and how to build them; DESIGN.md explains the desig
   shares: the header button, closing section, footer, clean links, sharing tags, structured data,
   analytics, `sitemap.xml`, `llms.txt`, and the `?v=` tags that make browsers pick up new CSS and JS.
   Commit all the pages it changes.
+- `source/build_hero.py` picks the landing slides: 5 to 7 pictures per project, most important first.
 - Links have no `.html`, so a plain file server cannot follow them. `npx wrangler dev` can.
 - A changed font needs a new file name: fonts are cached for a year.
 
 ## Checking
 
 Look at every visual change at 1440x900 and 390x844 before showing it, and with reduced motion on for
-anything that moves. On the homepage, also check the opening (the dot on the big i opens until the work
-fills the screen, projects take turns, and scrolling up closes it) and What We Do (it holds the screen
-while four live scenes pass; on phones they follow one another).
-Motion is switched by the class `mo` on `<html>`, never by a `prefers-reduced-motion` query in the CSS: the
-visitor's system decides, unless they use the footer's switch or a link with `?motion` (or `?motion=off`).
+anything that moves. On the homepage, also check the opening: one scroll fills the screen with the
+slides, the next lands on We Work With, and scrolling up goes back the same way.
 
 Chrome's phone mode is not an iPhone. Check layout changes in WebKit (Safari's engine) as well, at
 390x664, the screen left once Safari's bars show: `apt-get install webkit2gtk-driver xvfb` gives one here.
@@ -40,18 +38,17 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
 
 ## Design rules
 
-- The brand is Sky Light: blue #0A5CE6, light blue #5CB8FF (the dot on navy only), navy #0B1F45, white.
-- Titles in Allo Sharp, text in Allo. Keep it minimal, with plenty of white space.
-- One smooth sky per page, with white around it. No patterns or squares on it. One navy block per page:
-  the closing section and footer.
-- The dot stays on the i. Never put it beside the S, after a title or loose on the page.
-- Big letters are cropped from the wordmark (`#letter-s` and so on in `img/brand.svg`), never typed.
-- Nothing that reads as solar: no gold, no round glows.
+- Titles in Allo Sharp, text in Allo. Keep it minimal.
+- The colors are Sky Light: blue #0A5CE6, navy #0B1F45 (logo, text, dark sections), white, pale blue panels, and
+  light blue #5CB8FF for the dot on navy only. Text and the logo on blue are white. No gold, no round glows.
+- The S stands alone: no dot beside it.
 - Headings and the header button in Title Case; other buttons in sentence case.
 - No small label above a heading.
 - Small icons come from Hugeicons only, as inline SVG. Big arrows and the FAQ + and − are type characters.
-- Panels and pictures have square corners; only buttons and fields are rounded (6px).
+- Navy words turn white while the big dot is behind them (`.on-dot`, `js/site.js`).
+- The blue dot travels through the page. Do not change how it moves unless asked.
 - Line drawings have no white fills.
+- Landing slide tiles stay landscape, so no picture is enlarged and blurry.
 - Every page but Contact ends with the same closing section (`CLOSING` in `source/seo.py`).
 - Change only the section that was asked about; ask before redesigning anything else.
 

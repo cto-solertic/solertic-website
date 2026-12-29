@@ -196,7 +196,7 @@ def write_llms():
     (ROOT / 'llms.txt').write_text('\n'.join(out))
 
 
-# The header button reads "Get a Quote" everywhere (its "In Less Than 24 Hours" note is in css/site.css).
+# The header button reads "Get a Quote" everywhere (its "In Less Than 24 Hours" note is in css/mix.css).
 def quote_button(f):
     s = f.read_text()
     s = re.sub(r'(<a class="ed-nav__cta"[^>]*>)[^<]*(</a>)', r'\1Get a Quote\2', s)
@@ -204,11 +204,12 @@ def quote_button(f):
 
 
 # Every page but Contact ends with the homepage's closing section, the only version of it.
-CLOSING = """  <section class="close" id="contact" data-surface="navy" aria-labelledby="contact-title">
-    <div class="ed-wrap">
-      <p class="close__lead">Tell us what you need.</p>
-      <h2 id="contact-title"><a class="close__link" href="{b}contact#brief">Get a Quote<span class="close__arrow" aria-hidden="true">→</span></a></h2>
-      <p class="close__note">We reply with a fixed scope and competitive price in less than 24 hours.</p>
+CLOSING = """  <section class="mx-contact" id="contact" data-tone="blue" data-pill="Contact" aria-labelledby="contact-title"{sec}>
+    <div class="mx-contact__fill"{fill}></div>
+    <div class="ed-wrap mx-contact__body">
+      <p class="mx-contact__lead">Tell us what you need.</p>
+      <h2 id="contact-title"><a class="mx-contact__link" href="{b}contact#brief">Get a Quote<span class="mx-contact__arrow" aria-hidden="true">→</span></a></h2>
+      <p class="ed-body">We reply with a fixed scope and competitive price in less than 24 hours.</p>
     </div>
   </section>
 """
@@ -216,12 +217,13 @@ CLOSING = """  <section class="close" id="contact" data-surface="navy" aria-labe
 
 def closing(f, page):
     s = f.read_text()
-    s = re.sub(r'\n?  <section class="(?:pg-band|close)"[^>]*>.*?</section>\n', '\n', s, flags=re.S)
+    s = re.sub(r'\n?  <section class="(?:pg-band|mx-contact)"[^>]*>.*?</section>\n', '\n', s, flags=re.S)
     s = re.sub(r'\n\s*</main>', '\n</main>', s)  # so running this again adds no blank lines
     if page != 'contact.html':
         m = re.search(r'<link rel="icon" href="([^"]*)img/logomark\.svg"', s)
         b = m.group(1) if m else ''
-        block = CLOSING.format(b=b)
+        home = page == 'index.html'
+        block = CLOSING.format(b=b, sec='' if home else ' data-dot="section"', fill=' data-dot="full"' if home else '')
         s = s.replace('</main>', '\n' + block + '</main>', 1)
     f.write_text(s)
 
@@ -258,23 +260,6 @@ HIDDEN = {'insights.html'}
 def hide_links(f):
     s = f.read_text()
     s = re.sub(r'\s*<a [^>]*href="[^"]*insights(?:\.html)?"[^>]*>Insights</a>', '', s)
-    f.write_text(s)
-
-
-# Motion: one line in the head decides, before anything is drawn, whether the page moves. The visitor's
-# system decides unless they chose with the switch in the footer or a link with ?motion (or ?motion=off).
-MOTION_HEAD = """<!-- motion --><script>(()=>{let m=null;try{const q=new URLSearchParams(location.search);if(q.has('motion'))localStorage.setItem('solertic-motion',q.get('motion')==='off'?'off':'on');m=localStorage.getItem('solertic-motion')}catch{}if(m==='on'||(m!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('mo')})()</script><!-- /motion -->"""
-MOTION_SWITCH = '<button class="ft__motion" type="button" hidden>Motion is <span>on</span></button>'
-
-
-def motion(f):
-    s = f.read_text()
-    s = re.sub(r'<!-- motion -->.*?<!-- /motion -->\n?', '', s, flags=re.S)
-    s = re.sub(r'<script src="[^"]*js/motion\.js[^"]*" defer></script>\n?', '', s)
-    s = re.sub(r'\s*<button class="ft__motion".*?</button>', '', s, flags=re.S)
-    s = s.replace('<!-- /seo -->', '<!-- /seo -->\n' + MOTION_HEAD, 1) if '<!-- /seo -->' in s else s.replace('</title>', '</title>\n' + MOTION_HEAD, 1)
-    s = re.sub(r'(<script src="([^"]*)js/site\.js[^"]*" defer></script>)', r'\1\n<script src="\2js/motion.js" defer></script>', s, count=1)
-    s = re.sub(r'(<p class="ft__copy">[^<]*</p>)', r'\1\n      ' + MOTION_SWITCH, s, count=1)
     f.write_text(s)
 
 
@@ -323,7 +308,6 @@ def run():
         closing(ROOT / page, page)
         legal_footer(ROOT / page)
         analytics(ROOT / page)
-        motion(ROOT / page)
         version_assets(ROOT / page)
 
     urls = '\n'.join(f'  <url><loc>{url_for(p)}</loc><lastmod>{date.today().isoformat()}</lastmod></url>' for p in pages() if p not in HIDDEN)

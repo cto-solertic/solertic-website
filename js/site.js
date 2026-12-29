@@ -133,3 +133,52 @@ for (const marquee of document.querySelectorAll('.marquee')) {
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) { set(false); btn.focus(); } });
   matchMedia('(min-width: 901px)').addEventListener?.('change', e => { if (e.matches) set(false); });
 })();
+
+// The travelling square and the words it passes. Navy words are hard to read on blue, so while the big
+// square is behind a block of text, that block turns white (.on-dot). Over the footer, which is navy,
+// the square itself turns light blue (.is-navy).
+addEventListener('load', () => {
+  const main = document.querySelector('main'), foot = document.querySelector('.ed-footer');
+  if (!main || !document.documentElement.classList.contains('mx-live')) return;
+  const clear = c => c === 'transparent' || /,\s*0\)$|\/\s*0\)$/.test(c);
+  // Blocks with words of their own, and nothing solid between them and the square (a door is solid
+  // until it is pointed at, so it is asked again each time).
+  let blocks = [];
+  const collect = () => {
+    blocks = [...main.querySelectorAll('*')].filter(el => {
+      if (!el.matches('.mx-roll__note, .mx-roll__art') && (el instanceof SVGElement || ![...el.childNodes].some(n => n.nodeType === 3 && n.data.trim()))) return false;
+      if (el.closest('.mx-hero, .ed-about__mark, [data-dot-hug]')) return false;
+      for (let p = el; p && p !== main; p = p.parentElement) if (!p.matches('.mx-door') && !clear(getComputedStyle(p).backgroundColor)) return false;
+      return true;
+    }).map(el => ({ el, door: el.closest('.mx-door'), on: false }));
+  };
+  let dot = null, seen = '', navy = false;
+  const tick = () => {
+    requestAnimationFrame(tick);
+    dot ||= document.querySelector('.dot');
+    if (!dot) return;
+    const key = `${scrollY} ${dot.style.transform} ${dot.style.width} ${dot.style.filter}`;
+    if (key === seen) return;
+    seen = key;
+    const d = dot.getBoundingClientRect(), small = d.width < 160 && d.height < 160, off = small || !!dot.style.filter;
+    if (foot) {
+      const top = foot.getBoundingClientRect().top, over = small && d.top + d.height / 2 > top;
+      if (over !== navy) { navy = over; dot.classList.toggle('is-navy', over); }
+    }
+    const rects = off ? null : blocks.map(b => b.el.getBoundingClientRect());
+    blocks.forEach((b, i) => {
+      let on = false;
+      if (rects && !(b.door && !b.door.matches(':hover, :focus-visible'))) {
+        const r = rects[i];
+        // Only the part of the block that is on screen counts.
+        const top = Math.max(r.top, 0), bottom = Math.min(r.bottom, innerHeight);
+        const x = Math.min(d.right, r.right) - Math.max(d.left, r.left), y = Math.min(d.bottom, bottom) - Math.max(d.top, top);
+        on = x > 0 && y > 0 && x * y > r.width * (bottom - top) * 0.5;
+      }
+      if (on !== b.on) { b.on = on; b.el.classList.toggle('on-dot', on); }
+    });
+  };
+  collect();
+  addEventListener('resize', collect);
+  requestAnimationFrame(tick);
+});

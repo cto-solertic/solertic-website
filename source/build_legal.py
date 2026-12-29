@@ -73,14 +73,12 @@ def page(slug, data):
       </section>''' for h, ps in sections)
     return head('', f'{title} | Solertic', desc, 'img/feature.jpg') + header('', '') + f'''
 <main id="main">
-  <section class="pg-hero pg-hero--short" aria-labelledby="page-title">
-    <div class="sky">
-      <div class="pg-hero__text">
-      <h1 class="pg-title" id="page-title">{E(title)}</h1>
-      </div>
+  <section class="pg-hero" data-tone="light" aria-labelledby="page-title">
+    <div class="ed-wrap">
+      <h1 class="pg-title pg-title--spaced" id="page-title">{E(title)}<span class="mx-stop" data-dot data-dot-at="0.42"></span></h1>
     </div>
   </section>
-  <section class="ed-section lg-doc" aria-label="{E(title)}">
+  <section class="ed-section lg-doc" data-tone="light" aria-label="{E(title)}">
     <div class="ed-wrap">{body}
     </div>
   </section>

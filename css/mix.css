@@ -6,11 +6,11 @@
    the contact section the dot fills.
 
    html.mx-live (js/mix.js) turns the dot and the rolls on. Without it every
-   stop is drawn in place: an orange hero panel, square full stops, an orange
+   stop is drawn in place: a blue hero panel, square full stops, a blue
    process section and contact section, and the rolls as plain lists.
    ========================================================================== */
 
-@property --logo-dot { syntax: "<color>"; inherits: true; initial-value: #ff3f00; }
+@property --logo-dot { syntax: "<color>"; inherits: true; initial-value: #0a5ce6; }
 
 :root {
   --roll-fs: calc(var(--fs-page-title) * 0.72);
@@ -19,20 +19,28 @@
 }
 
 /* --- Layers -------------------------------------------------------------------
-   The black opening band sits under the dot; the page content sits over it
+   The navy opening band sits under the dot; the page content sits over it
    while the dot is large. Small, the dot travels over everything but the header. */
-.mx-band { position: absolute; inset: 0 0 auto; height: 100svh; min-height: 520px; background: var(--black); z-index: -1; }
+.mx-band { position: absolute; inset: 0 0 auto; height: 100svh; min-height: 520px; background: var(--navy); z-index: -1; }
 .mx-live .mx-band { position: fixed; inset: 0; height: auto; }
 .mx-live main, .mx-live .ed-footer { position: relative; z-index: 1; }
-.dot { position: fixed; top: 0; left: 0; z-index: 0; width: 0; height: 0; background: var(--orange); pointer-events: none; will-change: transform, width, height; contain: layout paint style; transition: filter 0.3s ease; }
+.dot { position: fixed; top: 0; left: 0; z-index: 0; width: 0; height: 0; background: var(--blue); pointer-events: none; will-change: transform, width, height; contain: layout paint style; }
 
-/* --- Header on orange: the logo goes all black ------------------------------ */
-.tone-orange .ed-header { color: var(--black); }
+/* --- Header on blue: the logo goes all white ---------------------------------- */
+.tone-blue .ed-header { color: var(--white); }
 .ed-mark { transition: --logo-dot 0.3s ease; }
-.tone-orange .ed-mark { --logo-dot: var(--black); }
+.tone-blue .ed-mark { --logo-dot: var(--white); }
+.ed-live.tone-blue .ed-header .ed-mark { color: var(--white); }
+/* On navy the square is light blue. */
+.tone-dark .ed-mark, .tone-black .ed-mark, .mx-intro .ed-mark { --logo-dot: var(--light-blue); }
+.dot { transition: filter 0.3s ease, background-color 0.3s ease; }
+.dot.is-navy { background: var(--light-blue); }
+/* Words the blue dot is behind turn white, one block at a time (js/extras.js). */
+.on-dot { color: var(--white) !important; transition: color 0.16s ease; }
+.on-dot.mx-contact__lead { color: var(--on-blue) !important; }
 
 /* --- Stops ------------------------------------------------------------------- */
-.mx-stop { display: inline-block; width: 0.2em; height: 0.2em; margin-left: 0.05em; border-radius: 14%; background: var(--orange); vertical-align: baseline; }
+.mx-stop { display: inline-block; width: 0.2em; height: 0.2em; margin-left: 0.05em; border-radius: 14%; background: var(--blue); vertical-align: baseline; }
 .mx-live .mx-stop, .mx-live .mx-hero__panel, .mx-live .mx-roll__fill, .mx-live .mx-contact__fill, .mx-live .mx-roll__marker { background: transparent; }
 .mx-live .ed-footer__mark { --logo-dot: transparent; }
 
@@ -40,7 +48,7 @@
 .mx-hero { position: relative; height: 100svh; min-height: 520px; }
 .mx-live .mx-hero { height: 220svh; }
 .mx-hero__stage { position: sticky; top: 0; height: 100svh; min-height: 520px; overflow: hidden; }
-.mx-hero__panel { position: absolute; top: var(--ed-band); left: var(--edge); right: var(--edge); bottom: var(--edge); border-radius: var(--ed-r); background: var(--orange); }
+.mx-hero__panel { position: absolute; top: var(--ed-band); left: var(--edge); right: var(--edge); bottom: var(--edge); border-radius: var(--ed-r); background: var(--blue); }
 .mx-hero__title {
   position: absolute; left: calc(var(--edge) * 2); bottom: calc(var(--edge) * 1.7); z-index: 2; color: var(--white);
   font: 500 clamp(1.75rem, 0.9rem + 2.4vw, 3.5rem) / 1.04 var(--font-title); letter-spacing: -0.02em; max-width: 20ch;
@@ -65,8 +73,8 @@
 .dot__grid--top-strip { grid-template: repeat(2, 1fr) / repeat(4, 1fr); }
 .dot__grid--top-short { grid-template: repeat(3, 1fr) / repeat(3, 1fr); }
 @media (max-width: 760px) { .dot__grid--hero { gap: 3px; } }
-/* Phones: the pictures stop above the headline (--pics, set by js/mix.js); the text sits on near-black. */
-.dot__reel--top, .dot__reel--top .dot__slide { background: var(--near-black); }
+/* Phones: the pictures stop above the headline (--pics, set by js/mix.js); the text sits on near-navy. */
+.dot__reel--top, .dot__reel--top .dot__slide { background: var(--navy); }
 .dot__reel--top .dot__grid--hero { height: var(--pics, 50%); }
 /* The new slide is wiped in over the old one through a mask three times its width: a soft
    edge about a quarter of the slide wide, moved across by the script. */
@@ -92,7 +100,7 @@
 /* Without motion: one picture, still. */
 html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/zaytoun-brand/l/23.webp) center / cover no-repeat; }
 @media (max-width: 760px) and (min-height: 540px) { /* phones: above the headline here too */
-  html:not(.mx-live) .mx-hero__panel { background-color: var(--near-black); background-image: none; overflow: hidden; }
+  html:not(.mx-live) .mx-hero__panel { background-color: var(--navy); background-image: none; overflow: hidden; }
   html:not(.mx-live) .mx-hero__panel::before { content: ""; position: absolute; inset: 0 0 356px; background: url(../img/reel/zaytoun-brand/l/23.webp) center / cover no-repeat; }
   html:not(.mx-live) .mx-hero__panel::after { background: none; }
 }
@@ -106,9 +114,9 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/za
 .mx-roll__track h3 { font: 500 var(--roll-fs) / 1 var(--font-title); letter-spacing: -0.035em; white-space: nowrap; }
 .mx-roll__track p { margin-top: var(--space-4); font: 300 var(--fs-body) / 1.45 var(--font-text); max-width: 38ch; }
 .mx-roll__pics, .mx-roll__count, .mx-roll__note, .mx-roll__marker { display: none; }
-.mx-process { background: var(--orange); }
+.mx-process { background: var(--blue); }
 .mx-live .mx-process { background: none; }
-.mx-roll__fill { position: absolute; inset: 0; background: var(--orange); }
+.mx-roll__fill { position: absolute; inset: 0; background: var(--blue); }
 
 .mx-services { --n: 4; }
 .mx-process { --n: 4; }
@@ -140,7 +148,7 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/za
 }
 .mx-live .mx-roll__pics {
   display: block; position: absolute; right: var(--edge); top: var(--roll-line); width: min(34%, 540px); aspect-ratio: 4 / 3;
-  transform: translateY(-50%); overflow: hidden; border-radius: 4px; background: var(--silver);
+  transform: translateY(-50%); overflow: hidden; border-radius: 4px; background: var(--tint);
 }
 /* Out of the flow: Safari otherwise stretches the frame to hold every picture, ignoring its 4 / 3 shape. */
 .mx-roll__strip { position: absolute; inset: 0 0 auto; will-change: transform; }
@@ -162,15 +170,16 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/za
 .mx-live #services .mx-roll__note { right: var(--edge); width: var(--pic-w); max-width: 52ch; top: calc(var(--roll-line) + var(--pic-w) * 0.375 + 20px); font-size: var(--fs-small); }
 
 /* Process: the dot is the ground; notes sit on the right of the line. */
-.mx-process, .mx-contact { --text-muted: rgb(18 18 17 / 0.62); color: var(--black); }
+.mx-process, .mx-contact { color: var(--white); }
+.mx-live .mx-process, .mx-live .mx-contact { color: var(--navy); }  /* until the dot is behind them */
 .mx-live .mx-process .mx-roll__note { right: var(--edge); top: var(--roll-line); width: min(30%, 420px); transform: translateY(-50%); }
 .mx-live .mx-process .mx-roll__note.is-swapping { transform: translateY(calc(-50% + 8px)); }
-/* The illustrations: black line art over the orange, in the site's icon style (sharp outline, one
+/* The illustrations: white line art over the blue, in the site's icon style (sharp outline, one
    thin weight, flat ends, mitred corners), above the paragraph, in one column on the right. */
 .mx-live .mx-process .mx-roll__side { position: absolute; z-index: 2; right: var(--edge); top: var(--roll-line); width: min(32%, 460px); transform: translateY(-50%); display: flex; flex-direction: column; gap: clamp(16px, 2vw, 28px); }
 .mx-live .mx-process .mx-roll__side .mx-roll__note { position: static; width: auto; transform: none; }
 .mx-live .mx-process .mx-roll__side .mx-roll__note.is-swapping { transform: translateY(8px); }
-.mx-roll__art { display: block; width: min(100%, 400px, calc((100svh - 360px) * 1.5)); height: auto; overflow: visible; color: var(--black); }
+.mx-roll__art { display: block; width: min(100%, 400px, calc((100svh - 360px) * 1.5)); height: auto; overflow: visible; }
 .mx-roll__art path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; stroke-dasharray: 1; stroke-dashoffset: 0; }
 .mx-roll__art path.fill { fill: currentColor; stroke: none; stroke-dasharray: none; }
 .mx-roll__art g { display: none; }
@@ -216,12 +225,13 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/za
 
 /* --- Contact: the dot fills it ---------------------------------------------- */
 .mx-contact { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding-block: calc(var(--ed-head-h) + var(--space-9)) clamp(64px, 8vw, 128px); }
-.mx-contact__fill { position: absolute; inset: 0; background: var(--orange); }
+.mx-contact__fill { position: absolute; inset: 0; background: var(--blue); }
 .mx-contact__body { position: relative; z-index: 1; }
-.mx-contact__lead { font: 500 var(--ed-fs-big) / 1.05 var(--font-title); letter-spacing: -0.02em; color: rgb(18 18 17 / 0.5); }
+.mx-contact__lead { font: 500 var(--ed-fs-big) / 1.05 var(--font-title); letter-spacing: -0.02em; color: var(--on-blue); }
+.mx-live .mx-contact__lead { color: rgb(11 31 69 / 0.5); }
 .mx-contact h2 { font: 500 var(--ed-fs-huge) / 1 var(--font-title); letter-spacing: -0.035em; margin-bottom: var(--space-6); }
 .mx-contact__link { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; transition: color 0.2s ease; }
-@media (hover: hover) and (pointer: fine) { .mx-contact__link:hover { color: var(--white); } }
+@media (hover: hover) and (pointer: fine) { .mx-contact__link:hover, .mx-contact__link.on-dot:hover { color: #bfe0ff !important; } }
 
 html:not(.mx-live) .ed-pill { display: none; }
 
@@ -230,7 +240,7 @@ html:not(.mx-live) .ed-pill { display: none; }
   .mx-hero__cue, .mx-live .mx-roll__count { display: none; }
 }
 
-/* --- Opening: on black, the letters rise one by one, the square lands on the i, then the
+/* --- Opening: on navy, the letters rise one by one, the square lands on the i, then the
    wordmark flies into its place in the header while the dot-hero rises in from below (js/mix.js). */
 .mx-live .ed-mark svg { animation: none; }
 .mx-word path { transform-box: fill-box; will-change: transform; }
@@ -240,20 +250,20 @@ html:not(.mx-live) .ed-pill { display: none; }
 .mx-intro .ed-nav { visibility: hidden; }
 
 /* --- Brand book alignment ----------------------------------------------------
-   The opening screen is pure black, like the footer; the pill stays near black (#202220). */
-.mx-band { background: #000; }
-.ed-pill { background: var(--near-black); }
+   The opening screen, the pill and the footer are all navy. */
+.mx-band { background: var(--navy); }
+.ed-pill { background: var(--navy); }
 
 /* --- Header: a solid bar once past the opening -------------------------------
    Over the content it takes the colour of the section under it, so the nav
    never sits on top of pictures or big type. */
 .mx-live .ed-header { transition: color 0.3s ease, background-color 0.3s ease; }
 .mx-head-solid .ed-header { background: var(--white); }
-.mx-head-solid.tone-orange .ed-header { background: var(--orange); }
-.mx-head-solid.tone-dark .ed-header { background: #000; }
+.mx-head-solid.tone-blue .ed-header { background: var(--blue); }
+.mx-head-solid.tone-dark .ed-header { background: var(--navy); }
 
 /* --- Without motion (reduced motion, no JavaScript) ------------------------- */
-/* Content sits above the orange layer it is drawn on. */
+/* Content sits above the blue layer it is drawn on. */
 html:not(.mx-live) .mx-roll__stage > :not(.mx-roll__fill) { position: relative; z-index: 1; }
 /* The big wordmark sits under the header bar, so its square never meets the nav. */
 html:not(.mx-live) .ed-mark { top: var(--ed-head-h); }
@@ -262,27 +272,27 @@ html:not(.mx-live) .mx-band { height: 100svh; }
 
 /* A quiet link under a paragraph, to the page that says more. */
 .mx-more { grid-column: 5 / span 6; justify-self: start; margin-top: var(--space-5); font: 400 var(--fs-small) / 1.3 var(--font-title); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; transition: text-decoration-color 0.2s ease; }
-@media (hover: hover) and (pointer: fine) { .mx-more:hover { text-decoration-color: var(--orange); } }
+@media (hover: hover) and (pointer: fine) { .mx-more:hover { text-decoration-color: var(--blue); } }
 @media (max-width: 760px) { .mx-more { grid-column: 1; } }
 
 /* --- Footer (the Idea Board footer design) -----------------------------------
-   Pure black. One row of links, then the wordmark at full width, edge to edge,
+   Navy. One row of links, then the wordmark at full width, edge to edge,
    sitting on the bottom edge. The travelling square lands on its i. */
-.ed-footer.ft { background: #000; color: var(--white); }
+.ed-footer.ft { background: var(--navy); color: var(--white); }
 .ft__row {
   display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-4) var(--gutter); align-items: baseline;
   padding: clamp(80px, 10vw, 152px) var(--edge) clamp(72px, 9.5vw, 144px);
   font: 400 var(--fs-label) / 1.4 var(--font-text);
 }
 .ft__line { grid-column: 1 / span 7; max-width: 52ch; font: 400 var(--fs-small) / 1.45 var(--font-title); padding-bottom: clamp(40px, 5vw, 72px); }
-.ft__addr { grid-column: 1 / span 8; color: #a9a59f; padding-bottom: clamp(40px, 5vw, 72px); }
+.ft__addr { grid-column: 1 / span 8; color: var(--on-navy); padding-bottom: clamp(40px, 5vw, 72px); }
 .ft__copy { grid-column: 1 / span 2; }
 .ft__nav { grid-column: 3 / span 6; display: flex; flex-wrap: wrap; gap: 8px clamp(16px, 1.7vw, 26px); }
 .ft__more { grid-column: 9 / span 3; }
 .ft__end { grid-column: 12; justify-self: end; white-space: nowrap; }
 .ft a { min-height: 0; text-decoration: none; transition: color 0.2s ease; }
-@media (hover: hover) and (pointer: fine) { .ft a:hover { color: var(--orange); } }
-.ed-footer__mark.ft__mark { background: #000; padding: 0; overflow: hidden; }
+@media (hover: hover) and (pointer: fine) { .ft a:hover { color: var(--light-blue); } }
+.ed-footer__mark.ft__mark { background: var(--navy); padding: 0; overflow: hidden; }
 .ft__mark svg { display: block; width: 100%; height: auto; }
 @media (max-width: 900px) {
   .ft__row { grid-template-columns: 1fr auto; row-gap: var(--space-6); }
@@ -294,8 +304,8 @@ html:not(.mx-live) .mx-band { height: 100svh; }
   .ft__end { grid-column: 2; grid-row: 5; }
 }
 
-/* The header over the footer goes pure black with it. */
-.mx-head-solid.tone-black .ed-header { background: #000; }
+/* The header over the footer goes navy with it. */
+.mx-head-solid.tone-black .ed-header { background: var(--navy); }
 
 /* From the studio: the link to the work page sits under the title, centred. */
 .ed-gallery__more { display: table; margin: var(--space-6) auto 0; position: relative; z-index: 3; }
@@ -307,7 +317,7 @@ html:not(.mx-live) .mx-band { height: 100svh; }
 .ed-nav { align-items: center; }
 .ed-nav a.ed-nav__cta {
   margin-left: clamp(0px, 0.6vw, 8px); padding: 0 16px; min-height: 40px; display: inline-flex; align-items: center;
-  border-radius: var(--radius-control); background: var(--black); color: var(--white); text-decoration: none;
+  border-radius: var(--radius-control); background: var(--navy); color: var(--white); text-decoration: none;
   transition: background-color 0.2s ease, color 0.2s ease, transform var(--dur-press) var(--ease-out);
 }
 .ed-nav a.ed-nav__cta:active { transform: scale(0.97); }
@@ -315,37 +325,38 @@ html:not(.mx-live) .mx-band { height: 100svh; }
 .ed-nav a.ed-nav__cta { position: relative; }
 .ed-nav a.ed-nav__cta::after {
   content: "In Less Than 24 Hours"; position: absolute; top: calc(100% + 8px); right: 0; white-space: nowrap; pointer-events: none;
-  font: 400 var(--fs-label) / 1.2 var(--font-title); color: var(--black); opacity: 0; transform: translateY(-4px);
+  font: 400 var(--fs-label) / 1.2 var(--font-title); color: var(--navy); opacity: 0; transform: translateY(-4px);
   transition: opacity 0.2s ease, transform 0.25s var(--ease-out);
 }
-.tone-dark .ed-nav a.ed-nav__cta::after, .tone-black .ed-nav a.ed-nav__cta::after { color: var(--white); }
+.tone-dark .ed-nav a.ed-nav__cta::after, .tone-black .ed-nav a.ed-nav__cta::after, .tone-blue .ed-nav a.ed-nav__cta::after { color: var(--white); }
 @media (hover: hover) and (pointer: fine) {
   .ed-nav a.ed-nav__cta:hover::after, .ed-nav a.ed-nav__cta:focus-visible::after { opacity: 1; transform: none; }
 }
 .mx-contact__arrow { display: inline-block; margin-left: 0.25em; text-decoration: none; transition: transform 0.35s var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .mx-contact__link:hover .mx-contact__arrow { transform: translateX(0.12em); } }
-.tone-dark .ed-nav a.ed-nav__cta, .tone-black .ed-nav a.ed-nav__cta { background: var(--white); color: var(--black); }
-/* Review Q6, G5: the quote button turns orange with black text and lifts 1px on hover, on light and dark
-   headers alike; on the orange header, where orange would vanish, it turns white. */
+.tone-dark .ed-nav a.ed-nav__cta, .tone-black .ed-nav a.ed-nav__cta, .tone-blue .ed-nav a.ed-nav__cta { background: var(--white); color: var(--navy); }
+/* Review Q6, G5: the quote button turns blue with white text and lifts 1px on hover, on light and dark
+   headers alike; on the blue header, where blue would vanish, it turns pale blue. */
 @media (hover: hover) and (pointer: fine) {
-  .ed-nav a.ed-nav__cta:hover, .tone-dark .ed-nav a.ed-nav__cta:hover, .tone-black .ed-nav a.ed-nav__cta:hover { background: var(--orange); color: var(--black); transform: translateY(-1px); }
-  .tone-orange .ed-nav a.ed-nav__cta:hover { background: var(--white); color: var(--black); }
+  .ed-nav a.ed-nav__cta:hover, .tone-dark .ed-nav a.ed-nav__cta:hover, .tone-black .ed-nav a.ed-nav__cta:hover { background: var(--blue); color: var(--white); transform: translateY(-1px); }
+  .tone-blue .ed-nav a.ed-nav__cta:hover { background: #cde9ff; color: var(--navy); }
   .ed-nav a.ed-nav__cta:hover:active { transform: translateY(0) scale(0.97); }
 }
-/* Menu links: no underline at rest; a black one draws in on hover; the page you are on
-   is underlined in orange. A pressed link turns orange at once, since that is where
-   you are going. (On dark grounds the hover line is white; on orange the page line is black.) */
+/* Menu links: no underline at rest; a navy one draws in on hover; the page you are on
+   is underlined in blue. A pressed link turns blue at once, since that is where
+   you are going. (On dark grounds the hover line is white; on blue the page line is white too.) */
 html .ed-nav a:not(.ed-nav__cta) {
   text-decoration: none;
-  background: linear-gradient(var(--black) 0 0) 0 calc(100% - 8px) / 0 1.5px no-repeat;
+  background: linear-gradient(var(--navy) 0 0) 0 calc(100% - 8px) / 0 1.5px no-repeat;
   transition: background-size 0.25s var(--ease-out);
 }
-html.tone-dark .ed-nav a:not(.ed-nav__cta), html.tone-black .ed-nav a:not(.ed-nav__cta) { background-image: linear-gradient(var(--white) 0 0); }
+html.tone-dark .ed-nav a:not(.ed-nav__cta), html.tone-black .ed-nav a:not(.ed-nav__cta), html.tone-blue .ed-nav a:not(.ed-nav__cta) { background-image: linear-gradient(var(--white) 0 0); }
 @media (hover: hover) and (pointer: fine) { html .ed-nav a:not(.ed-nav__cta):hover { background-size: 100% 1.5px; } }
 html .ed-nav a[aria-current="page"]:not(.ed-nav__cta), html .ed-nav a:not(.ed-nav__cta):active {
-  background-image: linear-gradient(var(--orange) 0 0); background-size: 100% 2px;
+  background-image: linear-gradient(var(--blue) 0 0); background-size: 100% 2px;
 }
-html.tone-orange .ed-nav a[aria-current="page"]:not(.ed-nav__cta), html.tone-orange .ed-nav a:not(.ed-nav__cta):active { background-image: linear-gradient(var(--black) 0 0); }
+html.tone-blue .ed-nav a[aria-current="page"]:not(.ed-nav__cta), html.tone-blue .ed-nav a:not(.ed-nav__cta):active { background-image: linear-gradient(var(--white) 0 0); }
+html:is(.tone-dark, .tone-black) .ed-nav a[aria-current="page"]:not(.ed-nav__cta), html:is(.tone-dark, .tone-black) .ed-nav a:not(.ed-nav__cta):active { background-image: linear-gradient(var(--light-blue) 0 0); }
 /* Narrower screens: Contact goes (the button covers it), then the gaps tighten. */
 @media (max-width: 1180px) { .ed-nav a[href$="contact"]:not(.ed-nav__cta) { display: none; } }
 @media (max-width: 1000px) { .ed-nav { gap: 14px; } .ed-nav a.ed-nav__cta { padding: 0 12px; } }
@@ -356,7 +367,7 @@ html.tone-orange .ed-nav a[aria-current="page"]:not(.ed-nav__cta), html.tone-ora
 .mx-doors__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
 .mx-door {
   position: relative; display: flex; flex-direction: column; gap: var(--space-5); min-height: clamp(320px, 34vw, 480px);
-  padding: clamp(24px, 3vw, 48px); border-radius: var(--ed-r); background: var(--silver); color: var(--black); text-decoration: none;
+  padding: clamp(24px, 3vw, 48px); border-radius: var(--ed-r); background: var(--tint); color: var(--navy); text-decoration: none;
   transition: background-color 0.3s ease;
 }
 /* Two lines each (the line break is in the markup): the size follows the card so neither line wraps. */
@@ -365,15 +376,15 @@ html.tone-orange .ed-nav a[aria-current="page"]:not(.ed-nav__cta), html.tone-ora
 .mx-door__text { font: 300 var(--fs-body) / 1.45 var(--font-text); max-width: 34ch; }
 .mx-door__meta { margin-top: auto; display: flex; justify-content: flex-start; gap: 12px; align-items: center; font: 400 var(--fs-small) / 1.3 var(--font-title); }
 .mx-door__arrow { font-size: 1.6em; transition: translate 0.35s var(--ease-out); }
-.mx-door:focus-visible { outline: 2px solid var(--black); outline-offset: 4px; }
+.mx-door:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
 .mx-door:active { transform: scale(0.99); }
-/* Without the engine the door turns orange itself; with it, the dot fills the door. */
+/* Without the engine the door turns blue itself; with it, the dot fills the door. */
 @media (hover: hover) and (pointer: fine) {
-  html:not(.mx-live) .mx-door:hover { background: var(--orange); }
+  html:not(.mx-live) .mx-door:hover { background: var(--blue); color: var(--white); }
   .mx-live .mx-door:hover { background: transparent; }
   .mx-door:hover .mx-door__arrow { translate: 6px 0; }
 }
-html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
+html:not(.mx-live) .mx-door:focus-visible { background: var(--blue); color: var(--white); }
 .mx-live .mx-door:focus-visible { background: transparent; }
 @media (max-width: 760px) { .mx-doors__grid { grid-template-columns: 1fr; } .mx-door { min-height: 260px; } }
 
@@ -381,9 +392,9 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
 .ed-gallery__items a { display: block; color: inherit; text-decoration: none; border-radius: 4px; }
 .ed-gallery__items img { transition: translate 0.4s var(--ease-out); }
 .ed-gallery__cap { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font: 400 var(--fs-label) / 1.2 var(--font-title); }
-.ed-gallery__cap::before { content: ""; width: 7px; height: 7px; border-radius: 14%; background: var(--orange); flex: none; }
+.ed-gallery__cap::before { content: ""; width: 7px; height: 7px; border-radius: 14%; background: var(--blue); flex: none; }
 .ed-gallery__cap::after { content: ""; display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -0.2em; background: currentColor; -webkit-mask: var(--hi-arrow) center / contain no-repeat; mask: var(--hi-arrow) center / contain no-repeat; opacity: 0; translate: -4px 0; transition: opacity 0.2s ease, translate 0.3s var(--ease-out); }
-.ed-gallery__items a:focus-visible { outline: 2px solid var(--black); outline-offset: 4px; }
+.ed-gallery__items a:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
 @media (hover: hover) and (pointer: fine) {
   .ed-gallery__items a:hover img { translate: 0 -6px; }
   .ed-gallery__items a:hover .ed-gallery__cap::after { opacity: 1; translate: 0 0; }
@@ -425,22 +436,22 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
   .mx-intro .ed-menu { visibility: hidden; }
   .ed-sheet:not([hidden]) {
     display: block; position: fixed; inset: 0; z-index: 39; overflow-y: auto; overscroll-behavior: contain;
-    padding: calc(var(--ed-head-h) + 32px) var(--edge) calc(40px + env(safe-area-inset-bottom)); background: var(--white); color: var(--black);
+    padding: calc(var(--ed-head-h) + 32px) var(--edge) calc(40px + env(safe-area-inset-bottom)); background: var(--white); color: var(--navy);
     animation: ed-sheet-in 0.22s var(--ease-out) both;
   }
   @keyframes ed-sheet-in { from { opacity: 0; transform: translateY(-8px); } }
   .ed-sheet nav { display: grid; gap: 6px; }
   .ed-sheet a { justify-self: start; padding-block: 6px; font: 500 clamp(2rem, 1.4rem + 3vw, 2.75rem) / 1.1 var(--font-title); letter-spacing: -0.02em; text-decoration: none;
-    background: linear-gradient(var(--orange) 0 0) 0 100% / 0 2px no-repeat; }
+    background: linear-gradient(var(--blue) 0 0) 0 100% / 0 2px no-repeat; }
   .ed-sheet a[aria-current="page"], .ed-sheet a:active { background-size: 100% 2px; }
   .ed-sheet a.ed-nav__cta { margin-top: 28px; display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: var(--radius-control);
-    background: var(--black); color: var(--white); font: 400 var(--fs-small) / 1 var(--font-title); letter-spacing: 0; position: relative; overflow: visible; }
+    background: var(--navy); color: var(--white); font: 400 var(--fs-small) / 1 var(--font-title); letter-spacing: 0; position: relative; overflow: visible; }
   .ed-sheet a.ed-nav__cta::after { content: "In Less Than 24 Hours"; position: absolute; top: calc(100% + 10px); left: 0; white-space: nowrap;
-    font: 400 var(--fs-label) / 1.2 var(--font-title); color: rgb(18 18 17 / 0.66); }
+    font: 400 var(--fs-label) / 1.2 var(--font-title); color: rgb(11 31 69 / 0.66); }
   html.menu-open, html.menu-open body { overflow: hidden; }
-  html.menu-open .ed-header { background: var(--white) !important; color: var(--black) !important; }
-  html.menu-open .ed-header .ed-mark { color: var(--black) !important; --logo-dot: var(--orange); }
-  html.menu-open .ed-nav a.ed-nav__cta { background: var(--black); color: var(--white); }
+  html.menu-open .ed-header { background: var(--white) !important; color: var(--navy) !important; }
+  html.menu-open .ed-header .ed-mark { color: var(--navy) !important; --logo-dot: var(--blue); }
+  html.menu-open .ed-nav a.ed-nav__cta { background: var(--navy); color: var(--white); }
   html.menu-open .ed-pill { visibility: hidden; }
 }
 
@@ -454,33 +465,33 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
 .mx-hero__title h1 { font: inherit; letter-spacing: inherit; font-size: min(clamp(1.75rem, 0.9rem + 2.4vw, 3.5rem), 6.4svh); max-width: 20ch; }
 .mx-hero__sub { margin-top: var(--space-4); font: 300 min(var(--fs-body), 3svh) / 1.4 var(--font-text); letter-spacing: 0; max-width: 40ch; }
 .mx-hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); margin-top: min(var(--space-6), 3svh); font: 400 var(--fs-small) / 1 var(--font-title); letter-spacing: 0; }
-.mx-hero__btn { text-shadow: none; text-decoration: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: var(--radius-control); background: var(--white); color: var(--black); transition: transform var(--dur-press) var(--ease-out), background-color 0.2s ease, color 0.2s ease; }
+.mx-hero__btn { text-shadow: none; text-decoration: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: var(--radius-control); background: var(--white); color: var(--navy); transition: transform var(--dur-press) var(--ease-out), background-color 0.2s ease, color 0.2s ease; }
 .mx-hero__btn:active { transform: scale(0.97); }
 .mx-hero__link { color: var(--white); text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
-@media (hover: hover) and (pointer: fine) { .mx-hero__btn:hover { background: var(--orange); color: var(--black); } .mx-hero__link:hover { text-decoration-color: var(--orange); } }
+@media (hover: hover) and (pointer: fine) { .mx-hero__btn:hover { background: var(--blue); color: var(--white); } .mx-hero__link:hover { text-decoration-color: var(--light-blue); } }
 .mx-hero__btn:focus-visible, .mx-hero__link:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
-/* Off the reel (white page, or the orange dot behind it): black text, a black button, no shadow. */
+/* Off the reel (white page behind it): navy text, a navy button, no shadow. */
 .mx-hero__title, .mx-hero__cue { transition: color 0.25s ease, text-shadow 0.25s ease; }
-.mx-hero__title.is-ink, .mx-hero__cue.is-ink { color: var(--black); text-shadow: none; }
-.mx-hero__title.is-ink .mx-hero__btn { background: var(--black); color: var(--white); }
-.mx-hero__title.is-ink .mx-hero__link { color: var(--black); }
-.mx-hero__title.is-ink .mx-hero__btn:focus-visible, .mx-hero__title.is-ink .mx-hero__link:focus-visible { outline-color: var(--black); }
-@media (hover: hover) and (pointer: fine) { .mx-hero__title.is-ink .mx-hero__btn:hover { background: var(--near-black); color: var(--white); } }
+.mx-hero__title.is-ink, .mx-hero__cue.is-ink { color: var(--navy); text-shadow: none; }
+.mx-hero__title.is-ink .mx-hero__btn { background: var(--navy); color: var(--white); }
+.mx-hero__title.is-ink .mx-hero__link { color: var(--navy); }
+.mx-hero__title.is-ink .mx-hero__btn:focus-visible, .mx-hero__title.is-ink .mx-hero__link:focus-visible { outline-color: var(--navy); }
+@media (hover: hover) and (pointer: fine) { .mx-hero__title.is-ink .mx-hero__btn:hover { background: var(--navy-soft); color: var(--white); } }
 @media (max-width: 760px) { .mx-hero__title { right: calc(var(--edge) * 2); } .mx-hero__sub { font-size: var(--fs-small); } }
 
 
 /* --- Why Solertic, Popular starting points, Questions. --- */
 .mx-h2 { font: 500 var(--fs-page-title) / 1.04 var(--font-title); letter-spacing: -0.02em; margin-bottom: clamp(40px, 5vw, 72px); }
-/* Why Solertic: four cards, each with an orange line drawing that draws itself in as it arrives
+/* Why Solertic: four cards, each with a blue line drawing that draws itself in as it arrives
    (js/extras.js) and again under the pointer. */
 .mx-why__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gutter); }
-.mx-why__item { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr; column-gap: clamp(20px, 3vw, 48px); row-gap: var(--space-4); align-items: start; padding: clamp(24px, 3vw, 44px); border-radius: var(--ed-r); background: var(--silver); }
+.mx-why__item { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr; column-gap: clamp(20px, 3vw, 48px); row-gap: var(--space-4); align-items: start; padding: clamp(24px, 3vw, 44px); border-radius: var(--ed-r); background: var(--tint); }
 .mx-why__item .mx-art { grid-row: 1 / span 2; width: 100%; height: auto; align-self: center; }
 .mx-why__item h3 { font: 500 var(--fs-h2) / 1.1 var(--font-title); letter-spacing: -0.01em; }
 .mx-why__item p { font: 300 var(--fs-small) / 1.5 var(--font-text); }
 .mx-art { overflow: visible; }
-.mx-art path { fill: none; stroke: var(--orange); stroke-width: 2; stroke-linecap: butt; stroke-linejoin: miter; }
-.mx-art path.fill { fill: var(--orange); stroke: none; }
+.mx-art path { fill: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: butt; stroke-linejoin: miter; }
+.mx-art path.fill { fill: var(--blue); stroke: none; }
 .js-art .mx-art path:not(.fill) { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.6s var(--ease-out) calc(var(--i, 0) * 60ms); }
 .js-art .mx-art path.fill { opacity: 0; transform: scale(0.6); transform-box: fill-box; transform-origin: center; transition: opacity 0.3s ease calc(var(--i, 0) * 60ms), transform 0.45s var(--ease-out) calc(var(--i, 0) * 60ms); }
 .js-art .is-drawn .mx-art path:not(.fill) { stroke-dashoffset: 0; }
@@ -488,33 +499,33 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
 
 /* Popular starting points: pricing cards. Business prices show CAD large and USD under it. */
 .mx-start__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
-.mx-price { position: relative; display: flex; flex-direction: column; gap: var(--space-3); padding: clamp(24px, 2.6vw, 40px); border-radius: var(--ed-r); background: var(--silver); color: var(--black); text-decoration: none; transition: background-color 0.25s ease, transform var(--dur-press) var(--ease-out); }
+.mx-price { position: relative; display: flex; flex-direction: column; gap: var(--space-3); padding: clamp(24px, 2.6vw, 40px); border-radius: var(--ed-r); background: var(--tint); color: var(--navy); text-decoration: none; transition: background-color 0.25s ease, transform var(--dur-press) var(--ease-out); }
 .mx-price:active { transform: scale(0.99); }
-.mx-price__side { display: inline-flex; align-items: center; gap: 8px; font: 400 var(--fs-label) / 1.2 var(--font-title); color: rgb(18 18 17 / 0.66); }
-.mx-price__side::before { content: ""; width: 8px; height: 8px; border-radius: 14%; background: var(--orange); }
+.mx-price__side { display: inline-flex; align-items: center; gap: 8px; font: 400 var(--fs-label) / 1.2 var(--font-title); color: rgb(11 31 69 / 0.66); }
+.mx-price__side::before { content: ""; width: 8px; height: 8px; border-radius: 14%; background: var(--blue); }
 .mx-price h3 { font: 500 var(--fs-h2) / 1.1 var(--font-title); letter-spacing: -0.01em; }
 .mx-price__text { font: 300 var(--fs-small) / 1.5 var(--font-text); }
-.mx-price__amount { margin-top: auto; padding-top: var(--space-5); border-top: 1px solid rgb(18 18 17 / 0.16); display: grid; gap: 2px; }
+.mx-price__amount { margin-top: auto; padding-top: var(--space-5); border-top: 1px solid rgb(11 31 69 / 0.16); display: grid; gap: 2px; }
 .mx-price__main { font: 500 var(--fs-h1) / 1 var(--font-title); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.mx-price__alt { font: 400 var(--fs-small) / 1.3 var(--font-title); color: rgb(18 18 17 / 0.66); }
+.mx-price__alt { font: 400 var(--fs-small) / 1.3 var(--font-title); color: rgb(11 31 69 / 0.66); }
 .mx-price__time { font: 400 var(--fs-label) / 1.3 var(--font-title); }
-.mx-price__go { margin-top: var(--space-3); font: 400 var(--fs-label) / 1.3 var(--font-title); text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; text-decoration-color: var(--orange); }
+.mx-price__go { margin-top: var(--space-3); font: 400 var(--fs-label) / 1.3 var(--font-title); text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; text-decoration-color: var(--blue); }
 .mx-price__go span { display: inline-block; transition: translate 0.3s var(--ease-out); }
-@media (hover: hover) and (pointer: fine) { .mx-price:hover { background: #e9e8e4; } .mx-price:hover .mx-price__go span { translate: 4px 0; } }
-.mx-price:focus-visible { outline: 2px solid var(--black); outline-offset: 4px; }
-.mx-start__note { margin-top: clamp(24px, 3vw, 40px); font: 400 var(--fs-label) / 1.45 var(--font-title); color: rgb(18 18 17 / 0.66); }
+@media (hover: hover) and (pointer: fine) { .mx-price:hover { background: #ddeefb; } .mx-price:hover .mx-price__go span { translate: 4px 0; } }
+.mx-price:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
+.mx-start__note { margin-top: clamp(24px, 3vw, 40px); font: 400 var(--fs-label) / 1.45 var(--font-title); color: rgb(11 31 69 / 0.66); }
 .mx-faqs__wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-6) var(--gutter); align-items: start; }
 .mx-faqs__wrap > h2 { grid-column: 1 / span 4; margin-bottom: 0; }
 .mx-faqs__list { grid-column: 6 / -1; }
-.mx-faq { border-top: 1px solid rgb(18 18 17 / 0.16); padding-block: var(--space-5); overflow: hidden; }
-/* The answer streams in with an orange square for a cursor (js/extras.js). */
-.mx-caret { display: inline-block; width: 0.5em; height: 0.5em; margin-left: 3px; border-radius: 14%; background: var(--orange); vertical-align: baseline; }
+.mx-faq { border-top: 1px solid rgb(11 31 69 / 0.16); padding-block: var(--space-5); overflow: hidden; }
+/* The answer streams in with a blue square for a cursor (js/extras.js). */
+.mx-caret { display: inline-block; width: 0.5em; height: 0.5em; margin-left: 3px; border-radius: 14%; background: var(--blue); vertical-align: baseline; }
 .mx-faq summary::after { transition: rotate 0.26s var(--ease-out); }
 .mx-faq[open] summary::after { rotate: 180deg; }
-.mx-faq:last-child { border-bottom: 1px solid rgb(18 18 17 / 0.16); }
+.mx-faq:last-child { border-bottom: 1px solid rgb(11 31 69 / 0.16); }
 .mx-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); font: 500 var(--fs-h3) / 1.25 var(--font-title); }
 .mx-faq summary::-webkit-details-marker { display: none; }
-.mx-faq summary::after { content: "+"; color: var(--orange); }
+.mx-faq summary::after { content: "+"; color: var(--blue); }
 .mx-faq[open] summary::after { content: "\2212"; }
 .mx-faq p { margin-top: var(--space-4); font: 300 var(--fs-body) / 1.55 var(--font-text); max-width: 60ch; }
 @media (max-width: 1100px) { .mx-why__item { grid-template-columns: 1fr; } .mx-why__item .mx-art { grid-row: auto; max-width: 260px; } .mx-start__grid { grid-template-columns: repeat(2, 1fr); } }
@@ -536,10 +547,10 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
 .mx-works__row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(16px, 2vw, 32px); }
 .mx-works__item { grid-column: span var(--span); min-width: 0; }
 .mx-works__item a { display: block; color: inherit; text-decoration: none; border-radius: 4px; }
-.mx-works__item img { display: block; width: 100%; height: calc(var(--rh) * 100cqw); object-fit: cover; border-radius: 4px; background: var(--stone); transition: translate 0.4s var(--ease-out); }
+.mx-works__item img { display: block; width: 100%; height: calc(var(--rh) * 100cqw); object-fit: cover; border-radius: 4px; background: var(--tint-deep); transition: translate 0.4s var(--ease-out); }
 .mx-works__item .ed-gallery__cap b { font-weight: 500; }
 .mx-works__kind { color: var(--text-muted); }
-.mx-works__item a:focus-visible { outline: 2px solid var(--black); outline-offset: 4px; }
+.mx-works__item a:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
 @media (hover: hover) and (pointer: fine) {
   .mx-works__item a:hover img { translate: 0 -6px; }
   .mx-works__item a:hover .ed-gallery__cap::after { opacity: 1; translate: 0 0; }
@@ -560,11 +571,11 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
    root's larger size, leaving big gaps between smaller titles). */
 .mx-roll { --roll-row: calc(var(--roll-fs) * 1.16); }
 
-/* Line drawings in ink with orange accents (Why Solertic). .acc: orange line; .fill: orange shape;
-   .cut: a white mark on an orange shape. */
+/* Line drawings in ink with blue accents (Why Solertic). .acc: blue line; .fill: blue shape;
+   .cut: a white mark on a blue shape. */
 .mx-art--ink path { stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.mx-art--ink path.acc { stroke: var(--orange); stroke-width: 2; }
-.mx-art--ink path.fill { fill: var(--orange); stroke: none; }
+.mx-art--ink path.acc { stroke: var(--blue); stroke-width: 2; }
+.mx-art--ink path.fill { fill: var(--blue); stroke: none; }
 .mx-art--ink path.cut { fill: none; stroke: var(--white); stroke-width: 1.8; }
 .mx-art--ink path.cut:is([d*=" Z"]) { fill: var(--white); stroke: none; }
 .js-art .mx-art--ink path.cut { stroke-dasharray: none; stroke-dashoffset: 0; opacity: 0; transition: opacity 0.3s ease calc(var(--i, 0) * 60ms + 0.15s); }
@@ -598,7 +609,7 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--orange); }
 .mx-slides__pause[aria-pressed="true"] .mx-slides__icon-play { display: block; }
 @media (hover: hover) and (pointer: fine) { .mx-slides__pause:hover { background: rgb(255 255 255 / 0.14); } }
 .mx-slides__cap:focus-visible, .mx-slides__pause:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.mx-slides__bar.is-ink { color: var(--black); text-shadow: none; }
+.mx-slides__bar.is-ink { color: var(--navy); text-shadow: none; }
 html:not(.mx-live) .mx-slides__count, html:not(.mx-live) .mx-slides__pause { display: none; }
 @media (max-width: 1000px) {
   .mx-home .mx-hero__title { bottom: calc(var(--edge) * 1.7 + 52px); }
@@ -651,3 +662,9 @@ html:not(.mx-live) .mx-slides__count, html:not(.mx-live) .mx-slides__pause { dis
 /* The homepage glides through its opening itself: no pull-to-refresh or bounce at the edges on phones
    (in-app browsers such as the Google app refreshed and scrolled at the same time). */
 html.mx-home, html.mx-home body { overscroll-behavior-y: none; }
+
+/* A door the blue dot fills: its drawing goes white, with light blue marks. */
+.mx-door .mx-art { transition: color 0.16s ease; }
+.mx-door:has(.on-dot) .mx-art, html:not(.mx-live) .mx-door:is(:hover, :focus-visible) .mx-art { color: var(--white); }
+.mx-door:has(.on-dot) .mx-art path.acc, html:not(.mx-live) .mx-door:is(:hover, :focus-visible) .mx-art path.acc { stroke: var(--light-blue); }
+.mx-door:has(.on-dot) .mx-art path.fill, html:not(.mx-live) .mx-door:is(:hover, :focus-visible) .mx-art path.fill { fill: var(--light-blue); }

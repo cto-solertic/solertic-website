@@ -1,4 +1,4 @@
-// Mixed route, the homepage (index.html): the editorial layout, with the orange dot travelling it.
+// Mixed route, the homepage (index.html): the editorial layout, with the blue dot travelling it.
 //
 // One smoothed scroll value (a critically damped spring) drives everything:
 //   - the dot-hero growing to full screen (the opening itself runs by time: see intro)
@@ -162,7 +162,7 @@
     n => [[1, 1, 6, 4], [1, 5, 3, 2], [4, 5, 3, 2], [1, 7, 6, 3], ...(n === 7 ? [[1, 10, 2, 2], [3, 10, 2, 2], [5, 10, 2, 2]] : [[1, 10, 3, 2], [4, 10, 3, 2]])],
   ];
   // Phones: the text covers the lower half of the panel, so the pictures keep to the space above the
-  // headline (heroZone) and the text sits on plain near-black. Six pictures, every tile about 3:2:
+  // headline (heroZone) and the text sits on plain navy. Six pictures, every tile about 3:2:
   // on tall screens a full-width picture, a pair and a row of three; on short ones a 3 x 3 block.
   const TOP_TALL = [
     () => [[1, 1, 6, 6], [1, 7, 3, 3], [4, 7, 3, 3], [1, 10, 2, 2], [3, 10, 2, 2], [5, 10, 2, 2]],  // big, pair, three
@@ -556,10 +556,10 @@
   function draw(sy, y, dt) {
     // Opening: the dot-hero grows to the full screen as you scroll (the logo is already in the header).
     const e = inOut(clamp01(sy / (L.hero.len * 0.85)));
-    // The black ground goes once the dot covers the whole screen, so the page
+    // The navy ground goes once the dot covers the whole screen, so the page
     // behind it is white when the dot shrinks away.
     band.style.visibility = e > 0.999 ? 'hidden' : '';
-    // The reel holds through the hero, then gives way to the orange as the dot shrinks away.
+    // The reel holds through the hero, then gives way to the blue as the dot shrinks away.
     if (reel) {
       if (L.zone) set(reel, '--pics', `${((L.zone.rest + (L.zone.full - L.zone.rest) * e) * 100).toFixed(2)}%`);
       const k = +(1 - clamp01((sy - L.hero.len) / (vh * 0.35))).toFixed(3);
@@ -671,19 +671,19 @@
   let markOn = null;
   function chrome(y) {
     let t;
-    // The About S is white while the dot covers it, black otherwise.
+    // The About S is white while the dot covers it, navy otherwise.
     if (aboutMark) {
       const d = dot.getBoundingClientRect(), b = aboutMark.getBoundingClientRect();
       const ix = Math.max(0, Math.min(d.right, b.right) - Math.max(d.left, b.left)), iy = Math.max(0, Math.min(d.bottom, b.bottom) - Math.max(d.top, b.top));
       const on = ix * iy > b.width * b.height * 0.8;
       if (on !== markOn) { markOn = on; aboutMark.classList.toggle('is-on', on); }
     }
-    // The hero text is white while the reel is behind it. Once the dot shrinks off it (white page) or the
-    // reel has given way to the orange, it turns black, with a black button.
+    // The hero text is white while the reel or the blue is behind it. Once the dot shrinks off it (white
+    // page) it turns navy, with a navy button.
     if (heroText.length) {
       const d = dot.getBoundingClientRect(), b = heroText[0].getBoundingClientRect();
-      const onReel = reelK > 0.5 && d.left <= b.left && d.right >= b.right && d.top <= b.top && d.bottom >= b.bottom;
-      const ink = onReel || !reel ? 'light' : 'dark';
+      const ix = Math.max(0, Math.min(d.right, b.right) - Math.max(d.left, b.left)), iy = Math.max(0, Math.min(d.bottom, b.bottom) - Math.max(d.top, b.top));
+      const ink = !reel || ix * iy > b.width * b.height * 0.97 ? 'light' : 'dark';
       if (ink !== heroInk) { heroInk = ink; for (const el of heroText) el.classList.toggle('is-ink', ink === 'dark'); }
     }
     if (y < L.hero.len) {
@@ -691,12 +691,12 @@
       // page behind the header is white again, so the header goes dark with it.
       const d = dot.getBoundingClientRect();
       const covered = d.top < 8 && d.left < 8 && d.right > vw - 8;
-      t = reel ? (y < L.hero.len * 0.85 || covered ? 'dark' : 'light') : inOut(clamp01(y / (L.hero.len * 0.85))) < 0.82 ? 'dark' : 'orange';
+      t = reel ? (y < L.hero.len * 0.85 || covered ? 'dark' : 'light') : inOut(clamp01(y / (L.hero.len * 0.85))) < 0.82 ? 'dark' : 'blue';
     }
     else t = L.tones.findLast(r => y + 36 >= r.top && y + 36 < r.bottom)?.tone || 'light';
     if (t !== tone) {
       html.classList.toggle('tone-dark', t === 'dark' || t === 'black'); html.classList.toggle('tone-black', t === 'black');
-      html.classList.toggle('tone-orange', t === 'orange');
+      html.classList.toggle('tone-blue', t === 'blue');
       tone = t;
     }
     html.classList.toggle('mx-head-solid', y >= L.hero.len - 1);
@@ -825,7 +825,7 @@
 
   // --- Intro ---------------------------------------------------------------------------------
   // About 1.3 s, once a session (?intro replays it; any click, key, wheel or touch skips to the end):
-  //   on black, the letters rise one by one in the middle of the screen and the square drops onto the
+  //   on navy, the letters rise one by one in the middle of the screen and the square drops onto the
   //   i; then the wordmark flies into its place in the header while the dot-hero, already showing the
   //   work, rises in from below, and the nav comes in as the logo lands.
   function intro() {
