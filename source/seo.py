@@ -30,7 +30,7 @@ def pages():
     out = subprocess.check_output(['git', 'ls-files', '*.html'], cwd=ROOT, text=True).split()
     keep = []
     for p in out:
-        if p.startswith(('source/', 'preview/')) or p == '404.html':
+        if p.startswith(('source/', 'preview/', 'directions/')) or p == '404.html':
             continue
         keep.append(p)
     # New pages not yet committed count too (never the private index-gradient.html).

@@ -1,0 +1,331 @@
+{
+ "tiles": [
+  {
+   "slug": "ohw-dashboard",
+   "pic": "04",
+   "shows": [
+    "data",
+    "ai",
+    "web"
+   ],
+   "ratio": 0.5687
+  },
+  {
+   "slug": "kebabco-brand",
+   "pic": "14",
+   "shows": [
+    "web"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "zaytoun-brand",
+   "pic": "23",
+   "shows": [
+    "web"
+   ],
+   "ratio": 0.7781
+  },
+  {
+   "slug": "snapsolutions-platform",
+   "pic": "08",
+   "shows": [
+    "web",
+    "ai"
+   ],
+   "ratio": 0.75
+  },
+  {
+   "slug": "purplebird-brand",
+   "pic": "06",
+   "shows": [
+    "web"
+   ],
+   "ratio": 0.6521
+  },
+  {
+   "slug": "cei-brand",
+   "pic": "06",
+   "shows": [
+    "web"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "adroit-templates",
+   "pic": "03",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.8
+  },
+  {
+   "slug": "ohw-brand",
+   "pic": "01",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.7146
+  },
+  {
+   "slug": "ipas-booklet",
+   "pic": "02",
+   "shows": [
+    "brand",
+    "data"
+   ],
+   "ratio": 0.8
+  },
+  {
+   "slug": "ohw-dashboard",
+   "pic": "02",
+   "shows": [
+    "data",
+    "ai"
+   ],
+   "ratio": 0.5625
+  },
+  {
+   "slug": "kebabco-brand",
+   "pic": "15",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.6396
+  },
+  {
+   "slug": "zaytoun-brand",
+   "pic": "25",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.6667
+  },
+  {
+   "slug": "snapsolutions-platform",
+   "pic": "01",
+   "shows": [
+    "web",
+    "ai"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "purplebird-brand",
+   "pic": "05",
+   "shows": [
+    "web"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "cei-brand",
+   "pic": "08",
+   "shows": [
+    "brand",
+    "web"
+   ],
+   "ratio": 0.5625
+  },
+  {
+   "slug": "adroit-templates",
+   "pic": "04",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.75
+  },
+  {
+   "slug": "ohw-brand",
+   "pic": "03",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.7063
+  },
+  {
+   "slug": "ipas-booklet",
+   "pic": "01",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 1.4035
+  },
+  {
+   "slug": "ohw-dashboard",
+   "pic": "08",
+   "shows": [
+    "data"
+   ],
+   "ratio": 0.8
+  },
+  {
+   "slug": "kebabco-brand",
+   "pic": "13",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.5
+  },
+  {
+   "slug": "zaytoun-brand",
+   "pic": "08",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.75
+  },
+  {
+   "slug": "snapsolutions-platform",
+   "pic": "03",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.75
+  },
+  {
+   "slug": "purplebird-brand",
+   "pic": "07",
+   "shows": [
+    "web"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "cei-brand",
+   "pic": "01",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.6719
+  },
+  {
+   "slug": "ipas-booklet",
+   "pic": "06",
+   "shows": [
+    "brand",
+    "data"
+   ],
+   "ratio": 0.75
+  },
+  {
+   "slug": "ohw-dashboard",
+   "pic": "05",
+   "shows": [
+    "data"
+   ],
+   "ratio": 0.6667
+  },
+  {
+   "slug": "kebabco-brand",
+   "pic": "03",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "zaytoun-brand",
+   "pic": "24",
+   "shows": [
+    "web"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "snapsolutions-platform",
+   "pic": "06",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.6885
+  },
+  {
+   "slug": "purplebird-brand",
+   "pic": "02",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "cei-brand",
+   "pic": "07",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "kebabco-brand",
+   "pic": "01",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.7208
+  },
+  {
+   "slug": "zaytoun-brand",
+   "pic": "12",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.75
+  },
+  {
+   "slug": "zaytoun-brand",
+   "pic": "19",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.75
+  }
+ ],
+ "projects": {
+  "ohw-dashboard": {
+   "title": "OHW MEAL Dashboard",
+   "what": "Field data from KoboToolbox, turned into live answers for program teams.",
+   "idea": "Pick a form, and the analysis is ready."
+  },
+  "kebabco-brand": {
+   "title": "Kebab & Co",
+   "what": "A kebab brand built from logo to apron to van.",
+   "idea": "The kebab is in the name, and in the letters."
+  },
+  "zaytoun-brand": {
+   "title": "Zaytoun International Market",
+   "what": "An Afghan grocery's brand, from olive logo to pistachio pouch.",
+   "idea": "One olive, and the whole market grows from it."
+  },
+  "snapsolutions-platform": {
+   "title": "SnapSolutions",
+   "what": "Consulting services you can browse, compare and book online.",
+   "idea": "Make expert services as easy to order as a product."
+  },
+  "purplebird-brand": {
+   "title": "PurpleBird",
+   "what": "A restaurant accounting brand that stands apart from navy and grey.",
+   "idea": "Purple stands out. The bird sees everything."
+  },
+  "cei-brand": {
+   "title": "CEI Impact",
+   "what": "A new Afghan NGO, given one identity from logo to website.",
+   "idea": "Every petal is a person."
+  },
+  "adroit-templates": {
+   "title": "Adroit Associates",
+   "what": "A brand guideline, put to work across every Adroit document.",
+   "idea": "A brand lives in the documents people send."
+  },
+  "ohw-brand": {
+   "title": "OHW Brand Identity",
+   "what": "An established NGO's logo, given a full brand system.",
+   "idea": "Keep the globe, and build the world around it."
+  },
+  "ipas-booklet": {
+   "title": "Ipas Ethiopia",
+   "what": "Fifteen studies on reproductive health, turned into one readable booklet.",
+   "idea": "Evidence earns its place when it ends in a decision."
+  }
+ }
+}

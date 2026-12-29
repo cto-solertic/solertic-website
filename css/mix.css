@@ -54,43 +54,32 @@
   font: 500 clamp(1.75rem, 0.9rem + 2.4vw, 3.5rem) / 1.04 var(--font-title); letter-spacing: -0.02em; max-width: 20ch;
 }
 .mx-hero__cue { position: absolute; right: calc(var(--edge) * 2); bottom: calc(var(--edge) * 1.7); z-index: 2; color: var(--white); font: 400 var(--fs-label) / 1 var(--font-title); }
-.mx-intro .mx-hero__title, .mx-intro .mx-hero__cue, .mx-intro .mx-slides__bar { opacity: 0; }
+.mx-intro .mx-hero__title, .mx-intro .mx-hero__cue { opacity: 0; }
 
 /* The landing reel: the work, fast, under a dark veil, inside the dot while it is the hero. */
-.dot__reel { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: var(--white); }
-/* One slide per project: its pictures fill the whole slide edge to edge, in rows, with thin white seams. */
-.dot__slide { position: absolute; inset: 0; background: var(--white); opacity: 0; }
+.dot__reel { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: #cde9ff; }
 .dot__grid { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 4px; }
 .dot__row { display: flex; gap: 4px; min-height: 0; }
 .dot__row img { display: block; min-width: 0; width: 0; height: 100%; object-fit: cover; }
 @media (max-width: 760px) { .dot__grid, .dot__row { gap: 3px; } }
-/* Landing slides: the most valuable picture gets the big tile; the rest share what is left. */
-/* A set height, not just inset: without it Safari sizes each picture's 100% from the whole grid, not its tile. */
-.dot__grid--hero { display: grid; gap: 4px; bottom: auto; height: 100%; }
-.dot__grid--hero img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; }
-.dot__grid--wide { grid-template: repeat(8, 1fr) / repeat(12, 1fr); }
-.dot__grid--tall { grid-template: repeat(11, 1fr) / repeat(6, 1fr); }
-.dot__grid--top-strip { grid-template: repeat(2, 1fr) / repeat(4, 1fr); }
-.dot__grid--top-short { grid-template: repeat(3, 1fr) / repeat(3, 1fr); }
-@media (max-width: 760px) { .dot__grid--hero { gap: 3px; } }
 /* Phones: the pictures stop above the headline (--pics, set by js/mix.js); the text sits on near-navy. */
-.dot__reel--top, .dot__reel--top .dot__slide { background: #dcf0ff; }
-.dot__reel--top .dot__grid--hero { height: var(--pics, 50%); }
-/* The new slide is wiped in over the old one through a mask three times its width: a soft
-   edge about a quarter of the slide wide, moved across by the script. */
-.dot__slide.is-on {
-  z-index: 1; opacity: 1;
-  -webkit-mask-image: linear-gradient(to right, #000 46%, transparent 54%); -webkit-mask-size: 300% 100%; -webkit-mask-repeat: no-repeat; -webkit-mask-position: 0% 0;
-          mask-image: linear-gradient(to right, #000 46%, transparent 54%);         mask-size: 300% 100%;         mask-repeat: no-repeat;         mask-position: 0% 0;
-}
-.dot__slide.is-prev { opacity: 1; }
+.dot__reel--top { background: #dcf0ff; }
+/* The wall: columns of pictures on the sky, as big as the screen and centred in the dot while it shrinks. */
+.wall { background: #cde9ff; position: absolute; left: 50%; top: 50%; translate: -50% -50%; overflow: hidden; }
+.wall__sheet { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.wall__tile { position: absolute; left: 0; top: 0; overflow: hidden; background: #cde9ff; will-change: transform; }
+.wall__tile img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.6s var(--ease-out); }
+.wall__tile.is-over img { scale: 1.05; }
+.mx-live .wall__tile { animation: hang 0.7s var(--ease-out) calc(var(--n) * 18ms) backwards; }
+@keyframes hang { from { opacity: 0; scale: 0.88; } }
+.wall__sheet.is-out .wall__tile { opacity: 0; scale: 0.92; transition: opacity 0.22s ease, scale 0.22s ease; }
 /* The sky (Sky Light, #A9D9FF to #EAF6FF) over the slides, smooth, like looking through air: a thin tint
    over every picture, fuller at the top for the menu and at the bottom left for the headline, its line
    and the buttons, so the navy words read on any picture. */
 .dot__reel::after, html:not(.mx-live) .mx-hero__panel::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 2;
   background:
     linear-gradient(to bottom, rgb(169 217 255 / 0.94), rgb(169 217 255 / 0.86) 64px, rgb(174 219 255 / 0.5) 120px, rgb(180 222 255 / 0) 230px),
-    radial-gradient(ellipse 72% 88% at 0% 100%, rgb(234 246 255 / 0.98) 0%, rgb(230 244 255 / 0.94) 44%, rgb(220 240 255 / 0.58) 66%, rgb(205 233 255 / 0) 100%),
+    radial-gradient(ellipse 72% 88% at 0% 100%, rgb(234 246 255 / 0.98) 0%, rgb(230 244 255 / 0.94) 44%, rgb(220 240 255 / 0.68) 66%, rgb(205 233 255 / 0) 100%),
     linear-gradient(to top, rgb(234 246 255 / 0.92), rgb(222 241 255 / 0.72) 14%, rgb(205 233 255 / 0) 42%),
     linear-gradient(rgb(169 217 255 / 0.14), rgb(205 233 255 / 0.14)); }
 /* Pictures above the headline (phones): the sky is the ground under the words, and the pictures melt into it. */
@@ -369,28 +358,38 @@ html:is(.tone-dark, .tone-black) .ed-nav a[aria-current="page"]:not(.ed-nav__cta
 /* --- Two doors (homepage) ---------------------------------------------------------- */
 .mx-doors__title { font: 500 var(--fs-page-title) / 1.04 var(--font-title); letter-spacing: -0.02em; margin-bottom: clamp(32px, 4vw, 64px); }
 .mx-doors__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
+/* Two halves, edge to edge, each with a big letter of the wordmark: sky with a blue s, blue with a white r.
+   Pointed at, the dot fills the sky half (blue, with white words); the blue half goes navy. */
+.mx-doors { padding-bottom: 0; }
+.mx-doors__grid { gap: 0; }
 .mx-door {
-  position: relative; display: flex; flex-direction: column; gap: var(--space-5); min-height: clamp(320px, 34vw, 480px);
-  padding: clamp(24px, 3vw, 48px); border-radius: var(--ed-r); background: var(--tint); color: var(--navy); text-decoration: none;
-  transition: background-color 0.3s ease;
+  position: relative; display: flex; flex-direction: column; container-type: inline-size; overflow: hidden;
+  min-height: clamp(460px, calc(100svh - 330px), 820px); padding: clamp(28px, 4vw, 64px) var(--edge) 92px;  /* the buttons clear the pill */
+  color: var(--navy); text-decoration: none;
 }
-/* Two lines each (the line break is in the markup): the size follows the card so neither line wraps. */
-.mx-door { container-type: inline-size; }
-.mx-door__name { font: 500 min(var(--fs-h1), 7.4cqi) / 1.05 var(--font-title); letter-spacing: -0.015em; white-space: nowrap; }
-.mx-door__text { font: 300 var(--fs-body) / 1.45 var(--font-text); max-width: 34ch; }
-.mx-door__meta { margin-top: auto; display: flex; justify-content: flex-start; gap: 12px; align-items: center; font: 400 var(--fs-small) / 1.3 var(--font-title); }
-.mx-door__arrow { font-size: 1.6em; transition: translate 0.35s var(--ease-out); }
-.mx-door:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
-.mx-door:active { transform: scale(0.99); }
-/* Without the engine the door turns blue itself; with it, the dot fills the door. */
+.mx-door > :not(.mx-door__letter) { position: relative; z-index: 1; }
+.mx-door--business::before { content: ""; position: absolute; inset: 0; background: linear-gradient(200deg, #a9d9ff, #cde9ff 50%, #eaf6ff); transition: opacity 0.3s ease; }
+.mx-door--development { margin-left: -1px; background: var(--blue); color: var(--white); transition: background-color 0.35s ease; }
+.mx-door__name { font: 500 min(clamp(2.2rem, 1rem + 3.4vw, 4.25rem), 11.5cqi) / 1.02 var(--font-title); letter-spacing: -0.03em; white-space: nowrap; }
+.mx-door__text { margin-top: clamp(14px, 1.5vw, 22px); font: 300 var(--fs-small) / 1.45 var(--font-text); max-width: 34ch; }
+.mx-door__meta { margin-top: auto; align-self: flex-start; display: flex; gap: 10px; align-items: center; min-height: 48px; padding: 0 18px; border-radius: var(--radius-control); background: var(--white); color: var(--navy); font: 400 var(--fs-small) / 1.2 var(--font-title); }
+.mx-door__arrow { font-size: 1.2em; transition: translate 0.35s var(--ease-out); }
+.mx-door__letter { position: absolute; right: -5%; bottom: -12%; height: 74%; width: auto; color: var(--blue); pointer-events: none; transition: translate 0.8s var(--ease-out), color 0.16s ease; }
+.mx-door--development .mx-door__letter { height: 62%; color: var(--white); }
+.mx-door:focus-visible { outline: 3px solid var(--white); outline-offset: -8px; }
+/* Without the engine the sky half turns blue itself; with it, the dot fills it. */
 @media (hover: hover) and (pointer: fine) {
-  html:not(.mx-live) .mx-door:hover { background: var(--blue); color: var(--white); }
-  .mx-live .mx-door:hover { background: transparent; }
   .mx-door:hover .mx-door__arrow { translate: 6px 0; }
+  .mx-live .mx-door:hover .mx-door__letter { translate: 0 -5%; }
+  .mx-door--development:hover { background: var(--navy); }
+  html:not(.mx-live) .mx-door--business:hover::before { opacity: 0; }
+  html:not(.mx-live) .mx-door--business:hover { background: var(--blue); color: var(--white); }
 }
-html:not(.mx-live) .mx-door:focus-visible { background: var(--blue); color: var(--white); }
-.mx-live .mx-door:focus-visible { background: transparent; }
-@media (max-width: 760px) { .mx-doors__grid { grid-template-columns: 1fr; } .mx-door { min-height: 260px; } }
+.mx-door--development:focus-visible { background: var(--navy); }
+.mx-door--business.is-filled::before, html:not(.mx-live) .mx-door--business:focus-visible::before { opacity: 0; }
+html:not(.mx-live) .mx-door--business:focus-visible { background: var(--blue); color: var(--white); }
+.mx-door--business:has(.on-dot) .mx-door__letter, html:not(.mx-live) .mx-door--business:is(:hover, :focus-visible) .mx-door__letter { color: var(--white); }
+@media (max-width: 760px) { .mx-doors__grid { grid-template-columns: 1fr; } .mx-door { min-height: 440px; padding-bottom: 32px; } .mx-door--development { margin-left: 0; } .mx-door__letter { height: 60%; } .mx-door--development .mx-door__letter { height: 40%; right: -8%; } }
 
 /* From the studio: each card links to its case study, with the project's name under it. */
 .ed-gallery__items a { display: block; color: inherit; text-decoration: none; border-radius: 4px; }
@@ -477,7 +476,7 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--blue); color: var(
 .mx-hero__btn:focus-visible { outline-color: var(--navy); }
 /* While the dot behind the words has gone blue: white words, a white button. */
 .mx-hero__title, .mx-hero__cue { transition: color 0.25s ease; }
-.mx-hero__title.is-light, .mx-hero__cue.is-light, .mx-slides__bar.is-light { color: var(--white); }
+.mx-hero__title.is-light, .mx-hero__cue.is-light { color: var(--white); }
 .mx-hero__title.is-light .mx-hero__btn { background: var(--white); color: var(--navy); }
 @media (max-width: 760px) { .mx-hero__title { right: var(--edge); } .mx-hero__sub { font-size: var(--fs-small); } }
 
@@ -597,41 +596,60 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--blue); color: var(
 .mx-home .mx-hero__panel, .mx-home:not(.mx-live) .mx-hero__panel { inset: 0; border-radius: 0; }
 .mx-home .mx-hero__cue { display: none; }
 
-/* The bar under the slides: the project on screen, linked to its case study; the count; pause. */
-.mx-slides__bar { position: absolute; z-index: 2; right: calc(var(--edge) * 2); bottom: calc(var(--edge) * 1.7); display: flex; align-items: center; gap: 18px; color: var(--navy); font: 400 var(--fs-label) / 1 var(--font-title); transition: color 0.25s ease; }
-.mx-slides__cap { color: inherit; text-decoration: none; padding-block: 12px; background: linear-gradient(currentColor 0 0) 0 calc(100% - 6px) / 0 1px no-repeat; transition: background-size 0.25s var(--ease-out); }
-.mx-slides__cap b { font-weight: 500; }
-@media (hover: hover) and (pointer: fine) { .mx-slides__cap:hover { background-size: 100% 1px; } }
-.mx-slides__count { font-variant-numeric: tabular-nums; opacity: 0.8; }
-.mx-slides__count b { font-weight: inherit; }
-.mx-slides__pause { display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1.5px solid currentColor; border-radius: var(--radius-control); background: transparent; color: inherit; cursor: pointer; transition: transform var(--dur-press) var(--ease-out), background-color 0.2s ease; }
-.mx-slides__pause:active { transform: scale(0.95); }
-.mx-slides__pause .hi { width: 18px; height: 18px; vertical-align: 0; }
-.mx-slides__pause .mx-slides__icon-play, .mx-slides__pause[aria-pressed="true"] .mx-slides__icon-pause { display: none; }
-.mx-slides__pause[aria-pressed="true"] .mx-slides__icon-play { display: block; }
-@media (hover: hover) and (pointer: fine) { .mx-slides__pause:hover { background: rgb(255 255 255 / 0.5); } }
-.mx-slides__cap:focus-visible, .mx-slides__pause:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-html:not(.mx-live) .mx-slides__count, html:not(.mx-live) .mx-slides__pause { display: none; }
+/* Over the wall: the panel takes the pointer; the words let it through. */
+.mx-hero__panel[data-wall] { touch-action: pan-y; }
+.has-wall .mx-hero__panel { cursor: grab; } .has-wall .mx-hero__panel.is-drag { cursor: grabbing; }
+.mx-hero__title { pointer-events: none; } .mx-hero__title a { pointer-events: auto; }
+.mx-wall__name, .mx-wall__hint { position: absolute; z-index: 3; padding: 9px 12px; border-radius: var(--radius-control); background: var(--navy); color: var(--white); font: 400 var(--fs-label) / 1 var(--font-title); white-space: nowrap; pointer-events: none; }
+.mx-wall__name { left: 0; top: 0; opacity: 0; transition: opacity 0.2s ease; }
+.mx-wall__name.is-on { opacity: 1; }
+.mx-wall__bar { position: absolute; z-index: 2; right: var(--edge); bottom: calc(var(--edge) * 1.7); display: flex; gap: 6px; }
+.mx-wall__filter { display: flex; padding: 4px; border-radius: var(--radius-control); background: var(--white); }
+.mx-wall__filter button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 4px; background: none; color: var(--navy); font: 400 var(--fs-label) / 1 var(--font-title); cursor: pointer; white-space: nowrap; transition: background-color 0.2s ease, color 0.2s ease; }
+.mx-wall__filter [aria-pressed="true"] { background: var(--blue); color: var(--white); }
+.mx-wall__pause { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: var(--radius-control); background: var(--white); color: var(--navy); cursor: pointer; transition: background-color 0.2s ease; }
+.mx-wall__pause .hi { width: 18px; height: 18px; vertical-align: 0; }
+.mx-wall__pause .mx-wall__icon-play, .mx-wall__pause[aria-pressed="true"] .mx-wall__icon-pause { display: none; }
+.mx-wall__pause[aria-pressed="true"] .mx-wall__icon-play { display: block; }
+@media (hover: hover) and (pointer: fine) { .mx-wall__filter [aria-pressed="false"]:hover, .mx-wall__pause:hover { background: var(--tint-deep); } }
+.mx-wall__filter button:focus-visible, .mx-wall__pause:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.mx-wall__hint { right: var(--edge); bottom: calc(var(--edge) * 1.7 + 58px); transition: opacity 0.3s ease; }
+.mx-wall__hint.is-off { opacity: 0; }
+/* The projects as links, for the keyboard and screen readers: the wall shows the one in focus. */
+.mx-wall__list { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); list-style: none; white-space: nowrap; }
+.mx-hero:has(.mx-wall__list :focus-visible) .mx-wall__name { outline: 2px solid var(--white); }
+.mx-intro .mx-wall__bar, .mx-intro .mx-wall__hint { opacity: 0; }
+html:not(.has-wall) :is(.mx-wall__bar, .mx-wall__hint), html:not(.mx-live) .mx-wall__pause { display: none; }
 @media (max-width: 1000px) {
-  .mx-home .mx-hero__title { bottom: calc(var(--edge) * 1.7 + 52px); }
-  .mx-slides__bar { left: var(--edge); right: var(--edge); justify-content: space-between; gap: 12px; }
-  .mx-slides__cap { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mx-home .mx-hero__title { bottom: calc(var(--edge) * 1.7 + 64px); }
+  .mx-wall__bar { left: var(--edge); }
+  .mx-wall__hint { display: none; }
 }
+@media (max-width: 760px) {
+  .mx-wall__filter { flex: 1; } .mx-wall__filter button { flex: 1 1 auto; padding: 0 4px; }
+}
+
+/* A piece opened from the wall. */
+.has-piece { overflow: hidden; }
+.piece { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--white); color: var(--navy); overscroll-behavior: contain; }
+.piece[open] { display: grid; grid-template-columns: minmax(0, 8fr) minmax(320px, 4fr); }
+.piece::backdrop { background: none; }
+.piece__pic { position: relative; min-height: 0; background: var(--tint); }
+.piece__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.piece__txt { display: flex; flex-direction: column; padding: 96px clamp(24px, 3vw, 56px) clamp(24px, 3vw, 56px); }
+.piece h2 { font: 500 var(--fs-page-title) / 1.04 var(--font-title); letter-spacing: -0.02em; }
+.piece__what { margin-top: 16px; font: 300 var(--fs-body) / 1.4 var(--font-text); }
+.piece__idea { margin-top: auto; padding: 32px 0; font: 500 var(--fs-h2) / 1.15 var(--font-title); letter-spacing: -0.02em; color: var(--blue); }
+.piece__link { align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: var(--radius-control); background: var(--blue); color: var(--white); text-decoration: none; font: 400 var(--fs-small) / 1 var(--font-title); transition: background-color 0.2s ease; }
+.piece__close { position: absolute; top: 16px; right: var(--edge); display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: var(--radius-control); background: var(--tint); color: var(--navy); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .piece__link:hover { background: var(--navy); } .piece__close:hover { background: var(--tint-deep); } }
+.piece :focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+.mx-live .piece[open] .piece__txt > * { animation: piece 0.5s var(--ease-out) 0.25s backwards; }
+@keyframes piece { from { opacity: 0; transform: translateY(16px); } }
+@media (max-width: 900px) { .piece[open] { grid-template: 44svh 1fr / 1fr; overflow: auto; } .piece__txt { padding-top: 28px; } }
 
 /* About on the homepage starts with its statement (no S mark above it). */
 .ed-about .ed-statement:first-child { margin-top: 0; }
-
-/* We Work With cards: a line drawing in the bottom-right corner, tucked past the card's edges so about
-   70% of it shows. The text sits above it. */
-.mx-door { overflow: hidden; }
-.mx-door > :not(.mx-door__art) { position: relative; z-index: 1; }
-.mx-door__art { position: absolute; right: 0; bottom: 0; width: clamp(180px, 44%, 320px); height: auto; translate: 16% 16%; pointer-events: none; }
-.mx-door__art path { stroke-width: 1.4; }
-@media (max-width: 760px) {
-  /* Phones: the drawing sits under the Explore line, in room left for it at the bottom of the card. */
-  .mx-door { padding-bottom: 128px; }
-  .mx-door__art { width: min(50%, 190px); }
-}
 
 /* --- Homepage section titles: one size, the landing title's -------------------------------
    We Work With, What We Do, From Solertic, How It Works, Why Solertic, Popular Starting Points
@@ -663,9 +681,3 @@ html:not(.mx-live) .mx-slides__count, html:not(.mx-live) .mx-slides__pause { dis
 /* The homepage glides through its opening itself: no pull-to-refresh or bounce at the edges on phones
    (in-app browsers such as the Google app refreshed and scrolled at the same time). */
 html.mx-home, html.mx-home body { overscroll-behavior-y: none; }
-
-/* A door the blue dot fills: its drawing goes white, with light blue marks. */
-.mx-door .mx-art { transition: color 0.16s ease; }
-.mx-door:has(.on-dot) .mx-art, html:not(.mx-live) .mx-door:is(:hover, :focus-visible) .mx-art { color: var(--white); }
-.mx-door:has(.on-dot) .mx-art path.acc, html:not(.mx-live) .mx-door:is(:hover, :focus-visible) .mx-art path.acc { stroke: var(--light-blue); }
-.mx-door:has(.on-dot) .mx-art path.fill, html:not(.mx-live) .mx-door:is(:hover, :focus-visible) .mx-art path.fill { fill: var(--light-blue); }

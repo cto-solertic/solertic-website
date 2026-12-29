@@ -22,15 +22,15 @@ README.md explains the pages and how to build them; DESIGN.md explains the desig
   shares: the header button, closing section, footer, clean links, sharing tags, structured data,
   analytics, `sitemap.xml`, `llms.txt`, and the `?v=` tags that make browsers pick up new CSS and JS.
   Commit all the pages it changes.
-- `source/build_hero.py` picks the landing slides: 5 to 7 pictures per project, most important first.
+- `source/build_wall.py` picks the pictures on the homepage's open wall (`js/wall.js`) and the services each one shows.
 - Links have no `.html`, so a plain file server cannot follow them. `npx wrangler dev` can.
 - A changed font needs a new file name: fonts are cached for a year.
 
 ## Checking
 
 Look at every visual change at 1440x900 and 390x844 before showing it, and with reduced motion on for
-anything that moves. On the homepage, also check the opening: the slides fill the screen from the
-start, one scroll lands on We Work With, and scrolling up goes back the same way.
+anything that moves. On the homepage, also check the opening: the wall of work fills the screen from
+the start, drags, filters and opens a piece, one scroll lands on We Work With, and scrolling up goes back the same way.
 
 Chrome's phone mode is not an iPhone. Check layout changes in WebKit (Safari's engine) as well, at
 390x664, the screen left once Safari's bars show: `apt-get install webkit2gtk-driver xvfb` gives one here.
@@ -48,9 +48,11 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
 - Navy words turn white while the big dot is behind them (`.on-dot`, `js/site.js`).
 - The blue dot travels through the page. Do not change how it moves unless asked.
 - Line drawings have no white fills.
-- The landing slides sit under a smooth sky veil (#A9D9FF to #EAF6FF) with navy words on it, lined up with
+- The open wall sits under a smooth sky veil (#A9D9FF to #EAF6FF) with navy words on it, lined up with
   the logo. Keep every word there at 4.5:1 or more over the darkest picture.
-- Landing slide tiles stay landscape, so no picture is enlarged and blurry.
+- The wall's columns stay about 4 to a desktop screen, so no picture is enlarged and blurry.
+- We Work With is two halves, edge to edge: sky with a big blue s, blue with a big white r. Pointed at, the dot
+  fills the sky half and the blue half goes navy.
 - Every page but Contact ends with the same closing section (`CLOSING` in `source/seo.py`).
 - Change only the section that was asked about; ask before redesigning anything else.
 

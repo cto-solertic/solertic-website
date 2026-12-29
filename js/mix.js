@@ -80,8 +80,8 @@
   dot.setAttribute('aria-hidden', 'true');
   document.body.append(dot);
 
-  // --- Project grids: every picture of a project, edge to edge in rows (the landing reel and the
-  // pictures beside "What we do"). Sizes come from img/reel/reel.json, made by source/build_reel.py.
+  // --- Project grids: every picture of a project, edge to edge in rows (the pictures
+  // beside "What we do"). Sizes come from img/reel/reel.json, made by source/build_reel.py.
   const phone = matchMedia('(max-width: 760px)').matches;
   const workData = fetch('img/reel/reel.json').then(r => r.json());
   // Three copies of each picture (480, 960 and 1600px on the long side): take the smallest one that
@@ -146,38 +146,6 @@
     return { grid, imgs };
   };
 
-  // A landing slide: the project's chosen pictures (img/reel/hero.json, from source/build_hero.py), most
-  // valuable first. Tiles come from one of a few layouts, taken in turn so slides differ: one big tile,
-  // two medium, the rest small. Every tile is landscape, close to the photos' own shape, so cropping
-  // never has to blow a picture up (which made them blurry).
-  // Each tile: [column, row, columns spanned, rows spanned] on a 12 x 8 grid (wide) or 6 x 11 (tall).
-  const SMALL_BOTTOM = (n, row) => n === 7 ? [[1, row, 3, 2], [4, row, 3, 2], [7, row, 3, 2], [10, row, 3, 2]] : [[1, row, 4, 2], [5, row, 4, 2], [9, row, 4, 2]];
-  const WIDE = [
-    n => [[1, 1, 8, 6], [9, 1, 4, 3], [9, 4, 4, 3], ...SMALL_BOTTOM(n, 7)],   // big left, smalls under
-    n => [[5, 1, 8, 6], [1, 1, 4, 3], [1, 4, 4, 3], ...SMALL_BOTTOM(n, 7)],   // big right, smalls under
-    n => [[1, 3, 8, 6], [9, 3, 4, 3], [9, 6, 4, 3], ...SMALL_BOTTOM(n, 1)],   // smalls on top, big left
-  ];
-  const TALL = [
-    n => [[1, 1, 6, 4], [1, 5, 6, 3], [1, 8, 3, 2], [4, 8, 3, 2], ...(n === 7 ? [[1, 10, 2, 2], [3, 10, 2, 2], [5, 10, 2, 2]] : [[1, 10, 3, 2], [4, 10, 3, 2]])],
-    n => [[1, 1, 6, 4], [1, 5, 3, 2], [4, 5, 3, 2], [1, 7, 6, 3], ...(n === 7 ? [[1, 10, 2, 2], [3, 10, 2, 2], [5, 10, 2, 2]] : [[1, 10, 3, 2], [4, 10, 3, 2]])],
-  ];
-  // Phones: the text covers the lower half of the panel, so the pictures keep to the space above the
-  // headline (heroZone) and the text sits on plain navy. Six pictures, every tile about 3:2:
-  // on tall screens a full-width picture, a pair and a row of three; on short ones a 3 x 3 block.
-  const TOP_TALL = [
-    () => [[1, 1, 6, 6], [1, 7, 3, 3], [4, 7, 3, 3], [1, 10, 2, 2], [3, 10, 2, 2], [5, 10, 2, 2]],  // big, pair, three
-    () => [[1, 3, 6, 6], [1, 9, 3, 3], [4, 9, 3, 3], [1, 1, 2, 2], [3, 1, 2, 2], [5, 1, 2, 2]],     // three, big, pair
-    () => [[1, 4, 6, 6], [1, 1, 3, 3], [4, 1, 3, 3], [1, 10, 2, 2], [3, 10, 2, 2], [5, 10, 2, 2]],  // pair, big, three
-  ];
-  const TOP_SHORT = [
-    () => [[1, 1, 2, 2], [3, 1, 1, 1], [3, 2, 1, 1], [1, 3, 1, 1], [2, 3, 1, 1], [3, 3, 1, 1]],     // big left
-    () => [[2, 1, 2, 2], [1, 1, 1, 1], [1, 2, 1, 1], [1, 3, 1, 1], [2, 3, 1, 1], [3, 3, 1, 1]],     // big right
-    () => [[1, 2, 2, 2], [3, 2, 1, 1], [3, 3, 1, 1], [1, 1, 1, 1], [2, 1, 1, 1], [3, 1, 1, 1]],     // smalls on top
-  ];
-  const TOP_STRIP = [ // very short screens (iPhone SE): one big and four small
-    () => [[1, 1, 2, 2], [3, 1, 1, 1], [4, 1, 1, 1], [3, 2, 1, 1], [4, 2, 1, 1]],
-    () => [[3, 1, 2, 2], [1, 1, 1, 1], [2, 1, 1, 1], [1, 2, 1, 1], [2, 2, 1, 1]],
-  ];
   // The space above the headline, as a share of the screen's height.
   // Null on wide screens, and where too little is left (a phone on its side): then the
   // pictures fill the whole panel.
@@ -189,100 +157,10 @@
     if (end - box.offsetTop < 90) return null;
     return { full: end / stage.offsetHeight, h: end };
   };
-  const heroGrid = (p, W, H, turn = 0) => {
-    const zone = heroZone();
-    if (zone) H = zone.h;
-    const n = Math.min(7, Math.max(6, p.pics.length)), wide = W >= H * 0.9;
-    // [layouts, columns, rows, class] for the box's shape
-    const [set, cols, rows, kind] = !zone ? (wide ? [WIDE, 12, 8, 'wide'] : [TALL, 6, 11, 'tall'])
-      : W < H * 1.05 ? [TOP_TALL, 6, 11, 'tall'] : W < H * 1.85 ? [TOP_SHORT, 3, 3, 'top-short'] : [TOP_STRIP, 4, 2, 'top-strip'];
-    const tiles = set[turn % set.length](n);
-    const grid = document.createElement('div');
-    grid.className = `dot__grid dot__grid--hero dot__grid--${kind}`;
-    const dpr = Math.min(2, devicePixelRatio || 1);
-    const imgs = p.pics.slice(0, tiles.length).map(([w, h], i) => {
-      const [c, r, cs, rs] = tiles[i];
-      const im = new Image();
-      im.alt = ''; im.decoding = 'async';
-      im.style.gridArea = `${r} / ${c} / span ${rs} / span ${cs}`;
-      // The picture is drawn at least as wide as its tile, and wider when the tile is taller than the picture.
-      const tw = W * cs / cols, th = H * rs / rows;
-      im.src = picUrl(p, i, Math.max(tw, th * w / h) * dpr);
-      grid.append(im);
-      return im;
-    });
-    return { grid, imgs };
-  };
-
-  // The landing reel: while the dot is the hero it is filled with the work, one project at a time,
-  // every picture of the project on one slide, as a project grid filling the slide.
-  // Two slides take turns; the next one comes in only once all its pictures are ready.
-  const reel = $('.mx-hero__panel')?.hasAttribute('data-reel') ? document.createElement('div') : null;
-  let reelOn = false, reelK = -1;
-  // The bar under the slides: the project on screen (linked to its case study), the count, and a pause
-  // button (moving content needs a pause: WCAG 2.2.2). The grids also wait while the pointer or the
-  // keyboard is on the bar.
-  // Captions as "Client, work type" (review H2).
-  const NAMES = { web: 'Websites', 'purplebird-brand': 'PurpleBird, brand and website', 'cei-brand': 'CEI Impact, brand and website',
-    'kebabco-brand': 'Kebab & Co, brand and website', 'zaytoun-brand': 'Zaytoun International Market, brand and website',
-    'ohw-dashboard': 'OHW, MEAL dashboard', 'snapsolutions-platform': 'SnapSolutions, brand and website',
-    'adroit-templates': 'Adroit Associates, brand and documents', 'ohw-brand': 'OHW, brand identity', 'ipas-booklet': 'Ipas Ethiopia, research booklet' };
-  const bar = $('.mx-slides__bar'), cap = $('.mx-slides__cap'), num = $('.mx-slides__count'), pauseBtn = $('.mx-slides__pause');
-  // The page's own caption names the still picture shown without motion (css/mix.css); the slides start with OHW.
-  if (cap) { cap.href = 'work/ohw-dashboard'; cap.firstElementChild.textContent = NAMES['ohw-dashboard']; }
-  let reelPaused = false, reelHeld = false;
-  if (pauseBtn) pauseBtn.addEventListener('click', () => {
-    reelPaused = !reelPaused;
-    pauseBtn.setAttribute('aria-pressed', String(reelPaused));
-    pauseBtn.setAttribute('aria-label', reelPaused ? 'Play the slideshow' : 'Pause the slideshow');
-  });
-  if (bar) for (const [ev, v] of [['pointerenter', true], ['pointerleave', false], ['focusin', true], ['focusout', false]]) bar.addEventListener(ev, () => { reelHeld = v; });
-  if (reel) {
-    reel.className = 'dot__reel';
-    const slides = [document.createElement('div'), document.createElement('div')];
-    slides.forEach(s => { s.className = 'dot__slide'; reel.append(s); });
-    dot.append(reel);
-    const WIPE = { duration: 700, easing: 'cubic-bezier(0.77, 0, 0.175, 1)', fill: 'forwards' };
-    const SETTLE = { duration: 700, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' };
-
-    let data = null, at = 0, front = 0, busy = false;
-    const build = async slide => {
-      const p = data[at];
-      const r = reel.getBoundingClientRect();
-      const { grid, imgs } = heroGrid(p, Math.max(r.width, innerWidth), Math.max(r.height, innerHeight), at);
-      await Promise.all(imgs.map(im => im.decode()));
-      slide.replaceChildren(grid);
-    };
-    const show = async () => {
-      if (busy || !data) return;
-      busy = true;
-      const back = slides[1 - front];
-      back.classList.remove('is-prev'); // hidden at once, ready to be uncovered
-      try { await build(back); } catch (e) { at = (at + 1) % data.length; busy = false; return; }
-      // The old slide stays put underneath; the new one is wiped in over it, left to right, settling a touch.
-      slides[front].classList.replace('is-on', 'is-prev');
-      back.getAnimations().forEach(a => a.cancel());
-      back.classList.add('is-on');
-      back.animate([{ maskPosition: '100% 0', webkitMaskPosition: '100% 0' }, { maskPosition: '0% 0', webkitMaskPosition: '0% 0' }], WIPE);
-      back.firstChild.animate([{ transform: 'scale(1.03)' }, { transform: 'none' }], SETTLE);
-      front = 1 - front;
-      if (cap) {
-        const p = data[at];
-        cap.href = p.files ? 'work' : `work/${p.slug}`;
-        cap.replaceChildren(Object.assign(document.createElement('b'), { textContent: NAMES[p.slug] || p.slug }));
-        num.replaceChildren(Object.assign(document.createElement('b'), { textContent: String(at + 1) }), ` / ${data.length}`);
-      }
-      at = (at + 1) % data.length;
-      // Fetch the next project's pictures while this one shows (the same sizes the slide will ask for).
-      { const r = reel.getBoundingClientRect(); heroGrid(data[at], Math.max(r.width, innerWidth), Math.max(r.height, innerHeight), at); }
-      busy = false;
-    };
-    // Review H2: flagship work first, one slide per project (the mixed 'web' set repeated projects).
-    const TIER = ['ohw-dashboard', 'kebabco-brand', 'zaytoun-brand', 'snapsolutions-platform', 'purplebird-brand', 'cei-brand',
-      'adroit-templates', 'ohw-brand', 'ipas-booklet'];
-    fetch('img/reel/hero.json').then(r => r.json()).then(d => { data = d.filter(x => TIER.includes(x.slug)).sort((a, b) => TIER.indexOf(a.slug) - TIER.indexOf(b.slug)); show(); });
-    setInterval(() => { if (reelOn && !reelPaused && !reelHeld && !document.hidden) show(); }, 1400);
-  }
+  // The open wall of work (js/wall.js) fills the dot while it is the hero.
+  const wall = window.SolerticWall, reel = wall ? document.createElement('div') : null;
+  let reelK = -1;
+  if (reel) { reel.className = 'dot__reel'; reel.append(wall.el); dot.append(reel); }
 
   // A mosaic for a card of W x H px: a few pictures big (the project's cover first), the rest as small
   // tiles filling every cell left. Cells are about square. The bigs have fixed places: the first at the
@@ -407,7 +285,7 @@
   function measure() {
     vh = innerHeight; vw = innerWidth;
     L.zone = reel && heroZone();
-    if (reel) reel.classList.toggle('dot__reel--top', !!L.zone);
+    if (reel) { reel.classList.toggle('dot__reel--top', !!L.zone); wall.size(html.clientWidth, vh, L.zone ? L.zone.h + 24 : vh); }
     maxScroll = Math.max(0, html.scrollHeight - vh);
     const heroPin = { start: 0, end: Math.max(1, hero.offsetHeight - vh) };
     L.hero = { len: heroPin.end, hold: heroPin.end * 0.3 };
@@ -562,7 +440,8 @@
       if (L.zone) set(reel, '--pics', `${(L.zone.full * 100).toFixed(2)}%`);
       const k = +(1 - clamp01((sy - L.hero.len) / (vh * 0.35))).toFixed(3);
       if (k !== reelK) { reelK = k; reel.style.opacity = k; reel.style.visibility = k > 0 ? '' : 'hidden'; }
-      reelOn = k > 0;
+      wall.run(k > 0);
+      wall.lean(+clamp01(sy / (L.hero.len + vh * 0.35)).toFixed(3));
     }
 
     for (const s of scrubs) {
@@ -665,7 +544,7 @@
 
   // Header colour and the pill follow the real scroll.
   let tone = null, place = -1, heroInk = null;
-  const heroText = [$('.mx-hero__title'), $('.mx-slides__bar')].filter(Boolean);
+  const heroText = [$('.mx-hero__title')].filter(Boolean);
   let markOn = null;
   function chrome(y) {
     let t;
@@ -702,9 +581,9 @@
       clearTimeout(pillLabel._t);
       pillLabel._t = setTimeout(() => { pillLabel.textContent = label; pillLabel.classList.remove('is-swapping'); }, 150);
     }
-    // Narrow screens: the buttons and the bar under the slides sit where the pill would, so it waits until
+    // Narrower screens: the buttons that filter the wall sit where the pill would, so it waits until
     // the hero is past.
-    pill.classList.toggle('is-on', (vw > 1000 || y > L.hero.len) && y + vh * 0.85 < L.footTop);
+    pill.classList.toggle('is-on', (vw > 1240 || y > L.hero.len) && y + vh * 0.85 < L.footTop);
   }
   pillNext.addEventListener('click', () => {
     const next = L.places.find(p => p.top > scrollY + 8);
@@ -734,9 +613,10 @@
 
   function start() {
     remeasure();
-    for (const d of doors) {
-      const on = () => { doorOn = d; doorLast = d; request(); };
-      const off = () => { if (doorOn === d) doorOn = null; request(); };
+    // The International Development half is blue already, so it goes navy by itself (css/mix.css).
+    for (const d of doors.filter(d => !d.matches('.mx-door--development'))) {
+      const on = () => { doorOn = d; doorLast = d; d.classList.add('is-filled'); request(); };
+      const off = () => { if (doorOn === d) doorOn = null; d.classList.remove('is-filled'); request(); };
       d.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') on(); });
       d.addEventListener('pointerleave', off);
       d.addEventListener('focus', on);
@@ -852,7 +732,7 @@
         if (t < 1 && !done) raf = requestAnimationFrame(rise);
       };
       raf = requestAnimationFrame(rise);
-      for (const el of $$('.mx-hero__title, .mx-slides__bar')) A(el, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 320, easing: EASE });
+      for (const el of $$('.mx-hero__title, .mx-wall__bar, .mx-wall__hint')) A(el, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 320, easing: EASE });
       // The nav: in a quick cascade as the wordmark lands.
       const items = $$('.ed-nav > a').concat(menu ? [menu] : []).filter(el => el.offsetWidth);
       nav.style.visibility = 'visible';

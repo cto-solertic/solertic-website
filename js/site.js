@@ -168,7 +168,7 @@ addEventListener('load', () => {
     const rects = off ? null : blocks.map(b => b.el.getBoundingClientRect());
     blocks.forEach((b, i) => {
       let on = false;
-      if (rects && !(b.door && !b.door.matches(':hover, :focus-visible'))) {
+      if (rects && !(b.door && !b.door.matches('.is-filled'))) {
         const r = rects[i];
         // Only the part of the block that is on screen counts.
         const top = Math.max(r.top, 0), bottom = Math.min(r.bottom, innerHeight);

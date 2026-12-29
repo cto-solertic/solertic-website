@@ -22,11 +22,11 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/AlloSharp.v2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/reel/ohw-dashboard/01.webp" imagesrcset="img/reel/ohw-dashboard/m/01.webp 480w, img/reel/ohw-dashboard/01.webp 960w, img/reel/ohw-dashboard/l/01.webp 1600w" imagesizes="(max-width: 760px) 100vw, 60vw" fetchpriority="high">
+<link rel="preload" as="image" href="img/reel/ohw-dashboard/04.webp" imagesrcset="img/reel/ohw-dashboard/m/04.webp 480w, img/reel/ohw-dashboard/04.webp 960w" imagesizes="(max-width: 760px) 43vw, 23vw" fetchpriority="high">
 <link rel="stylesheet" href="css/tokens.css?v=2e125e0d">
 <link rel="stylesheet" href="css/base.css?v=b6c24042">
 <link rel="stylesheet" href="css/editorial.css?v=18cb702f">
-<link rel="stylesheet" href="css/mix.css?v=aed19fb6">
+<link rel="stylesheet" href="css/mix.css?v=95126d1d">
 <script>
   // Decide before first paint whether the intro plays (once a session; ?intro replays it).
   (function () {
@@ -40,9 +40,10 @@
     }
   })();
 </script>
-<script src="js/site.js?v=fc8abb67" defer></script>
+<script src="js/site.js?v=e37577b8" defer></script>
 <script src="js/sketches.js?v=dbfe4680" defer></script>
-<script src="js/mix.js?v=6671121b" defer></script>
+<script src="js/wall.js?v=019eeb0b" defer></script>
+<script src="js/mix.js?v=da9d7781" defer></script>
 <script src="js/extras.js?v=f37b87a7" defer></script>
 </head>
 <body>
@@ -67,20 +68,24 @@
 
 <main id="main">
 
-  <!-- Opening: the dot is the hero. It fills the screen with the work, under a veil of sky,
-       then shrinks away to the next title as you scroll. -->
+  <!-- Opening: the dot is the hero. It fills the screen with an open wall of the work, under a veil
+       of sky: drag it, filter it, open a piece (js/wall.js). It then shrinks away to the next title as you scroll. -->
   <section class="mx-hero" data-pill="Solertic" aria-labelledby="hero-title">
     <div class="mx-hero__stage">
-      <div class="mx-hero__panel" data-dot="hero" data-reel></div>
+      <div class="mx-hero__panel" data-dot="hero" data-wall></div>
       <div class="mx-hero__title">
         <h1 id="hero-title">Your Brand, Website, Data and AI.<br>Built by One Team.</h1>
         <p class="mx-hero__sub">Clear scope, fixed price and proven work from specialists, ready for your team on day one.</p>
         <p class="mx-hero__cta"><a class="mx-hero__btn" href="#doors-title" data-side-link>See services and prices</a><a class="mx-hero__link" href="contact#brief">Request a quote</a></p>
       </div>
-      <div class="mx-slides__bar">
-        <a class="mx-slides__cap" href="work/zaytoun-brand"><b>Zaytoun International Market, brand and website</b></a>
-        <p class="mx-slides__count" aria-hidden="true"><b>1</b> / 10</p>
-        <button class="mx-slides__pause" type="button" aria-pressed="false" aria-label="Pause the slideshow"><svg class="hi mx-slides__icon-pause" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M4 7C4 5.58579 4 4.87868 4.43934 4.43934C4.87868 4 5.58579 4 7 4C8.41421 4 9.12132 4 9.56066 4.43934C10 4.87868 10 5.58579 10 7V17C10 18.4142 10 19.1213 9.56066 19.5607C9.12132 20 8.41421 20 7 20C5.58579 20 4.87868 20 4.43934 19.5607C4 19.1213 4 18.4142 4 17V7Z" stroke="currentColor" stroke-width="1.5"/><path d="M14 7C14 5.58579 14 4.87868 14.4393 4.43934C14.8787 4 15.5858 4 17 4C18.4142 4 19.1213 4 19.5607 4.43934C20 4.87868 20 5.58579 20 7V17C20 18.4142 20 19.1213 19.5607 19.5607C19.1213 20 18.4142 20 17 20C15.5858 20 14.8787 20 14.4393 19.5607C14 19.1213 14 18.4142 14 17V7Z" stroke="currentColor" stroke-width="1.5"/></svg><svg class="hi mx-slides__icon-play" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M18.8906 12.846C18.5371 14.189 16.8667 15.138 13.5257 17.0361C10.296 18.8709 8.6812 19.7884 7.37983 19.4196C6.8418 19.2671 6.35159 18.9776 5.95624 18.5787C5 17.6139 5 15.7426 5 12C5 8.2574 5 6.3861 5.95624 5.42132C6.35159 5.02245 6.8418 4.73288 7.37983 4.58042C8.6812 4.21165 10.296 5.12907 13.5257 6.96393C16.8667 8.86197 18.5371 9.811 18.8906 11.154C19.0365 11.7084 19.0365 12.2916 18.8906 12.846Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></svg></button>
+      <ul class="mx-wall__list" role="list" aria-label="Projects on the wall">
+        <li><a href="work/ohw-dashboard">OHW, MEAL dashboard</a></li><li><a href="work/kebabco-brand">Kebab &amp; Co, brand and website</a></li><li><a href="work/zaytoun-brand">Zaytoun International Market, brand and website</a></li><li><a href="work/snapsolutions-platform">SnapSolutions, brand and website</a></li><li><a href="work/purplebird-brand">PurpleBird, brand and website</a></li><li><a href="work/cei-brand">CEI Impact, brand and website</a></li><li><a href="work/adroit-templates">Adroit Associates, brand and documents</a></li><li><a href="work/ohw-brand">OHW, brand identity</a></li><li><a href="work/ipas-booklet">Ipas Ethiopia, research booklet</a></li>
+      </ul>
+      <p class="mx-wall__name" aria-hidden="true"></p>
+      <p class="mx-wall__hint" aria-hidden="true">Drag to explore</p>
+      <div class="mx-wall__bar">
+        <div class="mx-wall__filter" role="group" aria-label="Show work by service"><button type="button" data-show="" aria-pressed="true">All work</button><button type="button" data-show="brand" aria-pressed="false">Brand</button><button type="button" data-show="web" aria-pressed="false">Websites</button><button type="button" data-show="data" aria-pressed="false">Data</button><button type="button" data-show="ai" aria-pressed="false">AI</button></div>
+        <button class="mx-wall__pause" type="button" aria-pressed="false" aria-label="Pause the moving pictures"><svg class="hi mx-wall__icon-pause" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M4 7C4 5.58579 4 4.87868 4.43934 4.43934C4.87868 4 5.58579 4 7 4C8.41421 4 9.12132 4 9.56066 4.43934C10 4.87868 10 5.58579 10 7V17C10 18.4142 10 19.1213 9.56066 19.5607C9.12132 20 8.41421 20 7 20C5.58579 20 4.87868 20 4.43934 19.5607C4 19.1213 4 18.4142 4 17V7Z" stroke="currentColor" stroke-width="1.5"/><path d="M14 7C14 5.58579 14 4.87868 14.4393 4.43934C14.8787 4 15.5858 4 17 4C18.4142 4 19.1213 4 19.5607 4.43934C20 4.87868 20 5.58579 20 7V17C20 18.4142 20 19.1213 19.5607 19.5607C19.1213 20 18.4142 20 17 20C15.5858 20 14.8787 20 14.4393 19.5607C14 19.1213 14 18.4142 14 17V7Z" stroke="currentColor" stroke-width="1.5"/></svg><svg class="hi mx-wall__icon-play" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M18.8906 12.846C18.5371 14.189 16.8667 15.138 13.5257 17.0361C10.296 18.8709 8.6812 19.7884 7.37983 19.4196C6.8418 19.2671 6.35159 18.9776 5.95624 18.5787C5 17.6139 5 15.7426 5 12C5 8.2574 5 6.3861 5.95624 5.42132C6.35159 5.02245 6.8418 4.73288 7.37983 4.58042C8.6812 4.21165 10.296 5.12907 13.5257 6.96393C16.8667 8.86197 18.5371 9.811 18.8906 11.154C19.0365 11.7084 19.0365 12.2916 18.8906 12.846Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></svg></button>
       </div>
     </div>
   </section>
@@ -92,21 +97,21 @@
     <div class="ed-wrap">
       <p class="mx-proof">Clients include OHW, CEI Impact, Ipas Ethiopia, Adroit Associates, Zaytoun International Market, Kebab &amp; Co and PurpleBird.</p>
       <h2 class="mx-doors__title" id="doors-title">We Work With<span class="mx-stop mx-doors__stop"></span></h2>
+      </div>
       <div class="mx-doors__grid">
-        <a class="mx-door" href="business/" data-side-pick="business" data-art>
+        <a class="mx-door mx-door--business" href="business/" data-side-pick="business">
           <h3 class="mx-door__name">Businesses<br>and Government</h3>
           <p class="mx-door__text">Small and mid-sized businesses and non-profits, municipalities and public agencies in Canada and the United States.</p>
           <p class="mx-door__meta"><span>Explore business services</span><span class="mx-door__arrow" aria-hidden="true">→</span></p>
-          <svg class="mx-door__art mx-art mx-art--ink" viewBox="0 0 200 160" aria-hidden="true"><path d="M0 150 H200"/><path d="M10 150 H110"/><path d="M16 144 H104"/><path d="M20 138 H100"/><path d="M28 96 V138"/><path d="M44 96 V138"/><path d="M60 96 V138"/><path d="M76 96 V138"/><path d="M92 96 V138"/><path d="M20 96 H100"/><path d="M20 90 H100"/><path d="M16 90 L60 66 L104 90 Z"/><path d="M60 66 V46"/><path d="M60 46 H74 V54 H60"/><path d="M120 150 V30 H172 V150"/><path d="M120 44 H172"/><path d="M120 58 H172"/><path d="M120 72 H172"/><path d="M120 86 H172"/><path d="M120 100 H172"/><path d="M120 114 H172"/><path d="M120 128 H172"/><path d="M137 30 V136"/><path d="M155 30 V136"/><path d="M140 150 V136 H152 V150"/><path d="M146 30 V16"/><path class="fill" d="M142 8 H150 V16 H142 Z"/></svg>
+          <svg class="mx-door__letter" viewBox="0 14.2 462 701.2" aria-hidden="true"><path fill="currentColor" d="M207.2 715.1C170.5 715.1 133.2 710.6 95.1 701.6C57.1 692.7 25.4 680.8 0.1 666.2L5.1 530.2L5.1 530.2C11.2 530.2 16.7 533.7 19.3 539.3L46.1 595.2C55.4 613.9 65.4 630.4 76.1 644.7C86.7 659.1 101.5 670.2 120.1 678.3C133.4 685 146.2 689.5 158.6 691.8C170.9 694 184.7 695.3 200 695.3C240.7 695.3 272.9 684.3 296.6 662.3C320.3 640.3 332 612 332 577.3C332 544.7 324 519.2 308 500.9C292 482.5 266.3 464.7 231 447.4L190 429.4C132.6 404 87.8 374.9 55.5 341.9C23.2 308.9 7 265.1 7 210.4C7 171 17.2 137 37.5 108.4C57.7 79.7 86.2 57.7 122.4 42.3C158.8 27 201.3 19.3 249.9 19.3C285.2 19.3 318.8 24 350.4 33.4C382.1 42.7 409.5 55.4 432.9 71.3L426.9 191.3L426.9 191.3C420.8 191.3 415 187.9 412 182.6L375.8 116.3C364.4 93 353.1 76.4 341.8 66.8C330.5 57.2 317.4 50.3 302.8 46.3C294.2 43.6 286.2 41.8 278.8 40.7C271.4 39.7 262.1 39.3 250.8 39.3C216.8 39.3 188.1 49.1 164.8 68.7C141.5 88.4 129.8 115 129.8 148.3C129.8 181.6 138.7 209.4 156.8 229.7C174.8 250 201.1 268.2 235.7 284.2L281.7 304.3C345.7 332.3 391.7 362.1 419.7 393.8C447.7 425.5 461.8 466.3 461.8 516.3C461.8 575 439.6 622.8 395.3 659.8C351 696.9 288.1 715.3 206.7 715.3Z"/></svg>
         </a>
-        <a class="mx-door" href="development/" data-side-pick="development" data-art>
+        <a class="mx-door mx-door--development" href="development/" data-side-pick="development">
           <h3 class="mx-door__name">International<br>Development</h3>
           <p class="mx-door__text">UN agencies, international and local NGOs, foundations and donor-funded projects.</p>
           <p class="mx-door__meta"><span>Explore development services</span><span class="mx-door__arrow" aria-hidden="true">→</span></p>
-          <svg class="mx-door__art mx-art mx-art--ink" viewBox="0 0 200 160" aria-hidden="true"><path d="M32 90 A58 58 0 1 0 148 90 A58 58 0 1 0 32 90"/><path d="M90 32 A26 58 0 1 0 90 148 A26 58 0 1 0 90 32"/><path d="M90 32 V148"/><path d="M32 90 H148"/><path d="M39 62 H141"/><path d="M39 118 H141"/><path class="fill" d="M56 66 H64 V74 H56 Z"/><path class="fill" d="M98 108 H106 V116 H98 Z"/><path d="M64 68 Q92 46 118 42"/><path d="M106 110 Q132 96 128 58"/><path d="M128 58 C120 48 114 42 114 34 A14 14 0 1 1 142 34 C142 42 136 48 128 58 Z"/><path d="M123 34 A5 5 0 1 0 133 34 A5 5 0 1 0 123 34"/></svg>
+          <svg class="mx-door__letter" viewBox="1825 218.8 402 496.4" aria-hidden="true"><path fill="currentColor" d="M2046.1 317.1C2039.4 323.1 2033.9 330.2 2029.5 338.6L2029.5 338.8C2021.2 354.5 2017 371.9 2017 389.5L2017 646.1C2017 672.7 2028.7 689.4 2052.1 696.1L2084 705L2084 715L1825 715L1825 705L1840 701.1C1853.3 697.1 1862.5 691.1 1867.5 683C1872.5 675 1875 664.7 1875 652L1875 338.9C1875 324.3 1872.5 313.5 1867.5 306.4C1862.5 299.4 1853.3 294.6 1840 291.9L1834.6 290.5C1829 289 1825 283.8 1825 277.9L1825 277.9C1825 277.9 1983.6 224.4 1983.6 224.4C1991.8 221.7 2000.8 223.7 2007.1 229.8L2007.1 229.8C2007.1 229.8 2016 315.8 2016 315.8L2016 323.9C2025.3 305.2 2037.6 288.1 2052.5 272.3C2067.5 256.7 2084.2 243.8 2102.5 233.8C2120.7 223.8 2139 218.8 2157 218.8C2182.4 218.8 2201.6 225.9 2215 239.8C2219.9 244.9 2223.9 250.6 2227 256.7L2227 330L2227 330C2224.2 335.5 2217.8 338.4 2211.8 337L2091.6 308.7C2076 305 2059.4 308 2046.1 316.9L2046.1 316.9Z"/></svg>
         </a>
       </div>
-    </div>
   </section>
 
   <!-- Services: pinned. The titles roll up through one line; the dot is the
@@ -276,6 +281,13 @@
     </div>
   </section>
 </main>
+
+<!-- A piece opened from the wall (js/wall.js). -->
+<dialog class="piece" id="piece" aria-labelledby="piece-title">
+  <div class="piece__pic"><img alt="" sizes="(max-width: 900px) 100vw, 66vw"></div>
+  <div class="piece__txt"><h2 id="piece-title"></h2><p class="piece__what"></p><p class="piece__idea"></p><a class="piece__link" href="work">Read the case study</a></div>
+  <button type="button" class="piece__close" aria-label="Close"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M18.9991 19L5 5.00098" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M19 5L5.00092 18.999" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></button>
+</dialog>
 
 <footer class="ed-footer ft" data-tone="black">
   <div class="ft__row">
