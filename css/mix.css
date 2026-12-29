@@ -280,9 +280,13 @@ html:not(.mx-live) .mx-band { height: 100svh; }
 }
 .ft__row {
   display: flex; gap: var(--space-6) clamp(28px, 4.6vw, 96px); align-items: flex-start;
-  flex: none; padding: calc(var(--ed-head-h) + 28px) var(--edge) clamp(36px, 7svh, 80px);  /* the words sit just above the wordmark */
+  flex: none; padding: calc(var(--ed-head-h) + 28px) var(--edge) 40px;
   font: 400 var(--fs-label) / 1.4 var(--font-text);
 }
+/* The words sit between the menu and the wordmark, a little nearer the wordmark: the free height is shared 3 to 2. */
+.ed-footer.ft::before, .ed-footer.ft::after { content: ""; flex: 3 1 0; }
+.ed-footer.ft::after { flex-grow: 2; order: 1; }
+.ed-footer.ft .ft__mark { order: 2; }
 .ft__who { margin-right: auto; display: grid; gap: 20px; }
 .ft__addr { color: var(--on-navy); }
 .ft__nav { display: flex; gap: inherit; }
