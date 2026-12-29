@@ -66,8 +66,9 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
 - What We Stand For on About has the layout of How We Work, with its own drawings (`STAND` in `js/sketches.js`).
 - The wall's columns stay about 4 to a desktop screen, so no picture is enlarged and blurry.
 - We Work With is two halves, edge to edge, both on the same sky: the words, the button under them, and a drawing across
-  the whole bottom: fine navy lines, light blue tints, one solid blue. The two must look different: a city street for
-  one, a river valley of soft curves for the other. They draw themselves in, then a few things keep moving slowly
+  the whole bottom: fine navy lines, light blue tints, one solid blue. They are infographics of familiar symbols, no scenes of
+  places, and must look different: a rising bar chart with a shop, a briefcase, people and a government building for one,
+  a turning globe with five development symbols for the other. They draw themselves in, then keep moving gently
   (`source/build_doors.py`, `js/doors.js`). Pointed at, a half fills with the dot's blue and its words and lines turn white.
 - From Solertic is two rows that go round, the top one right and the bottom one left (`source/build_gallery.py`, `js/mix.js`).
   They keep moving under the pointer, and stop with the pause button.
