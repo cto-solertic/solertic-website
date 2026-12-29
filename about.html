@@ -25,12 +25,14 @@
 <link rel="stylesheet" href="css/tokens.css?v=2e125e0d">
 <link rel="stylesheet" href="css/base.css?v=b6c24042">
 <link rel="stylesheet" href="css/editorial.css?v=9ebf062d">
-<link rel="stylesheet" href="css/mix.css?v=15ccdbfc">
-<link rel="stylesheet" href="css/pages.css?v=1b169566">
+<link rel="stylesheet" href="css/mix.css?v=2fdeaf5c">
+<link rel="stylesheet" href="css/pages.css?v=f41ce4ba">
 <script src="js/site.js?v=89a562b7" defer></script>
 <script src="js/sketches.js?v=350ac9f9" defer></script>
-<script src="js/page.js?v=a8f7c8ed" defer></script>
-<script src="js/extras.js?v=87a77356" defer></script>
+<script src="js/paging.js?v=11e6d557" defer></script>
+<script src="js/page.js?v=e1874c6d" defer></script>
+<script src="js/birds.js?v=9a637741" defer></script>
+<script src="js/extras.js?v=24da5d6a" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -54,10 +56,10 @@
     <div class="ed-wrap">
       <h1 class="pg-title pg-title--spaced" id="page-title">About Solertic<span class="mx-stop" data-dot data-dot-at="0.42"></span></h1>
       <div class="pg-hero-b">
-        <p>Solertic is a design, development and AI company. We work with businesses and public sector organizations in Canada and the United States, and with development and humanitarian organizations internationally.</p>
+        <p><span class="ab-line">Solertic is a design, development and AI company.</span> We work with businesses and public sector organizations in Canada and the United States, and with development and humanitarian organizations internationally.</p>
       </div>
       <h2 class="visually-hidden">Why We Started</h2>
-      <p class="ed-statement">We started Solertic so that good design, a working website, clear data and sensible AI do not need a large agency budget. One team covers all four, at a fixed price<span class="mx-stop" data-dot data-dot-at="0.42"></span></p>
+      <p class="ed-statement">We started Solertic so that good design, a working website, clear data and sensible AI do not need a large agency budget. One team covers all four, at a fixed price.</p>
     </div>
   </section>
 
@@ -78,59 +80,50 @@
     </div>
   </section>
 
-  <!-- The team: a grid of portraits. Choosing one opens a card in place, over the others: the
-       portrait on the left, the name, title and bio on the right (js/extras.js, Team). -->
+  <!-- The team: five portraits in a row (phones and tablets: a list). Choosing one opens it out within the
+       row, with the bio beside the portrait, while the others move aside (js/extras.js, Team). -->
   <section class="ed-section ab-people" data-tone="light" aria-labelledby="team-title">
     <div class="ed-wrap">
-      <h2 class="pg-h2" id="team-title">The Team<span class="mx-stop" data-dot data-dot-at="0.15"></span></h2>
+      <h2 class="pg-h2" id="team-title">The Team<span class="mx-stop" data-dot data-dot-at="page"></span></h2>
       <p class="ab-lead">The team is led by a CEO, a CTO and a COO, with core staff in data analytics, machine learning, web development, and brand and design. Vetted specialists join when a project needs them, and one named lead is responsible for quality and deadlines on every project.</p>
       <div class="ab-team-wrap">
       <ul class="ab-team" role="list" data-dot-off>
         <li class="ab-member">
-          <button class="ab-member__btn" type="button" aria-expanded="false" aria-controls="ab-card" data-slug="anosha-nazari">
+          <button class="ab-member__btn" type="button" aria-expanded="false" aria-controls="bio-anosha-nazari" data-slug="anosha-nazari">
             <span class="ab-member__photo"><img src="img/team/anosha-nazari-bw.webp" width="720" height="900" alt="" loading="lazy" decoding="async"></span>
             <span class="ab-member__name">Anosha Nazari</span><span class="ab-member__role">Chief Executive Officer</span>
           </button>
           <div class="ab-member__bio" id="bio-anosha-nazari"><p>Anosha’s journey in technology began in Mazar-e-Sharif, Afghanistan, where she studied computer science at Aria University. Then women in Afghanistan were barred from universities, and her studies came to a stop. She did not let that be the end of her story. In 2022, she moved to Canada and started again, studying computer programming at Seneca Polytechnic in Toronto. Her right to learn was taken from her once, and she has never taken an opportunity for granted since. She brings that same commitment to Solertic.</p><p>Today, Anosha is the CEO of Solertic. She sets the company’s direction, working closely with Solertic’s CTO and COO, and leads its strategy, client relationships, and growth. That means clear priorities, honest feedback, and her full backing of every specialist on the team. Her goals are simple: help small businesses grow with technology, build technology that serves communities, and see more women lead in tech. Anosha is based in Toronto and speaks English, Dari, Pashto, and Urdu. She works with clients in Canada, the United States, and international development clients in other parts of the world.</p></div>
         </li>
         <li class="ab-member">
-          <button class="ab-member__btn" type="button" aria-expanded="false" aria-controls="ab-card" data-slug="sami-nazari">
+          <button class="ab-member__btn" type="button" aria-expanded="false" aria-controls="bio-sami-nazari" data-slug="sami-nazari">
             <span class="ab-member__photo"><img src="img/team/sami-nazari-bw.webp" width="720" height="900" alt="" loading="lazy" decoding="async"></span>
             <span class="ab-member__name">Sami Nazari</span><span class="ab-member__role">Chief Technology Officer</span>
           </button>
           <div class="ab-member__bio" id="bio-sami-nazari"><p>Sami was born in Balkh, Afghanistan, and studied computer science at Aria University. While still a student, he founded the Computer Science Students Association and Aria ATX, an annual tech exhibition. He then spent three years as a volunteer organizer for Google Developer Group Kabul, running more than 17 events and an annual DevFest with 650+ participants for a community of over 7,000 members. He carried that same drive into his design career. At Adroit Associates, he designed offline-first field tools that engineers used in low-connectivity areas to collect data for a 500,000-hectare national irrigation study. In 2022, he moved to Canada. At Stratly, a fintech fundraising platform for nonprofits, he led product design end to end. He built its MUI design system and a roles and permissions framework that cut access-related support tickets by 80%. He brings that experience with complex, data-heavy systems to Solertic.</p><p>Today, Sami is the CTO of Solertic. He leads how the company designs and builds, working closely with Solertic’s CEO and COO, and is responsible for its technology, product design, and delivery standards. That means clear processes, proper QA, and work that holds up in production, made to a standard. His goals are simple: make hard problems simple for the people using the software, help organizations adopt AI in ways that actually serve them, and keep design and engineering working as one team. Sami is based in Toronto and speaks English, Dari, Pashto, and Hindi. He works with clients in Canada, the United States, and with international development clients in other parts of the world.</p></div>
         </li>
         <li class="ab-member">
-          <button class="ab-member__btn" type="button" aria-expanded="false" aria-controls="ab-card" data-slug="suraya-zarghoon">
+          <button class="ab-member__btn" type="button" aria-expanded="false" aria-controls="bio-suraya-zarghoon" data-slug="suraya-zarghoon">
             <span class="ab-member__photo"><img src="img/team/suraya-zarghoon-bw.webp" width="720" height="900" alt="" loading="lazy" decoding="async"></span>
             <span class="ab-member__name">Suraya Zarghoon</span><span class="ab-member__role">Chief Operating Officer</span>
           </button>
           <div class="ab-member__bio" id="bio-suraya-zarghoon"><p>Suraya was born in Afghanistan and later moved to the United States, where she built a new life and a career from the ground up. She earned an associate degree in business administration from Columbus State Community College. For more than eight years, she worked in business operations and administration at Starbucks, Target, and Healthcore. Along the way, she learned how strong teams run, how good systems save time, and how much small details matter to customers. That hands-on experience is what she brings to Solertic.</p><p>As Solertic’s COO, Suraya runs the company’s day-to-day operations. She keeps projects organized, strengthens the systems behind them, and makes sure every client has a smooth experience from the first call to the final handover. She works closely with the CEO and CTO, turning plans into clear schedules and making sure the team has what it needs to deliver on time. Her style is practical, organized, and focused on service. She believes every client deserves great service, and she is proud to show what women can achieve in business leadership. Suraya is based in Columbus, Ohio, and speaks English, Dari, Pashto, and Urdu.</p></div>
         </li>
         <li class="ab-member">
-          <button class="ab-member__btn" type="button" aria-expanded="false" aria-controls="ab-card" data-slug="mirwais-farahi">
+          <button class="ab-member__btn" type="button" aria-expanded="false" aria-controls="bio-mirwais-farahi" data-slug="mirwais-farahi">
             <span class="ab-member__photo"><img src="img/team/mirwais-farahi-bw.webp" width="720" height="900" alt="" loading="lazy" decoding="async"></span>
             <span class="ab-member__name">Mirwais Farahi</span><span class="ab-member__role">Data and Machine Learning Lead</span>
           </button>
           <div class="ab-member__bio" id="bio-mirwais-farahi"><p>Mirwais is a data science and machine learning specialist who is passionate about making data useful. He sees the story inside the numbers and turns it into tools people can act on: dashboards that bring clarity, analytics that show what is working, and machine learning models that solve real problems. At Solertic, he leads data and AI work from start to finish.</p><p>His skills cover statistical analysis, data visualization, machine learning, deep learning, and computer vision. He has published research papers on applying machine learning in health, and he has built decision support systems for programs in health and nutrition, agriculture and food security. He holds a master’s degree in computer science from Mangalore University and a bachelor’s degree from Savitribai Phule Pune University.</p></div>
         </li>
         <li class="ab-member">
-          <button class="ab-member__btn" type="button" aria-expanded="false" aria-controls="ab-card" data-slug="basit-dehqanmal">
+          <button class="ab-member__btn" type="button" aria-expanded="false" aria-controls="bio-basit-dehqanmal" data-slug="basit-dehqanmal">
             <span class="ab-member__photo"><img src="img/team/basit-dehqanmal-bw.webp" width="720" height="900" alt="" loading="lazy" decoding="async"></span>
             <span class="ab-member__name">Basit Dehqanmal</span><span class="ab-member__role">Brand and Design Lead</span>
           </button>
           <div class="ab-member__bio" id="bio-basit-dehqanmal"><p>Basit is a senior brand and graphic design specialist and believes good design is never just decoration: it is how a brand earns trust at first glance. As Solertic’s Brand and Design Lead, he shapes how the company and its clients are seen, from the first sketch of a logo to a complete visual identity carried across websites, reports, presentations and social media. His work is clean, confident and consistent, so every brand he touches is easy to recognize and hard to forget.</p><p>Basit brings six years of experience in branding, design, and visual communications. He has worked with businesses, NGOs, media agencies and development organizations, and is recognized for his creativity and his eye for detail. His craft covers brand and logo design, layout and typography, publications and presentations, infographics and data visualization, and marketing materials. He holds a bachelor’s degree in graphic design.</p></div>
         </li>
       </ul>
-        <div class="ab-card" id="ab-card" role="dialog" aria-modal="false" aria-labelledby="ab-card-name" hidden>
-          <div class="ab-card__photo"><img src="img/team/anosha-nazari-bw.webp" width="720" height="900" alt="" loading="lazy"></div>
-          <div class="ab-card__text">
-            <button class="ab-card__close" type="button" aria-label="Close"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M18.9991 19L5 5.00098" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M19 5L5.00092 18.999" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></button>
-            <h3 class="ab-card__name" id="ab-card-name">Anosha Nazari</h3>
-            <p class="ab-card__role"><i class="sq" aria-hidden="true"></i><span></span></p>
-            <div class="ab-card__bio"></div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -143,6 +136,7 @@
         <p>Our headquarters sit in the heart of Toronto’s financial district, at 100 King Street West, Suite 5700, Toronto, ON M5X 1C7, Canada.</p>
         <p>Part of our team works from Columbus, Ohio, in the United States.</p>
       </div>
+      <button class="mx-works__pause ab-birds__pause" type="button" aria-pressed="false" aria-label="Pause the birds"><svg class="hi mx-wall__icon-pause" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M4 7C4 5.58579 4 4.87868 4.43934 4.43934C4.87868 4 5.58579 4 7 4C8.41421 4 9.12132 4 9.56066 4.43934C10 4.87868 10 5.58579 10 7V17C10 18.4142 10 19.1213 9.56066 19.5607C9.12132 20 8.41421 20 7 20C5.58579 20 4.87868 20 4.43934 19.5607C4 19.1213 4 18.4142 4 17V7Z" stroke="currentColor" stroke-width="1.5"/><path d="M14 7C14 5.58579 14 4.87868 14.4393 4.43934C14.8787 4 15.5858 4 17 4C18.4142 4 19.1213 4 19.5607 4.43934C20 4.87868 20 5.58579 20 7V17C20 18.4142 20 19.1213 19.5607 19.5607C19.1213 20 18.4142 20 17 20C15.5858 20 14.8787 20 14.4393 19.5607C14 19.1213 14 18.4142 14 17V7Z" stroke="currentColor" stroke-width="1.5"/></svg><svg class="hi mx-wall__icon-play" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M18.8906 12.846C18.5371 14.189 16.8667 15.138 13.5257 17.0361C10.296 18.8709 8.6812 19.7884 7.37983 19.4196C6.8418 19.2671 6.35159 18.9776 5.95624 18.5787C5 17.6139 5 15.7426 5 12C5 8.2574 5 6.3861 5.95624 5.42132C6.35159 5.02245 6.8418 4.73288 7.37983 4.58042C8.6812 4.21165 10.296 5.12907 13.5257 6.96393C16.8667 8.86197 18.5371 9.811 18.8906 11.154C19.0365 11.7084 19.0365 12.2916 18.8906 12.846Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></svg></button>
       <figure class="ab-sky" data-art>
         <svg class="mx-art" viewBox="0 0 1200 340" role="img" aria-label="A line drawing of the Toronto skyline, with our building, First Canadian Place, marked in blue">
             <path d="M0 300H1200"/>
@@ -178,7 +172,7 @@
             <path d="M560 328H980"/>
             <path class="pin" d="M597 136V108"/>
         </svg>
-        <i class="sq ab-sky__pin" data-dot data-dot-at="0.66" aria-hidden="true"></i>
+        <i class="sq ab-sky__pin" data-dot data-dot-at="page" aria-hidden="true"></i>
       </figure>
     </div>
   </section>

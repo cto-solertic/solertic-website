@@ -159,78 +159,68 @@
     });
   }
 
-  // --- Team (About): a card out of the chosen portrait ---------------------------------------
-  // The card is placed over the grid, starting at the portrait chosen (it opens toward the side with
-  // room); the others stay where they are underneath. It grows out of the portrait: clipped to the
-  // portrait's box at first, then to the whole card. Button, Escape or a click outside close it, and
-  // focus goes back to the portrait.
+  // --- Team (About): the portrait chosen opens out within the row ------------------------------
+  // It takes the room that is left, with its bio beside it, and the others narrow to strips (up to 1000px the five are a
+  // list and it takes the list's place). Nothing floats over the page, and the section stays one screen tall. The
+  // close button, Escape, the portrait again, a click outside or leaving the section close it.
   const teamWrap = document.querySelector('.ab-team-wrap');
   if (teamWrap) {
     html.classList.add('js-team');
-    const card = teamWrap.querySelector('.ab-card'), cardImg = card.querySelector('.ab-card__photo img');
-    const cName = card.querySelector('.ab-card__name'), cRole = card.querySelector('.ab-card__role span'), cBio = card.querySelector('.ab-card__bio');
-    const btns = [...teamWrap.querySelectorAll('.ab-member__btn')];
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let openBtn = null, anim = null;
-    const place = btn => {
-      const w = teamWrap.getBoundingClientRect(), ph = btn.querySelector('.ab-member__photo').getBoundingClientRect();
-      const narrow = matchMedia('(max-width: 760px)').matches;
-      const gap = parseFloat(getComputedStyle(teamWrap.firstElementChild).columnGap) || 0;
-      const width = narrow ? w.width : Math.min(w.width, Math.max(ph.width * 2 + gap, 860));
-      const left = narrow ? 0 : Math.min(ph.left - w.left, w.width - width);
-      card.style.left = `${left}px`;
-      card.style.top = `${ph.top - w.top}px`;
-      card.style.width = `${width}px`;
-      card.style.setProperty('--pw', `${narrow ? Math.round(width * 0.45) : ph.width}px`);
-      return { dx: ph.left - w.left - left, ph };
+    const sec = teamWrap.closest('section'), lead = sec.querySelector('.ab-lead'), team = teamWrap.querySelector('.ab-team');
+    const items = [...team.children], rows = matchMedia('(max-width: 1000px)');
+    let now = -1, names = 60;
+    const X = '<svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M18.9991 19L5 5.00098" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 5L5.00098 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    for (const li of items) {
+      const panel = document.createElement('div'), bio = li.querySelector('.ab-member__bio'), shut = document.createElement('button');
+      panel.className = 'ab-panel';
+      for (const part of ['name', 'role']) { const p = document.createElement('p'); p.className = `ab-panel__${part}`; p.textContent = li.querySelector(`.ab-member__${part}`).textContent; panel.append(p); }
+      panel.append(bio);
+      shut.type = 'button'; shut.className = 'ab-panel__close'; shut.innerHTML = X;
+      shut.setAttribute('aria-label', `Close ${li.querySelector('.ab-member__name').textContent}`);
+      shut.addEventListener('click', () => close());
+      li.append(shut, panel);
+      li.querySelector('.ab-member__btn').addEventListener('click', () => { const i = items.indexOf(li); if (i === now) close(); else open(i); });
+    }
+    const tracks = () => {
+      const list = rows.matches, five = f => items.map((_, i) => f(i === now)).join(' ');
+      team.style.gridTemplateColumns = list ? '' : five(on => now < 0 ? '1fr' : on ? '4fr' : '0.25fr');
+      team.style.gridTemplateRows = list ? five(on => now < 0 ? 'var(--ph)' : on ? 'var(--oh)' : '0px') : '';
+      team.style.gap = list ? (now < 0 ? 'var(--rg)' : '0px') : '';
     };
-    const close = (back = true) => {
-      if (!openBtn) return;
-      const btn = openBtn;
-      openBtn = null;
-      btn.setAttribute('aria-expanded', 'false');
-      const done = () => { card.hidden = true; };
-      anim?.cancel();
-      if (still) done();
-      else {
-        const ph = btn.querySelector('.ab-member__photo').getBoundingClientRect();
-        const c = card.getBoundingClientRect();
-        anim = card.animate([{ clipPath: 'inset(0 round 16px)', opacity: 1 }, { clipPath: `inset(${ph.top - c.top}px ${c.right - ph.right}px ${c.bottom - ph.bottom}px ${ph.left - c.left}px round 4px)`, opacity: 0.6 }],
-          { duration: 240, easing: 'cubic-bezier(0.4, 0, 1, 1)' });
-        anim.onfinish = done;
+    const fit = () => {
+      const w = teamWrap.getBoundingClientRect(), l = lead.getBoundingClientRect(), gap = parseFloat(getComputedStyle(teamWrap.parentElement).getPropertyValue('--gutter')) || 20;
+      const oh = Math.floor(w.bottom - l.top - 4), set = (k, v) => team.style.setProperty(k, `${Math.round(v)}px`);
+      team.classList.add('is-set');
+      set('--oh', oh);
+      if (rows.matches) {
+        const rg = w.height > 420 ? 12 : 8;
+        set('--rg', rg); set('--ph', Math.min(150, (w.height - rg * 4) / 5)); set('--pw', Math.min(150, oh * 0.24, w.width * 0.32));
+      } else {
+        const col = team.children[0], g = parseFloat(getComputedStyle(team).columnGap) || gap, cw = (w.width - g * 4) / 5, wide = (w.width - g * 4) * 0.8;
+        const pw = Math.min(310, oh * 0.62, wide * 0.32), pad = Math.min(36, Math.max(20, innerWidth * 0.024));
+        // Room for the names and roles, measured while the row is closed.
+        if (now < 0) names = Math.max(...items.map(li => li.querySelector('.ab-member__btn').scrollHeight - li.querySelector('.ab-member__photo').offsetHeight));
+        set('--nh', names); set('--ph', Math.min(cw * 1.25, w.height - names)); set('--pw', pw); set('--tw', wide - pw - pad * 2);
       }
+      tracks();
+      requestAnimationFrame(() => requestAnimationFrame(() => team.classList.remove('is-set')));
+    };
+    const show = () => {
+      team.classList.toggle('is-open', now >= 0); sec.classList.toggle('has-open', now >= 0);
+      items.forEach((li, i) => { li.classList.toggle('is-open', i === now); li.querySelector('.ab-member__btn').setAttribute('aria-expanded', String(i === now)); });
+      tracks();
+    };
+    const open = i => { team.classList.remove('is-set'); now = i; items[i].querySelector('.ab-panel').scrollTop = 0; show(); };
+    const close = (back = true) => {
+      if (now < 0) return;
+      const btn = items[now].querySelector('.ab-member__btn');
+      team.classList.remove('is-set'); now = -1; show();
       if (back) btn.focus({ preventScroll: true });
     };
-    const open = btn => {
-      if (openBtn === btn) return close();
-      if (openBtn) close(false);
-      openBtn = btn;
-      const li = btn.closest('.ab-member');
-      const im = btn.querySelector('img');
-      cardImg.src = im.currentSrc || im.src;
-      cName.textContent = btn.querySelector('.ab-member__name').textContent;
-      cRole.textContent = btn.querySelector('.ab-member__role')?.textContent || '';
-      cBio.replaceChildren(...[...li.querySelector('.ab-member__bio').children].map(n => n.cloneNode(true)));
-      card.hidden = false;
-      const { ph } = place(btn);
-      btn.setAttribute('aria-expanded', 'true');
-      anim?.cancel();
-      if (!still) {
-        const c = card.getBoundingClientRect();
-        anim = card.animate([{ clipPath: `inset(${ph.top - c.top}px ${c.right - ph.right}px ${c.bottom - ph.bottom}px ${ph.left - c.left}px round 4px)` }, { clipPath: 'inset(0 round 16px)' }],
-          { duration: 420, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
-        for (const el of [cName, card.querySelector('.ab-card__role'), cBio]) el.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: 120, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' });
-      }
-      card.querySelector('.ab-card__close').focus({ preventScroll: true });
-      // If the card runs past the bottom of the screen, bring its top just under the header.
-      const r = card.getBoundingClientRect(), head = (document.querySelector('.ed-header')?.offsetHeight || 72) + 20;
-      if (r.bottom > innerHeight && r.top > head) scrollBy({ top: Math.min(r.top - head, r.bottom - innerHeight + 24), behavior: still ? 'auto' : 'smooth' });
-    };
-    btns.forEach(b => b.addEventListener('click', () => open(b)));
-    card.querySelector('.ab-card__close').addEventListener('click', () => close());
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && openBtn) close(); });
-    document.addEventListener('pointerdown', e => { if (openBtn && !card.contains(e.target) && !e.target.closest('.ab-member__btn')) close(false); });
-    addEventListener('resize', () => { if (openBtn) place(openBtn); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    document.addEventListener('pointerdown', e => { if (now >= 0 && !e.target.closest('.ab-member')) close(false); });
+    new IntersectionObserver(([e]) => { if (e.intersectionRatio < 0.35) close(false); }, { threshold: [0, 0.35, 0.7] }).observe(sec);
+    fit(); addEventListener('resize', fit); document.fonts?.ready.then(fit); addEventListener('load', fit);
   }
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;

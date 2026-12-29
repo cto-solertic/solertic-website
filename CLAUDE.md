@@ -52,15 +52,17 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
   the logo. Keep every word there at 4.5:1 or more over the darkest picture.
 - On the homepage every section fills one screen and one scroll, swipe or key moves one page: the next section, or the
   next step of What We Do, How We Work and (phones) Why Solertic. Layouts are in `css/screens.css`; the pages are `L.pages`
-  in `js/mix.js`. A section must stay exactly one screen tall (check 1280x640, 1024x768, 768x1024 and 390x664 too).
-  The move is a spring (`glide` in `js/mix.js`) that a second scroll can carry on. Keep it light: nothing big may be redrawn on each frame.
+  in `js/mix.js`, and the paging itself is `js/paging.js`, which About uses too. A section must stay exactly one screen tall (check 1280x640, 1024x768, 768x1024 and 390x664 too).
+  The move is a spring (`glide` in `js/paging.js`) that a second scroll can carry on. Keep it light: nothing big may be redrawn on each frame.
   On touch screens the page stays under the finger (`grab`), then the spring carries on at the finger's speed.
   Reduced motion and phones held sideways scroll normally. The bar with the section name and Next is hidden for now (top of `css/screens.css`).
 - What We Do: pictures fill the right half of the screen, edge to edge and top to bottom, with a little sky under the menu;
   the services are on the left, well apart, and the line about the one in view opens under its title (on phones too, where
   the pictures sit under the list).
-- The titles in What We Do and How We Work are buttons too: pressing one goes to its step (`goStep` in `js/mix.js`).
-- About uses the homepage's sizes: the same title and text sizes, and each section fills one screen (`.pg-about` in `css/pages.css`).
+- The titles in What We Do and How We Work are buttons too: pressing one goes to its step (`toStep` in `js/paging.js`).
+- About uses the homepage's sizes: the same title and text sizes, and each section fills one screen, one scroll at a time (`.pg-about` in `css/pages.css`).
+- The Team on About: the portrait chosen opens out within the row, never as a card floating over the page (`js/extras.js`).
+- Where We Are has small blue jays that circle the CN Tower, with a pause button (`js/birds.js`).
 - What We Stand For on About has the layout of How We Work, with its own drawings (`STAND` in `js/sketches.js`).
 - The wall's columns stay about 4 to a desktop screen, so no picture is enlarged and blurry.
 - We Work With is two halves, edge to edge, both on the same sky with a big blue letter (s, r). Pointed at, a half fills

@@ -442,24 +442,86 @@ html.pg-about { scroll-padding-top: 0; }
 .pg-about :is(.pg-hero, .ab-people, .ab-where) { box-sizing: border-box; min-height: 100svh; padding-block: var(--s-top) var(--s-end); display: flex; flex-direction: column; }
 .pg-about :is(.pg-hero, .ab-people, .ab-where) > .ed-wrap { flex: 1; width: calc(100% - 2 * var(--edge)); max-width: none; margin-inline: auto; padding-inline: 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: stretch; gap: 0; }
 .pg-about .pg-hero-b { display: block; margin: var(--s-lead) 0 0; }
-.pg-about .ed-statement { margin: auto 0 0; padding-top: var(--s-gap); max-width: 24ch; font-size: var(--ed-fs-big); line-height: 1.05; letter-spacing: -0.02em; text-indent: 0; text-wrap: balance; }
+.pg-about .ed-statement { margin: auto 0 0 44%; padding-top: var(--s-gap); max-width: none; font-size: min(var(--ed-fs-big), 6.6svh, max(4.1vw, 2.5rem)); line-height: 1.05; letter-spacing: -0.02em; text-indent: 0; text-wrap: balance; }
 .pg-about.mx-live .ed-statement { animation: ab-rise 1s var(--ease-out) 0.45s backwards; }
 @keyframes ab-rise { from { opacity: 0; transform: translateY(32px); } }
 .pg-about :is(.pg-hero-b p, .ab-where p) { margin: 0; }
 .pg-about .ed-wrap > .ab-lead { margin: var(--s-lead) 0 0; max-width: 92ch; }
-.pg-about .ab-team-wrap { margin-top: auto; padding-top: var(--s-gap); }
-.pg-about .ab-team { grid-template-columns: repeat(5, 1fr); }
+.pg-about .ab-team-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; margin-top: var(--s-gap); }
+.pg-about .ab-team { grid-template-columns: repeat(5, 1fr); gap: var(--gutter); }
 .pg-about .ab-where h2 { margin-bottom: var(--s-lead); }
 .pg-about .ab-where__text p + p { margin-top: 0.4em; }
 .pg-about .ab-sky { width: min(100%, calc((100svh - 340px) * 3.52)); margin: auto auto 0; padding-top: 0; }
 .pg-about .mx-contact { box-sizing: border-box; padding-bottom: clamp(84px, 11svh, 128px); }
-@media (min-width: 761px) and (max-height: 760px), (min-width: 761px) and (max-width: 1000px) { .pg-about .ab-member__photo { aspect-ratio: 1; } }
-@media (max-width: 1000px) { .pg-about .ab-team { grid-template-columns: repeat(3, 1fr); } }
+/* The first sentence of the intro on one line; the rest wraps to its width. */
+@media (min-width: 761px) {
+  .pg-about .pg-hero-b { width: min-content; }
+  .pg-about .ab-line { white-space: nowrap; }
+}
+
+/* The team with the script: sizes are measured in js/extras.js (--ph a portrait, --oh an open one, --pw its width,
+   --tw the bio's width) and only the grid's tracks and the portraits' height move. */
+.js-team .ab-people .ed-wrap { position: relative; }
+.js-team .ab-lead { transition: opacity 0.25s ease; }
+.js-team .has-open .ab-lead { opacity: 0; }
+.js-team .ab-team-wrap { display: block; }
+.js-team .ab-team { position: absolute; inset: auto 0 0; transition: grid-template-columns var(--open), grid-template-rows var(--open), gap var(--open); --open: 0.65s cubic-bezier(0.32, 0.72, 0, 1); }
+.js-team .ab-team.is-set, .js-team .ab-team.is-set * { transition: none !important; }
+.js-team .ab-member { position: relative; min-width: 0; min-height: 0; overflow: hidden; border-radius: 4px; transition: background-color 0.4s ease, opacity 0.3s ease; }
+.js-team .ab-member.is-open { background: var(--tint); }
+.js-team .ab-member__btn { gap: 0; }
+.js-team .ab-member__photo { aspect-ratio: auto; height: var(--ph); margin: 0; transition: height var(--open), width var(--open); }
+.js-team .ab-member__photo::after { display: none; }
+.js-team .ab-member__name { margin-top: var(--space-3); white-space: nowrap; }
+.js-team .ab-member__role { min-height: 1.3em; margin-top: 4px; }
+.js-team .ab-member :is(.ab-member__name, .ab-member__role) { transition: opacity 0.25s ease 0.2s; }
+.js-team .is-open.ab-team :is(.ab-member__name, .ab-member__role) { opacity: 0; transition-delay: 0s; }
+.ab-panel { position: absolute; left: calc(var(--pw) + var(--ab-pad)); top: 0; bottom: 0; width: var(--tw); --ab-pad: clamp(20px, 2.4vw, 36px);
+  box-sizing: border-box; padding: var(--ab-pad) 0; -webkit-mask-image: linear-gradient(#000 calc(100% - 32px), transparent); mask-image: linear-gradient(#000 calc(100% - 32px), transparent); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s 0.18s; }
+.is-open > .ab-panel { opacity: 1; visibility: visible; transform: none; transition: opacity 0.4s ease 0.28s, transform 0.5s var(--ease-out) 0.28s, visibility 0s; }
+.ab-panel__name { padding-right: 56px; font: 500 var(--fs-h2) / 1.1 var(--font-title); letter-spacing: -0.01em; }
+.ab-panel__role { margin: 6px 0 var(--space-4); font: 400 var(--fs-label) / 1.3 var(--font-text); color: var(--text-muted); }
+.js-team .ab-member__bio { margin: 0; font: 300 1rem / 1.5 var(--font-text); max-width: 76ch; }
+.ab-panel__close { position: absolute; z-index: 2; top: 14px; right: 14px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius-control); background: var(--white); color: var(--navy); cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 0.2s ease; }
+.is-open > .ab-panel__close { opacity: 1; visibility: visible; transition: opacity 0.3s ease 0.35s; }
+.ab-panel__close .hi { width: 20px; height: 20px; vertical-align: 0; }
+.ab-panel__close:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+@media (min-width: 1001px) {
+  .js-team .ab-member { height: calc(var(--ph) + var(--nh)); transition: height var(--open), background-color 0.4s ease; }
+  .js-team .ab-team.is-open :is(.ab-member, .ab-member__photo) { height: var(--oh); }
+  .js-team .ab-member.is-open .ab-member__photo { width: var(--pw); }
+}
+@media (max-width: 1000px) {
+  .js-team .ab-team { display: grid; grid-template-columns: 1fr; }
+  .js-team .ab-member__btn { display: grid; grid-template: 1fr auto auto 1fr / auto 1fr; column-gap: 16px; }
+  .js-team .ab-member__photo { grid-row: 1 / -1; width: var(--ph); }
+  .js-team .ab-member__name { grid-area: 2 / 2; margin: 0; }
+  .js-team .ab-member__role { grid-area: 3 / 2; }
+  .js-team .is-open.ab-team .ab-member.is-open :is(.ab-member__name, .ab-member__role) { opacity: 1; padding-right: 60px; white-space: normal; }
+  .js-team .ab-team.is-open .ab-member:not(.is-open) { opacity: 0; visibility: hidden; }
+  .js-team .ab-member.is-open .ab-member__photo { width: var(--pw); height: var(--pw); }
+  .ab-panel { left: 0; top: var(--pw); width: 100%; padding: 16px 16px 20px; }
+  .ab-panel :is(.ab-panel__name, .ab-panel__role) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .js-team .ab-people *, .js-team .ab-people { transition: none !important; } }
+
+/* Where We Are: small blue jays that fly through the section and circle the CN Tower (js/birds.js). */
+.pg-about .ab-where { position: relative; overflow: hidden; }
+.pg-about .ab-where > .ed-wrap { position: relative; }
+.ab-birds { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.ab-bird { position: absolute; left: 0; top: 0; width: var(--bird); height: calc(var(--bird) * 0.75); margin: calc(var(--bird) * -0.375) 0 0 calc(var(--bird) * -0.5); will-change: transform; }
+.ab-bird svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ab-bird__wing { transform-origin: 26px 15px; transform: scaleY(0.6); animation: ab-flap 0.2s ease-in-out infinite alternate; }
+.ab-birds.is-still .ab-bird__wing { animation-play-state: paused; }
+.ab-bird.is-gliding .ab-bird__wing { animation: none; }
+@keyframes ab-flap { from { transform: scaleY(1); } to { transform: scaleY(-0.6); } }
+.ab-birds__pause { display: none; }
+.has-birds .ab-birds__pause { position: absolute; z-index: 2; right: 0; top: 0; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius-control); background: none; color: var(--navy); cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .ab-bird__wing { animation: none; } .has-birds .ab-birds__pause { display: none; } }
 @media (max-width: 760px) {
   .pg-about :is(.pg-hero-b p, .ab-lead, .ab-where p) { font-size: var(--fs-small); }
-  .pg-about .ab-team { grid-template-columns: repeat(2, 1fr); }
-  .pg-about .ab-where { min-height: 0; }
-  .pg-about .ab-sky { width: 100%; padding-top: 48px; }
+  .pg-about .ed-statement { margin-left: 0; font-size: var(--ed-fs-big); }
+  .pg-about .ab-sky { width: 100%; }
 }
 
 /* --- Insights: articles, guides and videos. The first card is shown large; filters and the
@@ -500,10 +562,9 @@ html.pg-about { scroll-padding-top: 0; }
   .in-card:not([hidden]):first-of-type { grid-column: auto; grid-row: auto; }
 }
 
-/* --- About: the team, a grid of portraits (as in a studio's team page) ------------------------
-   Hover: the portrait leans in and the brand square shows. Choosing one opens a card in place over
-   the grid: the portrait on the left, the name, title and bio on the right; the other portraits stay
-   where they are underneath. Without the script each bio sits under its portrait. */
+/* --- About: the team, a row of portraits. Choosing one opens it out within the row (js/extras.js, Team): it takes
+   the width and height that is left, the bio beside the portrait, and the others narrow to strips. Up to 1000px the
+   five are a list, and the chosen one takes the list's place. Without the script each bio sits under its portrait. */
 .ab-team-wrap { position: relative; margin-top: clamp(56px, 7vw, 112px); }
 .ab-team { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 4vw, 56px) var(--gutter); }
 .ab-member__btn { display: grid; gap: 4px; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; font: inherit; cursor: pointer; }
@@ -524,37 +585,9 @@ html.pg-about { scroll-padding-top: 0; }
 /* Without the script: each bio under its portrait. With it, bios are read from the card. */
 .ab-member__bio { margin-top: var(--space-4); font: 300 var(--fs-small) / 1.5 var(--font-text); }
 .ab-member__bio p + p { margin-top: var(--space-3); }
-.js-team .ab-member__bio { display: none; }
 @media (max-width: 760px) { .ab-team { grid-template-columns: repeat(2, 1fr); } }
 
 /* The card: placed over the grid by the script, from the chosen portrait. */
-.ab-card { position: absolute; z-index: 6; display: grid; grid-template-columns: var(--pw, 33%) 1fr; column-gap: var(--gutter); background: var(--white); border-radius: 16px; box-shadow: 0 24px 60px rgb(11 31 69 / 0.18), 0 4px 14px rgb(11 31 69 / 0.08); }
-.ab-card[hidden] { display: none; }
-.ab-card__photo { align-self: start; aspect-ratio: 4 / 5; border-radius: 16px 4px 4px 4px; overflow: hidden; background: var(--tint-deep); }
-.ab-card__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.ab-card__text { position: relative; padding: clamp(24px, 3vw, 40px) clamp(24px, 3vw, 44px) clamp(24px, 3vw, 40px) 0; }
-.ab-card__close { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: var(--radius-control); background: var(--tint); color: var(--navy); cursor: pointer; transition: background-color 0.2s ease, transform var(--dur-press) var(--ease-out); }
-.ab-card__close:active { transform: scale(0.95); }
-.ab-card__close .hi { width: 20px; height: 20px; vertical-align: 0; }
-@media (hover: hover) and (pointer: fine) { .ab-card__close:hover { background: var(--tint-deep); } }
-.ab-card__close:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
-.ab-card__name { padding-right: 48px; font: 500 var(--fs-h1) / 1.05 var(--font-title); letter-spacing: -0.015em; }
-.ab-card__role { display: flex; align-items: center; gap: 10px; margin: var(--space-3) 0 var(--space-5); font: 400 var(--fs-small) / 1.3 var(--font-title); }
-.ab-card__role .sq { width: 10px; height: 10px; }
-.ab-card__role:has(span:empty) { display: none; }
-.ab-card__bio { font: 300 var(--fs-small) / 1.55 var(--font-text); max-width: 60ch; }
-.ab-card__bio p + p { margin-top: var(--space-4); }
-/* Phones: the card spans the grid; the portrait sits top left with the name and title beside it, and
-   the bio runs under both. */
-@media (max-width: 760px) {
-  .ab-card { grid-template-columns: var(--pw, 45%) 1fr; column-gap: 16px; }
-  .ab-card__text { display: contents; }
-  .ab-card__close { top: 10px; right: 10px; }
-  .ab-card__name { grid-column: 2; grid-row: 1; align-self: end; padding: 0 44px 0 0; font-size: var(--fs-h2); }
-  .ab-card__role { grid-column: 2; grid-row: 2; align-self: start; margin: 8px 14px 0 0; font-size: var(--fs-label); }
-  .ab-card__photo { grid-row: 1 / span 2; }
-  .ab-card__bio { grid-column: 1 / -1; padding: 20px; }
-}
 
 /* Review X6: Privacy Policy and How We Use AI. */
 .lg-doc .ed-wrap { display: grid; gap: clamp(32px, 4vw, 56px); }

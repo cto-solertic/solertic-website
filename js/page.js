@@ -235,13 +235,13 @@
   });
 
   // Each title is also a button that goes straight to its step (as on the homepage).
-  const goStep = (r, j) => scrollTo({ top: Math.round(r.pin.start + (r.pin.end - r.pin.start) * j / (r.n - 1)), behavior: 'smooth' });
+  const goStep = (r, j) => pager ? pager.toStep(r.el, j) : scrollTo({ top: Math.round(r.pin.start + (r.pin.end - r.pin.start) * j / (r.n - 1)), behavior: 'smooth' });
   for (const r of rolls) r.rows.forEach((li, j) => {
     const h = $('h3', li), b = document.createElement('button');
     b.type = 'button'; b.className = 'mx-roll__btn';
     b.append(...h.childNodes); h.append(b);
     b.addEventListener('click', () => goStep(r, j));
-    b.addEventListener('focus', () => { if (b.matches(':focus-visible')) goStep(r, j); });
+    b.addEventListener('focus', () => { if (!pager && b.matches(':focus-visible')) goStep(r, j); });
   });
 
   const cards = $$('.pg-card');
@@ -251,6 +251,7 @@
   const footMark = $('.ed-footer__mark');
 
   // --- Measure ---------------------------------------------------------------------------------------
+  let pager = null, pages = [];
   let vh = innerHeight, vw = innerWidth, maxScroll = 0, pins = [], stops = [], odoRow = null;
   const radiusOf = (el, w, h) => {
     const v = getComputedStyle(el).borderTopLeftRadius;
@@ -347,12 +348,21 @@
         continue;
       }
       // Never before the top of the page, so the dot starts on a title that is already on screen.
-      const at = Math.max(0, docTop(el) - vh * +(el.dataset.dotAt || 0.55));
+      // data-dot-at="page": the dot is on it when its section fills the screen.
+      const at = Math.max(0, el.dataset.dotAt === 'page' ? docTop(el.closest('main > section')) : docTop(el) - vh * +(el.dataset.dotAt || 0.55));
       // A short title the dot hugs (data-dot-hug) gets the brand corner on its height, not its width.
       const r = el.hasAttribute('data-dot-hug') ? b.height * 0.14 : b.width * 0.14;
       stops.push({ at, pinned: false, rest: { x: b.left, y: b.top + scrollY - at, w: b.width, h: b.height, r } });
     }
     cards.forEach(c => { c.style.position = ''; c.style.top = ''; });
+    // One scroll, one screen (About): one page for each section, or step; more if a section is taller than the screen.
+    pages = [];
+    if (pager) for (const sec of [...$$('main > section'), $('.ed-footer')]) {
+      const page = y => { y = Math.round(Math.min(maxScroll, Math.max(0, y))); const p = pages[pages.length - 1]; if (!p || y > p.y + 2) pages.push({ y, sec }); };
+      const roll = rolls.find(r => r.el === sec), top = docTop(sec), more = sec.offsetHeight - vh, parts = more > 8 ? Math.ceil(more / (vh * 0.8)) : 0;
+      if (roll) for (let k = 0; k < roll.n; k++) page(roll.pin.start + (roll.pin.end - roll.pin.start) * k / (roll.n - 1));
+      else for (let k = 0; k <= parts; k++) page(top + (parts ? more * k / parts : 0));
+    }
     for (let i = 1; i < stops.length; i++) stops[i].at = Math.max(stops[i].at, stops[i - 1].at + 1);
     if (stops.length) stops[stops.length - 1].at = Math.max(stops[stops.length - 1].at, maxScroll);
     for (let i = stops.length - 2; i >= 0; i--) stops[i].at = Math.min(stops[i].at, stops[i + 1].at - 1);
@@ -424,7 +434,7 @@
       const p = clamp01((sy - r.pin.start) / (r.pin.end - r.pin.start));
       const raw = p * (r.n - 1);
       const i = Math.min(r.n - 2, Math.floor(raw));
-      const f = i + inOut(clamp01(raw - i));
+      const f = pager && vh >= 480 ? raw : i + inOut(clamp01(raw - i)); // paged: it already rests on each step
       r.track.style.transform = `translate3d(0, ${(-(f * r.row) - r.row / 2).toFixed(1)}px, 0)`;
       r.rows.forEach((li, j) => {
         const o = (1 - 0.5 * clamp01(Math.abs(j - f))).toFixed(2);
@@ -564,6 +574,7 @@
   const SMOOTH = 0.15;
   let sy = scrollY, sv = 0, last = 0, running = false;
   function tick(now) {
+    if (pager?.gliding) { running = false; return; } // the move draws its own frames
     const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000 || 0.016));
     last = now;
     const y = scrollY;
@@ -581,7 +592,15 @@
   const request = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); } };
   const remeasure = () => { measure(); sy = scrollY; sv = 0; prev = null; vel = { x: 0, y: 0 }; draw(sy, scrollY, 0); chrome(scrollY); };
 
+  // About moves one screen at a time, like the homepage (js/paging.js).
+  if (html.matches('.pg-about') && window.SolerticPaging) pager = window.SolerticPaging({
+    pages: () => pages, vh: () => vh,
+    frame: dt => { sy = scrollY; sv = 0; draw(sy, sy, dt); chrome(sy); },
+    end: request,
+    stepOf: el => { const r = rolls.find(r => r.el.contains(el)), i = r ? r.rows.findIndex(li => li.contains(el)) : -1; return i < 0 ? null : { sec: r.el, i }; },
+  });
   remeasure();
+  pager?.listen();
   addEventListener('scroll', request, { passive: true });
   addEventListener('resize', remeasure);
   new ResizeObserver(remeasure).observe(document.body);

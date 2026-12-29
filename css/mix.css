@@ -675,10 +675,17 @@ html:not(.has-wall) :is(.mx-wall__bar, .mx-wall__hint), html:not(.mx-live) .mx-w
 
 /* The homepage glides through its opening itself: no pull-to-refresh or bounce at the edges on phones
    (in-app browsers such as the Google app refreshed and scrolled at the same time). */
-html.mx-home, html.mx-home body { overscroll-behavior-y: none; }
+html:is(.mx-home, .pg-about), html:is(.mx-home, .pg-about) body { overscroll-behavior-y: none; }
 
 /* The titles of a roll are buttons (js/mix.js, js/page.js). The area to press fills the row, so there are no dead gaps. */
 .mx-roll__btn { position: relative; display: block; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; white-space: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .mx-roll__btn::before { content: ""; position: absolute; left: -12px; right: -24px; top: 50%; height: var(--roll-row); translate: 0 -50%; }
 .mx-roll__btn:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
 @media (hover: hover) and (pointer: fine) { .mx-live .mx-roll__track li:not(.is-on):has(.mx-roll__btn:hover) { opacity: 0.7; } }
+
+/* The pause button for things that move by themselves (From Solertic, the birds on About). */
+.mx-works__pause .hi { width: 18px; height: 18px; vertical-align: 0; }
+.mx-works__pause .mx-wall__icon-play, .mx-works__pause[aria-pressed="true"] .mx-wall__icon-pause { display: none; }
+.mx-works__pause[aria-pressed="true"] .mx-wall__icon-play { display: block; }
+.mx-works__pause:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .mx-works__pause:hover { background: var(--tint-deep); } }

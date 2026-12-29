@@ -51,11 +51,6 @@
 .mx-home .mx-works__item .ed-gallery__cap b { flex: none; max-width: calc(100% - 15px); }
 .mx-home .mx-works__pause { display: none; }
 .mx-home.mx-live .mx-works__pause { position: absolute; right: calc(7.5rem + 12px); top: calc(var(--home-title) * 0.3 - 11px); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius-control); background: none; color: var(--navy); cursor: pointer; }
-.mx-works__pause .hi { width: 18px; height: 18px; vertical-align: 0; }
-.mx-works__pause .mx-wall__icon-play, .mx-works__pause[aria-pressed="true"] .mx-wall__icon-pause { display: none; }
-.mx-works__pause[aria-pressed="true"] .mx-wall__icon-play { display: block; }
-.mx-works__pause:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
-@media (hover: hover) and (pointer: fine) { .mx-works__pause:hover { background: var(--tint-deep); } }
 .mx-home .mx-works > .ed-wrap { position: relative; }
 .mx-home .mx-works__more { position: absolute; right: 0; top: calc(var(--home-title) * 0.3); margin: 0; }
 
