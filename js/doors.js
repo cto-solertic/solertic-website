@@ -1,5 +1,6 @@
 // We Work With (homepage): the two drawings (source/build_doors.py) draw themselves in from left to right the first
-// time the section is on screen, then keep moving gently: css/mix.css has the lines, and the globe is turned here. It
+// time the section is on screen, then keep moving gently: css/mix.css has the lines of the tracks; the globe
+// is turned, and the symbols go round, here. It
 // only runs while the section is on screen. A button, seen only when a keyboard reaches it, pauses it. With reduced
 // motion the drawings are complete and still.
 (() => {
@@ -67,18 +68,39 @@
     }
     return d;
   };
-  // The bars and the symbols float up and down a little, one after the other. Done here and not in CSS, which would
-  // give each one its own layer and slow the page down.
-  const floats = [...sec.querySelectorAll('.mv-float')].map(el => ({ el, n: +el.style.getPropertyValue('--n') }));
-  let lon = START, last = 0, time = 0, turning = false;
-  const turn = now => {
+  // --- The symbols go round, upright, each with its line to the middle: on a circle, or on a square with round corners.
+  // Where one is after s along the track, clockwise from the top: x, y and the angle of its line.
+  const ORBIT = 268, CORNER = 90, HALF = ORBIT - CORNER, QUARTER = 2 * HALF + Math.PI * CORNER / 2, PACE = 28;
+  const circle = s => { const a = s / ORBIT; return [CX + ORBIT * Math.sin(a), CY - ORBIT * Math.cos(a), a / RAD]; };
+  const square = s => {
+    const u = (s + HALF) % (4 * QUARTER), k = Math.floor(u / QUARTER), v = u - k * QUARTER, f = Math.max(0, (v - 2 * HALF) / CORNER);
+    let x = f ? HALF + CORNER * Math.sin(f) : v - HALF, y = f ? -(HALF + CORNER * Math.cos(f)) : -ORBIT;
+    for (let i = 0; i < k; i++) [x, y] = [-y, x];
+    return [CX + x, CY + y, f / RAD + 90 * k];
+  };
+  const tracks = [...sec.querySelectorAll('.orbs')].map(el => {
+    const onSquare = el.classList.contains('orbs--square'), length = onSquare ? 4 * QUARTER : TURN * ORBIT, orbs = [...el.children];
+    return { where: onSquare ? square : circle, length, orbs: orbs.map((orb, i) => ({ orb, line: orb.firstElementChild, s: length * i / orbs.length, shown: true })) };
+  });
+  const hand = sec.querySelector('.hand');
+  let time = 0, last = 0, drew = 0, turning = false;
+  const move = now => {
     if (!sec.classList.contains('is-moving')) { turning = false; return; }
-    requestAnimationFrame(turn);
-    if (now - last < 30) return; // it turns slowly: half the frames are enough
-    const dt = Math.min(0.08, (now - last) / 1000), ease = Math.min(1, time / 2);
-    last = now; time += dt; lon -= SPEED * dt;
-    for (const { el, n } of floats) el.setAttribute('transform', `translate(0 ${(Math.sin(time * 0.68 - n * 0.7) * 3.5 * ease).toFixed(2)})`);
-    land.setAttribute('d', coast(lon * RAD)); lines.setAttribute('d', grid(lon * RAD));
+    requestAnimationFrame(move);
+    // It picks up speed softly.
+    time += Math.min(0.05, (now - last) / 1000) * Math.min(1, 0.15 + time); last = now;
+    for (const t of tracks) for (const o of t.orbs) {
+      const [x, y, a] = t.where((o.s + time * PACE) % t.length), shown = y < 380; // the rest is under the card
+      if (shown !== o.shown) { o.shown = shown; o.orb.style.display = shown ? '' : 'none'; }
+      if (!shown) continue;
+      o.orb.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
+      o.line.setAttribute('transform', `rotate(${a.toFixed(2)})`);
+    }
+    if (now - drew < 30) return; // the globe turns slowly: half the frames are enough
+    drew = now;
+    const lon = (START - SPEED * time) * RAD;
+    land.setAttribute('d', coast(lon)); lines.setAttribute('d', grid(lon));
+    hand.setAttribute('transform', `rotate(${(time * 12 % 360).toFixed(1)} ${CX} 181)`);
   };
 
   const DRAW = 2300; // all the lines are in by then (css/mix.css)
@@ -86,7 +108,7 @@
   const set = () => {
     const on = drawn && seen && !paused && !document.hidden;
     sec.classList.toggle('is-moving', on);
-    if (on && !turning && land && lines) { turning = true; last = performance.now(); requestAnimationFrame(turn); }
+    if (on && !turning) { turning = true; last = performance.now(); requestAnimationFrame(move); }
   };
   sec.classList.add('has-motion', 'to-draw');
   new IntersectionObserver(([e]) => {

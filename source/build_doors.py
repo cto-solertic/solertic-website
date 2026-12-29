@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """The drawings along the bottom of the two We Work With cards on the homepage (index.html, .mx-door__scene).
 
-Both are infographics made of familiar symbols, and they must not look like each other:
-- Businesses and Government: a rising bar chart. Its bars carry a shop, a briefcase, people (non-profits) and a
-  government building, in the order of the card's text, under a growth line.
-- International Development: a globe, with health, education, water, farming and community around it.
+Both are infographics made of familiar symbols that circle something in the middle, and they must not look like each other:
+- Businesses and Government: a public building on a square plate. A shop, a briefcase, an office, a charity and a growing
+  chart go round it on a square track, in square frames.
+- International Development: a turning globe. Health, education, water, farming and community go round it in circles.
 
 Fine navy lines, light blue tints, and one solid blue for accents. Each is 1200 x 300 and stands on the bottom of its
 card. A card shows as much of the middle as its width allows, so what matters stands between x = 300 and x = 900.
-js/doors.js turns the globe and starts the motion; css/mix.css has the colours, so a card can turn blue and the drawing
+js/doors.js turns the globe, moves the symbols and starts the motion; css/mix.css has the colours, so a card can turn blue and the drawing
 can follow. doors.json holds the coastlines (Natural Earth, public domain, simplified) and the icons (Hugeicons).
 
 Classes: t1, t2, t3 = a tint with a line round it; l = a line; f = a fine, lighter line; k = solid blue; kl = a blue line.
@@ -45,55 +45,79 @@ def p(k, d, at, extra=''):
     return f'<path class="{k}"{length} style="--i:{max(0, min(1, at / 1200)):.2f}"{extra} d="{d}"/>'
 
 
-def g(cls, *paths, n=None, at=None):
-    style = f' style="--n:{n}"' if n is not None else ''
-    move = f' transform="translate({at[0]:g} {at[1]:g})"' if at else ''
-    return f'<g{f" class={chr(34)}{cls}{chr(34)}" if cls else ""}{style}{move}>' + ''.join(paths) + '</g>'
+def g(cls, *paths):
+    return f'<g class="{cls}">' + ''.join(paths) + '</g>'
+
+
+# --- What goes round ------------------------------------------------------------------------------------------
+CX, CY, ORBIT, RIM, CORNER = 600, 330, 268, 212, 90  # js/doors.js has the same numbers
+
+
+def on_circle(s):
+    """Where a symbol is after s along the track, clockwise from the top: x, y, and the angle of its line to the middle."""
+    a = s / ORBIT
+    return CX + ORBIT * math.sin(a), CY - ORBIT * math.cos(a), math.degrees(a)
+
+
+def on_square(s):
+    """The same on a square with round corners."""
+    half, quarter = ORBIT - CORNER, 2 * (ORBIT - CORNER) + math.pi * CORNER / 2
+    k, v = divmod((s + half) % (4 * quarter), quarter)
+    f = max(0, (v - 2 * half) / CORNER)
+    x, y = (v - half, -ORBIT) if not f else (half + CORNER * math.sin(f), -(half + CORNER * math.cos(f)))
+    for _ in range(int(k)):
+        x, y = -y, x
+    return CX + x, CY + y, math.degrees(f) + 90 * k
+
+
+def symbols(where, length, frame, keys):
+    """Each symbol twice, so about five are always in view. A line ties each one to the thing in the middle."""
+    out, n = '', len(keys) * 2
+    for i in range(n):
+        x, y, a = where(length * i / n)
+        icon = ''.join(p('kl', d, x) for d in DATA['icons'][keys[i % len(keys)]])
+        out += (f'<g class="orb" transform="translate({x:.1f} {y:.1f})"><g transform="rotate({a:.1f})">'
+                + p('l', f'M0 20V{ORBIT-RIM}', x) + p('k', disc(0, ORBIT - RIM, 4), x) + '</g>'
+                + p('t1', frame, x) + f'<g transform="translate(-14.4 -14.4) scale(1.2)">{icon}</g></g>')
+    return out
+
+
+def tracks(shape, dots):
+    """Wide, faint bands to the sides of the card, the dotted track, and an outer line that goes the other way.
+    pathLength is a whole number of dashes, so there is no seam where the line meets itself."""
+    bands = ''.join(f'<path class="ring" d="{shape(q)}"/>' for q in (660, 540, 420, 320))
+    return g('mx-scene__far', bands), f'<path class="mv-orbit" pathLength="{dots*11}" d="{shape(ORBIT)}"/><path class="mv-arc" pathLength="2100" d="{shape(312)}"/>'
 
 
 # --- Businesses and Government ---------------------------------------------------------------------------
-# Each symbol stands on (0, 0), about 70 wide.
-def shop(x):
-    aw = lambda i: f'M{-36+i*12} -40h12v11a6 6 0 0 1 -12 0z'
-    return (p('t1', top(-31, -40, 62, 40, 3), x) + p('k', ''.join(aw(i) for i in (0, 2, 4)), x) + p('t1', ''.join(aw(i) for i in (1, 3, 5)), x)
-            + p('l', 'M-36 -40L-31 -52H31L36 -40z', x) + p('t3', top(8, -21, 15, 21, 3), x) + p('l', rr(-23, -20, 23, 12, 2), x))
+def square(q):
+    """A square round the middle, q from it, its corners round enough to run beside the track."""
+    c = max(34, CORNER + q - ORBIT)
+    h = q - c
+    return f'M{CX} {CY-q}h{h}' + ''.join(f'a{c} {c} 0 0 1 {dx*c} {dy*c}{t}' for dx, dy, t in ((1, 1, f'v{2*h}'), (-1, 1, f'h{-2*h}'), (-1, -1, f'v{-2*h}'), (1, -1, f'h{h}'))) + 'z'
 
 
-def briefcase(x):
-    return (p('l', 'M-13 -44v-6q0 -6 6 -6h14q6 0 6 6v6', x) + p('t1', rr(-34, -44, 68, 44, 7), x)
-            + p('l', 'M-34 -27Q0 -12 34 -27', x) + p('k', rr(-6, -25, 12, 10, 3), x))
-
-
-def people(x):
-    side = lambda s: p('t2', disc(s * 25, -38, 7.5), x) + p('t2', f'M{s*25-14} 0v-10a14 14 0 0 1 28 0v10z', x)
-    heart = 'M0 -7C-9 -13 -9 -21 -4 -21C-2 -21 -1 -20 0 -18.500C1 -20 2 -21 4 -21C9 -21 9 -13 0 -7z'
-    return side(-1) + side(1) + p('t1', disc(0, -49, 10), x) + p('t1', 'M-20 0v-14a20 20 0 0 1 40 0v14z', x) + p('k', heart, x)
-
-
-def government(x):
-    cols = ''.join(rr(v, -38, 7, 28, 1.5) for v in (-29, -15.5, -2, 11.5, 25))
-    return (p('t1', rr(-40, -6, 80, 6, 2) + rr(-35, -11, 70, 5, 2), x) + p('t1', cols, x) + p('t1', rr(-37, -44, 74, 6, 2), x)
-            + p('t2', 'M-38 -44L-3 -63q3 -1.600 6 0L38 -44z', x) + p('k', disc(0, -52, 3.6), x))
+def building():
+    """A public building: steps, columns, a pediment with a clock."""
+    m = CX
+    out = p('t2', f'M{m-164} 206L{m-7} 146q7 -3 14 0L{m+164} 206z', 440) + p('t1', rr(m - 170, 206, 340, 11, 4) + rr(m - 156, 217, 312, 9, 2), 430)
+    out += ''.join(p('t1', rr(m + v - 13, 226, 26, 7, 2) + rr(m + v - 9, 233, 18, 56, 1), m + v) + f'<path class="col" style="--n:{n}" d="{rr(m+v-8.4, 233.6, 16.8, 54.8, 1)}"/>'
+                   for n, v in enumerate((-138, -90, -46, 46, 90, 138)))
+    out += p('t3', top(m - 20, 240, 40, 49, 20), 600) + p('l', f'M{m} 240v49', 600)
+    out += p('t1', rr(m - 166, 289, 332, 9, 3) + rr(m - 180, 298, 360, 40, 3), 420)
+    out += p('t1', disc(m, 181, 17), 600) + p('l', f'M{m} 181h7', 600) + f'<g class="hand">{p("kl", f"M{m} 181v-11", 600)}</g>'
+    return out
 
 
 def business():
-    grid = p('f', ''.join(f'M-10 {y}h1220' for y in (60, 120, 180, 240)), 0)
-    bars, w, step = '', 122, 150
-    # From the far left to the far right; only the four in the middle carry a symbol.
-    for n, (h, tint, thing) in enumerate(((22, 't1', None), (38, 't1', None), (62, 't1', shop), (98, 't2', briefcase), (134, 't2', people),
-                                          (170, 't3', government), (206, 't2', None), (236, 't1', None))):
-        mid = 68 + n * step
-        body = p(tint if thing else tint + ' soft', top(mid - w / 2, 300 - h, w, h + 40, 9), mid)
-        if thing:
-            body += g('', thing(mid), at=(mid, 300 - h))
-        bars += g('mv-grow', g('mv-float', body, n=n), n=n)
-    line = 'M296 184C480 158 640 82 878 16'
-    growth = p('kl', line, 300) + p('kl', 'M856 9L880 15.500L866 36', 880) + f'<path class="mv-run" d="{line}"/>'
-    return g('mx-scene__far', grid) + bars + growth
+    far, track = tracks(square, 181)
+    plate = p('t1', square(RIM), 390)
+    length = 8 * (ORBIT - CORNER) + 2 * math.pi * CORNER
+    return far + track + plate + building() + g('orbs orbs--square', symbols(on_square, length, rr(-25, -25, 50, 50, 12), ('shop', 'briefcase', 'office', 'nonprofit', 'growth')))
 
 
 # --- International Development -----------------------------------------------------------------------------
-CX, CY, R, TILT, START = 600, 330, 212, -20, 18  # js/doors.js has the same numbers
+R, TILT, START = RIM, -20, 18  # js/doors.js has the same numbers
 
 
 def globe_land(lon0):
@@ -178,20 +202,10 @@ def parallels():
 
 
 def development():
-    # Wide, faint rings fill the card to its sides.
-    rings = ''.join(f'<path class="ring" d="{disc(CX, CY, q)}"/>' for q in (660, 540, 420, 320))
+    far, track = tracks(lambda q: f'M{CX} {CY-q}a{q} {q} 0 0 1 0 {2*q}a{q} {q} 0 0 1 0 {-2*q}z', 153)
     ball = p('t1', disc(CX, CY, R), 390) + p('f globe__lines', meridians(START), 420) + p('f', parallels(), 400)
     ball += p('t3 globe__land', globe_land(START), 430) + p('l', disc(CX, CY, R), 390)
-    orbit, out = 268, ''
-    for n, (key, a) in enumerate((('health', -66), ('education', -33), ('water', 0), ('farming', 33), ('community', 66))):
-        s, c = math.sin(math.radians(a)), -math.cos(math.radians(a))
-        x, y = CX + s * orbit, CY + c * orbit
-        spoke = f'M{CX+s*R:.1f} {CY+c*R:.1f}L{CX+s*(orbit-26):.1f} {CY+c*(orbit-26):.1f}'
-        icon = ''.join(p('kl', d, x) for d in DATA['icons'][key])
-        out += p('l', spoke, x) + p('k', disc(round(CX + s * R, 1), round(CY + c * R, 1), 4), x)
-        out += g('mv-grow', g('mv-float', p('t1', disc(round(x, 1), round(y, 1), 26), x) + f'<g transform="translate({x-14.4:.1f} {y-14.4:.1f}) scale(1.2)">{icon}</g>', n=n), n=n + 2)
-    path = f'M{CX-orbit} {CY}A{orbit} {orbit} 0 0 1 {CX+orbit} {CY}'
-    return g('mx-scene__far', rings) + f'<path class="mv-orbit" d="{path}"/>' + ball + out
+    return far + track + ball + g('orbs', symbols(on_circle, 2 * math.pi * ORBIT, disc(0, 0, 26), ('health', 'education', 'water', 'farming', 'community')))
 
 
 def svg(body):
