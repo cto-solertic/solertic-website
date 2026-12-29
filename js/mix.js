@@ -310,17 +310,10 @@
   // Why Solertic: four columns on one screen. On phones they are sheets, one open at a time (css/mix.css): each one waits
   // at the bottom with only its name showing, and slides up over the one before it with the scroll. Only
   // transforms change. Pressing a name opens that sheet.
-  const deck = $('.mx-why') && { el: $('.mx-why'), stage: $('.mx-why__stage'), track: $('.mx-why__track'), cards: $$('.mx-why__item'), at: [], on: -1, live: false, run: null, paused: false };
+  const deck = $('.mx-why') && { el: $('.mx-why'), stage: $('.mx-why__stage'), track: $('.mx-why__track'), cards: $$('.mx-why__item'), at: [], on: -1, live: false, seen: false };
   if (deck) {
-    deck.el.classList.add('is-moving-art');
+    deck.el.classList.add('is-drawing');
     deck.cards.forEach((c, j) => $('.mx-why__tab', c).addEventListener('click', () => pager.toStep(deck.el, j)));
-    const b = $('.mx-why__pause', deck.el);
-    b.addEventListener('click', () => {
-      deck.paused = !deck.paused;
-      b.setAttribute('aria-pressed', String(deck.paused));
-      b.setAttribute('aria-label', deck.paused ? 'Play the drawings' : 'Pause the drawings');
-      deck.el.classList.toggle('is-paused', deck.paused);
-    });
   }
   // The two doors: the dot rests as their title's full stop and fills the door under the pointer.
   const doorStop = $('.mx-doors__stop'), doors = $$('.mx-door');
@@ -607,11 +600,8 @@
         deck.cards.forEach((c, j) => { c.classList.toggle('is-on', j === on); $('.mx-why__tab', c).setAttribute('aria-current', j === on ? 'step' : 'false'); });
       }
     }
-    // The drawings start, and keep moving, only while the section is in view.
-    if (deck) {
-      const run = sy > deck.pin.start - vh * 0.45 && sy < deck.pin.end + vh * 0.6;
-      if (run !== deck.run) { deck.run = run; deck.el.classList.toggle('is-running', run); if (run) deck.el.classList.add('is-seen'); }
-    }
+    // The drawings draw themselves in the first time the section is in view.
+    if (deck && !deck.seen && sy > deck.pin.start - vh * 0.45) { deck.seen = true; deck.el.classList.add('is-seen'); }
 
     if (L.gal) {
       const p = clamp01((sy - L.gal.start) / (L.gal.end - L.gal.start));

@@ -525,42 +525,29 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--blue); color: var(
 .mx-why__stage { box-sizing: border-box; min-height: 100svh; display: flex; flex-direction: column; padding-top: var(--s-top); }
 .mx-why__stage > .ed-wrap { position: relative; }
 .mx-why__track { --pad: clamp(18px, 2.1vw, 40px); flex: 1; min-height: 0; display: grid; grid-template-columns: calc(25% + (var(--edge) - var(--pad)) * 0.75) repeat(3, minmax(0, 1fr)); }
-.mx-why__item { min-height: 0; overflow: hidden; background: var(--bg); color: var(--line); --k: var(--blue); --on-k: var(--white); --line: var(--navy); }
-.mx-why__item--team { --bg: #edf5ff; --t1: #f8fbff; --t2: #d3e9ff; --t3: #b0d8ff; }
-.mx-why__item--scope { --bg: #bfe2ff; --t1: #e8f5ff; --t2: #a6d6ff; --t3: #8ec9ff; }
-.mx-why__item--proof { --bg: var(--blue); --line: var(--white); --k: var(--white); --on-k: var(--blue); --t1: #1c69ea; --t2: #2f78ee; --t3: #4388f1; }
-.mx-why__item--handover { --bg: var(--navy); --line: var(--white); --k: #2f78ee; --t1: #1a3263; --t2: #142a57; --t3: #2c4c86; }
+.mx-why__item { min-height: 0; overflow: hidden; }
+.mx-why__item--team { background: #edf5ff; color: var(--navy); }
+.mx-why__item--scope { background: #bfe2ff; color: var(--navy); }
+.mx-why__item--proof { background: var(--blue); color: var(--white); }
+.mx-why__item--handover { background: var(--navy); color: var(--white); }
 .mx-why__tab { display: none; }
 .mx-why__body { box-sizing: border-box; height: 100%; padding: clamp(18px, 4.2svh, 48px) var(--pad) clamp(18px, 5svh, 56px); display: grid; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); gap: clamp(10px, 2.2svh, 22px); }
 .mx-why__item--team .mx-why__body { padding-left: var(--edge); }  /* on the logo's left edge */
 .mx-why__item h3 { min-height: 2.2em; font: 500 min(var(--fs-h2), 2.15vw, 5svh) / 1.1 var(--font-title); letter-spacing: -0.015em; }
 .mx-why__text { min-height: 7.25em; font: 300 min(var(--fs-small), 2.5svh) / 1.45 var(--font-text); max-width: 34ch; text-wrap: pretty; }
 @media (max-width: 1240px) and (min-width: 761px) { .mx-why__text { font-size: min(1rem, 2.5svh); min-height: 8.7em; } }
-.mx-why__art { grid-area: 3 / 1; display: block; width: 100%; height: 0; min-height: 100%;  /* never makes its column taller */ overflow: visible; }
-.mx-why__pause { right: 0; } .mx-why__pause:not(:focus-visible) { opacity: 0; pointer-events: none; }
-.mx-why:not(.is-moving-art) .mx-why__pause { display: none; }
+.mx-why__art { grid-area: 3 / 1; align-self: end; display: block; width: clamp(104px, min(12vw, 23svh), 220px); height: auto; overflow: visible; }
 @media (max-width: 1000px) and (min-width: 761px) and (orientation: portrait) {
   .mx-why__track { --pad: var(--edge); grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
   .mx-why__item h3 { font-size: 1.75rem; min-height: 0; } .mx-why__item h3 br { display: none; } .mx-why__text { min-height: 0; }
 }
 
-/* The drawings. */
-.mx-why__art path { fill: none; stroke: var(--line); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
-.mx-why__art .t1 { fill: var(--t1); } .mx-why__art .t2 { fill: var(--t2); } .mx-why__art .t3 { fill: var(--t3); }
-.mx-why__art .d { stroke-opacity: 0.5; stroke-width: 1.2; } .mx-why__art--handover path { stroke-width: 1.8; }
-.mx-why__art .k { fill: var(--k); stroke: none; }
-.mx-why__art .kl { stroke: var(--k); stroke-width: 2; }
-.mx-why__art .c { stroke: var(--on-k); stroke-width: 2.2; } .mx-why__art .c--fill { fill: var(--on-k); stroke: none; }
-.mx-why__art .glass { fill: var(--t3); fill-opacity: 0.4; stroke: none; }
-.mx-why__art text { fill: var(--line); font: 500 20px var(--font-title); letter-spacing: -0.01em; }
-.mx-why__art .s { font-size: 15.5px; } .mx-why__art--handover text { font-size: 25px; }
-.mx-why__art .big { fill: var(--on-k); font-size: 30px; }
-.mx-why__art .fly { stroke: var(--k); stroke-width: 11; stroke-dasharray: 0.001 2; stroke-dashoffset: 0.001; opacity: 0; }
+/* The drawings: a few strokes in the color of the words (source/build_why.py). */
+.mx-why__art path { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
 
 @media (max-width: 760px) {
   .mx-why__track { --pad: var(--edge); grid-template: none / minmax(0, 1fr); }
   .mx-why__item h3, .mx-why__text { min-height: 0; } .mx-why__item h3 { font-size: var(--fs-h2); } .mx-why__item h3 br { display: none; } .mx-why__text { font-size: var(--fs-small); max-width: 40ch; }
-  .mx-why__art { height: 300px; min-height: 0; }
   /* One open at a time: the names lie under each other, and the open one keeps its name as its title. */
   .mx-why.is-deck { height: calc(100svh + 3 * 40svh); }
   .is-deck .mx-why__stage { position: sticky; top: 0; height: 100svh; min-height: 0; overflow: hidden; }
@@ -572,32 +559,14 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--blue); color: var(
   .is-deck .mx-why__item h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .is-deck .mx-why__body { padding: calc(var(--tab) + 2px) var(--edge) clamp(16px, 3svh, 32px); grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: clamp(12px, 2.6svh, 28px); opacity: 0; transition: opacity 0.2s ease; }
   .is-deck .is-on .mx-why__body { opacity: 1; transition: opacity 0.35s ease 0.08s; }
-  .is-deck .mx-why__text { font-size: clamp(15px, 2.2svh, 18px); } .is-deck .mx-why__art { grid-area: 2 / 1; height: 100%; max-height: 340px; }
+  .is-deck .mx-why__text { font-size: clamp(15px, 2.2svh, 18px); } .is-deck .mx-why__art { grid-area: 2 / 1; width: min(44vw, 24svh); }
 }
 
-/* They draw themselves in the first time they are seen (on phones, the first time their sheet opens)... */
-.is-moving-art .mx-why__art path:not(.fly, .glass) { stroke-dasharray: 1; stroke-dashoffset: 1; fill-opacity: 0; }
-.is-moving-art .mx-why__art text { opacity: 0; }
-.is-seen:not(.is-deck) .mx-why__art path:not(.fly, .glass), .is-seen.is-deck .is-on .mx-why__art path:not(.fly, .glass) { animation: why-line 0.7s cubic-bezier(0.5, 0, 0.1, 1) calc(var(--i) * 50ms + 0.15s) both, why-tint 0.5s ease calc(var(--i) * 50ms + 0.4s) both; }
-.is-seen:not(.is-deck) .mx-why__art text, .is-seen.is-deck .is-on .mx-why__art text { animation: why-text 0.5s ease calc(var(--i) * 50ms + 0.35s) both; }
-@keyframes why-line { to { stroke-dashoffset: 0; } }
-@keyframes why-tint { to { fill-opacity: 1; } }
-@keyframes why-text { from { opacity: 0; } to { opacity: 1; } }
-
-/* ...then one thing in each keeps moving, slowly. */
-.is-running .fly { animation: why-fly 9.6s cubic-bezier(0.45, 0, 0.4, 1) calc(var(--i) * 2.4s + 1.6s) infinite; }
-.is-running .fly--out { animation: why-out 2.4s cubic-bezier(0.45, 0, 0.4, 1) 1.6s infinite; }
-@keyframes why-fly { 0% { opacity: 1; stroke-dashoffset: 0; } 14% { opacity: 1; stroke-dashoffset: -0.9; } 16%, 100% { opacity: 0; stroke-dashoffset: -0.95; } }
-@keyframes why-out { 0%, 58% { opacity: 0; stroke-dashoffset: 0; } 64% { opacity: 1; } 86% { opacity: 1; stroke-dashoffset: -0.9; } 92%, 100% { opacity: 0; stroke-dashoffset: -0.95; } }
-.mx-why__art .price { transform-box: fill-box; transform-origin: center; }
-.is-running .price { animation: why-price 7s ease-in-out 1.6s infinite; }
-@keyframes why-price { 0%, 70%, 90%, 100% { transform: none; } 80% { transform: scale(1.05); } }
-.is-running .search { animation: why-search 11s cubic-bezier(0.6, 0, 0.2, 1) 1.6s infinite; }
-@keyframes why-search { 0%, 20%, 100% { transform: none; } 32%, 52% { transform: translate(-22px, 56px); } 64%, 86% { transform: translate(8px, 112px); } }
-.mx-why__art .key { transform-box: view-box; transform-origin: 0 0; }
-.is-running .key { animation: why-key 8s cubic-bezier(0.6, 0, 0.2, 1) 1.8s infinite; }
-@keyframes why-key { 0%, 30%, 90%, 100% { transform: none; } 48%, 72% { transform: rotate(90deg); } }
-.is-paused .mx-why__art * { animation-play-state: paused !important; }
+/* They draw themselves in once, the first time they are seen (on phones, the first time their sheet opens).
+   js/mix.js adds is-drawing. (No vector-effect on the lines: it breaks the dashes that draw them.) */
+.is-drawing .mx-why__art path { stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; }
+.is-seen:not(.is-deck) .mx-why__art path, .is-seen.is-deck .is-on .mx-why__art path { animation: why-line 0.9s cubic-bezier(0.5, 0, 0.1, 1) calc(var(--i) * 90ms + 0.15s) both; }
+@keyframes why-line { 0% { stroke-dashoffset: 1; opacity: 0; } 5% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
 .mx-art { overflow: visible; }
 .mx-art path { fill: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: butt; stroke-linejoin: miter; }
 .mx-art path.fill { fill: var(--blue); stroke: none; }
