@@ -10,7 +10,7 @@
    ========================================================================== */
 
 :root {
-  --ed-mark-w: clamp(112px, 9vw, 140px);        /* the wordmark in the header */
+  --ed-mark-w: clamp(96px, 7.4vw, 108px);       /* the wordmark in the header */
   --ed-head-h: 72px;
   --ed-pad: clamp(14px, 1.6vw, 24px);           /* around the big wordmark */
   --ed-big-w: calc(100vw - 2 * var(--edge));    /* the wordmark at full width */
