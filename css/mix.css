@@ -368,27 +368,25 @@ html:is(.tone-dark, .tone-black) .ed-nav a[aria-current="page"]:not(.ed-nav__cta
   color: var(--navy); text-decoration: none;
 }
 .mx-door > :not(.mx-door__letter) { position: relative; z-index: 1; }
-.mx-door--business::before { content: ""; position: absolute; inset: 0; background: linear-gradient(200deg, #a9d9ff, #cde9ff 50%, #eaf6ff); transition: opacity 0.3s ease; }
-.mx-door--development { margin-left: -1px; background: var(--blue); color: var(--white); transition: background-color 0.35s ease; }
+.mx-door::before { content: ""; position: absolute; inset: 0; background: linear-gradient(200deg, #a9d9ff, #cde9ff 50%, #eaf6ff); transition: opacity 0.3s ease; }
+.mx-door--development { margin-left: -1px; }
 .mx-door__name { font: 500 min(clamp(2.2rem, 1rem + 3.4vw, 4.25rem), 11.5cqi) / 1.02 var(--font-title); letter-spacing: -0.03em; white-space: nowrap; }
 .mx-door__text { margin-top: clamp(14px, 1.5vw, 22px); font: 300 var(--fs-small) / 1.45 var(--font-text); max-width: 34ch; }
 .mx-door__meta { margin-top: auto; align-self: flex-start; display: flex; gap: 10px; align-items: center; min-height: 48px; padding: 0 18px; border-radius: var(--radius-control); background: var(--white); color: var(--navy); font: 400 var(--fs-small) / 1.2 var(--font-title); }
 .mx-door__arrow { font-size: 1.2em; transition: translate 0.35s var(--ease-out); }
 .mx-door__letter { position: absolute; right: -5%; bottom: -12%; height: 74%; width: auto; color: var(--blue); pointer-events: none; transition: translate 0.8s var(--ease-out), color 0.16s ease; }
-.mx-door--development .mx-door__letter { height: 62%; color: var(--white); }
+.mx-door--development .mx-door__letter { height: 62%; }
 .mx-door:focus-visible { outline: 3px solid var(--white); outline-offset: -8px; }
 /* Without the engine the sky half turns blue itself; with it, the dot fills it. */
 @media (hover: hover) and (pointer: fine) {
   .mx-door:hover .mx-door__arrow { translate: 6px 0; }
   .mx-live .mx-door:hover .mx-door__letter { translate: 0 -5%; }
-  .mx-door--development:hover { background: var(--navy); }
-  html:not(.mx-live) .mx-door--business:hover::before { opacity: 0; }
-  html:not(.mx-live) .mx-door--business:hover { background: var(--blue); color: var(--white); }
+  html:not(.mx-live) .mx-door:hover::before { opacity: 0; }
+  html:not(.mx-live) .mx-door:hover { background: var(--blue); color: var(--white); }
 }
-.mx-door--development:focus-visible { background: var(--navy); }
-.mx-door--business.is-filled::before, html:not(.mx-live) .mx-door--business:focus-visible::before { opacity: 0; }
-html:not(.mx-live) .mx-door--business:focus-visible { background: var(--blue); color: var(--white); }
-.mx-door--business:has(.on-dot) .mx-door__letter, html:not(.mx-live) .mx-door--business:is(:hover, :focus-visible) .mx-door__letter { color: var(--white); }
+.mx-door.is-filled::before, html:not(.mx-live) .mx-door:focus-visible::before { opacity: 0; }
+html:not(.mx-live) .mx-door:focus-visible { background: var(--blue); color: var(--white); }
+.mx-door:has(.on-dot) .mx-door__letter, html:not(.mx-live) .mx-door:is(:hover, :focus-visible) .mx-door__letter { color: var(--white); }
 @media (max-width: 760px) { .mx-doors__grid { grid-template-columns: 1fr; } .mx-door { min-height: 440px; padding-bottom: 32px; } .mx-door--development { margin-left: 0; } .mx-door__letter { height: 60%; } .mx-door--development .mx-door__letter { height: 40%; right: -8%; } }
 
 /* From the studio: each card links to its case study, with the project's name under it. */
@@ -673,10 +671,6 @@ html:not(.has-wall) :is(.mx-wall__bar, .mx-wall__hint), html:not(.mx-live) .mx-w
   /* What We Do on phones: the row of service names moves down under the intro line. */
   .mx-home.mx-live #services { --svc-top: calc(var(--ed-head-h) + 132px); }
 }
-
-/* Review H5: a quiet line of named clients (with their written permission), above We Work With. */
-.mx-proof { margin: 0 0 clamp(40px, 5vw, 72px);
-  font: 400 var(--fs-small) / 1.5 var(--font-title); color: var(--text-muted); max-width: 70ch; }
 
 /* The homepage glides through its opening itself: no pull-to-refresh or bounce at the edges on phones
    (in-app browsers such as the Google app refreshed and scrolled at the same time). */

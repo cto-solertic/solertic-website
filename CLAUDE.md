@@ -54,9 +54,13 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
   next step of What We Do, How We Work and (phones) Why Solertic. Layouts are in `css/screens.css`; the pages are `L.pages`
   in `js/mix.js`. A section must stay exactly one screen tall (check 1280x640, 1024x768, 768x1024 and 390x664 too).
   Reduced motion and phones held sideways scroll normally.
+- What We Do: pictures fill the right half of the screen, edge to edge and top to bottom, with a little sky under the menu;
+  the services are on the left, well apart. On phones the pictures sit under the names.
 - The wall's columns stay about 4 to a desktop screen, so no picture is enlarged and blurry.
-- We Work With is two halves, edge to edge: sky with a big blue s, blue with a big white r. Pointed at, the dot
-  fills the sky half and the blue half goes navy.
+- We Work With is two halves, edge to edge, both on the same sky with a big blue letter (s, r). Pointed at, a half fills
+  with the dot's blue and its words and letter turn white.
+- From Solertic is two rows that go round, the top one right and the bottom one left (`source/build_gallery.py`, `js/mix.js`).
+  They stop under the pointer and with the pause button.
 - Every page but Contact ends with the same closing section (`CLOSING` in `source/seo.py`).
 - Change only the section that was asked about; ask before redesigning anything else.
 

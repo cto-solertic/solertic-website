@@ -236,6 +236,54 @@
     }
   });
 
+  // From Solertic: two rows that go round, the top one to the right and the bottom one to the left. Each row
+  // is followed by a copy of itself and moves by exactly its own width. They stop under the pointer, while a
+  // piece has the keyboard's focus, off screen, and with the pause button (WCAG 2.2.2).
+  const works = $('.mx-home .mx-works');
+  if (works) {
+    const button = $('.mx-works__pause', works), held = new Set(['away']);
+    const loops = $$('.mx-works__row', works).map(row => {
+      const own = [...row.children];
+      for (const li of own) {
+        const copy = li.cloneNode(true), a = $('a', copy);
+        copy.setAttribute('aria-hidden', 'true'); a.tabIndex = -1; $('img', copy).alt = '';
+        row.append(copy);
+      }
+      row.classList.add('is-moving');
+      const right = row.dataset.way === 'right', ends = ['translate3d(0, 0, 0)', 'translate3d(-50%, 0, 0)'];
+      const move = row.animate({ transform: right ? ends.reverse() : ends }, { duration: own.length * (innerWidth < 761 ? 7500 : 8500), iterations: Infinity });
+      return { row, right, own, move };
+    });
+    const hold = (why, yes) => {
+      held[yes ? 'add' : 'delete'](why);
+      for (const l of loops) if (held.size) l.move.pause(); else l.move.play();
+    };
+    hold('away', true);
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) for (const im of $$('img', works)) im.loading = 'eager'; // before they slide in
+      hold('away', !e.isIntersecting);
+    }, { rootMargin: '30%' }).observe(works);
+    const grid = $('.mx-works__grid', works);
+    grid.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold('pointer', true); });
+    grid.addEventListener('pointerleave', () => hold('pointer', false));
+    grid.addEventListener('focusin', e => {
+      if (!e.target.matches(':focus-visible')) return;
+      hold('focus', true);
+      // Bring the piece to the logo's left edge.
+      const l = loops.find(l => l.row.contains(e.target)), li = e.target.closest('li'), half = l.row.scrollWidth / 2;
+      const edge = works.firstElementChild.getBoundingClientRect().left;
+      const share = Math.max(0, li.offsetLeft - l.own[0].offsetLeft - edge) / half, time = l.move.effect.getTiming().duration;
+      l.move.currentTime = Math.min((l.right ? 1 - share : share) * time, time - 1);
+    });
+    grid.addEventListener('focusout', () => hold('focus', false));
+    button.addEventListener('click', () => {
+      const off = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(off));
+      button.setAttribute('aria-label', off ? 'Play the moving rows' : 'Pause the moving rows');
+      hold('button', off);
+    });
+  }
+
   const mark = $('.ed-mark'), nav = $('.ed-nav'), band = $('.mx-band');
   const hero = $('.mx-hero'), panel = $('.mx-hero__panel');
   const aboutMark = $('.ed-about__mark');
@@ -261,7 +309,7 @@
   const deck = $('.mx-why') && { el: $('.mx-why'), stage: $('.mx-why .ed-wrap'), cards: $$('.mx-why__item'), count: $('.mx-why__count b'), on: -1, live: false };
   // The two doors: the dot rests as their title's full stop and fills the door under the pointer.
   const doorStop = $('.mx-doors__stop'), doors = $$('.mx-door');
-  let doorOn = null, doorLast = null, doorK = 0;
+  let doorOn = null, doorLast = null, doorK = 0, doorX = null;
   const gallery = $('.ed-gallery');
   const items = $$('.ed-gallery__items li').map(el => {
     const d = parseFloat(el.style.getPropertyValue('--d')) || 1;
@@ -557,13 +605,22 @@
     if (Math.abs(goal - doorK) < 0.001) doorK = goal;
     const dk = doorK;
     const dd = L.doors && L.doors.find(d => d.el === (doorOn || doorLast));
+    if (!dd || dk < 0.02) doorX = null;
+    let sliding = false;
     if (dd && dk > 0) {
       const e = inOut(dk);
       const target = { x: dd.x, y: dd.top - y, w: dd.w, h: dd.h, r: dd.r };
+      // From one half straight to the other, the blue slides across (side by side, or stacked on phones).
+      doorX ||= { x: target.x, y: dd.top };
+      const go = dt ? 1 - Math.exp(-dt / 0.08) : 1;
+      doorX.x += (target.x - doorX.x) * go; doorX.y += (dd.top - doorX.y) * go;
+      sliding = Math.abs(target.x - doorX.x) + Math.abs(dd.top - doorX.y) > 0.5;
+      if (!sliding) doorX = { x: target.x, y: dd.top };
+      target.x = doorX.x; target.y = doorX.y - y;
       Object.assign(rc, mixRect(rc, target, e));
     }
     paint(rc);
-    const settling = goal !== doorK;
+    const settling = goal !== doorK || sliding;
     const above = small && !(dd && dk > 0.02);
     if (above !== isAbove) { dot.style.zIndex = above ? 3 : ''; isAbove = above; }
     const off = (L.offs || []).some(o => sy > o.a && sy < o.b);
@@ -600,7 +657,9 @@
       html.classList.toggle('tone-blue', t === 'blue');
       tone = t;
     }
-    html.classList.toggle('mx-head-solid', y >= L.hero.len - 1);
+    // What We Do on wide screens: its pictures reach the top edge, under a little sky, so no bar there either.
+    const svc = rolls[0], open = svc && svc.el.id === 'services' && !svc.flat && y >= svc.pin.start - 2 && y <= svc.pin.end + 2;
+    html.classList.toggle('mx-head-solid', y >= L.hero.len - 1 && !open);
     let idx = 0;
     for (let i = 0; i < L.places.length; i++) if (L.places[i].top - y <= vh * 0.5) idx = i;
     if (idx !== place) {
@@ -734,8 +793,8 @@
 
   function start() {
     remeasure();
-    // The International Development half is blue already, so it goes navy by itself (css/mix.css).
-    for (const d of doors.filter(d => !d.matches('.mx-door--development'))) {
+    // Either half fills with the dot's blue while it is pointed at (css/mix.css).
+    for (const d of doors) {
       const on = () => { doorOn = d; doorLast = d; d.classList.add('is-filled'); request(); };
       const off = () => { if (doorOn === d) doorOn = null; d.classList.remove('is-filled'); request(); };
       d.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') on(); });
