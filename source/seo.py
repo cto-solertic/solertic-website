@@ -240,16 +240,35 @@ def analytics(f):
     f.write_text(s)
 
 
-# Review G3, X6: the legal name and the Privacy and How We Use AI pages in every footer.
-def legal_footer(f):
+# Review G3, X6: every page's footer, in columns: the address with the legal name under it, the links, then the email.
+FOOT_LINKS = [
+    [('about', 'About'), ('work', 'Work'), ('contact', 'Contact')],
+    [('business/', 'Businesses and Government'), ('development/', 'International Development'), ('#services', 'Services')],
+    [('privacy', 'Privacy'), ('ai-use', 'How We Use AI')],
+]
+
+
+def footer(f):
     s = f.read_text()
-    s = re.sub(r'\s*<p class="ft__line">.*?</p>', '', s, flags=re.S)  # the repeated tagline: removed on request
     m = re.search(r'<link rel="icon" href="([^"]*)img/logomark\.svg"', s)
     b = m.group(1) if m else ''
-    s = re.sub(r'<p class="ft__copy">[^<]*</p>', '<p class="ft__copy">© 2026 Solertic Inc.</p>', s)
-    s = re.sub(r'<a href="[^"]*privacy">Privacy</a><a href="[^"]*ai-use">How We Use AI</a>', '', s)
-    s = re.sub(r'(<nav class="ft__nav" aria-label="Footer">.*?)(\s*</nav>)',
-               lambda m2: m2.group(1) + f'<a href="{b}privacy">Privacy</a><a href="{b}ai-use">How We Use AI</a>' + m2.group(2), s, count=1, flags=re.S)
+    home = f == ROOT / 'index.html'
+    href = lambda to: (to if home else (b or './') + to) if to[0] == '#' else b + to
+    cols = '\n'.join('      <div class="ft__col">' + ''.join(f'<a href="{href(to)}">{name}</a>' for to, name in col) + '</div>' for col in FOOT_LINKS)
+    end = re.search(r'<a class="ft__end".*?</a>', s, re.S).group(0)
+    row = f'''<div class="ft__row">
+    <div class="ft__who">
+      <p class="ft__addr">100 King Street West, Suite 5700,<br>Toronto, ON M5X 1C7, Canada.</p>
+      <p class="ft__copy">© 2026 Solertic Inc.</p>
+    </div>
+    <nav class="ft__nav" aria-label="Footer">
+{cols}
+    </nav>
+    <div class="ft__col ft__more"><a href="mailto:hello@solertic.com">hello@solertic.com</a>{end}</div>
+  </div>
+  '''
+    s, n = re.subn(r'<div class="ft__row">.*?(?=<div class="ed-footer__mark)', lambda _: row, s, count=1, flags=re.S)
+    assert n == 1, f
     f.write_text(s)
 
 
@@ -306,7 +325,7 @@ def run():
         hide_links(ROOT / page)
         quote_button(ROOT / page)
         closing(ROOT / page, page)
-        legal_footer(ROOT / page)
+        footer(ROOT / page)
         analytics(ROOT / page)
         version_assets(ROOT / page)
 

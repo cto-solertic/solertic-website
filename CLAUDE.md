@@ -70,6 +70,7 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
 - From Solertic is two rows that go round, the top one right and the bottom one left (`source/build_gallery.py`, `js/mix.js`).
   They keep moving under the pointer, and stop with the pause button.
 - Every page but Contact ends with the same closing section (`CLOSING` in `source/seo.py`).
+- The footer has the address with the copyright under it on the left, and the links in columns (`FOOT_LINKS` in `source/seo.py`).
 - The footer fills the whole screen on every page, so at the end the header and footer are one navy, with nothing above them.
 - Change only the section that was asked about; ask before redesigning anything else.
 

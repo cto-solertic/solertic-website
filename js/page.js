@@ -254,7 +254,7 @@
 
   // --- Measure ---------------------------------------------------------------------------------------
   let pager = null, pages = [];
-  let vh = innerHeight, vw = innerWidth, maxScroll = 0, pins = [], stops = [], odoRow = null;
+  let vh = innerHeight, vw = innerWidth, maxScroll = 0, footRest = 0, pins = [], stops = [], odoRow = null;
   const radiusOf = (el, w, h) => {
     const v = getComputedStyle(el).borderTopLeftRadius;
     return v.endsWith('%') ? parseFloat(v) / 100 * Math.min(w, h) : parseFloat(v) || 0;
@@ -263,6 +263,9 @@
   function measure() {
     vh = innerHeight; vw = innerWidth;
     maxScroll = Math.max(0, html.scrollHeight - vh);
+    // Where the scroll rests at the footer. On phones the footer can be a little taller than the screen, by the
+    // room under the wordmark, which nobody needs to scroll to: the dot is home before that.
+    footRest = footMark ? Math.max(0, Math.round(maxScroll - parseFloat(getComputedStyle(footMark).paddingBottom)), Math.min(maxScroll, Math.round(docTop(footMark.parentElement)))) : maxScroll;
     measureTones();
     pins = $$('[data-pin]').map(el => ({ el, start: docTop(el), end: docTop(el) + Math.max(1, el.offsetHeight - vh), stage: $('.pin-stage, .mx-roll__stage', el) }));
     for (const s of scrubs) { s.top = docTop(s.el); s.h = s.el.offsetHeight; s.pin = pins.find(p => p.el.contains(s.el)); }
@@ -302,8 +305,8 @@
       const b = el.getBoundingClientRect();
       if (kind === 'logo') {
         const svg = $('svg', el), sb = svg.getBoundingClientRect();
-        const top = docTop(el) + parseFloat(getComputedStyle(el).paddingTop) - maxScroll;
-        stops.push({ at: maxScroll, pinned: false, rest: wordmarkDot(sb.left, top, sb.width) });
+        const top = docTop(el) + parseFloat(getComputedStyle(el).paddingTop) - footRest;
+        stops.push({ at: footRest, pinned: false, rest: wordmarkDot(sb.left, top, sb.width) });
         continue;
       }
       const pin = pins.find(p => p.el.contains(el));
@@ -367,7 +370,7 @@
       else for (let k = 0; k <= parts; k++) page(top + (parts ? more * k / parts : 0));
     }
     for (let i = 1; i < stops.length; i++) stops[i].at = Math.max(stops[i].at, stops[i - 1].at + 1);
-    if (stops.length) stops[stops.length - 1].at = Math.max(stops[stops.length - 1].at, maxScroll);
+    if (stops.length) stops[stops.length - 1].at = Math.max(stops[stops.length - 1].at, footRest);
     for (let i = stops.length - 2; i >= 0; i--) stops[i].at = Math.min(stops[i].at, stops[i + 1].at - 1);
   }
 

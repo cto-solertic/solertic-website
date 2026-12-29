@@ -270,7 +270,7 @@ html:not(.mx-live) .mx-band { height: 100svh; }
 @media (max-width: 760px) { .mx-more { grid-column: 1; } }
 
 /* --- Footer (the Idea Board footer design) -----------------------------------
-   Navy. One row of links, then the wordmark at full width, edge to edge,
+   Navy. The address, the links in columns, then the wordmark at full width, edge to edge,
    sitting on the bottom edge. The travelling square lands on its i. */
 .ed-footer.ft {
   background: var(--navy); color: var(--white);
@@ -279,34 +279,27 @@ html:not(.mx-live) .mx-band { height: 100svh; }
   box-sizing: border-box; min-height: 100vh; min-height: 100lvh; display: flex; flex-direction: column; justify-content: space-between;
 }
 .ft__row {
-  display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-4) var(--gutter); align-items: baseline;
+  display: flex; gap: var(--space-6) clamp(28px, 4.6vw, 96px); align-items: flex-start;
   flex: none; padding: calc(var(--ed-head-h) + clamp(28px, 6svh, 72px)) var(--edge) 32px;
   font: 400 var(--fs-label) / 1.4 var(--font-text);
 }
-.ft__line { grid-column: 1 / span 7; max-width: 52ch; font: 400 var(--fs-small) / 1.45 var(--font-title); padding-bottom: clamp(40px, 5vw, 72px); }
-.ft__addr { grid-column: 1 / span 8; color: var(--on-navy); padding-bottom: clamp(24px, 6svh, 72px); }
-.ft__copy { grid-column: 1 / span 2; }
-.ft__nav { grid-column: 3 / span 6; display: flex; flex-wrap: wrap; gap: 8px clamp(16px, 1.7vw, 26px); }
-.ft__more { grid-column: 9 / span 3; }
-.ft__end { grid-column: 12; justify-self: end; white-space: nowrap; }
+.ft__who { margin-right: auto; display: grid; gap: 20px; }
+.ft__addr { color: var(--on-navy); }
+.ft__nav { display: flex; gap: inherit; }
+.ft__col { display: grid; gap: 12px; place-items: start; align-content: start; white-space: nowrap; }
 .ft a { min-height: 0; text-decoration: none; transition: color 0.2s ease; }
 @media (hover: hover) and (pointer: fine) { .ft a:hover { color: var(--light-blue); } }
 .ed-footer__mark.ft__mark { background: var(--navy); padding: 0; overflow: hidden; }
 .ft__mark svg { display: block; width: 100%; height: auto; }
 @media (max-width: 900px) {
-  .ft__row { grid-template-columns: 1fr auto; row-gap: var(--space-6); }
-  .ft__line { grid-column: 1 / -1; grid-row: 1; padding-bottom: 0; }
-  .ft__addr { grid-column: 1 / -1; grid-row: 2; padding-bottom: var(--space-6); }
-  .ft__nav { grid-column: 1 / -1; grid-row: 3; flex-direction: column; gap: 10px; font-size: var(--fs-small); }
-  .ft__more { grid-column: 1 / -1; grid-row: 4; }
-  .ft__copy { grid-column: 1; grid-row: 5; }
-  .ft__end { grid-column: 2; grid-row: 5; }
+  .ft__row { flex-wrap: wrap; }
+  .ft__who { width: 100%; }
 }
 @media (max-width: 760px) {
-  .ft__nav { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: max-content; align-items: start; gap: 12px 16px; }
-  .ft__nav a { display: block; height: auto; }
-  .ft__row { row-gap: 20px; }
-  .ft__addr { padding-bottom: 8px; }
+  .ft__row { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 32px 20px; }
+  .ft__col { white-space: normal; }
+  .ft__who { grid-column: 1 / -1; gap: 12px; }
+  .ft__nav { display: contents; }
 }
 
 /* The header over the footer goes navy with it. */

@@ -324,7 +324,7 @@
   const pill = $('.ed-pill'), pillLabel = $('.ed-pill__label'), pillNext = $('.ed-pill__next');
 
   // --- Measure ---------------------------------------------------------------------------
-  let vh = innerHeight, vw = innerWidth, maxScroll = 0;
+  let vh = innerHeight, vw = innerWidth, maxScroll = 0, footRest = 0;
   const L = {};
   let stops = [];
   const docTop = el => el.getBoundingClientRect().top + scrollY;
@@ -345,6 +345,9 @@
       if (!deck.live) deck.on = -1;
     }
     maxScroll = Math.max(0, html.scrollHeight - vh);
+    // Where the scroll rests at the footer. On phones the footer can be a little taller than the screen, by the
+    // room under the wordmark, which nobody needs to scroll to: the dot is home before that.
+    footRest = Math.max(0, Math.round(maxScroll - parseFloat(getComputedStyle(footMark).paddingBottom)), Math.min(maxScroll, Math.round(docTop(footMark.parentElement))));
     const heroPin = { start: 0, end: Math.max(1, hero.offsetHeight - vh) };
     L.hero = { len: heroPin.end, hold: heroPin.end * 0.3 };
 
@@ -438,8 +441,8 @@
     // The dot holds the whole contact section until it is mostly scrolled past.
     stops.push({ ...free(contact, docTop(contact), 0), hold: Math.max(0, contact.offsetHeight - vh * 0.45) });
     const svg = $('svg', footMark);
-    const svgTop = docTop(footMark) + parseFloat(getComputedStyle(footMark).paddingTop) - maxScroll;
-    stops.push({ at: maxScroll, pinned: false, rest: wordmarkDot(svg.getBoundingClientRect().left, svgTop, svg.getBoundingClientRect().width) });
+    const svgTop = docTop(footMark) + parseFloat(getComputedStyle(footMark).paddingTop) - footRest;
+    stops.push({ at: footRest, pinned: false, rest: wordmarkDot(svg.getBoundingClientRect().left, svgTop, svg.getBoundingClientRect().width) });
 
     // The pages: where the scroll rests. One for each section; one for each step of a pinned section;
     // and, if a section is taller than the screen, as many as it takes to read all of it.
@@ -457,7 +460,7 @@
     }
 
     for (let i = 1; i < stops.length; i++) stops[i].at = Math.max(stops[i].at, stops[i - 1].at + 1);
-    stops[stops.length - 1].at = Math.max(stops[stops.length - 1].at, maxScroll);
+    stops[stops.length - 1].at = Math.max(stops[stops.length - 1].at, footRest);
     for (let i = stops.length - 2; i >= 0; i--) stops[i].at = Math.min(stops[i].at, stops[i + 1].at - 1);
   }
 
