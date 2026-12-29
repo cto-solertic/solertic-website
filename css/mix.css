@@ -536,14 +536,15 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--blue); color: var(
 .mx-why__item h3 { min-height: 2.2em; font: 500 min(var(--fs-h2), 2.15vw, 5svh) / 1.1 var(--font-title); letter-spacing: -0.015em; }
 .mx-why__text { min-height: 7.25em; font: 300 min(var(--fs-small), 2.5svh) / 1.45 var(--font-text); max-width: 34ch; text-wrap: pretty; }
 @media (max-width: 1240px) and (min-width: 761px) { .mx-why__text { font-size: min(1rem, 2.5svh); min-height: 8.7em; } }
-.mx-why__art { grid-area: 3 / 1; align-self: end; display: block; width: clamp(104px, min(12vw, 23svh), 220px); height: auto; overflow: visible; }
+.mx-why__art { grid-area: 3 / 1; align-self: end; display: block; width: min(100%, 33svh, 340px); height: auto; overflow: visible; }
 @media (max-width: 1000px) and (min-width: 761px) and (orientation: portrait) {
   .mx-why__track { --pad: var(--edge); grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
-  .mx-why__item h3 { font-size: 1.75rem; min-height: 0; } .mx-why__item h3 br { display: none; } .mx-why__text { min-height: 0; }
+  .mx-why__item h3 { font-size: 1.75rem; min-height: 0; } .mx-why__item h3 br { display: none; } .mx-why__text { min-height: 0; } .mx-why__art { width: min(100%, 18svh); }
 }
 
-/* The drawings: a few strokes in the color of the words (source/build_why.py). */
-.mx-why__art path { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+/* The drawings: hairlines and one solid piece, in the color of the words (source/build_why.py). */
+.mx-why__art path { fill: none; stroke: currentColor; stroke-width: 0.85; }
+.mx-why__art .k { fill: currentColor; stroke: none; }
 
 @media (max-width: 760px) {
   .mx-why__track { --pad: var(--edge); grid-template: none / minmax(0, 1fr); }
@@ -559,14 +560,17 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--blue); color: var(
   .is-deck .mx-why__item h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .is-deck .mx-why__body { padding: calc(var(--tab) + 2px) var(--edge) clamp(16px, 3svh, 32px); grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: clamp(12px, 2.6svh, 28px); opacity: 0; transition: opacity 0.2s ease; }
   .is-deck .is-on .mx-why__body { opacity: 1; transition: opacity 0.35s ease 0.08s; }
-  .is-deck .mx-why__text { font-size: clamp(15px, 2.2svh, 18px); } .is-deck .mx-why__art { grid-area: 2 / 1; width: min(44vw, 24svh); }
+  .is-deck .mx-why__text { font-size: clamp(15px, 2.2svh, 18px); } .is-deck .mx-why__art { grid-area: 2 / 1; width: min(100%, 31svh); }
 }
 
 /* They draw themselves in once, the first time they are seen (on phones, the first time their sheet opens).
    js/mix.js adds is-drawing. (No vector-effect on the lines: it breaks the dashes that draw them.) */
-.is-drawing .mx-why__art path { stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; }
-.is-seen:not(.is-deck) .mx-why__art path, .is-seen.is-deck .is-on .mx-why__art path { animation: why-line 0.9s cubic-bezier(0.5, 0, 0.1, 1) calc(var(--i) * 90ms + 0.15s) both; }
-@keyframes why-line { 0% { stroke-dashoffset: 1; opacity: 0; } 5% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+.is-drawing .mx-why__art path:not(.k) { stroke-dasharray: 1.02; stroke-dashoffset: 1.02; opacity: 0; }  /* a little over 1, so a circle closes */
+.is-seen:not(.is-deck) .mx-why__art path:not(.k), .is-seen.is-deck .is-on .mx-why__art path:not(.k) { animation: why-line 1.2s cubic-bezier(0.6, 0, 0.1, 1) calc(var(--i) * 110ms + 0.15s) both; }
+.is-drawing .mx-why__art .k { opacity: 0; }
+.is-seen:not(.is-deck) .mx-why__art .k, .is-seen.is-deck .is-on .mx-why__art .k { animation: why-solid 0.7s ease 1.1s both; }
+@keyframes why-solid { from { opacity: 0; } to { opacity: 1; } }
+@keyframes why-line { 0% { stroke-dashoffset: 1.02; opacity: 0; } 5% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
 .mx-art { overflow: visible; }
 .mx-art path { fill: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: butt; stroke-linejoin: miter; }
 .mx-art path.fill { fill: var(--blue); stroke: none; }
