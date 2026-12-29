@@ -237,8 +237,8 @@
   });
 
   // From Solertic: two rows that go round, the top one to the right and the bottom one to the left. Each row
-  // is followed by a copy of itself and moves by exactly its own width. They stop under the pointer, while a
-  // piece has the keyboard's focus, off screen, and with the pause button (WCAG 2.2.2).
+  // is followed by a copy of itself and moves by exactly its own width. They keep going under the pointer, and
+  // stop while a piece has the keyboard's focus, off screen, and with the pause button (WCAG 2.2.2).
   const works = $('.mx-home .mx-works');
   if (works) {
     const button = $('.mx-works__pause', works), held = new Set(['away']);
@@ -264,8 +264,6 @@
       hold('away', !e.isIntersecting);
     }, { rootMargin: '30%' }).observe(works);
     const grid = $('.mx-works__grid', works);
-    grid.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold('pointer', true); });
-    grid.addEventListener('pointerleave', () => hold('pointer', false));
     grid.addEventListener('focusin', e => {
       if (!e.target.matches(':focus-visible')) return;
       hold('focus', true);

@@ -61,7 +61,7 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
 - We Work With is two halves, edge to edge, both on the same sky with a big blue letter (s, r). Pointed at, a half fills
   with the dot's blue and its words and letter turn white.
 - From Solertic is two rows that go round, the top one right and the bottom one left (`source/build_gallery.py`, `js/mix.js`).
-  They stop under the pointer and with the pause button.
+  They keep moving under the pointer, and stop with the pause button.
 - Every page but Contact ends with the same closing section (`CLOSING` in `source/seo.py`).
 - Change only the section that was asked about; ask before redesigning anything else.
 
