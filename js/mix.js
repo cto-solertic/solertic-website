@@ -14,7 +14,13 @@
 (() => {
   const html = document.documentElement;
   // ?static shows the page as people with reduced motion see it (for checking).
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]static\b/.test(location.search)) { html.classList.remove('mx-intro'); return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]static\b/.test(location.search)) {
+    html.classList.remove('mx-intro');
+    // The menu is white over the shaded pictures, navy past them.
+    const hero = document.querySelector('.mx-hero');
+    if (hero) new IntersectionObserver(e => html.classList.toggle('tone-dark', e.at(-1).isIntersecting), { rootMargin: '-36px 0px -94% 0px' }).observe(hero);
+    return;
+  }
   html.classList.add('ed-live', 'mx-live');
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -680,16 +686,16 @@
       const on = ix * iy > b.width * b.height * 0.8;
       if (on !== markOn) { markOn = on; aboutMark.classList.toggle('is-on', on); }
     }
-    // The hero text is navy on the sky over the slides, and on the white page. It turns white only while
-    // the dot behind it has gone blue.
+    // The hero text is white on the navy shade over the pictures (and on the dot once it is blue), and turns
+    // navy when the dot has shrunk away from behind it, on the white page.
     if (heroText.length && y < L.hero.len + vh) {
       const d = dotBox, b = heroText[0].getBoundingClientRect();
       const ix = Math.max(0, Math.min(d.right, b.right) - Math.max(d.left, b.left)), iy = Math.max(0, Math.min(d.bottom, b.bottom) - Math.max(d.top, b.top));
-      const ink = (!reel || reelK < 0.5) && ix * iy > b.width * b.height * 0.6 ? 'light' : 'dark';
-      if (ink !== heroInk) { heroInk = ink; for (const el of heroText) el.classList.toggle('is-light', ink === 'light'); }
+      const ink = ix * iy > b.width * b.height * 0.6 ? 'light' : 'dark';
+      if (ink !== heroInk) { heroInk = ink; for (const el of heroText) el.classList.toggle('is-ink', ink === 'dark'); }
     }
-    // Over the slides the header sits on the sky: navy, no bar.
-    if (y < L.hero.len) t = 'light';
+    // Over the pictures the header sits on the navy shade: white, no bar, until the dot shrinks away from under it.
+    if (y < L.hero.len) t = dotBox.top < 30 ? 'dark' : 'light';
     else t = L.tones.findLast(r => y + 36 >= r.top && y + 36 < r.bottom)?.tone || 'light';
     if (t !== tone) {
       html.classList.toggle('tone-dark', t === 'dark' || t === 'black'); html.classList.toggle('tone-black', t === 'black');
@@ -832,8 +838,6 @@
       if (menu) menu.style.visibility = 'visible';
       items.forEach((el, j) => A(el, [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 380 + j * 40, easing: EASE }));
     });
-    // The logo turns navy as the sky comes up behind it.
-    at(flyAt + 90, () => html.classList.remove('tone-dark'));
     at(flyAt + 760, () => finish());
 
     function finish() {

@@ -48,8 +48,8 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
 - Navy words turn white while the big dot is behind them (`.on-dot`, `js/site.js`).
 - The blue dot travels through the page. Do not change how it moves unless asked.
 - Line drawings have no white fills.
-- The open wall sits under a smooth sky veil (#A9D9FF to #EAF6FF) with navy words on it, lined up with
-  the logo. Keep every word there at 4.5:1 or more over the darkest picture.
+- The open wall has the sky behind the pictures and a smooth navy shade (#0B1F45) over them, with white words on it, lined up with
+  the logo. Keep every word there at 4.5:1 or more over the lightest picture.
 - On the homepage every section fills one screen and one scroll, swipe or key moves one page: the next section, or the
   next step of What We Do, How We Work and (phones) Why Solertic. Layouts are in `css/screens.css`; the pages are `L.pages`
   in `js/mix.js`, and the paging itself is `js/paging.js`, which About uses too. A section must stay exactly one screen tall (check 1280x640, 1024x768, 768x1024 and 390x664 too).

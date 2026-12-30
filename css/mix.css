@@ -50,13 +50,13 @@
 .mx-hero__stage { position: sticky; top: 0; height: 100svh; min-height: 520px; overflow: hidden; }
 .mx-hero__panel { position: absolute; top: var(--ed-band); left: var(--edge); right: var(--edge); bottom: var(--edge); border-radius: var(--ed-r); background: var(--blue); }
 .mx-hero__title {
-  position: absolute; left: var(--edge); bottom: calc(var(--edge) * 1.7); z-index: 2; color: var(--navy);  /* on the logo's left edge */
+  position: absolute; left: var(--edge); bottom: calc(var(--edge) * 1.7); z-index: 2; color: var(--white);  /* on the logo's left edge */
   font: 500 clamp(1.75rem, 0.9rem + 2.4vw, 3.5rem) / 1.04 var(--font-title); letter-spacing: -0.02em; max-width: 20ch;
 }
 .mx-hero__cue { position: absolute; right: calc(var(--edge) * 2); bottom: calc(var(--edge) * 1.7); z-index: 2; color: var(--white); font: 400 var(--fs-label) / 1 var(--font-title); }
 .mx-intro .mx-hero__title, .mx-intro .mx-hero__cue { opacity: 0; }
 
-/* The landing reel: the work, fast, under a dark veil, inside the dot while it is the hero. */
+/* The landing reel: the work, fast, under a navy shade, inside the dot while it is the hero. */
 .dot__reel { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: #cde9ff; }
 .dot__grid { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 4px; }
 .dot__row { display: flex; gap: 4px; min-height: 0; }
@@ -74,28 +74,26 @@
 .mx-live .wall.is-hung .wall__tile { animation: none; }
 @keyframes hang { from { opacity: 0; scale: 0.88; } }
 .wall__sheet.is-out .wall__tile { opacity: 0; scale: 0.92; transition: opacity 0.22s ease, scale 0.22s ease; }
-/* The sky (Sky Light, #A9D9FF to #EAF6FF) over the slides, smooth, like looking through air: a thin tint
-   over every picture, fuller at the top for the menu and at the bottom left for the headline, its line
-   and the buttons, so the navy words read on any picture. */
+/* A navy shade over the pictures, smooth: a thin tint on every picture, fuller at the top for the menu and at the
+   bottom left for the headline, its line and the buttons, so the white words read on any picture. The ground behind
+   the pictures stays sky. */
 .dot__reel::after, html:not(.mx-live) .mx-hero__panel::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 2;
   background:
-    linear-gradient(to bottom, rgb(169 217 255 / 0.94), rgb(169 217 255 / 0.86) 64px, rgb(174 219 255 / 0.5) 120px, rgb(180 222 255 / 0) 230px),
-    radial-gradient(ellipse 72% 88% at 0% 100%, rgb(234 246 255 / 0.98) 0%, rgb(230 244 255 / 0.94) 44%, rgb(220 240 255 / 0.68) 66%, rgb(205 233 255 / 0) 100%),
-    linear-gradient(to top, rgb(234 246 255 / 0.92), rgb(222 241 255 / 0.72) 14%, rgb(205 233 255 / 0) 42%),
-    linear-gradient(rgb(169 217 255 / 0.14), rgb(205 233 255 / 0.14)); }
-/* Pictures above the headline (phones): the sky is the ground under the words, and the pictures melt into it. */
+    linear-gradient(to bottom, rgb(11 31 69 / 0.92), rgb(11 31 69 / 0.8) 64px, rgb(11 31 69 / 0.42) 124px, rgb(11 31 69 / 0) 220px),
+    radial-gradient(ellipse 72% 92% at 0% 100%, rgb(11 31 69 / 0.94) 0%, rgb(11 31 69 / 0.9) 42%, rgb(11 31 69 / 0.66) 70%, rgb(11 31 69 / 0) 104%),
+    linear-gradient(to top, rgb(11 31 69 / 0.7), rgb(11 31 69 / 0.4) 14%, rgb(11 31 69 / 0) 36%); }
+/* Pictures above the headline (phones): navy is the ground under the words, and the pictures melt into it. */
 .dot__reel--top::after { background:
-    linear-gradient(to bottom, rgb(169 217 255 / 0.94), rgb(169 217 255 / 0.86) 60px, rgb(174 219 255 / 0.4) 104px, rgb(180 222 255 / 0) 170px),
-    linear-gradient(to bottom, rgb(205 233 255 / 0) calc(var(--pics, 50%) - 120px), #dcf0ff var(--pics, 50%), #eaf6ff),
-    linear-gradient(rgb(169 217 255 / 0.12), rgb(205 233 255 / 0.12)); }
+    linear-gradient(to bottom, rgb(11 31 69 / 0.92), rgb(11 31 69 / 0.8) 60px, rgb(11 31 69 / 0.36) 108px, rgb(11 31 69 / 0) 170px),
+    linear-gradient(to bottom, rgb(11 31 69 / 0) calc(var(--pics, 50%) - 150px), rgb(11 31 69 / 0.55) calc(var(--pics, 50%) - 60px), #0b1f45 var(--pics, 50%)); }
 /* Without motion: one picture, still. */
 html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/zaytoun-brand/l/23.webp) center / cover no-repeat; }
 @media (max-width: 760px) and (min-height: 540px) { /* phones: above the headline here too */
   html:not(.mx-live) .mx-hero__panel { background-color: #dcf0ff; background-image: none; overflow: hidden; }
   html:not(.mx-live) .mx-hero__panel::before { content: ""; position: absolute; inset: 0 0 356px; background: url(../img/reel/zaytoun-brand/l/23.webp) center / cover no-repeat; }
   html:not(.mx-live) .mx-hero__panel::after { background:
-    linear-gradient(to bottom, rgb(169 217 255 / 0.94), rgb(169 217 255 / 0.86) 60px, rgb(180 222 255 / 0) 170px),
-    linear-gradient(to top, #eaf6ff, #dcf0ff 356px, rgb(205 233 255 / 0) 476px); }
+    linear-gradient(to bottom, rgb(11 31 69 / 0.92), rgb(11 31 69 / 0.8) 60px, rgb(11 31 69 / 0) 170px),
+    linear-gradient(to top, #0b1f45 356px, rgb(11 31 69 / 0) 476px); }
 }
 .mx-intro { overflow: hidden; }
 
@@ -502,16 +500,17 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--blue); color: var(
 .mx-hero__title h1 { font: inherit; letter-spacing: inherit; font-size: min(clamp(1.75rem, 0.9rem + 2.4vw, 3.5rem), 6.4svh); max-width: 20ch; }
 .mx-hero__sub { margin-top: var(--space-4); font: 300 min(var(--fs-body), 3svh) / 1.4 var(--font-text); letter-spacing: 0; max-width: 40ch; }
 .mx-hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); margin-top: min(var(--space-6), 3svh); font: 400 var(--fs-small) / 1 var(--font-title); letter-spacing: 0; }
-.mx-hero__btn { text-shadow: none; text-decoration: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: var(--radius-control); background: var(--blue); color: var(--white); transition: transform var(--dur-press) var(--ease-out), background-color 0.2s ease, color 0.2s ease; }
+.mx-hero__btn { text-shadow: none; text-decoration: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: var(--radius-control); background: var(--white); color: var(--navy); transition: transform var(--dur-press) var(--ease-out), background-color 0.2s ease, color 0.2s ease; }
 .mx-hero__btn:active { transform: scale(0.97); }
 .mx-hero__link { color: inherit; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
-@media (hover: hover) and (pointer: fine) { .mx-hero__btn:hover { background: var(--navy); color: var(--white); } .mx-hero__link:hover { text-decoration-color: var(--blue); } }
+@media (hover: hover) and (pointer: fine) { .mx-hero__btn:hover { background: var(--blue); color: var(--white); } .mx-hero__title.is-ink .mx-hero__btn:hover { background: var(--navy); } .mx-hero__link:hover { text-decoration-color: var(--light-blue); } }
 .mx-hero__btn:focus-visible, .mx-hero__link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.mx-hero__btn:focus-visible { outline-color: var(--navy); }
+.mx-hero__btn:focus-visible { outline-color: var(--light-blue); }
 /* While the dot behind the words has gone blue: white words, a white button. */
 .mx-hero__title, .mx-hero__cue { transition: color 0.25s ease; }
-.mx-hero__title.is-light, .mx-hero__cue.is-light { color: var(--white); }
-.mx-hero__title.is-light .mx-hero__btn { background: var(--white); color: var(--navy); }
+.mx-hero__title.is-ink { color: var(--navy); } .mx-hero__title.is-ink .mx-hero__btn { background: var(--blue); color: var(--white); }  /* past the shade, on the white page */
+html.mx-home.tone-dark:not(.mx-live) .ed-header .ed-mark, html.no-js.mx-home .ed-header .ed-mark { color: var(--white); --logo-dot: var(--light-blue); }
+.no-js.mx-home .ed-header { position: absolute; color: var(--white); } .no-js.mx-home .ed-nav a.ed-nav__cta { background: var(--white); color: var(--navy); }
 @media (max-width: 760px) { .mx-hero__title { right: var(--edge); } .mx-hero__sub { font-size: var(--fs-small); } }
 
 
