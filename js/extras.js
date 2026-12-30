@@ -124,14 +124,14 @@
     const sum = d.querySelector('summary'), answer = d.querySelector('p');
     if (!sum || !answer) continue;
     const full = answer.textContent;
-    let anim = null, stream = 0;
+    let anim = null, stream = 0, shutting = false;
     const stop = () => { anim?.cancel(); anim = null; cancelAnimationFrame(stream); answer.textContent = full; };
     sum.addEventListener('click', e => {
       e.preventDefault();
       const from = d.offsetHeight;
       stop();
-      if (!d.open) {
-        d.open = true;
+      if (!d.open || shutting) {   // pressed again while it closes: it opens from where it is
+        d.open = true; shutting = false;
         const to = d.offsetHeight;
         anim = d.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: 260, easing: EASE });
         anim.onfinish = () => { anim = null; };
@@ -150,7 +150,8 @@
       } else {
         const to = sum.offsetHeight + parseFloat(getComputedStyle(d).paddingTop) + parseFloat(getComputedStyle(d).paddingBottom);
         anim = d.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: 200, easing: EASE });
-        anim.onfinish = () => { d.open = false; anim = null; };
+        shutting = true;
+        anim.onfinish = () => { d.open = false; anim = null; shutting = false; };
       }
     });
   }
