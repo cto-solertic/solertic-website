@@ -10,7 +10,7 @@ sends the quote form. No framework and no build step for the pages themselves.
 | Home | `index.html` |
 | About | `about.html` |
 | Work, and each case study | `work.html`, `work/*.html` (built by `source/build_work.py`) |
-| Business, NGOs and development | `business/index.html`, `development/index.html` (built by `source/build_sides.py`) |
+| Business, NGOs and development | `business/index.html`, `development/index.html` (built by `source/build_sides.py`; what is offered is in `source/offers.py`) |
 | Insights (articles, guides, videos) | `insights.html` |
 | Contact and the quote form | `contact.html` |
 | Not found | `404.html` |

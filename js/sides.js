@@ -1,9 +1,8 @@
 // The business and development pages (source/build_sides.py):
 //   .sv-nav    the page's own menu: there from the first service line to the questions, with the section in view marked
-//   .sv-item   a package, service or plan: pressing it opens a blue panel over its board with what is in it. The panel
+//   .sv-item   an offer: pressing it opens a blue panel over its board with what is in it. The panel
 //              grows out of its cell. The close button, Escape, a press outside or leaving the section closes it.
-//   .sv-price  phones: the price list shows one service line at a time
-// Links to an item (from the homepage, the price list or another panel) go to its section and open it.
+// Links to an item (from the homepage or another panel), or to an option inside one, go to its section and open it.
 (() => {
   const html = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!html.matches('.pg-side')) return;
@@ -30,7 +29,7 @@
   const X = '<svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M18.9991 19L5 5.00098M19 5L5.00098 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const items = [...document.querySelectorAll('.sv-item')];
   let now = null, anim = null;
-  const parts = li => ({ cell: li.querySelector('.sv-cell'), btn: li.querySelector('h4 button'), more: li.querySelector('.sv-more'), board: li.closest('.sv-board') });
+  const parts = li => ({ cell: li.querySelector('.sv-cell'), btn: li.querySelector('h3 button'), more: li.querySelector('.sv-more'), board: li.closest('.sv-board') });
   // The cell's own place on the board, as a cut-out of the panel.
   const cut = li => {
     const { cell, board } = parts(li), c = cell.getBoundingClientRect(), b = board.getBoundingClientRect();
@@ -76,10 +75,10 @@
   document.addEventListener('pointerdown', e => { if (now && !e.target.closest('.sv-more, .sv-item, a')) close(false); });
   const seen = new Map();
   const io = new IntersectionObserver(es => { for (const e of es) { const was = seen.get(e.target); seen.set(e.target, e.intersectionRatio); if (now && was >= 0.3 && e.intersectionRatio < 0.3 && e.target.contains(now)) close(false); } }, { threshold: [0, 0.3, 0.6] });
-  document.querySelectorAll('.sv-line, .sv-plans').forEach(s => io.observe(s));
+  document.querySelectorAll('.sv-line').forEach(s => io.observe(s));
 
   // A link to an item: js/paging.js takes the page to its section; this opens it.
-  const target = hash => { const el = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1))); return el && el.matches('.sv-item') ? el : null; };
+  const target = hash => { const el = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1))); return el ? el.closest('.sv-item') : null; };
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'), li = a && target(a.hash);
     if (!li || e.metaKey || e.ctrlKey) return;
@@ -89,10 +88,4 @@
   const arrive = () => { const li = target(location.hash); if (li) { li.closest('section').scrollIntoView({ behavior: 'instant' }); open(li, false); } };
   if (document.readyState === 'complete') arrive(); else addEventListener('load', arrive);
   addEventListener('hashchange', arrive);
-
-  // --- Phones: one service line of the price list at a time ----------------------------------
-  const lists = [...document.querySelectorAll('.sv-price')], phone = matchMedia('(max-width: 760px)');
-  const show = i => lists.forEach((l, k) => { const is = !phone.matches || k === i; l.classList.toggle('is-shut', !is); l.querySelector('button').setAttribute('aria-expanded', String(is)); });
-  lists.forEach((l, i) => l.querySelector('button').addEventListener('click', () => { if (phone.matches) show(i); }));
-  show(0); phone.addEventListener('change', () => show(0));
 })();

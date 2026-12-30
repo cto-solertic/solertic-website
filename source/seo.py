@@ -77,18 +77,18 @@ def answer(name, lead, price, timeline, best_for=''):
 
 
 def service_items(key):
-    import json
-    d = json.loads((ROOT / 'source' / 'copy_sides.json').read_text())[key]
+    """The offers on the page (source/offers.py), so search engines read the same short list people see."""
+    from offers import COPY, line_offers, monthly
     area = ['CA', 'US'] if key == 'business' else 'Worldwide'
     items = []
-    for ln in d['lines']:
-        for x in ln['services']:
-            items.append({'@type': 'Service', 'name': x['name'], 'category': ln['name'], 'provider': {'@id': ORG['@id']}, 'areaServed': area,
-                          'description': answer(x['name'], x['tagline'], x['price'], x['timeline'], x.get('best_for', '')), 'offers': offers(x['price'])})
-        for p in ln.get('packages', []):
-            items.append({'@type': 'Service', 'name': p['name'], 'category': ln['name'], 'provider': {'@id': ORG['@id']}, 'areaServed': area,
-                          'description': answer(p['name'], re.split(r'(?<=\.)\s', p['description'])[0], p['price'], p['timeline']),
-                          'offers': offers(p['price'])})
+    def add(name, category, text, price):
+        items.append({'@type': 'Service', 'name': name, 'category': category, 'provider': {'@id': ORG['@id']}, 'areaServed': area, 'description': text, 'offers': offers(price)})
+    for ln in COPY[key]['lines']:
+        for x, is_package, _ in line_offers(key, ln):
+            lead = re.split(r'(?<=\.)\s', x['description'])[0] if is_package else x['tagline']
+            add(x['name'], ln['name'], answer(x['name'], lead, x['price'], x['timeline'], x.get('best_for', '')), x['price'])
+    for m in monthly(key):
+        add(m['name'], 'Every month', f"{m['name']}: {m['lead']} {m['price']}, before tax.", m['price'])
     return items
 
 

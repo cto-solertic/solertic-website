@@ -7,9 +7,9 @@ out until there is a place to buy them.
 
 Layout, in the homepage's design: every section fills one screen and one scroll moves one section (js/paging.js).
 The opening on the sky with the work edge to edge; who we work with in columns of our blues; a screen for each
-service line (its text and a picture, then its two packages and four services with their prices); the monthly
-plans; the price list; questions. A package, service or plan opens a blue panel over its own board that shows what
-is in it (js/sides.js). The styles are css/sides.css.
+service line (its text and a picture, then its three offers with one price each); the monthly offers; questions.
+What is offered is in source/offers.py. An offer opens a blue panel over its own board that shows what is in it, and
+its smaller or larger options (js/sides.js). The styles are css/sides.css.
 Icons are Hugeicons (source/icons.json).
 The pictures use the reel's light copies (img/reel, made by source/build_reel.py, run it first). Run:
 
@@ -18,9 +18,9 @@ The pictures use the reel's light copies (img/reel, made by source/build_reel.py
 import glob, json, os, re, html
 from urllib.parse import quote
 from build_work import ROOT, ALT, head, header, footer
+from offers import COPY, NOW, line_offers, monthly
 
 E = lambda s: html.escape(s or '', quote=True)
-COPY = json.load(open(os.path.join(ROOT, 'source', 'copy_sides.json')))
 REEL = {s['slug']: s for s in json.load(open(os.path.join(ROOT, 'img', 'reel', 'reel.json')))}
 ICONS = json.load(open(os.path.join(ROOT, 'source', 'icons.json')))   # Hugeicons, see source/hugeicons.py
 ic = lambda n: ICONS[n]
@@ -29,7 +29,8 @@ slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower().replace('+', ' plus ')).st
 dot = lambda s: (s or '').rstrip('.')
 price = lambda s: dot(s).replace(', before tax', '')
 
-PRICE_NOTE = 'Starting prices, before tax. A written quote confirms the final price.'
+PRICE_NOTE = {'business': 'Prices in CAD, before tax. US dollars are inside each one.',
+              'development': 'Prices in USD, before tax.'}
 NOTES = {
   'Websites and Managed Care': 'We test against WCAG 2.1 Level AA and give you a dated report. This is a test record, not legal advice.',
   'AI Integration and Automation': 'A person reviews AI output before it reaches you. We do not put confidential data into public AI tools without written agreement.',
@@ -67,6 +68,10 @@ AI_ART = ['M4 40 H66 L88 62 V160 H4 Z', 'M66 40 V62 H88', 'M20 84 H72', 'M20 102
           'M152 72 H208 V128 H152 Z', '#F M172 87 L190 100 L172 113 Z', 'M166 58 V72', 'M194 58 V72', 'M166 128 V142', 'M194 128 V142', 'M138 86 H152', 'M138 114 H152', 'M208 86 H222', 'M208 114 H222',
           'M226 100 H258', 'M248 90 L258 100 L248 110',
           'M272 40 H356 V160 H272 Z', 'M292 98 L308 114 L338 78', 'M288 140 H340', 'M288 58 H322']
+# Every month: a calendar with its days ticked off, and the circle that comes round again.
+MONTH_ART = ['M100 44 H212 V160 H100 Z', 'M100 72 H212', 'M126 32 V54', 'M186 32 V54', 'M118 92 H134 V106 H118 Z', 'M148 92 H164 V106 H148 Z', 'M178 92 H194 V106 H178 Z',
+             'M118 126 H134 V140 H118 Z', '#F M148 126 H164 V140 H148 Z', 'M178 126 H194 V140 H178 Z', 'M282 74 A32 32 0 1 0 288 116', 'M282 58 V74 H266']
+MONTHLY_SHORT = 'For when the work is live and you want someone to look after it.'
 AI_LABEL = 'Your documents and data go to an assistant set up with your rules. Your team checks its answers before they are used.'
 
 # Blue line drawings, one per audience, on a 200 x 120 board. "#F " marks the one filled square.
@@ -160,24 +165,24 @@ def page(key):
     base = '../'
     quote_url = lambda name=None: f'{base}contact.html?for={key}' + (f'&amp;service={quote(name)}' if name else '') + '#brief'
 
-    # Names a visitor can jump to: services, packages and plans on this page.
-    anchors = {}
-    for ln in c['lines']:
-        for x in ln['services'] + ln['packages']: anchors[x['name']] = slug(x['name'])
-    for p in c['plans']['items']: anchors[p['name']] = slug(p['name'])
-    def link_list(text):
+    # Names a visitor can jump to: the offers on this page.
+    names = [x['name'] for ln in c['lines'] for x, *_ in line_offers(key, ln)] + [m['name'] for m in monthly(key)]
+    def link_list(text, own=''):
         out = []
         for part in [x.strip() for x in dot(text).split(';') if x.strip()]:
-            a = anchors.get(part) or next((v for k, v in anchors.items() if part.startswith(k) or k.startswith(part)), None)
-            out.append(f'<a href="#{a}">{E(part)}</a>' if a else f'<span>{E(part)}</span>')
-        return ''.join(out)
+            name = NOW.get(part, part)
+            if name == 'Dashboard and AI Care' and key == 'development': name = 'Dashboard and Assistant Care'
+            if name is None or name == own: continue
+            assert name in names, part
+            out.append(f'<a href="#{slug(name)}">{E(name)}</a>')
+        return ''.join(dict.fromkeys(out))
 
     h = c['hero']
     btn1, btn2 = [b.strip() for b in h['buttons'].split('|')]
     other_key, other_q, other_link = d['other']
 
     menu = ''.join(f'<a href="#{slug(ln["name"])}">{E(SHORT.get(ln["name"], ln["name"]))}</a>' for ln in c['lines'])
-    menu += '<a href="#plans">Plans</a><a href="#prices">Price list</a><a href="#questions">Questions</a>'
+    menu += '<a href="#monthly">Monthly</a><a href="#questions">Questions</a>'
 
     who = ''.join(f"""
         <article class="sv-aud" data-art>
@@ -194,24 +199,28 @@ def page(key):
     def ticks(title, items, icon):
         return f'<div><p class="sv-more__sub">{E(title)}</p><ul>' + ''.join(f'<li>{ic(icon)}{E(x)}</li>' for x in items) + '</ul></div>'
 
-    def item(name, lead, cost, time, about, lists, book_text, book_url, note='', cls=''):
-        """A cell with the name, one line and one price, and the panel it opens."""
+    def options(title, rows):
+        """Smaller, larger or monthly versions, each with its price. (An old link to one still opens the offer it is in.)"""
+        return (f'<div class="sv-opts"><p class="sv-more__sub">{E(title)}</p><ul>'
+                + ''.join(f'<li id="{slug(n)}"><b>{E(show)}</b>{f"<span>{E(say)}</span>" if say else ""}<em>{E(price(cost))}</em></li>' for show, say, cost, n in rows) + '</ul></div>')
+
+    def item(name, lead, cost, time, about, lists, book_text, book_url, note=''):
+        """A row with the name, one line and one price, and the panel it opens."""
         sid = slug(name)
-        frm, main, rest = short_price(cost) if cost else ('', '', '')
-        amt = f'<p class="sv-cell__price">{f"<small>{frm.strip()}</small> " if frm else ""}<b>{E(main)}</b>{f" <small>{E(rest)}</small>" if rest else ""}</p>' if cost else ''
-        when = f'<p class="sv-cell__time">{E(time)}</p>' if time else ''
+        frm, main, rest = short_price(cost)
         return f"""
-            <li class="sv-item{cls}" id="{sid}">
+            <li class="sv-item" id="{sid}">
               <div class="sv-cell">
-                <h4><button type="button" aria-expanded="false" aria-controls="{sid}-more">{E(name)}</button></h4>
+                <h3><button type="button" aria-expanded="false" aria-controls="{sid}-more">{E(name)}</button></h3>
                 <p class="sv-cell__lead">{E(lead)}</p>
-                {when}{amt}<span class="sv-cell__plus" aria-hidden="true">+</span>
+                <p class="sv-cell__price">{f"{frm.strip()} " if frm else ""}<b>{E(main)}</b>{f" {E(rest)}" if rest else ""}</p>
+                <span class="sv-cell__plus" aria-hidden="true">+</span>
               </div>
               <div class="sv-more" id="{sid}-more" role="region" aria-label="{E(name)}">
                 <div class="sv-more__main">
                   <p class="sv-more__name">{E(name)}</p>
                   <p class="sv-more__about">{E(about)}</p>
-                  {f'<p class="sv-more__price">{E(price(cost))}</p>' if cost else ''}
+                  <p class="sv-more__price">{E(price(cost))}</p>
                   {f'<p class="sv-more__time">{E(time)}</p>' if time else ''}
                   <a class="sv-btn" href="{book_url}">{E(book_text)}{ARR_R}</a>
                 </div>
@@ -219,26 +228,27 @@ def page(key):
               </div>
             </li>"""
 
-    def package(p, note):
-        lists = (ticks('Included', p['included'], 'CheckmarkCircle02Icon') + ticks('Not included', p['excluded'], 'CancelCircleIcon')
-                 + f'<p class="sv-more__next">Good next steps {link_list(p["good_next_steps"])}</p>')
-        return item(p['name'], first_sentence(p.get('one_line') or p['description']), p['price'], dot(p['timeline']), p['description'], lists,
-                    f'Book {p["name"]}', quote_url('Package: ' + p['name']), note)
+    def offer(x, is_package, opts, note):
+        lists = ticks('Included' if is_package else 'What you get', x['included'] if is_package else x['get'], 'CheckmarkCircle02Icon')
+        if is_package: lists += ticks('Not included', x['excluded'], 'CancelCircleIcon')
+        if opts: lists += options('Other options', [(o['name'], say, o['price'], o['name']) for o, say in opts])
+        steps = link_list(x['good_next_steps'], x['name']) if is_package else ''
+        if steps: lists += f'<p class="sv-more__next">Good next steps {steps}</p>'
+        lead = first_sentence(x['one_line']) if is_package else x['tagline']
+        about = x['description'] if is_package else x['short_description']
+        return item(x['name'], lead, x['price'], dot(x['timeline']), about, lists, f'Book {x["name"]}' if is_package else 'Get a quote',
+                    quote_url(('Package: ' if is_package else '') + x['name']), note)
 
-    def service(x, note):
-        return item(x['name'], x['tagline'], x['price'], dot(x['timeline']), x['tagline'] + ' Best for: ' + x['best_for'][0].lower() + x['best_for'][1:] if not x['best_for'][:2].isupper() else x['tagline'] + ' Best for: ' + x['best_for'],
-                    ticks('What you get', x['get'], 'CheckmarkCircle02Icon'), 'Get a quote', quote_url(x['name']), note)
-
-    def plan(p):
-        return item(p['name'], p['included'], p.get('price'), '', p['for'], ticks('Covered each month' if p.get('price') else 'Day rates', [dot(x)[0].upper() + dot(x)[1:] for x in ([p['included']] if p.get('price') else p['included'].split('; '))], 'CheckmarkCircle02Icon'),
-                    'Get a quote', quote_url(p['name']), p.get('note', ''))
+    def month(m):
+        return item(m['name'], m['lead'], m['price'], '', m['lead'], options('Day rates' if ' a day' in m['price'] else 'Choose a plan', m['rows']),
+                    'Get a quote', quote_url(m['name']), m['note'])
 
     def block(ln):
         sid, note = slug(ln['name']), NOTES.get(ln['name'], '')
         picks, pnote = LINE_PICKS[key][ln['name']], PICK_NOTE.get((key, ln['name']))
         media = (f'<div class="sv-pic sv-pic--art" data-art role="img" aria-label="{AI_LABEL}">{art(AI_ART, "0 0 360 200")}</div>' if picks is None
                  else f'<div class="sv-pic">{pic(picks[0], base, "(max-width: 940px) 100vw, 40vw")}</div>')
-        small = ' '.join(x for x in (pnote, note) if x)
+        small = ' '.join(x for x in (pnote,) if x)
         return f"""
   <section class="sv-line" id="{sid}" data-tone="light" aria-labelledby="{sid}-title">
     <div class="sv-line__side">
@@ -246,35 +256,17 @@ def page(key):
         <h2 class="sv-h2" id="{sid}-title">{E(ln['name'])}<span class="mx-stop" data-dot data-dot-at="page"></span></h2>
         <p class="sv-line__short">{E(ln.get('short', ''))}</p>
         <p class="sv-line__full">{E(ln['full'])}</p>{f'<p class="sv-line__note">{E(small)}</p>' if small else ''}
+        <p class="sv-line__prices">{E(PRICE_NOTE[key])} <span>You get a fixed written quote before work starts.</span></p>
       </div>
       {media}
     </div>
     <div class="sv-board">
-      <h3>Packages</h3>
-      <ul class="sv-row sv-row--2" role="list">{''.join(package(p, note) for p in ln['packages'])}
-      </ul>
-      <h3>Services</h3>
-      <ul class="sv-row sv-row--4" role="list">{''.join(service(x, note) for x in ln['services'])}
+      <ul class="sv-row" role="list">{''.join(offer(*o, note) for o in line_offers(key, ln))}
       </ul>
     </div>
   </section>
 """
     lines = ''.join(block(ln) for ln in c['lines'])
-    plans = c['plans']['items']
-
-    # The price list: every price in both currencies, by service line. A row goes to its package or service.
-    def prices(ln):
-        rows = [r for r in c['prices'] if r[0] == ln['name']]
-        rows.sort(key=lambda r: not r[1].startswith('Package: '))
-        lis = ''.join(f"""
-            <li><a href="#{slug(re.sub('^Package: ', '', n))}"><span>{E(re.sub('^Package: ', '', n))}</span><small>{E(cost)}</small></a></li>""" for _, n, _, cost in rows)
-        return f"""
-        <div class="sv-price">
-          <h3><button type="button" aria-expanded="true">{E(ln['name'])}</button></h3>
-          <ul role="list">{lis}
-          </ul>
-        </div>"""
-
     faq = ''.join(f"""
         <details class="mx-faq"><summary>{E(f['q'])}</summary><p>{E(f['a'])}</p></details>""" for f in c['faq'])
 
@@ -303,23 +295,19 @@ def page(key):
   <!-- The menu of this page: under the header from the first service line to the questions (js/sides.js). -->
   <nav class="sv-nav" aria-label="On this page"><div class="sv-nav__in">{menu}</div></nav>
 {lines}
-  <section class="sv-plans" id="plans" data-tone="light" aria-labelledby="plans-title">
-    <div class="sv-top">
-      <h2 class="sv-h2" id="plans-title">{E(c['plans']['title'])}<span class="mx-stop" data-dot data-dot-at="page"></span></h2>
-      <p>{E(c['plans']['intro'])}</p>
+  <section class="sv-line" id="monthly" data-tone="light" aria-labelledby="monthly-title">
+    <div class="sv-line__side">
+      <div class="sv-line__text">
+        <h2 class="sv-h2" id="monthly-title">{E(c['plans']['title'])}<span class="mx-stop" data-dot data-dot-at="page"></span></h2>
+        <p class="sv-line__short">{E(MONTHLY_SHORT)}</p>
+        <p class="sv-line__full">{E(c['plans']['intro'])}</p>
+        <p class="sv-line__prices">{E(PRICE_NOTE[key])} <span>You get a fixed written quote before work starts.</span></p>
+      </div>
+      <div class="sv-pic sv-pic--art sv-pic--sky" data-art aria-hidden="true">{art(MONTH_ART, "0 0 360 200")}</div>
     </div>
     <div class="sv-board">
-      <ul class="sv-row sv-row--plans sv-row--n{len(plans)}" role="list">{''.join(plan(p) for p in plans)}
+      <ul class="sv-row" role="list">{''.join(month(m) for m in monthly(key))}
       </ul>
-    </div>
-  </section>
-
-  <section class="sv-prices" id="prices" data-tone="light" aria-labelledby="prices-title">
-    <div class="sv-top">
-      <h2 class="sv-h2" id="prices-title">Price list<span class="mx-stop" data-dot data-dot-at="page"></span></h2>
-      <p>{E(PRICE_NOTE)}</p>
-    </div>
-    <div class="sv-list">{''.join(prices(ln) for ln in c['lines'])}
     </div>
   </section>
 
