@@ -11,7 +11,7 @@
 
 .mx-home { scroll-padding-top: 0; --s-top: calc(var(--ed-head-h) + clamp(12px, 3.6svh, 40px)); --s-end: clamp(32px, 5.6svh, 56px); --s-gap: clamp(16px, 3.4svh, 40px); }
 .mx-home :is(.mx-doors, .mx-works, .mx-start, .mx-faqs) { box-sizing: border-box; min-height: 100svh; padding-block: var(--s-top) var(--s-end); display: flex; flex-direction: column; }
-.mx-home :is(.mx-works, .mx-start, .mx-faqs) > .ed-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.mx-home :is(.mx-works, .mx-faqs) > .ed-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .mx-home :is(.mx-h2, .mx-works__title, .mx-doors__title) { margin-bottom: var(--s-gap); }
 
 
@@ -59,16 +59,6 @@
 .mx-home .mx-works__more { position: absolute; right: 0; top: calc(var(--home-title) * 0.3); margin: 0; }
 
 
-/* Popular Starting Points: six cards in two rows. */
-.mx-home .mx-start__grid { flex: 1; min-height: 0; grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 20px); }
-.mx-home .mx-price { gap: clamp(4px, 1svh, 10px); padding: clamp(12px, 2.4svh, 26px) clamp(16px, 1.9vw, 30px); display: grid; grid-template: auto auto auto 1fr auto / 1fr auto; align-items: end; }
-.mx-home .mx-price > * { grid-column: 1 / -1; margin: 0; }
-.mx-home .mx-price__text { align-self: start; line-height: 1.4; }
-.mx-home .mx-price__amount { grid-row: 4; padding: 0; border: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
-.mx-home .mx-price__main { font-size: min(var(--fs-h1), 5.4svh); }
-.mx-home .mx-price__time { grid-area: 5 / 1; }
-.mx-home .mx-price__go { grid-area: 5 / 2; }
-.mx-home .mx-start__note { margin-top: clamp(8px, 1.6svh, 20px); }
 
 /* Questions: the list beside the title, in the middle of the screen. A long answer scrolls inside it. */
 .mx-home .mx-faqs > .ed-wrap { display: grid; grid-template-rows: minmax(0, 1fr); }
@@ -79,26 +69,16 @@
 /* Contact: a screen. The footer's own screen is in mix.css, for every page. */
 .mx-home .mx-contact { box-sizing: border-box; padding-bottom: clamp(84px, 11svh, 128px); }
 
-@media (max-height: 760px) and (min-width: 761px) {
-  .mx-home .mx-price__side { display: none; }
-  .mx-home .mx-price h3 { font-size: 1.25rem; }
-  .mx-home .mx-price__text { font-size: var(--fs-label); }
-}
 /* Wide screens: every section starts on the logo's left edge. */
 .mx-home main .ed-wrap { width: calc(100% - 2 * var(--edge)); }
 /* Phones held sideways scroll freely (js/mix.js), without the pill over the words. */
 @media (max-height: 479px) { .mx-home .ed-pill { display: none; } }
 @media (max-width: 1100px) and (min-width: 761px) {
-  .mx-home .mx-price__side { display: none; }
-  .mx-home .mx-price h3 { font-size: 1.25rem; }
-  .mx-home .mx-price__text { font-size: var(--fs-label); }
-  .mx-home .mx-price__main { font-size: min(2rem, 4.4svh); }
   .mx-home .mx-works__kind { display: none; }
 }
 /* Tall and narrow (tablets held upright): two across. */
 @media (max-width: 1000px) and (min-width: 761px) and (orientation: portrait) {
   .mx-home .mx-works__grid { --item: 46vw; }
-  .mx-home .mx-start__grid { grid-template: repeat(3, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
 }
 
 /* --- Phones ------------------------------------------------------------------ */
@@ -114,15 +94,6 @@
   .mx-home .mx-works__grid { --item: 66vw; }
   .mx-home .mx-works__item .ed-gallery__cap b { overflow: hidden; text-overflow: ellipsis; }
   .mx-home .mx-works__item .ed-gallery__cap::after { display: none; }
-  /* Popular Starting Points: a price list, one line for the name and price, one for the time. */
-  .mx-home .mx-start__grid { grid-template: repeat(6, minmax(0, 1fr)) / 1fr; gap: 8px; }
-  .mx-home .mx-price { grid-template: auto auto / 1fr auto; align-content: center; align-items: baseline; gap: 4px 12px; padding: 8px 16px; }
-  .mx-home .mx-price :is(.mx-price__side, .mx-price__text, .mx-price__alt) , .mx-home .mx-price > :is(.mx-price__side, .mx-price__text) { display: none; }
-  .mx-home .mx-price h3 { grid-area: 1 / 1; font-size: min(1.15rem, 4.7vw); }
-  .mx-home .mx-price__amount { grid-area: 1 / 2; }
-  .mx-home .mx-price__main { font-size: min(1.15rem, 4.7vw); }
-  .mx-home .mx-price__time { grid-area: 2 / 1; } .mx-home .mx-price__go { grid-area: 2 / 2; justify-self: end; font-size: 0; }  /* the arrow is enough: the row is the link */
-  .mx-home .mx-price__go span { font-size: 1rem; }
   /* What We Do: the line about the service in view opens under its name; the list keeps room for three lines of it. */
   .mx-home.mx-live #services .mx-roll__track { gap: var(--svc-gap); }
   .mx-home.mx-live #services .mx-roll__track p { position: static; width: auto; height: auto; max-height: 0; margin: 0; clip: auto; font-size: var(--fs-small); line-height: 1.4; opacity: 0; transition: max-height 0.35s var(--ease-out), opacity 0.2s ease; }

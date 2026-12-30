@@ -45,13 +45,17 @@ DRAWINGS = {  # each on 240 x 150, in the order the lines are drawn; 'fill:' is 
 }
 
 
+def draw(lines):
+    """The paths of a drawing. source/build_start.py uses it too."""
+    return ''.join(f'<path class="k" style="--i:{i}" d="{d[5:]}"/>' if d.startswith('fill:') else f'<path pathLength="1" style="--i:{i}" d="{d}"/>'
+                   for i, d in enumerate(lines))
+
+
 def run():
     f = ROOT / 'index.html'
     s = f.read_text()
     for name, lines in DRAWINGS.items():
-        body = ''.join(f'<path class="k" style="--i:{i}" d="{d[5:]}"/>' if d.startswith('fill:') else f'<path pathLength="1" style="--i:{i}" d="{d}"/>'
-                       for i, d in enumerate(lines))
-        art = f'<svg class="mx-why__art mx-why__art--{name}" viewBox="0 0 240 150" aria-hidden="true">{body}</svg>'
+        art = f'<svg class="mx-why__art mx-why__art--{name}" viewBox="0 0 240 150" aria-hidden="true">{draw(lines)}</svg>'
         s, n = re.subn(rf'<svg class="mx-why__art mx-why__art--{name}".*?</svg>', lambda m: art, s, count=1, flags=re.S)
         assert n == 1, name
     f.write_text(s)
