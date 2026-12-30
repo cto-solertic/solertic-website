@@ -46,7 +46,7 @@ DRAWINGS = {  # each on 240 x 150, in the order the lines are drawn; 'fill:' is 
 
 
 def draw(lines):
-    """The paths of a drawing. source/build_start.py uses it too."""
+    """The paths of a drawing."""
     return ''.join(f'<path class="k" style="--i:{i}" d="{d[5:]}"/>' if d.startswith('fill:') else f'<path pathLength="1" style="--i:{i}" d="{d}"/>'
                    for i, d in enumerate(lines))
 

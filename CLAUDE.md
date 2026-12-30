@@ -74,9 +74,9 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
   were too much. On phones one opens at a time and the next slides up over it (`deck` in `js/mix.js`). Each has a line drawing
   in the style of How We Work (sharp outlines, one weight, small solid marks), in the color of the words, drawn in once (`source/build_why.py`). Keep the drawings of all
   the sections one family: tinted scenes, single icons and abstract shapes were all turned down here.
-- Popular Starting Points is two rows, edge to edge, one for each side: the side's name, then its three packages, each with a line drawing
-  (`source/build_start.py`), its name, one short line and one price: CAD for businesses, USD for development. All six are always in view:
-  no switching, nothing hidden until pointed at. Six cards with two prices each were too much content and too many numbers.
+- Popular Starting Points is two rows, edge to edge, one for each side, all in the same pale blue: the side's name, then its three packages,
+  each with its name and one short line at the top and one price at the bottom (CAD for businesses, USD for development). No drawings here.
+  All six are always in view, and one turns blue when pointed at. Two prices each were too many numbers.
 - From Solertic is two rows that go round, the top one right and the bottom one left (`source/build_gallery.py`, `js/mix.js`).
   They keep moving under the pointer, and stop with the pause button.
 - Every page but Contact ends with the same closing section (`CLOSING` in `source/seo.py`).
