@@ -84,6 +84,7 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
   and one small price (CAD for businesses, USD for development). What is offered is in `source/offers.py`; the words and prices are in `source/copy_sides.json`.
   Two offers never cover the same work, and no price is shown twice: there is no price list. Pressing a row opens a blue panel with what is in it, the
   other currency and any smaller or larger option. Their own menu sits under the header from the first service to Questions.
+  The header is white there from the opening on, and the pictures start under it.
 - The Work page opens on one screen with every sector we have published work in (`SECTORS` in `source/build_work.py`) and the four project types.
   Pressing one goes to Select Work and shows only those projects. Add a sector there when a project in a new one is published.
 - The header slides away when the footer takes over the screen, on every page (`at-footer`, `js/site.js`), and comes back above it.
