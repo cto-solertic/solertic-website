@@ -536,14 +536,14 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--blue); color: var(
 .mx-why__item h3 { min-height: 2.2em; font: 500 min(var(--fs-h2), 2.15vw, 5svh) / 1.1 var(--font-title); letter-spacing: -0.015em; }
 .mx-why__text { min-height: 7.25em; font: 300 min(var(--fs-small), 2.5svh) / 1.45 var(--font-text); max-width: 34ch; text-wrap: pretty; }
 @media (max-width: 1240px) and (min-width: 761px) { .mx-why__text { font-size: min(1rem, 2.5svh); min-height: 8.7em; } }
-.mx-why__art { grid-area: 3 / 1; align-self: end; display: block; width: min(100%, 42svh, 360px); height: auto; overflow: visible; }
+.mx-why__art { grid-area: 3 / 1; align-self: end; display: block; width: clamp(150px, min(13vw, 28svh), 240px); height: auto; overflow: visible; }
 @media (max-width: 1000px) and (min-width: 761px) and (orientation: portrait) {
   .mx-why__track { --pad: var(--edge); grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
-  .mx-why__item h3 { font-size: 1.75rem; min-height: 0; } .mx-why__item h3 br { display: none; } .mx-why__text { min-height: 0; } .mx-why__art { width: min(100%, 20svh); }
+  .mx-why__item h3 { font-size: 1.75rem; min-height: 0; } .mx-why__item h3 br { display: none; } .mx-why__text { min-height: 0; } .mx-why__art { width: 160px; }
 }
 
 /* The drawings, in the style of How We Work, in the color of the words (source/build_why.py). */
-.mx-why__art path { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: miter; }
+.mx-why__art path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: miter; }
 .mx-why__art .k { fill: currentColor; stroke: none; }
 
 @media (max-width: 760px) {
@@ -560,7 +560,7 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--blue); color: var(
   .is-deck .mx-why__item h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .is-deck .mx-why__body { padding: calc(var(--tab) + 2px) var(--edge) clamp(16px, 3svh, 32px); grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: clamp(12px, 2.6svh, 28px); opacity: 0; transition: opacity 0.2s ease; }
   .is-deck .is-on .mx-why__body { opacity: 1; transition: opacity 0.35s ease 0.08s; }
-  .is-deck .mx-why__text { font-size: clamp(15px, 2.2svh, 18px); } .is-deck .mx-why__art { grid-area: 2 / 1; width: min(82%, 38svh); }
+  .is-deck .mx-why__text { font-size: clamp(15px, 2.2svh, 18px); } .is-deck .mx-why__art { grid-area: 2 / 1; width: min(54%, 28svh); }
 }
 
 /* They draw themselves in once, the first time they are seen (on phones, the first time their sheet opens).
