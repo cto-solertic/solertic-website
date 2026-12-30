@@ -71,8 +71,9 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
   with square frames for one, a turning globe with round ones for the other. The symbols are our own, drawn in fine lines with small details (`ICONS`); no extra line outside the dotted track. They draw themselves in, then keep moving gently
   (`source/build_doors.py`, `js/doors.js`). Pointed at, a half fills with the dot's blue and its words and lines turn white.
 - Why Solertic is four columns side by side on one screen, edge to edge, in our blues from pale to navy, with short text. Sheets that took four scrolls
-  were too much. On phones one opens at a time and the next slides up over it (`deck` in `js/mix.js`). Each has a drawing of plain geometry: hairlines
-  that repeat a shape and one solid piece, all in the color of the words (`source/build_why.py`). They draw themselves in once. Detailed pictures were too much, and plain icons too little.
+  were too much. On phones one opens at a time and the next slides up over it (`deck` in `js/mix.js`). Each has a line drawing
+  in the style of How We Work (sharp outlines, one weight, small solid marks), in the color of the words, drawn in once (`source/build_why.py`). Keep the drawings of all
+  the sections one family: tinted scenes, single icons and abstract shapes were all turned down here.
 - From Solertic is two rows that go round, the top one right and the bottom one left (`source/build_gallery.py`, `js/mix.js`).
   They keep moving under the pointer, and stop with the pause button.
 - Every page but Contact ends with the same closing section (`CLOSING` in `source/seo.py`).
