@@ -16,7 +16,7 @@
     const line = innerHeight * 0.5, i = secs.findIndex(s => { const r = s.getBoundingClientRect(); return r.top <= line && r.bottom > line; });
     if (i === on) return;
     on = i;
-    nav.classList.toggle('is-on', i >= 0);
+    nav.classList.toggle('is-on', i >= 0); document.documentElement.classList.toggle('has-nav', i >= 0);
     links.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     // On phones the menu scrolls sideways: bring the marked one into it.
     if (i >= 0) nav.firstElementChild.scrollTo({ left: Math.max(0, links[i].offsetLeft - 24), behavior: still ? 'auto' : 'smooth' });
