@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" class="no-js pg pg-quote">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instant Quote | Solertic</title>
+<meta name="description" content="Pick what you need and see a starting price in about a minute. We confirm it with a fixed written quote.">
+<!-- seo -->
+<link rel="canonical" href="https://solertic.com/quote">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Solertic">
+<meta property="og:url" content="https://solertic.com/quote">
+<meta property="og:title" content="Instant Quote | Solertic">
+<meta property="og:description" content="Pick what you need and see a starting price in about a minute. We confirm it with a fixed written quote.">
+<meta property="og:image" content="https://solertic.com/img/feature.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://solertic.com/#org", "name": "Solertic", "url": "https://solertic.com/", "logo": "https://solertic.com/img/icon-512.png", "email": "hello@solertic.com", "address": {"@type": "PostalAddress", "streetAddress": "100 King Street West, Suite 5700", "addressLocality": "Toronto", "addressRegion": "ON", "postalCode": "M5X 1C7", "addressCountry": "CA"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://solertic.com/"}, {"@type": "ListItem", "position": 2, "name": "Instant Quote", "item": "https://solertic.com/quote"}]}]}</script>
+<!-- /seo -->
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/logomark.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/AlloSharp.v2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css?v=2e125e0d">
+<link rel="stylesheet" href="css/base.css?v=b6c24042">
+<link rel="stylesheet" href="css/editorial.css?v=5bd8b271">
+<link rel="stylesheet" href="css/mix.css?v=f48fa2ab">
+<link rel="stylesheet" href="css/pages.css?v=279d3fb8">
+<link rel="stylesheet" href="css/quote.css?v=16ab41bc">
+<script src="js/site.js?v=731775a6" defer></script>
+<script src="js/quote.js?v=6cc52b83" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="ed-header">
+  <a class="ed-mark" href="./" aria-label="Solertic, home">
+    <svg viewBox="0 0 3310 702" aria-hidden="true"><use href="img/brand.svg#wordmark"/></svg>
+  </a>
+  <nav class="ed-nav" aria-label="Main">
+    <a href="about">About</a>
+    <a href="work">Work</a>
+    <a data-side="business" href="business/">Businesses and Government</a>
+    <a data-side="development" href="development/">International Development</a>
+    <a href="insights">Insights</a>
+    <a class="ed-nav__talk" href="talk">Talk to Solertic</a>
+    <a class="ed-nav__cta" href="quote" aria-current="page">Instant Quote</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="qt" data-tone="light" aria-labelledby="qt-title">
+    <div class="qt-side">
+      <div class="qt-fill" aria-hidden="true"></div>
+      <div class="qt-bar" role="progressbar" aria-label="Your quote" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1"><i></i></div>
+      <div class="qt-head">
+        <h1 id="qt-title" tabindex="-1">Your Price in About a Minute</h1>
+        <p class="qt-say">Four quick steps. You see the price before you give us your name.</p>
+      </div>
+      <div class="qt-sum" hidden>
+        <p class="qt-sum__label">Your estimate</p>
+        <p class="qt-total"><span class="qt-from"></span><span class="qt-num"></span></p>
+        <p class="qt-month"></p>
+        <div class="qt-cur" role="group" aria-label="Currency"><button type="button" data-cur="cad" aria-pressed="true">CAD</button><button type="button" data-cur="usd" aria-pressed="false">USD</button></div>
+      </div>
+      <p class="qt-live" role="status" aria-live="polite"></p>
+    </div>
+
+    <form class="qt-main" action="/api/quote" method="post" novalidate data-mailto="hello@solertic.com">
+      <noscript><p class="qt-no">The instant quote needs JavaScript. You can <a href="contact">send us a brief</a> instead, and we reply with a fixed price.</p></noscript>
+      <div class="qt-steps">
+        <fieldset class="qt-step" data-step="1"><legend class="qt-legend">Who is it for?</legend>
+          <div class="qt-pair">
+          <label class="qt-who"><input type="radio" name="for" value="business"><span class="qt-who__name">Businesses and Government</span><span class="qt-who__say">Companies, non-profits, municipalities and public agencies</span><span class="qt-go" aria-hidden="true">→</span></label>
+          <label class="qt-who"><input type="radio" name="for" value="development"><span class="qt-who__name">International Development</span><span class="qt-who__say">UN agencies, NGOs, foundations and donor-funded projects</span><span class="qt-go" aria-hidden="true">→</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="qt-step" data-step="2" hidden><legend class="qt-legend">What do you need?</legend>
+          <div class="qt-picks" data-for="business" hidden>
+            <div class="qt-group" role="group" aria-label="Brand and Design"><p class="qt-group__name">Brand and Design</p>
+              <label class="qt-pick"><input type="checkbox" name="item" value="business:launch-kit"><span>Launch Kit</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+              <label class="qt-pick"><input type="checkbox" name="item" value="business:refresh-and-templates"><span>Refresh and Templates</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+              <label class="qt-pick"><input type="checkbox" name="item" value="business:reports-and-accessible-documents"><span>Reports and Accessible Documents</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+            </div>
+            <div class="qt-group" role="group" aria-label="Websites and Managed Care"><p class="qt-group__name">Websites and Managed Care</p>
+              <label class="qt-pick"><input type="checkbox" name="item" value="business:starter-website-plus-care"><span>Starter Website + Care</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+              <label class="qt-pick"><input type="checkbox" name="item" value="business:online-stores"><span>Online Stores</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+              <label class="qt-pick"><input type="checkbox" name="item" value="business:accessibility-check-and-fix"><span>Accessibility Check and Fix</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+            </div>
+            <div class="qt-group" role="group" aria-label="Data Systems and Dashboards"><p class="qt-group__name">Data Systems and Dashboards</p>
+              <label class="qt-pick"><input type="checkbox" name="item" value="business:dashboard-starter"><span>Dashboard Starter</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+              <label class="qt-pick"><input type="checkbox" name="item" value="business:reporting-autopilot"><span>Reporting Autopilot</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+              <label class="qt-pick"><input type="checkbox" name="item" value="business:public-dashboards"><span>Public Dashboards</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+            </div>
+            <div class="qt-group" role="group" aria-label="AI Integration and Automation"><p class="qt-group__name">AI Integration and Automation</p>
+              <label class="qt-pick"><input type="checkbox" name="item" value="business:ai-front-desk"><span>AI Front Desk</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+              <label class="qt-pick"><input type="checkbox" name="item" value="business:ai-team-kickstart"><span>AI Team Kickstart</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+              <label class="qt-pick"><input type="checkbox" name="item" value="business:workflow-automation"><span>Workflow Automation</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+            </div>
+            <div class="qt-group" role="group" aria-label="Every Month"><p class="qt-group__name">Every Month</p>
+              <label class="qt-pick"><input type="checkbox" name="item" value="business:website-care"><span>Website Care</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+              <label class="qt-pick"><input type="checkbox" name="item" value="business:dashboard-and-ai-care"><span>Dashboard and AI Care</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+              <label class="qt-pick"><input type="checkbox" name="item" value="business:monthly-design"><span>Monthly Design</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+            </div>
+          </div>
+          <div class="qt-picks" data-for="development" hidden>
+            <div class="qt-group" role="group" aria-label="Brand and Design"><p class="qt-group__name">Brand and Design</p>
+              <label class="qt-pick"><input type="checkbox" name="item" value="development:report-design-sprint"><span>Report Design Sprint</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+              <label class="qt-pick"><input type="checkbox" name="item" value="development:visibility-kit"><span>Visibility Kit</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+              <label class="qt-pick"><input type="checkbox" name="item" value="development:infographics-and-factsheets"><span>Infographics and Factsheets</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+            </div>
+            <div class="qt-group" role="group" aria-label="Websites and Managed Care"><p class="qt-group__name">Websites and Managed Care</p>
+              <label class="qt-pick"><input type="checkbox" name="item" value="development:project-website-in-30-days"><span>Project Website in 30 Days</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+              <label class="qt-pick"><input type="checkbox" name="item" value="development:multilingual-low-bandwidth-sites"><span>Multilingual, Low-Bandwidth Sites</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+              <label class="qt-pick"><input type="checkbox" name="item" value="development:resource-portal"><span>Resource Portal</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+            </div>
+            <div class="qt-group" role="group" aria-label="Data Systems and Dashboards"><p class="qt-group__name">Data Systems and Dashboards</p>
+              <label class="qt-pick"><input type="checkbox" name="item" value="development:dashboard-in-15-days"><span>Dashboard in 15 Days</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+              <label class="qt-pick"><input type="checkbox" name="item" value="development:data-system-setup"><span>Data System Setup</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+              <label class="qt-pick"><input type="checkbox" name="item" value="development:data-visualization-for-reports"><span>Data Visualization for Reports</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+            </div>
+            <div class="qt-group" role="group" aria-label="AI Integration and Automation"><p class="qt-group__name">AI Integration and Automation</p>
+              <label class="qt-pick"><input type="checkbox" name="item" value="development:responsible-ai-starter"><span>Responsible AI Starter</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+              <label class="qt-pick"><input type="checkbox" name="item" value="development:knowledge-assistant-pilot"><span>Knowledge Assistant Pilot</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+              <label class="qt-pick"><input type="checkbox" name="item" value="development:reporting-automation"><span>Reporting Automation</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+            </div>
+            <div class="qt-group" role="group" aria-label="Every Month"><p class="qt-group__name">Every Month</p>
+              <label class="qt-pick"><input type="checkbox" name="item" value="development:hosting-and-care"><span>Hosting and Care</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+              <label class="qt-pick"><input type="checkbox" name="item" value="development:dashboard-and-assistant-care"><span>Dashboard and Assistant Care</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+            </div>
+          </div>
+          <label class="qt-pick qt-pick--help"><input type="checkbox" name="help" value="yes"><span>I am not sure yet. Help me choose</span><i aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></i></label>
+        </fieldset>
+        <fieldset class="qt-step" data-step="3" hidden><legend class="qt-legend">When do you need it?</legend>
+          <div class="qt-list">
+          <label class="qt-when"><input type="radio" name="when" value="As soon as possible"><span>As soon as possible</span><span class="qt-go" aria-hidden="true">→</span></label>
+          <label class="qt-when"><input type="radio" name="when" value="In the next three months"><span>In the next three months</span><span class="qt-go" aria-hidden="true">→</span></label>
+          <label class="qt-when"><input type="radio" name="when" value="Later. I am planning ahead"><span>Later. I am planning ahead</span><span class="qt-go" aria-hidden="true">→</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="qt-step" data-step="4" hidden><legend class="qt-legend">Where should we send it?</legend>
+          <ul class="qt-lines" role="list"></ul>
+          <div class="qt-fields">
+            <div class="pg-field"><label for="q-name">Your name</label><input id="q-name" name="name" type="text" autocomplete="name" required></div>
+            <div class="pg-field"><label for="q-email">Work email</label><input id="q-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="pg-field"><label for="q-org">Organization</label><input id="q-org" name="org" type="text" autocomplete="organization"></div>
+            <div class="pg-field"><label for="q-note">Anything we should know?</label><input id="q-note" name="note" type="text" maxlength="1000"></div>
+          </div>
+          <div class="qt-trap" aria-hidden="true"><label for="q-website">Leave this empty</label><input id="q-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="qt-check" data-turnstile="0x4AAAAAAG06BEKjRWaPKVYo"></div>
+          <p class="qt-note">Starting prices, before tax. Please leave out passwords and confidential details. <a href="privacy">Privacy Policy</a></p>
+        </fieldset>
+        <div class="qt-step qt-done" data-step="5" hidden>
+          <p class="qt-done__text"></p>
+          <div class="qt-done__acts"><a class="pg-btn" href="talk">Talk to Solertic <span aria-hidden="true">→</span></a><a class="sv-link" href="work">See our work</a></div>
+        </div>
+      </div>
+      <div class="qt-foot">
+        <button type="button" class="qt-back" hidden>Back</button>
+        <p class="qt-error" role="alert"></p>
+        <button type="button" class="pg-btn qt-next" hidden>Next</button>
+      </div>
+    </form>
+    <script type="application/json" id="qt-data">{"items":{"business:launch-kit":{"id":"launch-kit","name":"Launch Kit","time":"3 weeks","month":false,"cad":2720,"usd":1920,"from":false,"unit":"","fees":false},"business:refresh-and-templates":{"id":"refresh-and-templates","name":"Refresh and Templates","time":"3 weeks","month":false,"cad":3120,"usd":2200,"from":false,"unit":"","fees":false},"business:reports-and-accessible-documents":{"id":"reports-and-accessible-documents","name":"Reports and Accessible Documents","time":"1 to 2 weeks","month":false,"cad":960,"usd":680,"from":true,"unit":"","fees":false},"business:starter-website-plus-care":{"id":"starter-website-plus-care","name":"Starter Website + Care","time":"4 weeks","month":false,"cad":3920,"usd":2760,"from":false,"unit":"","fees":false},"business:online-stores":{"id":"online-stores","name":"Online Stores","time":"4 to 6 weeks","month":false,"cad":4000,"usd":2800,"from":true,"unit":"","fees":false},"business:accessibility-check-and-fix":{"id":"accessibility-check-and-fix","name":"Accessibility Check and Fix","time":"4 weeks","month":false,"cad":4720,"usd":3320,"from":false,"unit":"","fees":false},"business:dashboard-starter":{"id":"dashboard-starter","name":"Dashboard Starter","time":"3 weeks","month":false,"cad":3920,"usd":2760,"from":false,"unit":"","fees":false},"business:reporting-autopilot":{"id":"reporting-autopilot","name":"Reporting Autopilot","time":"3 weeks","month":false,"cad":2880,"usd":2000,"from":false,"unit":"","fees":false},"business:public-dashboards":{"id":"public-dashboards","name":"Public Dashboards","time":"4 to 6 weeks","month":false,"cad":6000,"usd":4200,"from":true,"unit":"","fees":false},"business:ai-front-desk":{"id":"ai-front-desk","name":"AI Front Desk","time":"2 weeks","month":false,"cad":1520,"usd":1080,"from":false,"unit":"","fees":true},"business:ai-team-kickstart":{"id":"ai-team-kickstart","name":"AI Team Kickstart","time":"3 weeks","month":false,"cad":3120,"usd":2200,"from":false,"unit":"","fees":false},"business:workflow-automation":{"id":"workflow-automation","name":"Workflow Automation","time":"1 to 2 weeks","month":false,"cad":1720,"usd":1200,"from":true,"unit":"","fees":false},"business:website-care":{"id":"website-care","name":"Website Care","time":"","month":true,"cad":119,"usd":84,"from":true,"unit":"","fees":false},"business:dashboard-and-ai-care":{"id":"dashboard-and-ai-care","name":"Dashboard and AI Care","time":"","month":true,"cad":96,"usd":68,"from":true,"unit":"","fees":false},"business:monthly-design":{"id":"monthly-design","name":"Monthly Design","time":"","month":true,"cad":520,"usd":360,"from":true,"unit":"","fees":false},"development:report-design-sprint":{"id":"report-design-sprint","name":"Report Design Sprint","time":"10 working days","month":false,"cad":null,"usd":2800,"from":false,"unit":"","fees":false},"development:visibility-kit":{"id":"visibility-kit","name":"Visibility Kit","time":"2 weeks","month":false,"cad":null,"usd":2000,"from":false,"unit":"","fees":false},"development:infographics-and-factsheets":{"id":"infographics-and-factsheets","name":"Infographics and Factsheets","time":"5 working days","month":false,"cad":null,"usd":280,"from":true,"unit":"each","fees":false},"development:project-website-in-30-days":{"id":"project-website-in-30-days","name":"Project Website in 30 Days","time":"30 days","month":false,"cad":null,"usd":3600,"from":false,"unit":"","fees":false},"development:multilingual-low-bandwidth-sites":{"id":"multilingual-low-bandwidth-sites","name":"Multilingual, Low-Bandwidth Sites","time":"5 to 6 weeks","month":false,"cad":null,"usd":4800,"from":true,"unit":"","fees":false},"development:resource-portal":{"id":"resource-portal","name":"Resource Portal","time":"8 weeks","month":false,"cad":null,"usd":7200,"from":false,"unit":"","fees":false},"development:dashboard-in-15-days":{"id":"dashboard-in-15-days","name":"Dashboard in 15 Days","time":"15 working days","month":false,"cad":null,"usd":3200,"from":false,"unit":"","fees":false},"development:data-system-setup":{"id":"data-system-setup","name":"Data System Setup","time":"6 weeks","month":false,"cad":null,"usd":6400,"from":false,"unit":"","fees":false},"development:data-visualization-for-reports":{"id":"data-visualization-for-reports","name":"Data Visualization for Reports","time":"1 week","month":false,"cad":null,"usd":720,"from":true,"unit":"per set","fees":false},"development:responsible-ai-starter":{"id":"responsible-ai-starter","name":"Responsible AI Starter","time":"3 weeks","month":false,"cad":null,"usd":2400,"from":false,"unit":"","fees":false},"development:knowledge-assistant-pilot":{"id":"knowledge-assistant-pilot","name":"Knowledge Assistant Pilot","time":"8 weeks","month":false,"cad":null,"usd":5200,"from":false,"unit":"","fees":false},"development:reporting-automation":{"id":"reporting-automation","name":"Reporting Automation","time":"3 to 4 weeks","month":false,"cad":null,"usd":2800,"from":true,"unit":"","fees":false},"development:hosting-and-care":{"id":"hosting-and-care","name":"Hosting and Care","time":"","month":true,"cad":null,"usd":120,"from":true,"unit":"","fees":false},"development:dashboard-and-assistant-care":{"id":"dashboard-and-assistant-care","name":"Dashboard and Assistant Care","time":"","month":true,"cad":null,"usd":200,"from":true,"unit":"","fees":false}},"alias":{"business:logo-and-brand-identity":"business:launch-kit","business:brand-refresh-and-templates":"business:refresh-and-templates","business:website-design-and-build":"business:starter-website-plus-care","business:accessibility-audit-and-fixes":"business:accessibility-check-and-fix","business:business-dashboards":"business:dashboard-starter","business:data-connections-and-cleanup":"business:dashboard-starter","business:ai-training-for-teams":"business:ai-team-kickstart","business:ai-policy-and-readiness":"business:ai-team-kickstart","development:reports-and-publications":"development:report-design-sprint","development:multilingual-layout":"development:report-design-sprint","development:dashboard-training-and-handover":"development:dashboard-in-15-days","development:data-collection-systems-kobotoolbox-odk":"development:data-system-setup","development:ai-training-for-program-teams":"development:responsible-ai-starter"}}</script>
+  </section>
+</main>
+
+<footer class="ed-footer ft" data-tone="black">
+  <div class="ft__row">
+    <div class="ft__who">
+      <p class="ft__addr">100 King Street West, Suite 5700,<br>Toronto, ON M5X 1C7, Canada.</p>
+      <p class="ft__copy">© 2026 Solertic Inc.</p>
+    </div>
+    <nav class="ft__nav" aria-label="Footer">
+      <div class="ft__col"><a href="about">About</a><a href="work">Work</a><a href="insights">Insights</a><a href="contact">Contact</a></div>
+      <div class="ft__col"><a href="business/">Businesses and Government</a><a href="development/">International Development</a><a href="./#services">Services</a></div>
+      <div class="ft__col"><a href="quote">Instant Quote</a><a href="talk">Talk to Solertic</a><a href="privacy">Privacy</a><a href="ai-use">How We Use AI</a></div>
+    </nav>
+    <div class="ft__col ft__more"><a href="mailto:hello@solertic.com">hello@solertic.com</a><a class="ft__end" href="#main">Back to top <span aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M12 5.5V19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M18 11C18 11 13.5811 5.00001 12 5C10.4188 4.99999 6 11 6 11" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span></a></div>
+  </div>
+  <div class="ed-footer__mark ft__mark" data-tone="black" data-dot="logo">
+    <svg viewBox="0 0 3310 702" role="img" aria-label="Solertic"><use href="img/brand.svg#wordmark"/></svg>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "943f53f4b0b749f0858d7ea09bc33bae"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

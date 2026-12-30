@@ -23,17 +23,6 @@
     requestAnimationFrame(loop);
   }
 
-  // --- Insights filters: show one kind of piece (article, guide, video) or all ---------------
-  const inFilters = [...document.querySelectorAll('.in-filter')];
-  if (inFilters.length) {
-    const cards = [...document.querySelectorAll('.in-card')];
-    for (const b of inFilters) b.addEventListener('click', () => {
-      const kind = b.dataset.kind;
-      inFilters.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      cards.forEach(c => { c.hidden = kind !== 'all' && c.dataset.kind !== kind; });
-    });
-  }
-
   // --- Team (About): the portrait chosen opens out within the row ------------------------------
   // It takes the room that is left, with its bio beside it, and the others narrow to strips (up to 1000px the five are a
   // list and it takes the list's place). Nothing floats over the page, and the section stays one screen tall. The

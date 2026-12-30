@@ -131,7 +131,7 @@ for (const marquee of document.querySelectorAll('.marquee')) {
   btn.addEventListener('click', () => set(sheet.hidden));
   list.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) { set(false); btn.focus(); } });
-  matchMedia('(min-width: 901px)').addEventListener?.('change', e => { if (e.matches) set(false); });
+  matchMedia('(min-width: 1161px)').addEventListener?.('change', e => { if (e.matches) set(false); });
 })();
 
 // The travelling square and the words it passes. Navy words are hard to read on blue, so while the big

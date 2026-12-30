@@ -36,17 +36,42 @@ assert sorted(REEL_ORDER) == sorted(ORDER)
 #   web      the reel's first slide, and the Websites card beside "What we do"
 #   svc-*    the other cards beside "What we do", one per service line
 SETS = {
-  # Five or six strong pictures each, best first (the first ones get the big tiles). Only major
-  # pieces: sites, screens, the dashboard, signage and print at full scale; no mugs, caps or pouches.
   'web': [('purplebird-brand', 'ch03_02'), ('kebabco-brand', 'ch04_01'), ('zaytoun-brand', 'ch04_02'),
           ('cei-brand', 'ch04_01'), ('purplebird-brand', 'ch03_01'), ('purplebird-brand', 'cover')],
-  'svc-brand': [('kebabco-brand', 'cover'), ('zaytoun-brand', 'cover'), ('kebabco-brand', 'ch03_08'),
-                ('zaytoun-brand', 'ch02_05'), ('ohw-brand', 'ch01_01'), ('cei-brand', 'ch02_01')],
-  'svc-data': [('ohw-dashboard', 'ch02_01'), ('ohw-dashboard', 'ch03_03'), ('ohw-dashboard', 'cover'),
-               ('ohw-dashboard', 'ch04_01'), ('ohw-dashboard', 'ch03_01'), ('ipas-booklet', 'ch02_03')],
-  'svc-ai': [('snapsolutions-platform', 'cover'), ('snapsolutions-platform', 'ch03_01'), ('ohw-dashboard', 'ch03_03'),
-             ('ohw-dashboard', 'ch03_01'), ('snapsolutions-platform', 'ch04_01')],
 }
+# The cards beside "What we do": three large pictures each, chosen for the shape of their place.
+#   wide   computers: the first is wide, across the top; the two under it are tall, so their subject is tall or stands alone
+#   phone  the first is about square, on the left; the two beside it are small, so each shows one clear thing
+# The last value is the part of the picture to keep in view. No screen that is nearly empty (ohw-dashboard ch03_01).
+CARDS = {
+  'svc-brand': {'wide': [('kebabco-brand', 'cover', '50% 50%'), ('zaytoun-brand', 'ch02_05', '68% 50%'), ('cei-brand', 'ch03_04', '42% 50%')],
+                'phone': [('kebabco-brand', 'cover', '46% 50%'), ('zaytoun-brand', 'ch02_05', '60% 40%'), ('cei-brand', 'ch02_01', '50% 50%')]},
+  'web': {'wide': [('purplebird-brand', 'cover', '50% 40%'), ('zaytoun-brand', 'ch04_03', '58% 50%'), ('cei-brand', 'ch04_02', '42% 50%')],
+          'phone': [('zaytoun-brand', 'ch04_03', '56% 50%'), ('purplebird-brand', 'ch03_02', '50% 20%'), ('kebabco-brand', 'ch04_01', '50% 50%')]},
+  'svc-data': {'wide': [('ohw-dashboard', 'ch03_03', '50% 60%'), ('ohw-dashboard', 'cover', '36% 50%'), ('ipas-booklet', 'ch02_03', '78% 50%')],
+               'phone': [('ohw-dashboard', 'cover', '40% 50%'), ('ohw-dashboard', 'ch03_03', '60% 50%'), ('ipas-booklet', 'ch02_04', '60% 50%')]},
+  'svc-ai': {'wide': [('snapsolutions-platform', 'cover', '50% 70%'), ('snapsolutions-platform', 'ch04_01', '88% 50%'), ('ohw-dashboard', 'ch04_04', '42% 40%')],
+             'phone': [('snapsolutions-platform', 'ch03_01', '50% 50%'), ('snapsolutions-platform', 'cover', '50% 65%'), ('ohw-dashboard', 'ch03_03', '60% 50%')]},
+}
+
+
+def cards():
+    """Only the choices above, written into reel.json: python3 -B source/build_reel.py --cards (works on any computer)."""
+    p = os.path.join(OUT, 'reel.json'); slides = json.load(open(p)); by = {x['slug']: x for x in slides}
+    def one(slug, key, pos):
+        keys = [re.sub(rf'^{slug}_', '', os.path.splitext(os.path.basename(f))[0]) for f in sorted(glob.glob(os.path.join(ROOT, 'img', 'work', slug, '*.jpg'))) if not re.search(r'_(card|m)\.jpg$', f)]
+        n = keys.index(key)
+        return {'file': f'{slug}/{n + 1:02d}', 'size': by[slug]['pics'][n], 'pos': pos}
+    slides = [x for x in slides if not x.get('card')]
+    for name, plan in CARDS.items():
+        made = {k: [one(*x) for x in v] for k, v in plan.items()}
+        if name in by and not by[name].get('card'): by[name]['plan'] = made
+        else: slides.append({'slug': name, 'card': True, 'plan': made})
+    json.dump(slides, open(p, 'w'), separators=(',', ':')); print('cards beside What We Do written')
+
+
+if '--cards' in sys.argv:
+    cards(); sys.exit()
 
 shutil.rmtree(OUT, ignore_errors=True)
 slides, nn = [], {}
@@ -72,4 +97,5 @@ for name, picks in SETS.items():
 
 with open(os.path.join(OUT, 'reel.json'), 'w') as f:
     json.dump(slides, f, separators=(',', ':'))
-print(sum(not s.get('card') for s in slides), 'slides,', sum(1 for s in slides if s.get('card')), 'card sets')
+print(sum(not s.get('card') for s in slides), 'slides,', len(CARDS), 'cards')
+cards()

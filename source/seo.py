@@ -34,7 +34,7 @@ def pages():
             continue
         keep.append(p)
     # New pages not yet committed count too (never the private index-gradient.html).
-    for p in [*ROOT.glob('*.html'), *ROOT.glob('work/*.html')]:
+    for p in [*ROOT.glob('*.html'), *ROOT.glob('work/*.html'), *ROOT.glob('insights/*.html')]:
         if p.name in ('index-gradient.html', '404.html'):
             continue
         rel = p.relative_to(ROOT).as_posix()
@@ -180,11 +180,12 @@ def write_llms():
         t = html.unescape(re.search(r'<title>(.*?)</title>', s, re.S).group(1)).strip()
         return t.replace(' | Solertic', '').replace('Solertic | ', ''), meta(s, 'name', 'description') or ''
     home_t, home_d = info('index.html')
-    groups = [('Main pages', [p for p in pages() if not p.startswith('work/') and p not in HIDDEN]),
+    groups = [('Main pages', [p for p in pages() if not p.startswith(('work/', 'insights/')) and p not in HIDDEN]),
+              ('Insights', [p for p in pages() if p.startswith('insights/')]),
               ('Case studies', [p for p in pages() if p.startswith('work/')])]
     out = ['# Solertic', '', f'> {home_d}', '',
            'Solertic is one team for brand, websites, data and AI. Every service has a published scope and a fixed price. '
-           'Contact: hello@solertic.com. Quotes: https://solertic.com/contact', '']
+           'Contact: hello@solertic.com. Instant quotes: https://solertic.com/quote. To talk: https://solertic.com/talk', '']
     for name, ps in groups:
         out += [f'## {name}', '']
         out += [f'- [{info(p)[0]}]({url_for(p)}): {info(p)[1]}' for p in ps if p != 'index.html']
@@ -196,20 +197,35 @@ def write_llms():
     (ROOT / 'llms.txt').write_text('\n'.join(out))
 
 
-# The header button reads "Get a Quote" everywhere (its "In Less Than 24 Hours" note is in css/mix.css).
-def quote_button(f):
+# The header menu, the same on every page: the links, Talk to Solertic, and the Instant Quote button (its "In About a
+# Minute" note is in css/mix.css).
+NAV = [('about', 'About', ''), ('work', 'Work', ''), ('business/', 'Businesses and Government', ' data-side="business"'),
+       ('development/', 'International Development', ' data-side="development"'), ('insights', 'Insights', ''),
+       ('talk', 'Talk to Solertic', ' class="ed-nav__talk"'), ('quote', 'Instant Quote', ' class="ed-nav__cta"')]
+
+
+def nav(f, page):
     s = f.read_text()
-    s = re.sub(r'(<a class="ed-nav__cta"[^>]*>)[^<]*(</a>)', r'\1Get a Quote\2', s)
+    m = re.search(r'<link rel="icon" href="([^"]*)img/logomark\.svg"', s)
+    b = m.group(1) if m else ''
+    here = page.split('/')[0].removesuffix('.html') + ('/' if page.startswith(('business/', 'development/')) else '')
+    links = ''.join(f'\n    <a{extra} href="{b}{to}"{' aria-current="page"' if to == here else ""}>{name}</a>' for to, name, extra in NAV)
+    s, n = re.subn(r'(<nav class="ed-nav"[^>]*>).*?(</nav>)', lambda m: f'{m.group(1)}{links}\n  {m.group(2)}', s, count=1, flags=re.S)
+    assert n == 1, page
     f.write_text(s)
 
 
-# Every page but Contact ends with the homepage's closing section, the only version of it.
+# Every page but Contact, Instant Quote and Talk to Solertic ends with the homepage's closing section, the only version of it.
 CLOSING = """  <section class="mx-contact" id="contact" data-tone="blue" data-pill="Contact" aria-labelledby="contact-title"{sec}>
     <div class="mx-contact__fill"{fill}></div>
     <div class="ed-wrap mx-contact__body">
-      <p class="mx-contact__lead">Tell us what you need.</p>
-      <h2 id="contact-title"><a class="mx-contact__link" href="{b}contact#brief">Get a Quote<span class="mx-contact__arrow" aria-hidden="true">→</span></a></h2>
-      <p class="ed-body">We reply with a fixed scope and competitive price in less than 24 hours.</p>
+      <h2 id="contact-title">See Your Price in About a Minute</h2>
+      <p class="mx-contact__lead">Who is it for?</p>
+      <ul class="mx-contact__who" role="list">
+        <li><a href="{b}quote?for=business">Businesses and Government <span class="mx-contact__arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="{b}quote?for=development">International Development <span class="mx-contact__arrow" aria-hidden="true">→</span></a></li>
+      </ul>
+      <p class="mx-contact__or">Prefer to talk first? <a href="{b}talk">Talk to Solertic</a></p>
     </div>
   </section>
 """
@@ -219,7 +235,7 @@ def closing(f, page):
     s = f.read_text()
     s = re.sub(r'\n?  <section class="(?:pg-band|mx-contact)"[^>]*>.*?</section>\n', '\n', s, flags=re.S)
     s = re.sub(r'\n\s*</main>', '\n</main>', s)  # so running this again adds no blank lines
-    if page != 'contact.html':
+    if page not in ('contact.html', 'quote.html', 'talk.html'):
         m = re.search(r'<link rel="icon" href="([^"]*)img/logomark\.svg"', s)
         b = m.group(1) if m else ''
         home = page == 'index.html'
@@ -242,9 +258,9 @@ def analytics(f):
 
 # Review G3, X6: every page's footer, in columns: the address with the legal name under it, the links, then the email.
 FOOT_LINKS = [
-    [('about', 'About'), ('work', 'Work'), ('contact', 'Contact')],
+    [('about', 'About'), ('work', 'Work'), ('insights', 'Insights'), ('contact', 'Contact')],
     [('business/', 'Businesses and Government'), ('development/', 'International Development'), ('#services', 'Services')],
-    [('privacy', 'Privacy'), ('ai-use', 'How We Use AI')],
+    [('quote', 'Instant Quote'), ('talk', 'Talk to Solertic'), ('privacy', 'Privacy'), ('ai-use', 'How We Use AI')],
 ]
 
 
@@ -272,13 +288,14 @@ def footer(f):
     f.write_text(s)
 
 
-# Review I1: Insights stays out of the menu, the footer, search and the sitemap until something is published there.
-HIDDEN = {'insights.html'}
+# Pages kept out of the menu, the footer, search and the sitemap.
+HIDDEN = set()
 
 
 def hide_links(f):
     s = f.read_text()
-    s = re.sub(r'\s*<a [^>]*href="[^"]*insights(?:\.html)?"[^>]*>Insights</a>', '', s)
+    for p in HIDDEN:
+        s = re.sub(rf'\s*<a [^>]*href="[^"]*{p[:-5]}(?:\.html)?"[^>]*>[^<]*</a>', '', s)
     f.write_text(s)
 
 
@@ -300,7 +317,7 @@ def run():
         s = re.sub(r'<link rel="canonical" href="[^"]*">\n?', '', s)
         s = re.sub(r'<!-- seo -->.*?<!-- /seo -->\n?', '', s, flags=re.S)
         e = lambda v: html.escape(v, quote=True)
-        kind = 'article' if page.startswith('work/') else 'website'
+        kind = 'article' if page.startswith(('work/', 'insights/')) else 'website'
         block = '\n'.join([
             '<!-- seo -->',
             f'<link rel="canonical" href="{url_for(page)}">',
@@ -323,7 +340,7 @@ def run():
         add_icons(ROOT / page)
         clean_links(ROOT / page)
         hide_links(ROOT / page)
-        quote_button(ROOT / page)
+        nav(ROOT / page, page)
         closing(ROOT / page, page)
         footer(ROOT / page)
         analytics(ROOT / page)

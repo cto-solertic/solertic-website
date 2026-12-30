@@ -58,10 +58,6 @@
 
 /* The landing reel: the work, fast, under a navy shade, inside the dot while it is the hero. */
 .dot__reel { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: #cde9ff; }
-.dot__grid { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 4px; }
-.dot__row { display: flex; gap: 4px; min-height: 0; }
-.dot__row img { display: block; min-width: 0; width: 0; height: 100%; object-fit: cover; }
-@media (max-width: 760px) { .dot__grid, .dot__row { gap: 3px; } }
 /* Phones: the pictures stop above the headline (--pics, set by js/mix.js); the text sits on near-navy. */
 .dot__reel--top { background: #dcf0ff; }
 /* The wall: columns of pictures on the sky, as big as the screen and centred in the dot while it shrinks. */
@@ -146,10 +142,10 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/za
 .mx-roll__strip img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
 /* A project grid card (What we do): same shape as a picture frame, the grid fills it. */
 .mx-roll__grid { position: relative; width: 100%; aspect-ratio: 4 / 3; background: var(--white); overflow: hidden; }
-.mx-roll__grid .dot__grid { gap: 3px; }
-.mx-roll__grid .dot__row { gap: 3px; }
-/* What we do: a few pictures big, the rest small (js/mix.js, mosaic). */
-.dot__mosaic { position: absolute; inset: 0 0 auto; height: 100%; display: grid; gap: 3px; }
+/* What we do: three large pictures, one wide over two tall; on phones one large beside two small (js/mix.js). */
+.dot__mosaic { position: absolute; inset: 0 0 auto; height: 100%; display: grid; grid-template: minmax(0, 1.08fr) minmax(0, 1fr) / repeat(2, minmax(0, 1fr)); gap: 3px; }
+.dot__mosaic img:first-child { grid-column: 1 / -1; }
+@media (max-width: 760px) { .dot__mosaic { grid-template: repeat(2, minmax(0, 1fr)) / 3fr 2fr; } .dot__mosaic img:first-child { grid-area: 1 / 1 / 3 / 2; } }
 .dot__mosaic img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; }
 /* Shared by About's principles roll. */
 .mx-live .mx-services .mx-roll__note { right: var(--edge); width: min(34%, 540px); top: calc(var(--roll-line) + min(34vw, 540px) * 0.375 + 20px); font-size: var(--fs-small); }
@@ -218,11 +214,17 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/za
 .mx-contact { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding-block: calc(var(--ed-head-h) + var(--space-9)) clamp(64px, 8vw, 128px); }
 .mx-contact__fill { position: absolute; inset: 0; background: var(--blue); }
 .mx-contact__body { position: relative; z-index: 1; }
-.mx-contact__lead { font: 500 var(--ed-fs-big) / 1.05 var(--font-title); letter-spacing: -0.02em; color: var(--on-blue); }
+.mx-contact__lead { font: 500 var(--fs-h2) / 1.1 var(--font-title); letter-spacing: -0.02em; color: var(--on-blue); }
 .mx-live .mx-contact__lead { color: rgb(11 31 69 / 0.5); }
 .mx-contact h2 { font: 500 var(--ed-fs-huge) / 1 var(--font-title); letter-spacing: -0.035em; margin-bottom: var(--space-6); }
-.mx-contact__link { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; transition: color 0.2s ease; }
-@media (hover: hover) and (pointer: fine) { .mx-contact__link:hover, .mx-contact__link.on-dot:hover { color: #bfe0ff !important; } }
+/* The first step of the quote, right here: who it is for. Each answer is a wide row that turns white when pointed at. */
+.mx-contact h2 { max-width: 13ch; text-wrap: balance; }
+.mx-contact__who { list-style: none; margin: clamp(10px, 2svh, 20px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gutter); }
+.mx-contact__who a { box-sizing: border-box; height: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: clamp(14px, 2.8svh, 30px) 0; border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; color: inherit; font: 500 min(clamp(1.375rem, 2.35vw, 2.5rem), 5svh) / 1.1 var(--font-title); letter-spacing: -0.02em; text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease, padding 0.3s var(--ease-out); }
+.mx-contact__who a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; } .mx-contact__who a:active { background: var(--white); color: var(--navy) !important; }
+@media (hover: hover) and (pointer: fine) { .mx-contact__who a:hover { background: var(--white); border-color: var(--white); color: var(--navy) !important; padding-inline: 20px; } .mx-contact__who a:hover .mx-contact__arrow { transform: translateX(6px); } }
+.mx-contact__or { margin-top: clamp(16px, 3.4svh, 36px); font: 300 var(--fs-body) / 1.4 var(--font-text); } .mx-contact__or a { font-family: var(--font-title); text-decoration: underline; text-underline-offset: 0.22em; text-decoration-thickness: 1px; } .mx-contact__or.on-dot a { color: inherit; }
+@media (max-width: 640px) { .mx-contact__who { grid-template-columns: minmax(0, 1fr); } .mx-contact__who li + li a { border-top: 0; } }
 
 html:not(.mx-live) .ed-pill { display: none; }
 
@@ -323,7 +325,7 @@ html:not(.mx-live) .mx-band { height: 100svh; }
 /* "In Less Than 24 Hours" slides in under the quote button on hover (shown always in the phone menu). */
 .ed-nav a.ed-nav__cta { position: relative; }
 .ed-nav a.ed-nav__cta::after {
-  content: "In Less Than 24 Hours"; position: absolute; top: calc(100% + 8px); right: 0; white-space: nowrap; pointer-events: none;
+  content: "In About a Minute"; position: absolute; top: calc(100% + 8px); right: 0; white-space: nowrap; pointer-events: none;
   font: 400 var(--fs-label) / 1.2 var(--font-title); color: var(--navy); opacity: 0; transform: translateY(-4px);
   transition: opacity 0.2s ease, transform 0.25s var(--ease-out);
 }
@@ -332,7 +334,6 @@ html:not(.mx-live) .mx-band { height: 100svh; }
   .ed-nav a.ed-nav__cta:hover::after, .ed-nav a.ed-nav__cta:focus-visible::after { opacity: 1; transform: none; }
 }
 .mx-contact__arrow { display: inline-block; margin-left: 0.25em; text-decoration: none; transition: transform 0.35s var(--ease-out); }
-@media (hover: hover) and (pointer: fine) { .mx-contact__link:hover .mx-contact__arrow { transform: translateX(0.12em); } }
 .tone-dark .ed-nav a.ed-nav__cta, .tone-black .ed-nav a.ed-nav__cta, .tone-blue .ed-nav a.ed-nav__cta { background: var(--white); color: var(--navy); }
 /* Review Q6, G5: the quote button turns blue with white text and lifts 1px on hover, on light and dark
    headers alike; on the blue header, where blue would vanish, it turns pale blue. */
@@ -356,10 +357,15 @@ html .ed-nav a[aria-current="page"]:not(.ed-nav__cta), html .ed-nav a:not(.ed-na
 }
 html.tone-blue .ed-nav a[aria-current="page"]:not(.ed-nav__cta), html.tone-blue .ed-nav a:not(.ed-nav__cta):active { background-image: linear-gradient(var(--white) 0 0); }
 html:is(.tone-dark, .tone-black) .ed-nav a[aria-current="page"]:not(.ed-nav__cta), html:is(.tone-dark, .tone-black) .ed-nav a:not(.ed-nav__cta):active { background-image: linear-gradient(var(--light-blue) 0 0); }
-/* Narrower screens: Contact goes (the button covers it), then the gaps tighten. */
-@media (max-width: 1180px) { .ed-nav a[href$="contact"]:not(.ed-nav__cta) { display: none; } }
-@media (max-width: 1000px) { .ed-nav { gap: 14px; } .ed-nav a.ed-nav__cta { padding: 0 12px; } }
-@media (max-width: 900px) { .ed-nav a[href$="about"], .ed-nav a[href$="work"] { display: none; } }
+/* Talk to Solertic: the quiet button beside the blue one's. In the phone menu it is a link like the others. */
+@media (min-width: 1161px) {
+  .ed-nav { gap: clamp(14px, 1.7vw, 30px); white-space: nowrap; }
+  .ed-nav a.ed-nav__talk { display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 16px; margin-left: clamp(0px, 0.6vw, 8px); border: 1.5px solid currentColor; border-radius: var(--radius-control); background: none !important; transition: scale var(--dur-press) var(--ease-out), background-color 0.2s ease, color 0.2s ease; }
+  .ed-nav a.ed-nav__talk + a.ed-nav__cta { margin-left: calc(-1 * clamp(4px, 0.9vw, 18px)); }
+  .ed-nav a.ed-nav__talk:active { scale: 0.97; }
+  .ed-nav a.ed-nav__talk[aria-current="page"] { border-color: var(--blue); color: var(--blue); }
+}
+@media (min-width: 1161px) and (hover: hover) and (pointer: fine) { .ed-nav a.ed-nav__talk:hover { background: var(--blue) !important; border-color: var(--blue); color: var(--white); } .tone-blue .ed-nav a.ed-nav__talk:hover { background: var(--white) !important; border-color: var(--white); color: var(--navy); } }
 
 /* --- Two doors (homepage) ---------------------------------------------------------- */
 .mx-doors__title { font: 500 var(--fs-page-title) / 1.04 var(--font-title); letter-spacing: -0.02em; margin-bottom: clamp(32px, 4vw, 64px); }
@@ -452,11 +458,11 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--blue); color: var(
   .ed-live .ed-gallery__more { z-index: 4; }
 }
 
-/* --- Phones and small tablets ------------------------------------------------
+/* --- Phones, tablets and narrow windows ----------------------------------------
    The header keeps the quote button and gains a Menu button; the links open in a
    full-screen sheet. */
 .ed-menu, .ed-sheet { display: none; }
-@media (max-width: 900px) {
+@media (max-width: 1160px) {
   .ed-nav { gap: 8px; }
   .ed-nav a:not(.ed-nav__cta) { display: none !important; }
   .ed-nav a.ed-nav__cta { display: inline-flex !important; align-items: center; min-height: 40px; padding: 0 14px; }
@@ -481,7 +487,7 @@ html:not(.mx-live) .mx-door:focus-visible { background: var(--blue); color: var(
   .ed-sheet a[aria-current="page"], .ed-sheet a:active { background-size: 100% 2px; }
   .ed-sheet a.ed-nav__cta { margin-top: 28px; display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: var(--radius-control);
     background: var(--navy); color: var(--white); font: 400 var(--fs-small) / 1 var(--font-title); letter-spacing: 0; position: relative; overflow: visible; }
-  .ed-sheet a.ed-nav__cta::after { content: "In Less Than 24 Hours"; position: absolute; top: calc(100% + 10px); left: 0; white-space: nowrap;
+  .ed-sheet a.ed-nav__cta::after { content: "In About a Minute"; position: absolute; top: calc(100% + 10px); left: 0; white-space: nowrap;
     font: 400 var(--fs-label) / 1.2 var(--font-title); color: rgb(11 31 69 / 0.66); }
   html.menu-open, html.menu-open body { overflow: hidden; }
   html.menu-open .ed-header { background: var(--white) !important; color: var(--navy) !important; }
@@ -577,49 +583,40 @@ html.mx-home.tone-dark:not(.mx-live) .ed-header .ed-mark, html.no-js.mx-home .ed
 .js-art .is-drawn .mx-art path:not(.fill) { stroke-dashoffset: 0; }
 .js-art .is-drawn .mx-art path.fill { opacity: 1; transform: none; }
 
-/* Popular starting points: pricing cards. Business prices show CAD large and USD under it. */
-/* Popular Starting Points: two rows, edge to edge, one for each side. A row has the name of the side, then its three
-   packages: the name and one line at the top, one price at the bottom. All six are in view, and each is a link that
-   turns blue when pointed at. */
-.mx-start__sides { display: grid; background: var(--tint); color: var(--navy); }
-.mx-start__side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
-.mx-start__side + .mx-start__side { border-top: 1px solid rgb(11 31 69 / 0.14); }
-.mx-start__side h3 { padding: clamp(20px, 3.8svh, 40px) 20px 20px var(--edge); font: 500 min(clamp(1.5rem, 0.9rem + 1.3vw, 2.25rem), 4.6svh) / 1.1 var(--font-title); letter-spacing: -0.015em; text-wrap: balance; }
-.mx-start__side ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.mx-start__side li { display: grid; border-left: 1px solid rgb(11 31 69 / 0.14); }
-.mx-price { display: grid; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr) auto; column-gap: 12px; padding: clamp(20px, 3.8svh, 40px) clamp(16px, 1.9vw, 32px) clamp(16px, 3svh, 32px); color: inherit; text-decoration: none; transition: background-color 0.25s ease, color 0.25s ease; }
-.mx-price > * { grid-column: 1 / -1; margin: 0; }
-.mx-price h4 { font: 500 min(clamp(1.25rem, 0.85rem + 0.9vw, 1.875rem), 4svh) / 1.15 var(--font-title); letter-spacing: -0.012em; text-wrap: balance; }
-.mx-price__text { margin-top: clamp(6px, 1.2svh, 12px); font: 300 clamp(1rem, 0.9rem + 0.28vw, 1.25rem) / 1.38 var(--font-text); text-wrap: pretty; }
-.mx-price__main { grid-area: 3 / 1; align-self: end; margin-top: 12px; font: 500 min(clamp(1.5rem, 0.95rem + 1.2vw, 2.375rem), 5svh) / 1.1 var(--font-title); letter-spacing: -0.015em; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.mx-price__go { grid-area: 3 / 2; align-self: end; display: block; transition: translate 0.3s var(--ease-out); }
-.mx-price__go svg { display: block; }
-.mx-price:is(:focus-visible, :active) { background: var(--blue); color: var(--white); }
-.mx-price:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
-@media (hover: hover) and (pointer: fine) { .mx-price:hover { background: var(--blue); color: var(--white); } .mx-price:hover .mx-price__go { translate: 5px 0; } }
-.mx-start__note { font: 400 var(--fs-label) / 1.45 var(--font-title); color: rgb(11 31 69 / 0.66); padding-block: clamp(10px, 1.8svh, 18px); }
+/* Packages, Solutions and Services: two rows, edge to edge, one for each side (source/build_start.py). Each has three
+   columns with three names in each, all in view and without prices. A name turns blue when pointed at. */
+.mx-start__sides { display: grid; background: var(--tint); color: var(--navy); --line: rgb(11 31 69 / 0.14); }
+.mx-start__side { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mx-start__side + .mx-start__side { border-top: 1px solid var(--line); }
+.mx-start__side h3 { padding: clamp(16px, 3.6svh, 40px) 20px 20px var(--edge); font: 500 min(clamp(1.5rem, 0.9rem + 1.3vw, 2.25rem), 4.6svh) / 1.1 var(--font-title); letter-spacing: -0.015em; text-wrap: balance; }
+.mx-kind { --pad: clamp(16px, 1.9vw, 32px); display: grid; grid-template-rows: auto minmax(0, 1fr); border-left: 1px solid var(--line); }
+.mx-kind h4 { padding: clamp(16px, 3.6svh, 40px) var(--pad) clamp(8px, 1.8svh, 18px); font: 500 min(clamp(1.375rem, 0.9rem + 1.1vw, 2rem), 4.4svh) / 1.15 var(--font-title); letter-spacing: -0.012em; color: var(--blue); }
+.mx-kind ul { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: minmax(0, 1fr); }
+.mx-kind li { display: grid; border-top: 1px solid var(--line); }
+.mx-kind a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; box-sizing: border-box; padding: 6px var(--pad); color: inherit; font: 400 min(clamp(1rem, 0.86rem + 0.42vw, 1.375rem), 3svh) / 1.2 var(--font-title); text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease; }
+.mx-kind a b { font-weight: inherit; text-wrap: balance; } .mx-kind .is-short { display: none; }
+.mx-kind a span { transition: translate 0.3s var(--ease-out); }
+.mx-kind a:is(:focus-visible, :active) { background: var(--blue); color: var(--white); } .mx-kind a:focus-visible { outline: 2px solid var(--white); outline-offset: -5px; }
+@media (hover: hover) and (pointer: fine) { .mx-kind a:hover { background: var(--blue); color: var(--white); } .mx-kind a:hover span { translate: 5px 0; } }
 .mx-home section.mx-start { padding-bottom: 0; }
 .mx-home .mx-start__sides { flex: 1; grid-template-rows: repeat(2, minmax(0, 1fr)); }
-@media (min-width: 761px) { .mx-start__side li:last-child .mx-price { padding-right: var(--edge); } }
+@media (min-width: 941px) { .mx-kind:last-child a { padding-right: var(--edge); } }
 @media (max-width: 940px) {
-  .mx-start__side { grid-template: auto minmax(0, 1fr) / 1fr; }
-  .mx-start__side h3 { padding-bottom: clamp(14px, 2.4svh, 28px); }
-  .mx-start__side ul { border-top: 1px solid rgb(11 31 69 / 0.14); }
-  .mx-start__side li:first-child { border-left: 0; }
-  .mx-start__side li:first-child .mx-price { padding-left: var(--edge); }
+  .mx-start__side { grid-template: auto minmax(0, 1fr) / repeat(3, minmax(0, 1fr)); }
+  .mx-start__side h3 { grid-column: 1 / -1; padding-bottom: clamp(8px, 1.6svh, 18px); }
+  .mx-kind { border-top: 1px solid var(--line); } .mx-kind:nth-child(2) { border-left: 0; --pad: 14px; } .mx-kind h4 { padding-top: clamp(12px, 2svh, 22px); } .mx-kind:nth-child(2) :is(h4, a) { padding-left: var(--edge); }
 }
-/* Phones: a price list, the name and the price on one line, with the short text under them. */
+@media (min-width: 761px) and (max-height: 700px) { .mx-start__side :is(h3, h4) { padding-top: 12px; padding-bottom: 6px; } .mx-kind a { min-height: 0; padding-block: 3px; } }
+/* Phones: one line for each kind, with its three names beside it. */
 @media (max-width: 760px) {
-  .mx-start .mx-h2 { margin-bottom: clamp(12px, 2.4svh, 24px); }
-  .mx-start__side h3 { padding: clamp(10px, 2svh, 20px) var(--edge) clamp(8px, 1.4svh, 14px); font-size: clamp(1.25rem, 3svh, 1.6rem); }
-  .mx-start__side ul { grid-template: repeat(3, minmax(0, 1fr)) / 1fr; }
-  .mx-start__side li { border-left: 0; } .mx-start__side li + li { border-top: 1px solid rgb(11 31 69 / 0.14); }
-  .mx-start__side li .mx-price { grid-template: auto auto / minmax(0, 1fr) auto; align-content: center; align-items: baseline; gap: clamp(1px, 0.5svh, 6px) 12px; min-height: 48px; padding: 6px var(--edge); }
-  .mx-price > h4 { grid-area: 1 / 1; } .mx-price > .mx-price__main { grid-area: 1 / 2; } .mx-price > .mx-price__text { grid-area: 2 / 1 / 3 / 3; }
-  .mx-price h4, .mx-price__main { margin: 0; font-size: clamp(1rem, 4.5vw, 1.25rem); }
-  .mx-price__text { margin: 0; font-size: clamp(0.8125rem, 4vw, 1rem); line-height: 1.3; } .mx-price__go { display: none; }
+  .mx-start .mx-h2 { margin-bottom: clamp(10px, 2svh, 24px); }
+  .mx-start__side { grid-template: auto repeat(3, minmax(0, 1fr)) / minmax(0, 1fr); }
+  .mx-start__side h3 { padding: clamp(8px, 1.8svh, 20px) var(--edge) clamp(6px, 1.2svh, 14px); font-size: clamp(1.1875rem, 2.9svh, 1.6rem); }
+  .mx-kind, .mx-kind:nth-child(2) { border-left: 0; --pad: var(--edge); grid-template: minmax(0, 1fr) / 92px minmax(0, 1fr); align-items: center; padding: 2px var(--edge); }
+  .mx-kind h4, .mx-kind:nth-child(2) h4 { padding: 0; font-size: 1.0625rem; } .mx-kind ul { display: block; } .mx-kind li { display: inline-block; border: 0; }
+  .mx-kind a, .mx-kind:nth-child(2) a { display: inline; padding: 5px 0; font-size: 1rem; line-height: 1.68; white-space: nowrap; text-decoration: underline; text-decoration-color: rgb(11 31 69 / 0.3); text-underline-offset: 0.22em; text-decoration-thickness: 1px; } .mx-kind a span, .mx-kind b:has(+ .is-short) { display: none; } .mx-kind .is-short { display: inline; }
+  .mx-kind li { margin-right: 14px; } .mx-kind ul { margin-right: -14px; }
 }
-@media (max-width: 760px) and (max-height: 640px) { .mx-start__side li .mx-price { padding-block: 2px; min-height: 44px; } .mx-start__side h3 { padding-block: 7px 5px; } .mx-start__note { padding-block: 6px; } }
 .mx-faqs__wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-6) var(--gutter); align-items: start; }
 .mx-faqs__wrap > h2 { grid-column: 1 / span 4; margin-bottom: 0; }
 .mx-faqs__list { grid-column: 6 / -1; }

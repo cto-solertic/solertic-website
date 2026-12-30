@@ -113,7 +113,7 @@
         const body = await res.json().catch(() => ({}));
         if (res.ok && body.ok) {
           form.reset();
-          say('Thank you. Your brief is with us, and we will reply by email.', 'sent');
+          say(body.preview ? 'This is the preview, so nothing was sent.' : 'Thank you. Your brief is with us, and we will reply by email.', 'sent');
         } else if (res.status === 422 || res.status === 429) {
           say(body.error || 'Please check the form and try again.', 'error');
         } else throw new Error(body.error || res.status);

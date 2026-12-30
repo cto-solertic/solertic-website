@@ -2,7 +2,7 @@
 
 > Your brand, website, data and AI, built by one team. Clear scope, fixed price and proven work for businesses, the public sector and development organizations.
 
-Solertic is one team for brand, websites, data and AI. Every service has a published scope and a fixed price. Contact: hello@solertic.com. Quotes: https://solertic.com/contact
+Solertic is one team for brand, websites, data and AI. Every service has a published scope and a fixed price. Contact: hello@solertic.com. Instant quotes: https://solertic.com/quote. To talk: https://solertic.com/talk
 
 ## Main pages
 
@@ -11,8 +11,20 @@ Solertic is one team for brand, websites, data and AI. Every service has a publi
 - [Design, Web, Data and AI for Businesses and Government](https://solertic.com/business/): One team for brand, websites, dashboards and AI, for businesses and government in Canada and the United States. Fixed prices in CAD and USD.
 - [Request a Quote](https://solertic.com/contact): Tell us what you need and your deadline. We reply with a fixed scope, price and start date.
 - [Design, Web, Data and AI for International Development](https://solertic.com/development/): One team for reports, websites, MEAL dashboards and responsible AI, for NGOs, UN agencies and donor-funded projects. Fixed prices in USD.
+- [Insights: Articles, Templates and Free Resources](https://solertic.com/insights): Practical articles, templates and free resources on websites, accessibility, reports, data and AI, from the Solertic team.
 - [Privacy Policy](https://solertic.com/privacy): How Solertic Inc. collects, uses and keeps the personal information you share through solertic.com.
+- [Instant Quote](https://solertic.com/quote): Pick what you need and see a starting price in about a minute. We confirm it with a fixed written quote.
+- [Talk to Solertic](https://solertic.com/talk): Choose a time to talk with the Solertic team about your brand, website, data or AI project.
 - [Work: Solertic case studies](https://solertic.com/work): Brand identities, websites, apps and document systems Solertic has designed and built.
+
+## Insights
+
+- [AI Policy Template for Teams](https://solertic.com/insights/ai-policy-template): One page that tells your team what is fine and what is not.
+- [How to Compare Two Website Quotes](https://solertic.com/insights/compare-website-quotes): Why two prices for the same website can be far apart, and what to ask.
+- [Indicator Tracker](https://solertic.com/insights/indicator-tracker): Baselines, targets and quarterly results on one sheet that adds itself up.
+- [Before Your Report Goes to Design](https://solertic.com/insights/report-design-checklist): A one-page checklist that saves a round of changes.
+- [Check Your Website’s Accessibility in 20 Minutes](https://solertic.com/insights/website-accessibility-check): Six quick tests you can do yourself, with no tools to buy.
+- [Website Brief Template](https://solertic.com/insights/website-brief-template): The questions to answer before you ask anyone for a price.
 
 ## Case studies
 

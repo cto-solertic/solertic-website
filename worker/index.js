@@ -1,4 +1,4 @@
-// solertic.com: sends quote requests to hello@solertic.com.
+// solertic.com: sends quote requests to hello@solertic.com and files them in SharePoint (sharepoint.js).
 //
 // Only /api/* reaches this Worker (wrangler.jsonc, run_worker_first); every page and image is served
 // straight from static assets, and www.solertic.com is redirected by a zone Redirect Rule.
@@ -8,11 +8,15 @@
 //   same-site check, size limit, hidden field and timing (crude bots), field checks,
 //   QUOTE_IP rate limit (3 a minute per visitor), Turnstile (when TURNSTILE_SECRET is set),
 //   DAILY_CAP (briefs a day, counted in QUOTE_CAP). Over the cap the page offers an email draft instead.
+// The email and the SharePoint list are written side by side; one of them working is enough for the visitor.
+
+import { file } from './sharepoint.js';
 
 const TO = 'hello@solertic.com';
 const FROM = { email: 'website@mail.solertic.com', name: 'Solertic website' };
 const FOR = { business: 'Businesses and Government', development: 'International Development' };
-const LIMITS = { name: 120, email: 200, org: 200, country: 120, for: 40, brief: 5000, when: 200, budget: 200, source: 300, campaign: 300 };
+const LIMITS = { name: 120, email: 200, org: 200, country: 120, for: 40, brief: 5000, when: 200, budget: 200, source: 300, campaign: 300,
+  kind: 40, items: 1000, estimate: 200, currency: 3 };
 const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
 const MAX_BODY = 32 * 1024;
 
@@ -56,6 +60,9 @@ async function quote(request, env) {
   for (const [k, max] of Object.entries(LIMITS)) f[k] = String(data[k] ?? '').replace(/\r/g, '').trim().slice(0, max);
   if (!f.name || !f.brief || !EMAIL_RE.test(f.email)) return json({ ok: false, error: 'Please add your name, a valid email and what you need.' }, 422);
 
+  // Branch previews have no email and no list: say so, instead of pretending it was sent.
+  if (!env.EMAIL) return json({ ok: true, preview: true });
+
   // Per visitor: a few briefs a minute at most.
   const ip = request.headers.get('cf-connecting-ip') || '';
   if (env.QUOTE_IP) {
@@ -84,6 +91,7 @@ async function quote(request, env) {
     `For: ${FOR[f.for] || 'Not sure yet'}`,
     `Deadline: ${f.when || '-'}`,
     `Budget range: ${f.budget || '-'}`,
+    ...(f.estimate ? [`Estimate they saw: ${f.estimate}`] : []),
     `Came from: ${f.source || '-'}`,
     `Campaign: ${f.campaign || '-'}`,
     '',
@@ -92,11 +100,15 @@ async function quote(request, env) {
     '-- Sent from the quote form on solertic.com. Reply to answer them directly.',
   ].join('\n');
 
-  try {
-    await env.EMAIL.send({ from: FROM, to: TO, replyTo: f.email, subject, text });
-  } catch (e) {
-    console.error('quote email failed', e && e.code, e && e.message);
-    return json({ ok: false, error: 'The brief could not be sent.', fallback: true }, 502);
+  const amount = v => { const n = Math.round(Number(v)); return n > 0 && n < 1e7 ? n : 0; };
+  const [mail, list] = await Promise.allSettled([
+    env.EMAIL.send({ from: FROM, to: TO, replyTo: f.email, subject, text }),
+    file(env, { ...f, side: FOR[f.for] || 'Not sure yet', kind: f.kind || 'Written brief', amount: amount(data.amount), monthly: amount(data.monthly) }),
+  ]);
+  if (list.status === 'rejected') console.error('sharepoint failed', list.reason && list.reason.message);
+  if (mail.status === 'rejected') {
+    console.error('quote email failed', mail.reason && mail.reason.code, mail.reason && mail.reason.message);
+    if (list.value !== true) return json({ ok: false, error: 'The brief could not be sent.', fallback: true }, 502);
   }
   if (env.QUOTE_CAP) await env.QUOTE_CAP.put(day, String(sent + 1), { expirationTtl: 60 * 60 * 48 });
   return json({ ok: true });
@@ -121,7 +133,7 @@ async function formPost(request, env) {
   for (const h of ['origin', 'cf-connecting-ip']) if (request.headers.get(h)) headers[h] = request.headers.get(h);
   const res = await quote(new Request(request.url, { method: 'POST', headers, body: JSON.stringify(data) }), env);
   const body = await res.json().catch(() => ({}));
-  if (res.ok && body.ok) return answerPage('Thank You', 'Your brief is with us, and we will reply by email.', 200);
+  if (res.ok && body.ok) return answerPage('Thank You', body.preview ? 'This is a preview of the site, so nothing was sent.' : 'Your brief is with us, and we will reply by email.', 200);
   return answerPage('Your Brief Was Not Sent', `${E(body.error || 'Something went wrong.')} You can email it to <a href="mailto:hello@solertic.com">hello@solertic.com</a> instead.`, res.status);
 }
 

@@ -18,12 +18,13 @@ PRIVACY = ('Privacy Policy', 'How Solertic Inc. collects, uses and keeps the per
     ('What we collect through the quote form', [
         'When you send the quote form, we receive your name, your email address and, if you fill them in, your organization, '
         'country or region, who the work is for, your deadline, your budget range and what you need help with.',
+        'The instant quote also sends the services you picked, the estimate you saw and when you need the work.',
         'With your brief we also receive the first page of our site you visited, the website that sent you to us and any '
         'campaign tags in the link you followed (such as utm_source). Your browser keeps these only for your visit and sends '
         'them only if you send the form.',
         'Please do not send passwords or confidential files through the form.']),
     ('How the form is handled', [
-        'The form is sent by email to hello@solertic.com, through Cloudflare, which hosts our site. Before it is sent, '
+        'The form is sent by email to hello@solertic.com, through Cloudflare, which hosts our site, and kept in our Microsoft 365 account. Before it is sent, '
         'Cloudflare Turnstile checks that a person, not a script, is sending it, and your IP address is used briefly to limit '
         'how many briefs can be sent in a minute. We count how many briefs arrive each day, without storing who sent them.']),
     ('How we use it', [

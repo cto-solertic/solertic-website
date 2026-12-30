@@ -30,6 +30,8 @@
   // Turnstile: the site key is in contact.html. TURNSTILE_SECRET is a secret, set once with
   //   npx wrangler secret put TURNSTILE_SECRET --name solertic-site
   // Until it is set, the Worker skips the Turnstile check.
+  // SHAREPOINT is a secret too: where quote requests are filed. source/connect_sharepoint.mjs makes and sets it, once.
+  // Until it is set, requests only go out by email.
   "routes": [
     { "pattern": "solertic.com", "custom_domain": true },
     { "pattern": "www.solertic.com", "custom_domain": true }

@@ -15,12 +15,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # (project, picture number, description, client, work type). Keep a project's two pictures apart.
 ROWS = [
-    [('ohw-dashboard', '02', 'The OHW Monitoring and Evaluation home screen', 'OHW', 'MEAL dashboard'),
+    [('ohw-dashboard', '04', 'Charts on the OHW Monitoring and Evaluation dashboard', 'OHW', 'MEAL dashboard'),
      ('kebabco-brand', '14', 'The Kebab & Co website', 'Kebab & Co', 'Website and brand'),
      ('zaytoun-brand', '23', 'The Zaytoun online store on a laptop', 'Zaytoun International Market', 'Online store'),
      ('ohw-brand', '01', 'The OHW brand guidelines open on the mission page', 'OHW', 'Brand identity'),
      ('snapsolutions-platform', '08', 'The SnapSolutions platform on a laptop', 'SnapSolutions', 'Consulting platform'),
-     ('adroit-templates', '01', 'Adroit document templates', 'Adroit Associates', 'Document system'),
+     ('adroit-templates', '07', 'An Adroit factsheet template held in two hands', 'Adroit Associates', 'Document system'),
      ('purplebird-brand', '06', 'The PurpleBird website on a laptop', 'PurpleBird', 'Website'),
      ('ipas-booklet', '04', 'The Ipas Ethiopia booklet open on a study spread', 'Ipas Ethiopia', 'Research booklet'),
      ('cei-brand', '06', 'The CEI website on desktop', 'CEI Impact', 'Identity and website')],

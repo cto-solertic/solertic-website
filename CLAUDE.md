@@ -16,7 +16,7 @@ README.md explains the pages and how to build them; DESIGN.md explains the desig
 
 ## Building
 
-- `work.html`, `work/*`, `business/`, `development/`, `privacy.html` and `ai-use.html` are generated.
+- `work.html`, `work/*`, `business/`, `development/`, `quote.html`, `talk.html`, `insights.html`, `insights/*`, `privacy.html` and `ai-use.html` are generated.
   Change the text in `source/`, not the pages.
 - After changing any page, CSS or JS, run `python3 -B source/seo.py` last. It writes what every page
   shares: the header button, closing section, footer, clean links, sharing tags, structured data,
@@ -74,9 +74,8 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
   were too much. On phones one opens at a time and the next slides up over it (`deck` in `js/mix.js`). Each has a line drawing
   in the style of How We Work (sharp outlines, one weight, small solid marks), in the color of the words, drawn in once (`source/build_why.py`). Keep the drawings of all
   the sections one family: tinted scenes, single icons and abstract shapes were all turned down here.
-- Popular Starting Points is two rows, edge to edge, one for each side, all in the same pale blue: the side's name, then its three packages,
-  each with its name and one short line at the top and one price at the bottom (CAD for businesses, USD for development). No drawings here.
-  All six are always in view, and one turns blue when pointed at. Two prices each were too many numbers.
+- Packages, Solutions and Services (it replaced Popular Starting Points) is two rows, edge to edge, one for each side, all in the same pale blue:
+  three columns with three names each, no prices, no drawings. All in view; a name turns blue when pointed at (`source/build_start.py`).
 - From Solertic is two rows that go round, the top one right and the bottom one left (`source/build_gallery.py`, `js/mix.js`).
   They keep moving under the pointer, and stop with the pause button.
 - The business and development pages follow the homepage too (`source/build_sides.py`, `css/sides.css`, `js/sides.js`): one screen and one scroll per
@@ -92,7 +91,15 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
   (`TYPES`) with three pictures. Pressing one goes to Select Work and shows only those projects; from there on the page scrolls as usual (`data-free`, `js/paging.js`).
   Add a sector there when a project in a new one is published.
 - The header slides away when the footer takes over the screen, on every page (`at-footer`, `js/site.js`), and comes back above it.
-- Every page but Contact ends with the same closing section (`CLOSING` in `source/seo.py`).
+- Every page but Contact, Instant Quote and Talk to Solertic ends with the same closing section (`CLOSING` in `source/seo.py`): the first question of the instant quote.
+- Instant Quote (`quote.html`, `source/build_quote.py`, `css/quote.css`, `js/quote.js`) asks one thing per screen and shows the price before it asks for a name.
+  Its prices come from `source/offers.py`. Quote links go there: `quote?for=business&service=Launch%20Kit` opens it with that one picked.
+- Quotes go to `/api/quote`, which emails the team and files them in a SharePoint list (`worker/sharepoint.js`; set up once with `source/connect_sharepoint.mjs`,
+  key in the `SHAREPOINT` secret on the Worker, never in the repo). Either one working is enough. Previews send nothing and say so.
+- Talk to Solertic (`talk.html`) shows the Microsoft Bookings page once its address is in `BOOKINGS_URL` (`source/build_quote.py`); until then it offers an email.
+- The header menu is `NAV` in `source/seo.py`. Up to 1160px wide it is the quote button and Menu.
+- Project photos are chosen for the shape of each place, computers and phones apart: `CARDS` in `source/build_reel.py` (write them with `--cards`), `hero` and `LINE_PICKS`
+  in `source/build_sides.py`, `TYPES` and `SECTORS` in `source/build_work.py`. Give the part to keep in view. Do not use the nearly empty screen (`ohw-dashboard` `ch03_01`).
 - The footer has the address with the copyright under it on the left, and the links in columns (`FOOT_LINKS` in `source/seo.py`), between the menu and the big wordmark, a little nearer the wordmark.
 - The footer fills the whole screen on every page, so at the end there is nothing but navy.
 - Change only the section that was asked about; ask before redesigning anything else.
@@ -101,5 +108,5 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
 
 - Never invent facts, numbers, quotes, clients or links. Plain, direct English.
 - Write "Kebab & Co", "KoboToolbox" and "KoboCollect".
-- Insights stays hidden (`HIDDEN` in `source/seo.py`) until something is published there.
+- Insights pieces are `PIECES` in `source/build_insights.py`; the free files come from `source/build_downloads.py`. General advice only: no invented numbers or cases.
 - The Privacy and How We Use AI pages are drafts in use, not yet reviewed by a lawyer.

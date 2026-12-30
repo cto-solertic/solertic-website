@@ -11,7 +11,8 @@ sends the quote form. No framework and no build step for the pages themselves.
 | About | `about.html` |
 | Work, and each case study | `work.html`, `work/*.html` (built by `source/build_work.py`) |
 | Business, NGOs and development | `business/index.html`, `development/index.html` (built by `source/build_sides.py`; what is offered is in `source/offers.py`) |
-| Insights (articles, guides, videos) | `insights.html` |
+| Instant Quote, Talk to Solertic | `quote.html`, `talk.html` (from `source/build_quote.py`) |
+| Insights (articles, videos, templates, free resources) | `insights.html`, `insights/` (from `source/build_insights.py`) |
 | Contact and the quote form | `contact.html` |
 | Not found | `404.html` |
 
@@ -31,7 +32,9 @@ on solertic.com, its sharing tags (Open Graph, Twitter) and `sitemap.xml`. Run i
 new page. The picture sets beside "What we do" and on the side pages are in `source/build_reel.py`
 (five or six strong pieces each, best first); run it, then the steps above, after changing them.
 
-Insights: add a piece by copying the card template in `insights.html` into its grid (newest first).
+Insights: add a piece to `PIECES` in `source/build_insights.py` (newest first), then run it and `source/seo.py`.
+
+Quotes in SharePoint: run `node source/connect_sharepoint.mjs` once, signed in as a Microsoft 365 admin.
 
 ## Run it locally
 

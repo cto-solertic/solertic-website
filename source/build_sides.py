@@ -34,26 +34,20 @@ NOTES = {
   'AI Integration and Automation': 'A person reviews AI output before it reaches you. We do not put confidential data into public AI tools without written agreement.',
 }
 SHORT = {'Brand and Design': 'Brand', 'Websites and Managed Care': 'Websites', 'Data Systems and Dashboards': 'Data', 'AI Integration and Automation': 'AI'}
-# The picture set beside each service line (sets in source/build_reel.py).
+# The picture beside each service line, and the part of it to keep in view.
 # Review B4: each service line shows work for the page's own audience (the brief's table).
 # None = the AI diagram instead of project photos, until there is an AI case (review B5).
 LINE_PICKS = {
   'business': {
-    'Brand and Design': [('kebabco-brand', 'cover'), ('zaytoun-brand', 'cover'), ('purplebird-brand', 'ch02_01'),
-                         ('kebabco-brand', 'ch02_02'), ('zaytoun-brand', 'ch02_05')],
-    'Websites and Managed Care': [('kebabco-brand', 'ch04_01'), ('purplebird-brand', 'ch03_02'), ('zaytoun-brand', 'ch04_02'),
-                                  ('purplebird-brand', 'ch03_01'), ('zaytoun-brand', 'ch04_03')],
-    'Data Systems and Dashboards': [('ohw-dashboard', 'ch03_01'), ('ohw-dashboard', 'ch03_03'), ('ohw-dashboard', 'cover'),
-                                    ('ohw-dashboard', 'ch04_01'), ('ohw-dashboard', 'ch02_01')],
+    'Brand and Design': [('zaytoun-brand', 'ch02_02', '50% 45%')],
+    'Websites and Managed Care': [('kebabco-brand', 'ch04_01', '50% 50%')],
+    'Data Systems and Dashboards': [('ohw-dashboard', 'ch03_03', '50% 50%')],
     'AI Integration and Automation': None,
   },
   'development': {
-    'Brand and Design': [('cei-brand', 'cover'), ('ohw-brand', 'ch01_01'), ('ipas-booklet', 'ch02_03'),
-                         ('adroit-templates', 'ch01_01'), ('cei-brand', 'ch02_01')],
-    'Websites and Managed Care': [('cei-brand', 'ch04_01'), ('snapsolutions-platform', 'cover'), ('cei-brand', 'ch04_02'),
-                                  ('snapsolutions-platform', 'ch03_01'), ('snapsolutions-platform', 'ch04_06')],
-    'Data Systems and Dashboards': [('ohw-dashboard', 'ch03_01'), ('ohw-dashboard', 'ch03_03'), ('ohw-dashboard', 'cover'),
-                                    ('ohw-dashboard', 'ch04_01'), ('ohw-dashboard', 'ch02_01')],
+    'Brand and Design': [('ipas-booklet', 'ch02_02', '50% 50%')],
+    'Websites and Managed Care': [('snapsolutions-platform', 'cover', '50% 60%')],
+    'Data Systems and Dashboards': [('ohw-dashboard', 'ch04_04', '50% 40%')],
     'AI Integration and Automation': None,
   },
 }
@@ -89,19 +83,16 @@ SIDES = {
     'meta_title': 'Design, Web, Data and AI for Businesses and Government | Solertic',
     'desc': 'One team for brand, websites, dashboards and AI, for businesses and government in Canada and the United States. Fixed prices in CAD and USD.',
     'other': ('development', 'Working in international development?', 'See our development services'),
-    # The hero mosaic: the first picture big. ('set', i) picks from a set, ('project', key) from a project.
-    # Five strong pieces, the first shown big: sites, the dashboard, brand work at full scale.
+    # The opening: one wide picture over two tall ones; phones show the first two side by side. Brand, website, data.
     # Review B4: business work only (the OHW dashboard is the one data case so far).
-    'hero': [('purplebird-brand', 'ch03_02'), ('kebabco-brand', 'ch04_01'), ('zaytoun-brand', 'ch04_02'),
-             ('ohw-dashboard', 'ch03_01'), ('purplebird-brand', 'ch03_01')],
+    'hero': [('kebabco-brand', 'cover', '48% 50%'), ('zaytoun-brand', 'ch04_03', '57% 50%'), ('ohw-dashboard', 'ch03_03', '62% 50%')],
   },
   'development': {
     'menu': 'International Development',
     'meta_title': 'Design, Web, Data and AI for International Development | Solertic',
     'desc': 'One team for reports, websites, MEAL dashboards and responsible AI, for NGOs, UN agencies and donor-funded projects. Fixed prices in USD.',
     'other': ('business', 'Working with a business or public body?', 'See our business services'),
-    'hero': [('ohw-dashboard', 'ch02_01'), ('ipas-booklet', 'ch02_03'), ('snapsolutions-platform', 'cover'),
-             ('ohw-brand', 'ch01_01'), ('cei-brand', 'ch04_01')],
+    'hero': [('ipas-booklet', 'ch02_04', '60% 60%'), ('cei-brand', 'ch04_01', '52% 50%'), ('ohw-dashboard', 'cover', '36% 50%')],
   },
 }
 
@@ -127,11 +118,11 @@ def reel_pick(where, what):
 
 def pic(pick, base, sizes, eager=False):
     """One picture, light copies with a srcset."""
-    f, w, h, alt = reel_pick(*pick)
+    f, w, h, alt = reel_pick(*pick[:2])
     d, nn = f.split('/')
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (f'<img src="{base}img/reel/{d}/{nn}.webp" srcset="{base}img/reel/{d}/m/{nn}.webp 480w, {base}img/reel/{d}/{nn}.webp 960w, {base}img/reel/{d}/l/{nn}.webp 1600w" '
-            f'sizes="{sizes}" width="{w}" height="{h}" alt="{E(alt)}" {load} decoding="async">')
+            f'sizes="{sizes}" width="{w}" height="{h}" alt="{E(alt)}"{f' style="object-position: {pick[2]}"' if len(pick) > 2 else ''} {load} decoding="async">')
 
 
 def sprite(doc):
@@ -161,7 +152,7 @@ def short_price(p):
 def page(key):
     d, c = SIDES[key], COPY[key]
     base = '../'
-    quote_url = lambda name=None: f'{base}contact.html?for={key}' + (f'&amp;service={quote(name)}' if name else '') + '#brief'
+    quote_url = lambda name=None: f'{base}quote.html?for={key}' + (f'&amp;service={quote(name)}' if name else '')
 
     # Names a visitor can jump to: the offers on this page.
     names = [x['name'] for ln in c['lines'] for x, *_ in line_offers(key, ln)] + [m['name'] for m in monthly(key)]

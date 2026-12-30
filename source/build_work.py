@@ -76,7 +76,7 @@ def services_used(base, p):
       <h2 class="cs-h2" id="services-title">Services used</h2>
       <div class="cs-services">
         <ul class="cs-services__list">{items}</ul>
-        <a class="pg-btn" href="{base}contact.html?for={side}&amp;service={q}#brief">Request a quote for this</a>
+        <a class="pg-btn" href="{base}quote.html?for={side}&amp;service={q}">Get a price for this</a>
       </div>
     </div>'''
 
@@ -140,9 +140,7 @@ def footer(base):
     <nav class="ft__nav" aria-label="Footer">
       <a href="{base}about.html">About</a><a href="{base}work.html">Work</a><a href="{base}business/">Businesses and Government</a><a href="{base}development/">International Development</a><a href="{base}./#services">Services</a><a href="{base}insights.html">Insights</a><a href="{base}contact.html">Contact</a>
     </nav>
-    <p class="ft__more"><a href="mailto:hello    ('Health', 'ipas-booklet', 'ch02_02', '30% 50%'),
-solertic.com">hello    ('Health', 'ipas-booklet', 'ch02_02', '30% 50%'),
-solertic.com</a></p>
+    <p class="ft__more"><a href="mailto:hello@solertic.com">hello@solertic.com</a></p>
     <a class="ft__end" href="#main">Back to top <span aria-hidden="true">{ARR_U}</span></a>
   </div>
   <div class="ed-footer__mark ft__mark" data-tone="black" data-dot="logo">
@@ -350,10 +348,10 @@ SECTORS = [
     ('Development consulting', 'snapsolutions-platform', 'ch04_05', '50% 50%'),
 ]
 TYPES = [
-    ('Brand', [('kebabco-brand', 'ch03_07', '50% 50%'), ('zaytoun-brand', 'ch02_05', '60% 50%'), ('kebabco-brand', 'ch03_05', '50% 38%')]),
+    ('Brand', [('kebabco-brand', 'ch01_01', '45% 50%'), ('zaytoun-brand', 'ch02_05', '60% 42%'), ('ohw-brand', 'ch04_01', '50% 58%')]),
     ('Website', [('purplebird-brand', 'ch03_02', '50% 30%'), ('kebabco-brand', 'ch04_01', '50% 50%'), ('cei-brand', 'ch04_01', '50% 30%')]),
-    ('Dashboard', [('ohw-dashboard', 'cover', '50% 30%'), ('ohw-dashboard', 'ch04_01', '50% 40%'), ('ohw-dashboard', 'ch03_01', '50% 40%')]),
-    ('Documents', [('ipas-booklet', 'ch02_01', '50% 50%'), ('adroit-templates', 'ch02_02', '50% 50%'), ('adroit-templates', 'ch03_03', '50% 40%')]),
+    ('Dashboard', [('ohw-dashboard', 'ch03_03', '50% 40%'), ('ohw-dashboard', 'ch04_01', '50% 45%'), ('ohw-dashboard', 'cover', '50% 34%')]),
+    ('Documents', [('ipas-booklet', 'ch02_04', '50% 50%'), ('adroit-templates', 'ch02_02', '50% 50%'), ('adroit-templates', 'ch03_03', '50% 40%')]),
 ]
 slugify = lambda t: re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
 
