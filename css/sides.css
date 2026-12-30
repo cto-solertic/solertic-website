@@ -62,7 +62,6 @@ html:not(.sv-live) .sv-nav { position: static; }
 .sv-line__short { margin-top: clamp(8px, 1.8svh, 18px); font: 400 min(var(--fs-h3), 3svh) / 1.3 var(--font-title); text-wrap: pretty; }
 .sv-line__full { margin-top: clamp(8px, 1.6svh, 16px); font: 300 var(--fs-small) / 1.45 var(--font-text); text-wrap: pretty; }
 .sv-line__note { margin-top: 12px; font: 400 var(--fs-label) / 1.4 var(--font-title); color: var(--text-muted); }
-.sv-line__prices { margin-top: clamp(8px, 1.8svh, 18px); font: 400 var(--fs-label) / 1.4 var(--font-title); text-wrap: pretty; }
 .sv-pic { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #edf5ff; }
 .sv-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .sv-pic--art { background: var(--navy); color: var(--white); display: grid; place-items: center; }
@@ -154,7 +153,6 @@ html:not(.sv-live) .sv-nav { position: static; }
   .sv-line .sv-h2 { font-size: min(var(--fs-page-title), 7.2vw); } .sv-line__short { margin-top: 6px; font: 300 clamp(0.9375rem, 2.2svh, 1.0625rem) / 1.35 var(--font-text); }
   .sv-pic { height: 16svh; flex: none; }
 
-  .sv-line__prices { margin-top: 4px; } .sv-line__prices span { display: none; }
   .sv-cell { padding: 8px var(--edge); column-gap: 14px; row-gap: 4px; }
   .sv-cell h3 { font-size: clamp(1.25rem, 3svh, 1.5rem); } .sv-cell__lead { grid-column: 1 / -1; font-size: clamp(0.9375rem, 2.2svh, 1.0625rem); line-height: 1.35; }
   .sv-cell__price { grid-area: 3 / 1 / 4 / 3; max-width: none; text-align: left; font-size: 0.9375rem; } .sv-cell__plus { font-size: 1.6rem; }

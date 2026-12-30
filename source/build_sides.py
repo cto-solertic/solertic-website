@@ -29,8 +29,6 @@ slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower().replace('+', ' plus ')).st
 dot = lambda s: (s or '').rstrip('.')
 price = lambda s: dot(s).replace(', before tax', '')
 
-PRICE_NOTE = {'business': 'Prices in CAD, before tax. US dollars are inside each one.',
-              'development': 'Prices in USD, before tax.'}
 NOTES = {
   'Websites and Managed Care': 'We test against WCAG 2.1 Level AA and give you a dated report. This is a test record, not legal advice.',
   'AI Integration and Automation': 'A person reviews AI output before it reaches you. We do not put confidential data into public AI tools without written agreement.',
@@ -256,7 +254,6 @@ def page(key):
         <h2 class="sv-h2" id="{sid}-title">{E(ln['name'])}<span class="mx-stop" data-dot data-dot-at="page"></span></h2>
         <p class="sv-line__short">{E(ln.get('short', ''))}</p>
         <p class="sv-line__full">{E(ln['full'])}</p>{f'<p class="sv-line__note">{E(small)}</p>' if small else ''}
-        <p class="sv-line__prices">{E(PRICE_NOTE[key])} <span>You get a fixed written quote before work starts.</span></p>
       </div>
       {media}
     </div>
@@ -301,7 +298,6 @@ def page(key):
         <h2 class="sv-h2" id="monthly-title">{E(c['plans']['title'])}<span class="mx-stop" data-dot data-dot-at="page"></span></h2>
         <p class="sv-line__short">{E(MONTHLY_SHORT)}</p>
         <p class="sv-line__full">{E(c['plans']['intro'])}</p>
-        <p class="sv-line__prices">{E(PRICE_NOTE[key])} <span>You get a fixed written quote before work starts.</span></p>
       </div>
       <div class="sv-pic sv-pic--art sv-pic--sky" data-art aria-hidden="true">{art(MONTH_ART, "0 0 360 200")}</div>
     </div>
