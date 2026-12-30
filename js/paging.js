@@ -1,9 +1,10 @@
-// One scroll, one screen: used by the homepage (js/mix.js) and About (js/page.js).
+// One scroll, one screen: used by the homepage (js/mix.js), and About, the service pages and Work (js/page.js).
 // SolerticPaging({ pages, vh, frame, end, stepOf }):
 //   pages()   the places the scroll rests, in order: [{ y, sec }]
 //   vh()      the height of the screen
 //   frame(dt) draws the page where the scroll now is (called on every frame of a move)
 //   end()     the move is over
+//   free()    optional: the last page's place, when the page scrolls as usual below it (the list on Work)
 //   stepOf(el) the step of a pinned section that holds an element: { sec, i }, or nothing
 // It returns { listen, go, toStep, nearest, gliding }.
 window.SolerticPaging = o => {
@@ -57,6 +58,7 @@ window.SolerticPaging = o => {
   const toStep = (sec, k) => { const i = o.pages().findIndex(p => p.sec === sec); if (i >= 0) go(i + k); };
   function listen() {
     // A menu or a piece is open, the page is zoomed in, or the screen is too low to hold a section: scroll as usual.
+    const loose = way => { const f = o.free?.() ?? Infinity; return !gliding && (scrollY > f + 2 || (way > 0 && scrollY > f - 2)); };
     const busy = () => o.vh() < 480 || html.matches('.has-piece, .menu-open') || (window.visualViewport && visualViewport.scale > 1.05);
     // Something under the pointer that still scrolls that way (a long answer in Questions) goes first.
     const inner = (el, way) => {
@@ -74,6 +76,12 @@ window.SolerticPaging = o => {
     addEventListener('wheel', e => {
       if (e.ctrlKey || busy() || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       const d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? o.vh() : 1), a = Math.abs(d), way = Math.sign(d);
+      if (loose(way)) {
+        // The rest of the flick that brought the page here does not run on into the list.
+        if (performance.now() - turnedAt < 1600 && e.timeStamp - lastAt < 160 && a <= lastD * 1.2) { e.preventDefault(); lastD = a; }
+        else turnedAt = 0;
+        lastAt = e.timeStamp; return;
+      }
       if (!gliding && inner(e.target, d)) { lastAt = e.timeStamp; inside = true; return; }
       e.preventDefault();
       // The rest of a flick that reached the end of it does not turn the page: that takes a new scroll.
@@ -116,6 +124,7 @@ window.SolerticPaging = o => {
       if (!t0) return;
       if (e.touches.length > 1) { letGo(null); t0 = null; return; }
       const p = e.touches[0], dx = t0.x - p.clientX, dy = t0.y - p.clientY;
+      if (!t0.axis && Math.hypot(dx, dy) > 4 && loose(Math.sign(dy))) { t0 = null; return; }
       if (!t0.axis && Math.hypot(dx, dy) > 4) {
         t0.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : inner(e.target, dy) ? 'in' : 'y';
         if (t0.axis === 'y') {
@@ -139,6 +148,7 @@ window.SolerticPaging = o => {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || busy() || e.target.closest?.('input, select, textarea, [contenteditable]')) return;
       if (e.key === ' ' && e.target.closest?.('a, button, summary')) return;
       const way = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key];
+      if (way && loose(way) || (e.key === 'End' && o.free?.() < Infinity)) return;
       if (way) { e.preventDefault(); if (!e.repeat || performance.now() - turnedAt > 420) turn(way); }
       else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); go(e.key === 'Home' ? 0 : o.pages().length - 1); }
     });
@@ -152,7 +162,7 @@ window.SolerticPaging = o => {
       if (a.matches('.skip-link')) { el.tabIndex = -1; el.focus({ preventScroll: true }); }
     });
     let settle = 0;
-    const rest = (ms = 220) => { clearTimeout(settle); settle = setTimeout(() => { if (!gliding && !busy()) go(nearest()); }, ms); };
+    const rest = (ms = 220) => { clearTimeout(settle); settle = setTimeout(() => { if (!gliding && !busy() && !loose(0)) go(nearest()); }, ms); };
     addEventListener('scroll', () => { if (!gliding) rest(); }, { passive: true });
     const reach = el => {
       if (gliding) return void setTimeout(() => { if (document.activeElement === el) reach(el); }, 120);

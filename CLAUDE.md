@@ -86,9 +86,10 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
   other currency and any smaller or larger option. Their own menu sits under the header from the first service to Questions;
   the header is solid white while that menu shows and clear before it.
   A panel grows out of its row and folds back into it, with the name traveling between the two (CSS transitions, so it can turn round half way; from the keyboard it is instant).
-- The Work page opens with two calm screens, a title, names and pictures and no other text (sentences and lists there were too much):
-  every sector we have published work in (`SECTORS` in `source/build_work.py`) beside one large picture that follows the sector pointed at,
-  then What We Make with the four project types (`TYPES`). Pressing one goes to Select Work and shows only those projects.
+- The Work page opens with two screens, one scroll each, edge to edge, with a title, names and pictures and no other text
+  (sentences there were too much, and a list beside one picture looked unfinished). First a grid of eight: the large title on the sky takes two, and every sector
+  we have published work in (`SECTORS` in `source/build_work.py`) has a picture with its name on a white tab. Then What We Make: a row for each project type
+  (`TYPES`) with three pictures. Pressing one goes to Select Work and shows only those projects; from there on the page scrolls as usual (`data-free`, `js/paging.js`).
   Add a sector there when a project in a new one is published.
 - The header slides away when the footer takes over the screen, on every page (`at-footer`, `js/site.js`), and comes back above it.
 - Every page but Contact ends with the same closing section (`CLOSING` in `source/seo.py`).

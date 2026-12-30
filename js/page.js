@@ -253,7 +253,7 @@
   const footMark = $('.ed-footer__mark');
 
   // --- Measure ---------------------------------------------------------------------------------------
-  let pager = null, pages = [];
+  let pager = null, pages = [], free = Infinity;
   let vh = innerHeight, vw = innerWidth, maxScroll = 0, footRest = 0, pins = [], stops = [], odoRow = null;
   const radiusOf = (el, w, h) => {
     const v = getComputedStyle(el).borderTopLeftRadius;
@@ -368,6 +368,7 @@
         parts = more > 8 ? Math.ceil(more / (vh * 0.8)) : 0;
       if (roll) for (let k = 0; k < roll.n; k++) page(roll.pin.start + (roll.pin.end - roll.pin.start) * k / (roll.n - 1));
       else for (let k = 0; k <= parts; k++) page(top + (parts ? more * k / parts : 0));
+      if (sec.matches('[data-free]')) { free = pages[pages.length - 1].y; break; } // from here on the page scrolls as usual
     }
     for (let i = 1; i < stops.length; i++) stops[i].at = Math.max(stops[i].at, stops[i - 1].at + 1);
     if (stops.length) stops[stops.length - 1].at = Math.max(stops[stops.length - 1].at, footRest);
@@ -598,15 +599,15 @@
   const request = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); } };
   const remeasure = () => { measure(); sy = scrollY; sv = 0; prev = null; vel = { x: 0, y: 0 }; draw(sy, scrollY, 0); chrome(scrollY); };
 
-  // About and the two service pages move one screen at a time, like the homepage (js/paging.js).
-  if (html.matches('.pg-about, .pg-side') && window.SolerticPaging) pager = window.SolerticPaging({
-    pages: () => pages, vh: () => vh,
+  // About, the two service pages and the opening of Work move one screen at a time, like the homepage (js/paging.js).
+  if (html.matches('.pg-about, .pg-side, .pg-work') && window.SolerticPaging) pager = window.SolerticPaging({
+    pages: () => pages, vh: () => vh, free: () => free,
     frame: dt => { sy = scrollY; sv = 0; draw(sy, sy, dt); chrome(sy); },
     end: request,
     stepOf: el => { const r = rolls.find(r => r.el.contains(el)), i = r ? r.rows.findIndex(li => li.contains(el)) : -1; return i < 0 ? null : { sec: r.el, i }; },
   });
   remeasure();
-  pager?.listen();
+  if (pager) { html.classList.add('is-paged'); pager.listen(); }
   addEventListener('scroll', request, { passive: true });
   addEventListener('resize', remeasure);
   new ResizeObserver(remeasure).observe(document.body);
