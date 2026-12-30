@@ -93,7 +93,10 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
 - The header slides away when the footer takes over the screen, on every page (`at-footer`, `js/site.js`), and comes back above it.
 - Every page but Contact, Instant Quote and Talk to Solertic ends with the same closing section (`CLOSING` in `source/seo.py`): the first question of the instant quote.
 - Instant Quote (`quote.html`, `source/build_quote.py`, `css/quote.css`, `js/quote.js`) asks one thing per screen and shows the price before it asks for a name.
-  Its prices come from `source/offers.py`. Quote links go there: `quote?for=business&service=Launch%20Kit` opens it with that one picked.
+  Most answers are one tap: who it is for, what they are working on (one or more), one question for each of those, and when. The answers say what people need in plain
+  words (`NEEDS`); names, prices, times and contents come from `source/offers.py`, so a changed price needs no change there, and the build stops if an offer is missing.
+  What is pressed fills with blue, and its drawing (`source/quote_art.py`, in the style of How We Work) flies to the board, where the project builds up; on phones to the strip at the bottom.
+  Quote links go there: `quote?for=business&service=Launch%20Kit` has that one picked and asks when. Each step must fit its screen without scrolling, except the price.
 - Quotes go to `/api/quote`, which emails the team and files them in a SharePoint list (`worker/sharepoint.js`; set up once with `source/connect_sharepoint.mjs`,
   key in the `SHAREPOINT` secret on the Worker, never in the repo). Either one working is enough. Previews send nothing and say so.
 - Talk to Solertic (`talk.html`) shows the Microsoft Bookings page once its address is in `BOOKINGS_URL` (`source/build_quote.py`); until then it offers an email.
