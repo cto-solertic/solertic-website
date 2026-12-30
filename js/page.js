@@ -598,8 +598,8 @@
   const request = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); } };
   const remeasure = () => { measure(); sy = scrollY; sv = 0; prev = null; vel = { x: 0, y: 0 }; draw(sy, scrollY, 0); chrome(scrollY); };
 
-  // About moves one screen at a time, like the homepage (js/paging.js).
-  if (html.matches('.pg-about') && window.SolerticPaging) pager = window.SolerticPaging({
+  // About and the two service pages move one screen at a time, like the homepage (js/paging.js).
+  if (html.matches('.pg-about, .pg-side') && window.SolerticPaging) pager = window.SolerticPaging({
     pages: () => pages, vh: () => vh,
     frame: dt => { sy = scrollY; sv = 0; draw(sy, sy, dt); chrome(sy); },
     end: request,

@@ -28,7 +28,7 @@ words between the tags. The work, business and development pages are generated: 
 
 `seo.py` puts every heading in Title Case (`source/titlecase.py`), then writes each page's address
 on solertic.com, its sharing tags (Open Graph, Twitter) and `sitemap.xml`. Run it after any build or
-new page. The picture sets beside "What we do" and on the side pages are in `source/build_reel.py`
+new page. The picture sets beside "What we do" are in `source/build_reel.py`
 (five or six strong pieces each, best first); run it, then the steps above, after changing them.
 
 Insights: add a piece by copying the card template in `insights.html` into its grid (newest first).
@@ -78,7 +78,7 @@ here changes its MX records.
 
 Tokens, base styles and the logo symbols are shared (`css/tokens.css`, `css/base.css`,
 `img/brand.svg`). The homepage uses `css/mix.css` and `js/mix.js`; inner pages use `css/pages.css`,
-`js/page.js` and `js/extras.js`. The rules are in [DESIGN.md](DESIGN.md).
+`js/page.js` and `js/extras.js`, and the business and development pages in `css/sides.css` and `js/sides.js`. The rules are in [DESIGN.md](DESIGN.md).
 
 ## Images
 

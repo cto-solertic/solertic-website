@@ -53,6 +53,10 @@ img { display: block; }
 .ed-live .ed-header .ed-mark { color: var(--navy); transition: color 0.3s ease; }
 .ed-live.tone-dark .ed-header .ed-mark { color: var(--white); }
 @media (max-width: 760px) { .ed-nav a:not(:last-child) { display: none; } }
+/* At the footer the header slides away (js/site.js). The keyboard brings it back. */
+html .ed-header { transition: color 0.3s ease, background-color 0.3s ease, translate 0.55s var(--ease-out), visibility 0.55s; }
+html.at-footer:not(.menu-open) .ed-header:not(:focus-within) { translate: 0 -100%; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { html .ed-header { transition: none; } }
 
 /* --- Hero -------------------------------------------------------------------- */
 .ed-hero { position: relative; background: var(--navy); height: 100svh; min-height: 520px; }

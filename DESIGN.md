@@ -12,7 +12,8 @@ Every page is built from the same tokens and components. Press **G** on any page
 | `js/site.js` | Menu, header hairline, carousels, marquee pause, grid overlay. One script for every page. |
 | `css/editorial.css`, `css/mix.css`, `js/mix.js` | The homepage: editorial layout, the travelling blue square, the vertical rolls and the opening. |
 | `img/brand.svg` | Wordmark and logomark as symbols. They take their colour from the surface. |
-| `css/pages.css`, `js/page.js`, `js/extras.js` | Inner pages: layout, the travelling square, and the drawings, sheets and price list. |
+| `css/pages.css`, `js/page.js`, `js/extras.js` | Inner pages: layout, the travelling square, and the drawings. |
+| `css/sides.css`, `js/sides.js` | The business and development pages: screens, boards of packages and services, and the panels that open. |
 | `worker/index.js`, `wrangler.jsonc` | The Cloudflare Worker that serves solertic.com and sends the quote form. |
 
 Load order: `tokens.css`, `base.css`, `editorial.css`, `mix.css`, then the page's own styles; scripts with `defer`.

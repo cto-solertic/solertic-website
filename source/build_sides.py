@@ -5,15 +5,13 @@ The words come from the final website copy (Solertic Website Copy, December 15, 
 source/copy_sides.json, made by source/extract_copy.py from the .docx. Templates are left
 out until there is a place to buy them.
 
-Layout, top to bottom: a held opening (the headline, then the supporting line) beside a mosaic of
-the work; who we work with, cards that stick and pile up (the blue dot rests on each one's square);
-then, under a sticky menu, the service lines and the monthly plans as sheets: each slides up over the
-last, which steps back and blurs (js/extras.js), and the dot stays out of the way while they move.
-Inside a sheet: its title, text and mosaic, its packages and services as cards that turn over to show
-what is in them. Then questions, and the price list, whose rows pop out in place to show more; the
-dot waits small beside it, then fills the closing band.
+Layout, in the homepage's design: every section fills one screen and one scroll moves one section (js/paging.js).
+The opening on the sky with the work edge to edge; who we work with in columns of our blues; a screen for each
+service line (its text and a picture, then its two packages and four services with their prices); the monthly
+plans; the price list; questions. A package, service or plan opens a blue panel over its own board that shows what
+is in it (js/sides.js). The styles are css/sides.css.
 Icons are Hugeicons (source/icons.json).
-The mosaics use the reel's light copies (img/reel, made by source/build_reel.py, run it first). Run:
+The pictures use the reel's light copies (img/reel, made by source/build_reel.py, run it first). Run:
 
     python3 source/build_sides.py
 """
@@ -63,26 +61,13 @@ LINE_PICKS = {
 # Under the dashboard pictures on the business page: whose dashboard it is (review B4).
 PICK_NOTE = {('business', 'Data Systems and Dashboards'): 'The MEAL dashboard we built for OHW, a non-profit.'}
 
-# Review B5: how an AI setup works, drawn instead of borrowed project photos.
-AI_DIAGRAM = """<figure class="sd-diagram" aria-label="Your documents and data go to an assistant set up with your rules; your team checks its answers before they are used.">
-  <svg viewBox="0 0 780 250" role="img" aria-hidden="true">
-    <g fill="none" stroke="currentColor" stroke-width="2">
-      <rect x="20" y="20" width="180" height="140" rx="10"/><rect x="300" y="20" width="180" height="140" rx="10"/><rect x="580" y="20" width="180" height="140" rx="10"/>
-      <path d="M210 90h78M280 82l8 8-8 8M490 90h78M560 82l8 8-8 8"/>
-      <path d="M52 56h116M52 80h92M52 104h116M52 128h70"/>
-      <path d="M340 128h100"/>
-      <path d="M636 92l22 22 46-50"/>
-    </g>
-    <rect x="368" y="50" width="44" height="44" rx="6" fill="#0A5CE6"/>
-    <g font-family="inherit" font-size="20" fill="currentColor" text-anchor="middle">
-      <text x="110" y="198">Your documents</text><text x="110" y="224">and data</text>
-      <text x="390" y="198">Assistant, set up</text><text x="390" y="224">with your rules</text>
-      <text x="670" y="198">Your team checks</text><text x="670" y="224">the answer</text>
-    </g>
-  </svg>
-</figure>"""
-
-LINE_SET = {'Brand and Design': 'svc-brand', 'Websites and Managed Care': 'web', 'Data Systems and Dashboards': 'svc-data', 'AI Integration and Automation': 'svc-ai'}
+# Review B5: how an AI setup works, drawn instead of borrowed project photos (there is no AI case yet).
+AI_ART = ['M4 40 H66 L88 62 V160 H4 Z', 'M66 40 V62 H88', 'M20 84 H72', 'M20 102 H72', 'M20 120 H56', '#F M20 134 H30 V144 H20 Z',
+          'M102 100 H134', 'M124 90 L134 100 L124 110',
+          'M152 72 H208 V128 H152 Z', '#F M172 87 L190 100 L172 113 Z', 'M166 58 V72', 'M194 58 V72', 'M166 128 V142', 'M194 128 V142', 'M138 86 H152', 'M138 114 H152', 'M208 86 H222', 'M208 114 H222',
+          'M226 100 H258', 'M248 90 L258 100 L248 110',
+          'M272 40 H356 V160 H272 Z', 'M292 98 L308 114 L338 78', 'M288 140 H340', 'M288 58 H322']
+AI_LABEL = 'Your documents and data go to an assistant set up with your rules. Your team checks its answers before they are used.'
 
 # Blue line drawings, one per audience, on a 200 x 120 board. "#F " marks the one filled square.
 ART = {
@@ -93,20 +78,6 @@ ART = {
   'International NGOs': ['M30 24 H50 V44 H30 Z', 'M150 24 H170 V44 H150 Z', 'M30 78 H50 V98 H30 Z', 'M150 78 H170 V98 H150 Z', 'M50 34 L88 56', 'M150 34 L112 56', 'M50 88 L88 66', 'M150 88 L112 66', 'M88 50 H112 V72 H88 Z', '#F M94 56 H106 V66 H94 Z'],
   'Local and national NGOs': ['M50 56 L100 22 L150 56', 'M60 50 V104 H140 V50', 'M88 74 H112 V104 H88 Z', '#F M66 64 H80 V78 H66 Z', 'M120 64 H134 V78 H120 Z'],
   'Foundations and donor-funded projects': ['M50 16 H122 V104 H50 Z', 'M64 34 H108', 'M64 48 H108', 'M64 62 H94', 'M128 70 A18 18 0 1 0 164 70 A18 18 0 1 0 128 70', 'M136 84 L132 108 L146 100 L160 108 L156 84', '#F M140 64 H152 V76 H140 Z'],
-}
-
-# Blue line drawings for the monthly plans (same board and style).
-PLAN_ART = {
-  'Website Care: Essential': ['M30 24 H170 V96 H30 Z', 'M30 40 H170', '#F M38 29 H46 V35 H38 Z', 'M84 66 L96 78 L120 54'],
-  'Website Care: Plus': ['M24 24 H134 V96 H24 Z', 'M24 40 H134', 'M54 80 L86 56 L94 64 L62 88 Z', 'M146 92 A24 24 0 0 1 194 92', 'M170 92 L182 74', '#F M32 29 H40 V35 H32 Z'],
-  'Website Care: Public Sector': ['M30 24 H170 V96 H30 Z', 'M30 40 H170', 'M70 54 L100 46 L130 54', 'M78 58 V84', 'M92 58 V84', 'M108 58 V84', 'M122 58 V84', 'M70 86 H130', '#F M38 29 H46 V35 H38 Z'],
-  'Dashboard Care': ['M36 100 H164', 'M56 100 V66', 'M80 100 V50', 'M104 100 V74', 'M128 100 V42', 'M150 24 A14 14 0 1 1 136 38', 'M150 18 L150 30 L138 24', '#F M124 44 H132 V52 H124 Z'],
-  'Design Hours': ['M36 30 H100 V94 H36 Z', 'M68 42 V62 L82 70', 'M132 26 L164 60 L144 96 L124 60 Z', 'M144 60 V78', '#F M140 54 H148 V62 H140 Z'],
-  'AI Assistant Care': ['M30 26 H150 V78 H94 L78 94 V78 H30 Z', 'M48 44 H132', 'M48 60 H112', 'M160 66 L166 80 L180 86 L166 92 L160 106 L154 92 L140 86 L154 80 Z', '#F M156 28 H168 V40 H156 Z'],
-  'Managed Hosting and Care': ['M50 18 H150 V42 H50 Z', 'M50 50 H150 V74 H50 Z', 'M50 82 H150 V106 H50 Z', 'M110 30 H136', 'M110 62 H136', 'M110 94 H136', '#F M62 26 H70 V34 H62 Z'],
-  'Managed Hosting and Care: Plus': ['M36 30 H116 V54 H36 Z', 'M36 62 H116 V86 H36 Z', '#F M48 38 H56 V46 H48 Z', 'M132 88 L164 56 L172 64 L140 96 Z', 'M128 100 L132 88 L140 96 Z'],
-  'Knowledge Assistant Care': ['M28 30 H88 V96 H28 Z', 'M58 30 V96', 'M40 46 H52', 'M64 46 H78', 'M108 30 H176 V70 H140 L126 84 V70 H108 Z', 'M122 44 H164', 'M122 56 H150', '#F M164 76 H176 V88 H164 Z'],
-  'Long-Term Agreement rate card': ['M40 26 H160 V98 H40 Z', 'M40 44 H160', 'M64 18 V34', 'M136 18 V34', '#F M58 56 H72 V68 H58 Z', 'M86 56 H100 V68 H86 Z', 'M114 56 H128 V68 H114 Z', 'M58 78 H72 V90 H58 Z', 'M86 78 H100 V90 H86 Z'],
 }
 
 SIDES = {
@@ -151,18 +122,13 @@ def reel_pick(where, what):
     return f, w, h, ALT.get(proj, {}).get(keys[n - 1], '')
 
 
-def mosaic(picks, base, cls=''):
-    """A few pictures, the first big: 9 on a 4 x 3 grid, 5 on a 4 x 2 grid. Light copies with a srcset."""
-    n = 9 if len(picks) >= 9 else 5
-    tiles = []
-    for k, (where, what) in enumerate(picks[:n]):
-        f, w, h, alt = reel_pick(where, what)
-        d, nn = f.split('/')
-        sizes = '(max-width: 760px) 90vw, 30vw' if k == 0 else '(max-width: 760px) 45vw, 15vw'
-        tiles.append(f'<img src="{base}img/reel/{d}/{nn}.webp" srcset="{base}img/reel/{d}/m/{nn}.webp 480w, {base}img/reel/{d}/{nn}.webp 960w, {base}img/reel/{d}/l/{nn}.webp 1600w" '
-                     f'sizes="{sizes}" width="{w}" height="{h}" alt="{E(alt)}" loading="lazy" decoding="async">')
-    return f'<div class="sd-mosaic sd-mosaic--{n} {cls}" data-reveal>{"".join(tiles)}</div>'
-
+def pic(pick, base, sizes, eager=False):
+    """One picture, light copies with a srcset."""
+    f, w, h, alt = reel_pick(*pick)
+    d, nn = f.split('/')
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<img src="{base}img/reel/{d}/{nn}.webp" srcset="{base}img/reel/{d}/m/{nn}.webp 480w, {base}img/reel/{d}/{nn}.webp 960w, {base}img/reel/{d}/l/{nn}.webp 1600w" '
+            f'sizes="{sizes}" width="{w}" height="{h}" alt="{E(alt)}" {load} decoding="async">')
 
 
 def sprite(doc):
@@ -176,21 +142,17 @@ def sprite(doc):
     syms = ''.join(f'<symbol id="{sid}" viewBox="0 0 24 24" fill="none">{inner}</symbol>' for inner, sid in seen.items())
     return re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + f'\n<svg width="0" height="0" style="position:absolute" aria-hidden="true">{syms}</svg>', doc, count=1)
 
-def art(name, table=None):
-    paths = ''.join(f'<path class="fill" d="{d[3:]}"/>' if d.startswith('#F ') else f'<path d="{d}"/>' for d in (table or ART).get(name, []))
-    return f'<svg class="mx-art" viewBox="0 0 200 120" aria-hidden="true">{paths}</svg>' if paths else ''
+def art(paths, box='0 0 200 120'):
+    out = ''.join(f'<path class="fill" d="{d[3:]}"/>' if d.startswith('#F ') else f'<path d="{d}"/>' for d in paths)
+    return f'<svg class="mx-art" viewBox="{box}" aria-hidden="true">{out}</svg>'
 
 
-def amount(p):
-    """A price split for show: the first currency large, the second under it, and the rest (a month, plus fees)."""
-    text = price(p)
-    m = re.match(r'^(From )?((?:CAD|USD) [\d,]+(?: per page| each| per set)?)(?: / (USD [\d,]+))?(.*)$', text)
-    if not m:
-        return f'<span class="sd-amount__main">{E(text)}</span>'
-    frm, main, alt, rest = m.groups()
-    return (f'<span class="sd-amount__from">{"From" if frm else ""}</span><span class="sd-amount__main">{E(main)}</span>'
-            + (f'<span class="sd-amount__alt">{E(alt)}</span>' if alt else '')
-            + (f'<span class="sd-amount__rest">{E(rest.strip(" ,"))}</span>' if rest.strip(' ,') else ''))
+def short_price(p):
+    """One price for a cell: (From, CAD or USD amount, the rest). The other currency is in the panel and the price list."""
+    text = re.sub(r'\s*\([^)]*\)', '', price(p))
+    m = re.match(r'^(From )?((?:CAD|USD) [\d,]+)(?: / USD [\d,]+)?(.*)$', text)
+    frm, main, rest = m.groups()
+    return frm or '', main, rest.strip(' ,')
 
 
 def page(key):
@@ -201,226 +163,169 @@ def page(key):
     # Names a visitor can jump to: services, packages and plans on this page.
     anchors = {}
     for ln in c['lines']:
-        for s in ln['services']: anchors[s['name']] = slug(s['name'])
-        for p in ln['packages']: anchors[p['name']] = slug(p['name'])
+        for x in ln['services'] + ln['packages']: anchors[x['name']] = slug(x['name'])
     for p in c['plans']['items']: anchors[p['name']] = slug(p['name'])
     def link_list(text):
         out = []
         for part in [x.strip() for x in dot(text).split(';') if x.strip()]:
             a = anchors.get(part) or next((v for k, v in anchors.items() if part.startswith(k) or k.startswith(part)), None)
-            out.append(f'<a href="#{a}">{E(part)}</a>' if a else E(part))
-        return ', '.join(out)
+            out.append(f'<a href="#{a}">{E(part)}</a>' if a else f'<span>{E(part)}</span>')
+        return ''.join(out)
 
     h = c['hero']
     btn1, btn2 = [b.strip() for b in h['buttons'].split('|')]
     other_key, other_q, other_link = d['other']
 
     menu = ''.join(f'<a href="#{slug(ln["name"])}">{E(SHORT.get(ln["name"], ln["name"]))}</a>' for ln in c['lines'])
-    menu += '<a href="#plans">Plans</a><a href="#questions">Questions</a><a href="#prices">Price list</a>'
+    menu += '<a href="#plans">Plans</a><a href="#prices">Price list</a><a href="#questions">Questions</a>'
 
     who = ''.join(f"""
-        <article class="pg-card sd-aud" data-art style="--i:{i}">
-          <div class="sd-aud__text">
-            <h3><span class="sq" data-dot data-dot-sticky></span>{E(w['name']).replace('-', '\u2011')}</h3>
-            <p class="sd-aud__head">{E(w['headline'])}</p>
-            <p>{E(w['description'])}</p>
-            <p class="sd-for"><span>Good starting points</span> {link_list(w['good_starting_points'])}</p>
-          </div>
-          {art(w['name'])}
-        </article>""" for i, w in enumerate(c['who']))
+        <article class="sv-aud" data-art>
+          <h3>{E(w['name']).replace('-', '&#8209;')}</h3>
+          <p class="sv-aud__text">{E(w['headline'])}</p>
+          <p class="sv-aud__links">{link_list(w['good_starting_points'])}</p>
+          {art(ART[w['name']])}
+        </article>""" for w in c['who'])
 
     def first_sentence(text):
         """A package's one line without the price and time at its end."""
         return re.split(r'(?<=\.)\s+(?=(?:From )?(?:CAD|USD) )', text)[0]
 
-    def front_back(cid, kind, name, lead, amt, time, back, book_text, book_url, extra=''):
-        """A card that turns over: the front says what it is and what it costs; the back says what is in it."""
+    def ticks(title, items, icon):
+        return f'<div><p class="sv-more__sub">{E(title)}</p><ul>' + ''.join(f'<li>{ic(icon)}{E(x)}</li>' for x in items) + '</ul></div>'
+
+    def item(name, lead, cost, time, about, lists, book_text, book_url, note='', cls=''):
+        """A cell with the name, one line and one price, and the panel it opens."""
+        sid = slug(name)
+        frm, main, rest = short_price(cost) if cost else ('', '', '')
+        amt = f'<p class="sv-cell__price">{f"<small>{frm.strip()}</small> " if frm else ""}<b>{E(main)}</b>{f" <small>{E(rest)}</small>" if rest else ""}</p>' if cost else ''
+        when = f'<p class="sv-cell__time">{E(time)}</p>' if time else ''
         return f"""
-            <article class="sd-flip sd-flip--{kind}" id="{cid}">
-              <div class="sd-flip__in">
-                <div class="sd-face sd-face--front">
-                  <h4>{E(name)}</h4>
-                  <p class="sd-face__lead">{E(lead)}</p>
-                  <p class="sd-amount">{amt}</p>
-                  <p class="sd-facts"><span>{ic('Clock01Icon')}{E(time)}</span>{extra}</p>
-                  <p class="sd-face__acts">
-                    <button type="button" class="sd-turn" aria-expanded="false" aria-controls="{cid}-back">{ic('InformationCircleIcon')}See what is included</button>
-                    <a class="sd-go" href="{book_url}">{E(book_text)}{ic('ArrowRight02Icon')}</a>
-                  </p>
-                </div>
-                <div class="sd-face sd-face--back" id="{cid}-back">
-                  <p class="sd-face__mini"><span>{E(name)}</span><span>{amt_plain(amt)} · {E(time)}</span></p>
-                  {back}
-                  <p class="sd-face__acts">
-                    <button type="button" class="sd-turn sd-turn--back" aria-expanded="true" aria-controls="{cid}-back">{ic('ArrowLeft02Icon')}Back</button>
-                    <a class="sd-go" href="{book_url}">{E(book_text)}{ic('ArrowRight02Icon')}</a>
-                  </p>
-                </div>
+            <li class="sv-item{cls}" id="{sid}">
+              <div class="sv-cell">
+                <h4><button type="button" aria-expanded="false" aria-controls="{sid}-more">{E(name)}</button></h4>
+                <p class="sv-cell__lead">{E(lead)}</p>
+                {when}{amt}<span class="sv-cell__plus" aria-hidden="true">+</span>
               </div>
-            </article>"""
+              <div class="sv-more" id="{sid}-more" role="region" aria-label="{E(name)}">
+                <div class="sv-more__main">
+                  <p class="sv-more__name">{E(name)}</p>
+                  <p class="sv-more__about">{E(about)}</p>
+                  {f'<p class="sv-more__price">{E(price(cost))}</p>' if cost else ''}
+                  {f'<p class="sv-more__time">{E(time)}</p>' if time else ''}
+                  <a class="sv-btn" href="{book_url}">{E(book_text)}{ARR_R}</a>
+                </div>
+                <div class="sv-more__lists">{lists}{f'<p class="sv-more__note">{E(note)}</p>' if note else ''}</div>
+              </div>
+            </li>"""
 
-    def amt_plain(html_amt):
-        return re.sub(r'<[^>]+>', ' ', html_amt).replace('  ', ' ').strip()
+    def package(p, note):
+        lists = (ticks('Included', p['included'], 'CheckmarkCircle02Icon') + ticks('Not included', p['excluded'], 'CancelCircleIcon')
+                 + f'<p class="sv-more__next">Good next steps {link_list(p["good_next_steps"])}</p>')
+        return item(p['name'], first_sentence(p.get('one_line') or p['description']), p['price'], dot(p['timeline']), p['description'], lists,
+                    f'Book {p["name"]}', quote_url('Package: ' + p['name']), note)
 
-    def checks(items, icon):
-        return '<ul class="sd-ticks">' + ''.join(f'<li>{ic(icon)}{E(x)}</li>' for x in items) + '</ul>'
-
-    def service(s_):
-        back = (f'<p class="sd-sub">What you get</p>{checks(s_["get"], "CheckmarkCircle02Icon")}'
-                f'<p class="sd-who-for">{ic("UserGroupIcon")}<span>{E(dot(s_["best_for"]))}</span></p>')
-        return front_back(slug(s_['name']), 'svc', s_['name'], s_['tagline'], amount(s_['price']), dot(s_['timeline']),
-                          back, 'Get a quote', quote_url(s_['name']))
-
-    def package(p):
-        back = (f'<div class="sd-pack__lists"><div><p class="sd-sub">Included</p>{checks(p["included"], "CheckmarkCircle02Icon")}</div>'
-                f'<div><p class="sd-sub">Not included</p>{checks(p["excluded"], "CancelCircleIcon")}</div></div>'
-                f'<p class="sd-for"><span>Good next steps</span> {link_list(p["good_next_steps"])}</p>')
-        extra = f'<span>{ic("CheckmarkCircle02Icon")}{len(p["included"])} things included</span>'
-        return front_back(slug(p['name']), 'pack', p['name'], first_sentence(p.get('one_line') or p['description']), amount(p['price']),
-                          dot(p['timeline']), back, f'Book {p["name"]}', quote_url('Package: ' + p['name']), extra)
-
-    def block(ln, first=False):
-        note = f'\n          <p class="sd-note">{E(NOTES[ln["name"]])}</p>' if ln['name'] in NOTES else ''
-        picks = LINE_PICKS[key].get(ln['name'], [])
-        pnote = PICK_NOTE.get((key, ln['name']))
-        media = (AI_DIAGRAM if picks is None else mosaic(picks, base)) + (f'<p class="sd-pick-note">{E(pnote)}</p>' if pnote else '')
-        intro = (f'\n          <div class="sd-sheet__intro"><h2 class="sd-sheet__kick" id="lines-title">Services and packages</h2>'
-                 f'<p class="sd-intro">{E(PRICE_NOTE)} <a href="#prices">See the price list</a></p></div>') if first else ''
-        return f"""
-        <section class="sd-sheet sd-block" id="{slug(ln['name'])}" aria-labelledby="{slug(ln['name'])}-title">
-         <div class="sd-sheet__in ed-wrap">{intro}
-          <div class="sd-block__head{' sd-block__head--diagram' if picks is None else ''}">
-            <div class="sd-block__text">
-              <h3 class="sd-block__title" id="{slug(ln['name'])}-title">{E(ln['name'])}<span class="sd-sq" aria-hidden="true"></span></h3>
-              <p class="sd-block__short">{E(ln.get('short', ''))}</p>
-              <p>{E(ln['full'])}</p>
-            </div>
-            <div class="sd-block__media">{media}</div>
-          </div>
-          <div class="sd-packs">{''.join(package(p) for p in ln['packages'])}
-          </div>
-          <div class="sd-cards">{''.join(service(x) for x in ln['services'])}
-          </div>{note}
-         </div>
-        </section>"""
-    lines = ''.join(block(ln, i == 0) for i, ln in enumerate(c['lines']))
+    def service(x, note):
+        return item(x['name'], x['tagline'], x['price'], dot(x['timeline']), x['tagline'] + ' Best for: ' + x['best_for'][0].lower() + x['best_for'][1:] if not x['best_for'][:2].isupper() else x['tagline'] + ' Best for: ' + x['best_for'],
+                    ticks('What you get', x['get'], 'CheckmarkCircle02Icon'), 'Get a quote', quote_url(x['name']), note)
 
     def plan(p):
-        note = f'\n          <p class="sd-plan__note">{E(p["note"])}</p>' if p.get('note') else ''
-        amt = f'\n          <p class="sd-amount">{amount(p["price"])}</p>' if p.get('price') else ''
+        return item(p['name'], p['included'], p.get('price'), '', p['for'], ticks('Covered each month' if p.get('price') else 'Day rates', [dot(x)[0].upper() + dot(x)[1:] for x in ([p['included']] if p.get('price') else p['included'].split('; '))], 'CheckmarkCircle02Icon'),
+                    'Get a quote', quote_url(p['name']), p.get('note', ''))
+
+    def block(ln):
+        sid, note = slug(ln['name']), NOTES.get(ln['name'], '')
+        picks, pnote = LINE_PICKS[key][ln['name']], PICK_NOTE.get((key, ln['name']))
+        media = (f'<div class="sv-pic sv-pic--art" data-art role="img" aria-label="{AI_LABEL}">{art(AI_ART, "0 0 360 200")}</div>' if picks is None
+                 else f'<div class="sv-pic">{pic(picks[0], base, "(max-width: 940px) 100vw, 40vw")}</div>')
+        small = ' '.join(x for x in (pnote, note) if x)
         return f"""
-        <article class="sd-plan" id="{slug(p['name'])}" data-art>
-          {art(p['name'], PLAN_ART)}
-          <h3>{E(p['name'])}</h3>
-          <p class="sd-plan__for">{E(dot(p['for']))}</p>{amt}
-          <p class="sd-plan__inc">{E(p['included'])}</p>{note}
-        </article>"""
-    plans = ''.join(plan(p) for p in c['plans']['items'])
+  <section class="sv-line" id="{sid}" data-tone="light" aria-labelledby="{sid}-title">
+    <div class="sv-line__side">
+      <div class="sv-line__text">
+        <h2 class="sv-h2" id="{sid}-title">{E(ln['name'])}<span class="mx-stop" data-dot data-dot-at="page"></span></h2>
+        <p class="sv-line__short">{E(ln.get('short', ''))}</p>
+        <p class="sv-line__full">{E(ln['full'])}</p>{f'<p class="sv-line__note">{E(small)}</p>' if small else ''}
+      </div>
+      {media}
+    </div>
+    <div class="sv-board">
+      <h3>Packages</h3>
+      <ul class="sv-row sv-row--2" role="list">{''.join(package(p, note) for p in ln['packages'])}
+      </ul>
+      <h3>Services</h3>
+      <ul class="sv-row sv-row--4" role="list">{''.join(service(x, note) for x in ln['services'])}
+      </ul>
+    </div>
+  </section>
+"""
+    lines = ''.join(block(ln) for ln in c['lines'])
+    plans = c['plans']['items']
+
+    # The price list: every price in both currencies, by service line. A row goes to its package or service.
+    def prices(ln):
+        rows = [r for r in c['prices'] if r[0] == ln['name']]
+        rows.sort(key=lambda r: not r[1].startswith('Package: '))
+        lis = ''.join(f"""
+            <li><a href="#{slug(re.sub('^Package: ', '', n))}"><span>{E(re.sub('^Package: ', '', n))}</span><small>{E(cost)}</small></a></li>""" for _, n, _, cost in rows)
+        return f"""
+        <div class="sv-price">
+          <h3><button type="button" aria-expanded="true">{E(ln['name'])}</button></h3>
+          <ul role="list">{lis}
+          </ul>
+        </div>"""
 
     faq = ''.join(f"""
         <details class="mx-faq"><summary>{E(f['q'])}</summary><p>{E(f['a'])}</p></details>""" for f in c['faq'])
 
-    info = {}
-    for ln in c['lines']:
-        for s_ in ln['services']: info[s_['name']] = (s_['tagline'], s_['get'], 'What you get')
-        for p_ in ln['packages']: info[p_['name']] = (first_sentence(p_.get('one_line') or p_['description']), p_['included'], 'Included')
-    for p_ in c['plans']['items']: info[p_['name']] = (dot(p_['for']), [dot(p_['included'])], 'Covered each month')
-    def row(i, r):
-        line, name, time, cost = r
-        nm = re.sub(r'^Package: ', '', name)
-        lead, items, label = info.get(nm, ('', [], ''))
-        kind = 'Package' if name.startswith('Package: ') else ''
-        more = (f'<p class="sd-prow__lead">{E(dot(lead))}</p>' if lead else '') \
-             + (f'<p class="sd-sub">{E(label)}</p>{checks(items, "CheckmarkCircle02Icon")}' if items else '') \
-             + f'<p class="sd-prow__acts"><a class="sd-link" href="#{slug(nm)}">See it in {E(line)}</a><a class="sd-go" href="{quote_url(name)}">Get a quote{ic("ArrowRight02Icon")}</a></p>'
-        return f"""
-          <li class="sd-prow">
-            <button type="button" class="sd-prow__btn" aria-expanded="false" aria-controls="pr-{i}">
-              <span class="sd-prow__name">{E(nm)}{f' <em>{kind}</em>' if kind else ''}</span><span class="sd-prow__line">{E(line)}</span><span class="sd-prow__time">{E(time)}</span><span class="sd-prow__cost">{E(cost)}</span>{ic('ArrowDown02Icon')}
-            </button>
-            <div class="sd-prow__more" id="pr-{i}"><div class="sd-prow__inner">{more}</div></div>
-          </li>"""
-    rows = ''.join(row(i, r) for i, r in enumerate(c['prices']))
-    th = lambda icon, label: f'<span class="sd-th">{ic(icon)}{E(label)}</span>'
-
-    out = head(base, d['meta_title'], d['desc'], 'img/work/cei-brand/cei-brand_card.jpg', f'\n<script src="{base}js/extras.js" defer></script>') + header(base, d['menu']) + f"""
+    extra = f'\n<link rel="stylesheet" href="{base}css/sides.css">\n<script src="{base}js/extras.js" defer></script>\n<script src="{base}js/sides.js" defer></script>'
+    top = head(base, d['meta_title'], d['desc'], 'img/work/cei-brand/cei-brand_card.jpg', extra)
+    top = top.replace(f'<script src="{base}js/page.js" defer>', f'<script src="{base}js/paging.js" defer></script>\n<script src="{base}js/page.js" defer>')
+    out = top + header(base, d['menu']) + f"""
 
 <main id="main">
-  <!-- The opening holds for a screen: first the headline and the buttons, then, as you scroll,
-       the supporting line takes over in large type (js/extras.js); then the page moves on. -->
-  <section class="pg-hero sd-hero" data-pin data-tone="light" aria-labelledby="page-title">
-    <div class="pin-stage">
-      <div class="ed-wrap sd-hero__grid">
-        <div class="sd-hero__text">
-          <div class="sd-step sd-step--1">
-            <h1 class="pg-title sd-title" id="page-title">{E(h['headline'].rstrip('.'))}<span class="mx-stop" data-dot data-dot-to="0.28"></span></h1>
-            <p class="sd-actions"><a class="pg-btn" href="{quote_url()}">{E(btn1)} <span aria-hidden="true">{ARR_R}</span></a><a class="sd-link" href="#services">{E(btn2)} <span aria-hidden="true">{ARR_D}</span></a></p>
-          </div>
-          <div class="sd-step sd-step--2">
-            <p class="sd-hero__big">{E(h['supporting_text'].rstrip('.'))}<span class="mx-stop" data-dot data-dot-from="0.34"></span></p>
-            <p class="sd-other">{E(other_q)} <a href="{base}{other_key}/" data-side-pick="{other_key}">{E(other_link)} <span aria-hidden="true">{ARR_R}</span></a></p>
-          </div>
-        </div>
-        {mosaic(d['hero'], base, 'sd-mosaic--hero')}
-      </div>
+  <section class="pg-hero sv-hero" data-tone="light" aria-labelledby="page-title">
+    <div class="sv-hero__text">
+      <h1 class="pg-title" id="page-title">{E(h['headline'].rstrip('.'))}<span class="mx-stop" data-dot data-dot-at="page"></span></h1>
+      <p class="sv-hero__lead">{E(h['supporting_text'])}</p>
+      <p class="sv-hero__acts"><a class="pg-btn" href="{quote_url()}">{E(btn1)} <span aria-hidden="true">{ARR_R}</span></a><a class="sv-link" href="#{slug(c['lines'][0]['name'])}">{E(btn2)} <span aria-hidden="true">{ARR_D}</span></a></p>
+      <p class="sv-hero__other">{E(other_q)} <a class="sv-link" href="{base}{other_key}/" data-side-pick="{other_key}">{E(other_link)}</a></p>
+    </div>
+    <div class="sv-hero__pics">{pic(d['hero'][0], base, '(max-width: 760px) 100vw, 50vw', True)}{''.join(pic(x, base, '(max-width: 760px) 50vw, 25vw') for x in d['hero'][1:3])}</div>
+  </section>
+
+  <section class="sv-who" data-tone="light" aria-labelledby="who-title">
+    <h2 class="sv-h2" id="who-title">Who we work with<span class="mx-stop" data-dot data-dot-at="page"></span></h2>
+    <div class="sv-auds sv-auds--{len(c['who'])}">{who}
     </div>
   </section>
 
-  <section class="ed-section pg-tight" data-tone="light" aria-labelledby="who-title">
-    <div class="ed-wrap">
-      <h2 class="pg-h2 pg-h2--spaced" id="who-title">Who we work with<span class="mx-stop" data-dot></span></h2>
-      <div class="pg-stack sd-auds">{who}
-      </div>
+  <!-- The menu of this page: under the header from the first service line to the questions (js/sides.js). -->
+  <nav class="sv-nav" aria-label="On this page"><div class="sv-nav__in">{menu}</div></nav>
+{lines}
+  <section class="sv-plans" id="plans" data-tone="light" aria-labelledby="plans-title">
+    <div class="sv-top">
+      <h2 class="sv-h2" id="plans-title">{E(c['plans']['title'])}<span class="mx-stop" data-dot data-dot-at="page"></span></h2>
+      <p>{E(c['plans']['intro'])}</p>
+    </div>
+    <div class="sv-board">
+      <ul class="sv-row sv-row--plans sv-row--n{len(plans)}" role="list">{''.join(plan(p) for p in plans)}
+      </ul>
     </div>
   </section>
 
-  <!-- The section menu holds under the header through these sections and leaves with the last. -->
-  <div class="sd-scope">
-  <nav class="sd-menu" aria-label="On this page"><div class="sd-menu__in">{menu}</div></nav>
-
-  <!-- Each service line, then the plans: a sheet that slides up over the one before, which steps
-       back and blurs (js/extras.js). The blue dot stays out of the way here (data-dot-off). -->
-  <div class="sd-sheets" id="services" data-tone="light" data-dot-off>{lines}
-    <section class="sd-sheet" id="plans" aria-labelledby="plans-title">
-     <div class="sd-sheet__in ed-wrap">
-      <div class="sd-sheet__intro"><h2 class="sd-block__title" id="plans-title">{E(c['plans']['title'])}<span class="sd-sq" aria-hidden="true"></span></h2>
-      <p class="sd-intro">{E(c['plans']['intro'])}</p></div>
-      <div class="sd-plans sd-plans--{len(c['plans']['items'])}">{plans}
-      </div>
-     </div>
-    </section>
-  </div>
-
-  <section class="ed-section" id="questions" data-tone="light" aria-labelledby="faq-title">
-    <div class="ed-wrap mx-faqs__wrap">
-      <h2 class="mx-h2" id="faq-title">Questions<span class="mx-stop" data-dot></span></h2>
-      <div class="mx-faqs__list">{faq}
-      </div>
+  <section class="sv-prices" id="prices" data-tone="light" aria-labelledby="prices-title">
+    <div class="sv-top">
+      <h2 class="sv-h2" id="prices-title">Price list<span class="mx-stop" data-dot data-dot-at="page"></span></h2>
+      <p>{E(PRICE_NOTE)}</p>
+    </div>
+    <div class="sv-list">{''.join(prices(ln) for ln in c['lines'])}
     </div>
   </section>
 
-  <!-- The price list: the title holds on the left with the dot small on its square; a row pops
-       out in place to show what it is (js/extras.js). -->
-  <section class="ed-section sd-prices" id="prices" data-tone="light" aria-labelledby="prices-title">
-    <div class="ed-wrap sd-prices__grid">
-      <div class="sd-prices__side">
-        <h2 class="pg-h2" id="prices-title">Price list<span class="mx-stop" data-dot data-dot-stick></span></h2>
-        <p class="sd-intro">{E(PRICE_NOTE)} Choose a row to see what it includes.</p>
-      </div>
-      <div class="sd-plist" data-dot-off="(max-width: 900px)">
-        <p class="sd-plist__head" aria-hidden="true">{th('PackageIcon', 'Service or package')}{th('Layers01Icon', 'Service line')}{th('Clock01Icon', 'Timeline')}{th('Tag01Icon', 'Price, before tax')}</p>
-        <ul class="sd-plist__rows">{rows}
-        </ul>
-      </div>
-    </div>
-  </section>
-  </div>
-
-  <section class="pg-band" data-dot="section" data-dot-at="0.4" data-tone="blue" aria-labelledby="band-title">
-    <div class="ed-wrap">
-      <h2 id="band-title">Tell us what you need<span class="mx-stop"></span></h2>
-      <p>Tell us your deadline and what you have so far. We reply with a fixed scope, a price and a start date.</p>
-      <a class="pg-btn" href="{quote_url()}">Request a quote <span aria-hidden="true">{ARR_R}</span></a>
+  <section class="sv-faqs" id="questions" data-tone="light" aria-labelledby="faq-title">
+    <h2 class="sv-h2" id="faq-title">Questions<span class="mx-stop" data-dot data-dot-at="page"></span></h2>
+    <div class="mx-faqs__list">{faq}
     </div>
   </section>
 </main>
@@ -430,7 +335,7 @@ def page(key):
 </html>
 """
     # Mark the page's side on <html>, so the site remembers it (js/site.js).
-    return out.replace('<html lang="en" class="no-js pg">', f'<html lang="en" class="no-js pg" data-side="{key}">', 1)
+    return out.replace('<html lang="en" class="no-js pg">', f'<html lang="en" class="no-js pg pg-side" data-side="{key}">', 1)
 
 if __name__ == '__main__':
     for key in SIDES:

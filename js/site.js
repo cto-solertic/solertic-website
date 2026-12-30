@@ -186,3 +186,10 @@ addEventListener('load', () => {
   addEventListener('resize', collect);
   requestAnimationFrame(tick);
 });
+
+// The header slides away when the footer, which has every link, takes over the screen, and comes back above it.
+(() => {
+  const foot = document.querySelector('.ed-footer');
+  if (!foot || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([e]) => document.documentElement.classList.toggle('at-footer', e.isIntersecting), { rootMargin: '0px 0px -55% 0px' }).observe(foot);
+})();

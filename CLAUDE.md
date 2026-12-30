@@ -79,9 +79,13 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
   All six are always in view, and one turns blue when pointed at. Two prices each were too many numbers.
 - From Solertic is two rows that go round, the top one right and the bottom one left (`source/build_gallery.py`, `js/mix.js`).
   They keep moving under the pointer, and stop with the pause button.
+- The business and development pages follow the homepage too (`source/build_sides.py`, `css/sides.css`, `js/sides.js`): one screen and one scroll per
+  section, edge to edge, in the same blues. Every package, service and plan is in view with one price; pressing one opens a blue panel over
+  its board with what is in it. Both currencies are in the panel and the price list. Their own menu sits under the header from the first service to Questions.
+- The header slides away when the footer takes over the screen, on every page (`at-footer`, `js/site.js`), and comes back above it.
 - Every page but Contact ends with the same closing section (`CLOSING` in `source/seo.py`).
 - The footer has the address with the copyright under it on the left, and the links in columns (`FOOT_LINKS` in `source/seo.py`), between the menu and the big wordmark, a little nearer the wordmark.
-- The footer fills the whole screen on every page, so at the end the header and footer are one navy, with nothing above them.
+- The footer fills the whole screen on every page, so at the end there is nothing but navy.
 - Change only the section that was asked about; ask before redesigning anything else.
 
 ## Content rules

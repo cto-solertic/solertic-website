@@ -251,7 +251,6 @@ html:not(.mx-live) .ed-pill { display: none; }
 /* --- Header: a solid bar once past the opening -------------------------------
    Over the content it takes the colour of the section under it, so the nav
    never sits on top of pictures or big type. */
-.mx-live .ed-header { transition: color 0.3s ease, background-color 0.3s ease; }
 .mx-head-solid .ed-header { background: var(--white); }
 .mx-head-solid.tone-blue .ed-header { background: var(--blue); }
 .mx-head-solid.tone-dark .ed-header { background: var(--navy); }

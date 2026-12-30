@@ -7,7 +7,7 @@
 
 /* --- Header: wordmark at header size, solid bar in the colour under it ------ */
 html.pg { scroll-padding-top: calc(var(--ed-head-h) + 24px); }
-html.pg .ed-header { position: fixed; background: var(--white); transition: color 0.3s ease, background-color 0.3s ease; }
+html.pg .ed-header { position: fixed; background: var(--white); }
 html.pg.tone-blue .ed-header { background: var(--blue); color: var(--white); }
 html.pg.tone-dark .ed-header { background: var(--navy); color: var(--white); }
 html.pg .ed-mark { position: absolute; left: var(--edge); top: 50%; width: var(--ed-mark-w); transform: translateY(-50%); color: inherit; }
