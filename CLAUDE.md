@@ -82,6 +82,8 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
 - The business and development pages follow the homepage too (`source/build_sides.py`, `css/sides.css`, `js/sides.js`): one screen and one scroll per
   section, edge to edge, in the same blues. Every package, service and plan is in view with one price; pressing one opens a blue panel over
   its board with what is in it. Both currencies are in the panel and the price list. Their own menu sits under the header from the first service to Questions.
+- The Work page opens on one screen with every sector we have published work in (`SECTORS` in `source/build_work.py`) and the four project types.
+  Pressing one goes to Select Work and shows only those projects. Add a sector there when a project in a new one is published.
 - The header slides away when the footer takes over the screen, on every page (`at-footer`, `js/site.js`), and comes back above it.
 - Every page but Contact ends with the same closing section (`CLOSING` in `source/seo.py`).
 - The footer has the address with the copyright under it on the left, and the links in columns (`FOOT_LINKS` in `source/seo.py`), between the menu and the big wordmark, a little nearer the wordmark.

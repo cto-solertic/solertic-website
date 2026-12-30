@@ -27,10 +27,10 @@
 <link rel="stylesheet" href="css/editorial.css?v=5bd8b271">
 <link rel="stylesheet" href="css/mix.css?v=5b643dfb">
 <link rel="stylesheet" href="css/pages.css?v=1e80b5f5">
-<link rel="stylesheet" href="css/work.css?v=961d3bd0">
+<link rel="stylesheet" href="css/work.css?v=77907389">
 <script src="js/site.js?v=cee49c05" defer></script>
 <script src="js/page.js?v=f4c18615" defer></script>
-<script src="js/work.js?v=3da2dbf8" defer></script>
+<script src="js/work.js?v=a6808b1c" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -44,13 +44,59 @@
 </header>
 
 <main id="main">
-  <section class="pg-hero wk-hero" data-tone="light" aria-labelledby="page-title">
+  <section class="wk-open" data-tone="light" aria-labelledby="page-title">
+    <div class="wk-open__top">
+      <h1 class="wk-h" id="page-title">Work Across Six Sectors<span class="mx-stop" data-dot data-dot-at="0.2"></span></h1>
+      <p>One team designs and builds brands, websites, dashboards and documents for small businesses, professional firms, NGOs and development organizations.</p>
+    </div>
+    <ul class="wk-sectors" role="list">
+        <li><a class="wk-sector" href="#select-work" data-sector="humanitarian-and-development">
+          <h2>Humanitarian and Development</h2>
+          <p>Brands, a website and a field data dashboard for Afghan NGOs.</p>
+          <p class="wk-sector__kinds">Brand, Website, Dashboard and Documents</p>
+          <span class="wk-sector__pic"><img src="img/work/ohw-dashboard/ohw-dashboard_cover-1000.webp" alt="" style="object-position: 50% 50%" decoding="async"></span>
+        </a></li>
+        <li><a class="wk-sector" href="#select-work" data-sector="development-consulting">
+          <h2>Development Consulting</h2>
+          <p>Document templates, proposals and a platform to book services online.</p>
+          <p class="wk-sector__kinds">Brand, Website and Documents</p>
+          <span class="wk-sector__pic"><img src="img/work/snapsolutions-platform/snapsolutions-platform_cover-1000.webp" alt="" style="object-position: 50% 50%" decoding="async"></span>
+        </a></li>
+        <li><a class="wk-sector" href="#select-work" data-sector="health">
+          <h2>Health</h2>
+          <p>Fifteen studies on reproductive health, in one readable booklet.</p>
+          <p class="wk-sector__kinds">Documents</p>
+          <span class="wk-sector__pic"><img src="img/work/ipas-booklet/ipas-booklet_ch02_02-1000.webp" alt="" style="object-position: 40% 55%" decoding="async"></span>
+        </a></li>
+        <li><a class="wk-sector" href="#select-work" data-sector="food-and-hospitality">
+          <h2>Food and Hospitality</h2>
+          <p>A restaurant brand, from the logo to the menus and the van.</p>
+          <p class="wk-sector__kinds">Brand and Website</p>
+          <span class="wk-sector__pic"><img src="img/work/kebabco-brand/kebabco-brand_cover-1000.webp" alt="" style="object-position: 50% 50%" decoding="async"></span>
+        </a></li>
+        <li><a class="wk-sector" href="#select-work" data-sector="retail-and-grocery">
+          <h2>Retail and Grocery</h2>
+          <p>A grocery brand, from the store signs to the packaging.</p>
+          <p class="wk-sector__kinds">Brand and Website</p>
+          <span class="wk-sector__pic"><img src="img/work/zaytoun-brand/zaytoun-brand_ch03_07-1000.webp" alt="" style="object-position: 50% 50%" decoding="async"></span>
+        </a></li>
+        <li><a class="wk-sector" href="#select-work" data-sector="professional-services">
+          <h2>Professional Services</h2>
+          <p>A brand and website for a restaurant accounting firm.</p>
+          <p class="wk-sector__kinds">Brand and Website</p>
+          <span class="wk-sector__pic"><img src="img/work/purplebird-brand/purplebird-brand_ch03_01-1000.webp" alt="" style="object-position: 50% 50%" decoding="async"></span>
+        </a></li>
+    </ul>
+    <ul class="wk-kinds" role="list" aria-label="Project types"><li><a href="#select-work" data-kind="brand"><b>Brand</b><span>Logos, guidelines, signs and packaging</span></a></li><li><a href="#select-work" data-kind="website"><b>Website</b><span>Company sites and online booking</span></a></li><li><a href="#select-work" data-kind="dashboard"><b>Dashboard</b><span>Field data, turned into live answers</span></a></li><li><a href="#select-work" data-kind="documents"><b>Documents</b><span>Reports, proposals and templates</span></a></li></ul>
+  </section>
+
+  <section class="wk-select" id="select-work" data-tone="light" aria-labelledby="select-title">
     <div class="ed-wrap">
-      <h1 class="pg-title" id="page-title">Select Work<span class="mx-stop" data-dot data-dot-at="0.42"></span></h1>
+      <h2 class="wk-h" id="select-title">Select Work<span class="mx-stop" data-dot data-dot-at="page"></span></h2>
       <div class="cs-hero__foot">
         <p class="cs-lead">Brand identities, websites, apps and document systems, designed and built by the same team.</p>
-        <div class="wk-filters" role="group" aria-label="Filter by discipline">
-          <button type="button" class="wk-filter" data-filter="all" aria-pressed="true">All</button><button type="button" class="wk-filter" data-filter="brand" aria-pressed="false">Brand</button><button type="button" class="wk-filter" data-filter="website" aria-pressed="false">Website</button><button type="button" class="wk-filter" data-filter="dashboard" aria-pressed="false">Dashboard</button><button type="button" class="wk-filter" data-filter="documents" aria-pressed="false">Documents</button>
+        <div class="wk-filters" role="group" aria-label="Filter the projects">
+          <button type="button" class="wk-filter" data-filter="all" aria-pressed="true">All</button><button type="button" class="wk-filter" data-filter="brand" aria-pressed="false">Brand</button><button type="button" class="wk-filter" data-filter="website" aria-pressed="false">Website</button><button type="button" class="wk-filter" data-filter="dashboard" aria-pressed="false">Dashboard</button><button type="button" class="wk-filter" data-filter="documents" aria-pressed="false">Documents</button><button type="button" class="wk-filter wk-filter--sector" data-filter="" aria-pressed="false" hidden></button>
         </div>
       </div>
     </div>
@@ -59,74 +105,74 @@
   <section class="wk-list-sec" data-tone="light" aria-label="Projects">
     <div class="ed-wrap">
       <ul class="wk-list" role="list">
-        <li class="wk-card wk-card--feature" data-disc="dashboard">
+        <li class="wk-card wk-card--feature" data-disc="dashboard" data-sector="humanitarian-and-development">
           <a href="work/ohw-dashboard">
             <figure class="wk-card__img" data-reveal><img src="img/work/ohw-dashboard/ohw-dashboard_cover.webp" srcset="img/work/ohw-dashboard/ohw-dashboard_cover-1000.webp 1000w, img/work/ohw-dashboard/ohw-dashboard_cover.webp 2000w" sizes="(max-width: 760px) 100vw, 50vw" alt="The dashboard branding settings on a laptop" width="2000" height="1600" loading="lazy" decoding="async"></figure>
-            <h2 class="wk-card__title">OHW MEAL Dashboard<span class="wk-card__arrow" aria-hidden="true">→</span></h2>
+            <h3 class="wk-card__title">OHW MEAL Dashboard<span class="wk-card__arrow" aria-hidden="true">→</span></h3>
             <p class="wk-card__desc">Field data from KoboToolbox, turned into live answers for program teams.</p>
             <p class="wk-card__labels"><i class="sq" data-dot aria-hidden="true"></i><span>Humanitarian and development</span><span>Dashboard</span><span>2026</span></p>
           </a>
         </li>
-        <li class="wk-card wk-card--feature" data-disc="brand website">
+        <li class="wk-card wk-card--feature" data-disc="brand website" data-sector="food-and-hospitality">
           <a href="work/kebabco-brand">
             <figure class="wk-card__img" data-reveal><img src="img/work/kebabco-brand/kebabco-brand_cover.webp" srcset="img/work/kebabco-brand/kebabco-brand_cover-1000.webp 1000w, img/work/kebabco-brand/kebabco-brand_cover.webp 2000w" sizes="(max-width: 760px) 100vw, 50vw" alt="Kebab &amp; Co posters on a street wall" width="2000" height="1280" loading="lazy" decoding="async"></figure>
-            <h2 class="wk-card__title">Kebab &amp; Co<span class="wk-card__arrow" aria-hidden="true">→</span></h2>
+            <h3 class="wk-card__title">Kebab &amp; Co<span class="wk-card__arrow" aria-hidden="true">→</span></h3>
             <p class="wk-card__desc">A kebab brand built from logo to apron to van.</p>
             <p class="wk-card__labels"><i class="sq" data-dot aria-hidden="true"></i><span>Food and hospitality</span><span>Brand and Website</span><span>2024 to now</span></p>
           </a>
         </li>
-        <li class="wk-card wk-card--pair" data-disc="brand website">
+        <li class="wk-card wk-card--pair" data-disc="brand website" data-sector="retail-and-grocery">
           <a href="work/zaytoun-brand">
             <figure class="wk-card__img" data-reveal><img src="img/work/zaytoun-brand/zaytoun-brand_cover.webp" srcset="img/work/zaytoun-brand/zaytoun-brand_cover-1000.webp 1000w, img/work/zaytoun-brand/zaytoun-brand_cover.webp 2000w" sizes="(max-width: 760px) 100vw, 50vw" alt="Zaytoun store signage" width="2000" height="1333" loading="lazy" decoding="async"></figure>
-            <h2 class="wk-card__title">Zaytoun International Market<span class="wk-card__arrow" aria-hidden="true">→</span></h2>
+            <h3 class="wk-card__title">Zaytoun International Market<span class="wk-card__arrow" aria-hidden="true">→</span></h3>
             <p class="wk-card__desc">An Afghan grocery&#x27;s brand, from olive logo to pistachio pouch.</p>
             <p class="wk-card__labels"><i class="sq" data-dot aria-hidden="true"></i><span>Retail and grocery</span><span>Brand and Website</span><span>2025 to 2026</span></p>
           </a>
         </li>
-        <li class="wk-card wk-card--pair" data-disc="brand website">
+        <li class="wk-card wk-card--pair" data-disc="brand website" data-sector="development-consulting">
           <a href="work/snapsolutions-platform">
             <figure class="wk-card__img" data-reveal><img src="img/work/snapsolutions-platform/snapsolutions-platform_cover.webp" srcset="img/work/snapsolutions-platform/snapsolutions-platform_cover-1000.webp 1000w, img/work/snapsolutions-platform/snapsolutions-platform_cover.webp 2000w" sizes="(max-width: 760px) 100vw, 50vw" alt="The SnapSolutions platform on a laptop" width="2000" height="1500" loading="lazy" decoding="async"></figure>
-            <h2 class="wk-card__title">SnapSolutions<span class="wk-card__arrow" aria-hidden="true">→</span></h2>
+            <h3 class="wk-card__title">SnapSolutions<span class="wk-card__arrow" aria-hidden="true">→</span></h3>
             <p class="wk-card__desc">Consulting services you can browse, compare and book online.</p>
             <p class="wk-card__labels"><i class="sq" data-dot aria-hidden="true"></i><span>Development consulting</span><span>Brand and Website</span><span>2025 to 2026</span></p>
           </a>
         </li>
-        <li class="wk-card wk-card--feature" data-disc="brand website">
+        <li class="wk-card wk-card--feature" data-disc="brand website" data-sector="professional-services">
           <a href="work/purplebird-brand">
             <figure class="wk-card__img" data-reveal><img src="img/work/purplebird-brand/purplebird-brand_cover.webp" srcset="img/work/purplebird-brand/purplebird-brand_cover-1000.webp 1000w, img/work/purplebird-brand/purplebird-brand_cover.webp 2000w" sizes="(max-width: 760px) 100vw, 50vw" alt="The PurpleBird website on a tablet" width="2000" height="1390" loading="lazy" decoding="async"></figure>
-            <h2 class="wk-card__title">PurpleBird<span class="wk-card__arrow" aria-hidden="true">→</span></h2>
+            <h3 class="wk-card__title">PurpleBird<span class="wk-card__arrow" aria-hidden="true">→</span></h3>
             <p class="wk-card__desc">A restaurant accounting brand that stands apart from navy and grey.</p>
             <p class="wk-card__labels"><i class="sq" data-dot aria-hidden="true"></i><span>Professional services</span><span>Brand and Website</span><span>2026 to now</span></p>
           </a>
         </li>
-        <li class="wk-card wk-card--feature" data-disc="brand website">
+        <li class="wk-card wk-card--feature" data-disc="brand website" data-sector="humanitarian-and-development">
           <a href="work/cei-brand">
             <figure class="wk-card__img" data-reveal><img src="img/work/cei-brand/cei-brand_cover.webp" srcset="img/work/cei-brand/cei-brand_cover-1000.webp 1000w, img/work/cei-brand/cei-brand_cover.webp 2000w" sizes="(max-width: 760px) 100vw, 50vw" alt="The CEI Impact identity" width="2000" height="1125" loading="lazy" decoding="async"></figure>
-            <h2 class="wk-card__title">CEI Impact<span class="wk-card__arrow" aria-hidden="true">→</span></h2>
+            <h3 class="wk-card__title">CEI Impact<span class="wk-card__arrow" aria-hidden="true">→</span></h3>
             <p class="wk-card__desc">A new Afghan NGO, given one identity from logo to website.</p>
             <p class="wk-card__labels"><i class="sq" data-dot aria-hidden="true"></i><span>Humanitarian and development</span><span>Brand and Website</span><span>2025</span></p>
           </a>
         </li>
-        <li class="wk-card wk-card--third" data-disc="brand documents">
+        <li class="wk-card wk-card--third" data-disc="brand documents" data-sector="development-consulting">
           <a href="work/adroit-templates">
             <figure class="wk-card__img" data-reveal><img src="img/work/adroit-templates/adroit-templates_cover.webp" srcset="img/work/adroit-templates/adroit-templates_cover-1000.webp 1000w, img/work/adroit-templates/adroit-templates_cover.webp 2000w" sizes="(max-width: 760px) 100vw, 50vw" alt="Adroit Associates stationery" width="2000" height="1125" loading="lazy" decoding="async"></figure>
-            <h2 class="wk-card__title">Adroit Associates<span class="wk-card__arrow" aria-hidden="true">→</span></h2>
+            <h3 class="wk-card__title">Adroit Associates<span class="wk-card__arrow" aria-hidden="true">→</span></h3>
             <p class="wk-card__desc">A brand guideline, put to work across every Adroit document.</p>
             <p class="wk-card__labels"><i class="sq" data-dot aria-hidden="true"></i><span>Development consulting</span><span>Brand and Documents</span><span>2023 to now</span></p>
           </a>
         </li>
-        <li class="wk-card wk-card--third" data-disc="brand documents">
+        <li class="wk-card wk-card--third" data-disc="brand documents" data-sector="humanitarian-and-development">
           <a href="work/ohw-brand">
             <figure class="wk-card__img" data-reveal><img src="img/work/ohw-brand/ohw-brand_cover.webp" srcset="img/work/ohw-brand/ohw-brand_cover-1000.webp 1000w, img/work/ohw-brand/ohw-brand_cover.webp 2000w" sizes="(max-width: 760px) 100vw, 50vw" alt="The OHW brand guideline booklet" width="2000" height="1125" loading="lazy" decoding="async"></figure>
-            <h2 class="wk-card__title">OHW Brand Identity<span class="wk-card__arrow" aria-hidden="true">→</span></h2>
+            <h3 class="wk-card__title">OHW Brand Identity<span class="wk-card__arrow" aria-hidden="true">→</span></h3>
             <p class="wk-card__desc">An established NGO&#x27;s logo, given a full brand system.</p>
             <p class="wk-card__labels"><i class="sq" data-dot aria-hidden="true"></i><span>Humanitarian and development</span><span>Brand and Documents</span><span>2025 to 2026</span></p>
           </a>
         </li>
-        <li class="wk-card wk-card--third" data-disc="documents">
+        <li class="wk-card wk-card--third" data-disc="documents" data-sector="health">
           <a href="work/ipas-booklet">
             <figure class="wk-card__img" data-reveal><img src="img/work/ipas-booklet/ipas-booklet_cover.webp" srcset="img/work/ipas-booklet/ipas-booklet_cover-1000.webp 1000w, img/work/ipas-booklet/ipas-booklet_cover.webp 2000w" sizes="(max-width: 760px) 100vw, 50vw" alt="The Ipas Ethiopia booklet open on a spread" width="2000" height="1125" loading="lazy" decoding="async"></figure>
-            <h2 class="wk-card__title">Ipas Ethiopia<span class="wk-card__arrow" aria-hidden="true">→</span></h2>
+            <h3 class="wk-card__title">Ipas Ethiopia<span class="wk-card__arrow" aria-hidden="true">→</span></h3>
             <p class="wk-card__desc">Fifteen studies on reproductive health, turned into one readable booklet.</p>
             <p class="wk-card__labels"><i class="sq" data-dot aria-hidden="true"></i><span>Health</span><span>Documents</span><span>2026</span></p>
           </a>

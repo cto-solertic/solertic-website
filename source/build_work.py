@@ -337,6 +337,44 @@ def case_page(p, nxt):
 '''
 
 # ---------------------------------------------------------------------------------- work index
+# The opening: the sectors of the case studies (the Sector fact of each), one line from their facts and one picture
+# each (slug, picture, the part of it to keep in view). Then the kinds of project, which are the filters of the list.
+SECTORS = [
+    ('Humanitarian and development', 'Brands, a website and a field data dashboard for Afghan NGOs.', 'ohw-dashboard', 'cover', '50% 50%'),
+    ('Development consulting', 'Document templates, proposals and a platform to book services online.', 'snapsolutions-platform', 'cover', '50% 50%'),
+    ('Health', 'Fifteen studies on reproductive health, in one readable booklet.', 'ipas-booklet', 'ch02_02', '40% 55%'),
+    ('Food and hospitality', 'A restaurant brand, from the logo to the menus and the van.', 'kebabco-brand', 'cover', '50% 50%'),
+    ('Retail and grocery', 'A grocery brand, from the store signs to the packaging.', 'zaytoun-brand', 'ch03_07', '50% 50%'),
+    ('Professional services', 'A brand and website for a restaurant accounting firm.', 'purplebird-brand', 'ch03_01', '50% 50%'),
+]
+TYPES = [('Brand', 'Logos, guidelines, signs and packaging'), ('Website', 'Company sites and online booking'),
+         ('Dashboard', 'Field data, turned into live answers'), ('Documents', 'Reports, proposals and templates')]
+slugify = lambda t: re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
+
+def opening():
+    assert {sector(p) for p in P} == {n for n, *_ in SECTORS}, 'a sector is missing from the opening of the Work page'
+    cols = ''
+    for name, line, slug, key, pos in SECTORS:
+        kinds = [t for t, _ in TYPES if any(t in p['discipline'] for p in P if sector(p) == name)]
+        kinds = kinds[0] if len(kinds) == 1 else ', '.join(kinds[:-1]) + ' and ' + kinds[-1]
+        path = f'img/work/{slug}/{slug}_{key}'
+        cols += f'''
+        <li><a class="wk-sector" href="#select-work" data-sector="{slugify(name)}">
+          <h2>{E(name)}</h2>
+          <p>{E(line)}</p>
+          <p class="wk-sector__kinds">{kinds}</p>
+          <span class="wk-sector__pic"><img src="{path}-1000.webp" alt="" style="object-position: {pos}" decoding="async"></span>
+        </a></li>'''
+    kinds = ''.join(f'<li><a href="#select-work" data-kind="{t.lower()}"><b>{t}</b><span>{E(d)}</span></a></li>' for t, d in TYPES)
+    return f'''<section class="wk-open" data-tone="light" aria-labelledby="page-title">
+    <div class="wk-open__top">
+      <h1 class="wk-h" id="page-title">Work across six sectors<span class="mx-stop" data-dot data-dot-at="0.2"></span></h1>
+      <p>One team designs and builds brands, websites, dashboards and documents for small businesses, professional firms, NGOs and development organizations.</p>
+    </div>
+    <ul class="wk-sectors" role="list">{cols}
+    </ul>
+    <ul class="wk-kinds" role="list" aria-label="Project types">{kinds}</ul>
+  </section>'''
 def card(p, kind, base=''):
     slug = p['slug']
     key = 'cover'  # review Q5: the full picture fills every tile (the card copies sat inset in white)
@@ -344,10 +382,10 @@ def card(p, kind, base=''):
     disc = ' '.join(d.lower().replace(' ', '-') for d in p['discipline'])
     labels = [sector(p), ' and '.join(p['discipline']), short_year(dict(p['facts'])['Year'])]
     return f'''
-        <li class="wk-card wk-card--{kind}" data-disc="{disc}">
+        <li class="wk-card wk-card--{kind}" data-disc="{disc}" data-sector="{slugify(sector(p))}">
           <a href="work/{slug}.html">
             <figure class="wk-card__img" data-reveal>{tag}</figure>
-            <h2 class="wk-card__title">{E(p['title'])}<span class="wk-card__arrow" aria-hidden="true">→</span></h2>
+            <h3 class="wk-card__title">{E(p['title'])}<span class="wk-card__arrow" aria-hidden="true">→</span></h3>
             <p class="wk-card__desc">{E(p['descriptor'])}</p>
             <p class="wk-card__labels"><i class="sq" data-dot aria-hidden="true"></i>{''.join(f'<span>{E(l)}</span>' for l in labels)}</p>
           </a>
@@ -364,13 +402,15 @@ def work_page():
     return head('', 'Work: Solertic case studies', 'Brand identities, websites, apps and document systems Solertic has designed and built.', 'img/work/cei-brand/cei-brand_card.jpg', '\n<script src="js/work.js" defer></script>') + header('', 'Work') + f'''
 
 <main id="main">
-  <section class="pg-hero wk-hero" data-tone="light" aria-labelledby="page-title">
+  {opening()}
+
+  <section class="wk-select" id="select-work" data-tone="light" aria-labelledby="select-title">
     <div class="ed-wrap">
-      <h1 class="pg-title" id="page-title">Select work<span class="mx-stop" data-dot data-dot-at="0.42"></span></h1>
+      <h2 class="wk-h" id="select-title">Select work<span class="mx-stop" data-dot data-dot-at="page"></span></h2>
       <div class="cs-hero__foot">
         <p class="cs-lead">Brand identities, websites, apps and document systems, designed and built by the same team.</p>
-        <div class="wk-filters" role="group" aria-label="Filter by discipline">
-          <button type="button" class="wk-filter" data-filter="all" aria-pressed="true">All</button>{chips}
+        <div class="wk-filters" role="group" aria-label="Filter the projects">
+          <button type="button" class="wk-filter" data-filter="all" aria-pressed="true">All</button>{chips}<button type="button" class="wk-filter wk-filter--sector" data-filter="" aria-pressed="false" hidden></button>
         </div>
       </div>
     </div>
