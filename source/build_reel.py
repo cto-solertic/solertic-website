@@ -38,8 +38,8 @@ assert sorted(REEL_ORDER) == sorted(ORDER)
 #   web      the reel's first slide, and the Websites card beside "What we do"
 #   svc-*    the other cards beside "What we do", one per service line
 SETS = {
-  'web': [('purplebird-brand', 'ch03_02'), ('kebabco-brand', 'ch04_06'), ('zaytoun-brand', 'ch04_02'),
-          ('cei-brand', 'ch04_01'), ('purplebird-brand', 'ch03_01'), ('purplebird-brand', 'cover')],
+  'web': [('purplebird-brand', 'ch03_04'), ('kebabco-brand', 'ch04_06'), ('zaytoun-brand', 'ch04_02'),
+          ('cei-brand', 'ch04_01'), ('purplebird-brand', 'ch03_03'), ('purplebird-brand', 'cover')],
 }
 # The cards beside "What we do": three large pictures each, chosen for the shape of their place.
 #   wide   computers: the first is wide, across the top; the two under it are tall, so their subject is tall or stands alone
@@ -49,11 +49,11 @@ CARDS = {
   'svc-brand': {'wide': [('kebabco-brand', 'cover', '50% 50%'), ('zaytoun-brand', 'ch02_05', '68% 50%'), ('cei-brand', 'ch03_04', '42% 50%')],
                 'phone': [('kebabco-brand', 'cover', '46% 50%'), ('zaytoun-brand', 'ch02_05', '60% 40%'), ('cei-brand', 'ch02_01', '50% 50%')]},
   'web': {'wide': [('purplebird-brand', 'cover', '50% 40%'), ('zaytoun-brand', 'ch04_03', '58% 50%'), ('cei-brand', 'ch04_02', '42% 50%')],
-          'phone': [('zaytoun-brand', 'ch04_03', '56% 50%'), ('purplebird-brand', 'ch03_02', '50% 20%'), ('kebabco-brand', 'ch04_05', '50% 50%')]},
+          'phone': [('zaytoun-brand', 'ch04_03', '56% 50%'), ('purplebird-brand', 'ch03_04', '50% 20%'), ('kebabco-brand', 'ch04_05', '50% 50%')]},
   'svc-data': {'wide': [('ohw-dashboard', 'ch03_03', '50% 60%'), ('ohw-dashboard', 'cover', '36% 50%'), ('ipas-booklet', 'ch02_03', '78% 50%')],
                'phone': [('ohw-dashboard', 'cover', '40% 50%'), ('ohw-dashboard', 'ch03_03', '60% 50%'), ('ipas-booklet', 'ch02_04', '60% 50%')]},
-  'svc-ai': {'wide': [('snapsolutions-platform', 'cover', '50% 70%'), ('snapsolutions-platform', 'ch04_01', '88% 50%'), ('ohw-dashboard', 'ch04_04', '42% 40%')],
-             'phone': [('snapsolutions-platform', 'ch03_01', '50% 50%'), ('snapsolutions-platform', 'cover', '50% 65%'), ('ohw-dashboard', 'ch03_03', '60% 50%')]},
+  'svc-ai': {'wide': [('kebabco-brand', 'ch04_07', '50% 12%'), ('kebabco-brand', 'ch04_08', '44% 50%'), ('kebabco-brand', 'ch04_09', '62% 50%')],
+             'phone': [('kebabco-brand', 'ch04_08', '46% 50%'), ('kebabco-brand', 'ch04_09', '50% 50%'), ('kebabco-brand', 'ch04_07', '56% 50%')]},
 }
 
 

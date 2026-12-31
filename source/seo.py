@@ -173,6 +173,17 @@ def version_assets(f):
     f.write_text(s)
 
 
+RESHOT = r'purplebird-brand/purplebird-brand_(?:cover|card)(?:-1000)?\.(?:webp|jpg)'  # pictures that changed under the same name
+
+
+def version_pictures(f):
+    """Browsers keep pictures for a week, so the ones in RESHOT carry a tag that changes with them."""
+    import hashlib
+    s = f.read_text()
+    t = re.sub(rf'(img/work/{RESHOT})(?:\?v=[0-9a-f]+)?', lambda m: f"{m.group(1)}?v={hashlib.sha1((ROOT / m.group(1)).read_bytes()).hexdigest()[:8]}", s)
+    if t != s: f.write_text(t)
+
+
 def version_data():
     """The .json files that JS fetches are cached like pictures, so their addresses carry a hash too. Without it, a
     returning visitor got the new page with last week's list of pictures. Runs before the pages are tagged."""
@@ -230,10 +241,10 @@ CLOSING = """  <section class="mx-contact" id="contact" data-tone="blue" data-pi
     <div class="mx-contact__fill"{fill}></div>
     <div class="ed-wrap mx-contact__body">
       <h2 id="contact-title">See Your Price in About a Minute</h2>
-      <p class="mx-contact__lead">Who is it for?</p>
+      <p class="mx-contact__lead">I am with a…</p>
       <ul class="mx-contact__who" role="list">
-        <li><a href="{b}quote?for=business">Businesses and Government <span class="mx-contact__arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="{b}quote?for=development">International Development <span class="mx-contact__arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="{b}quote?for=business">Business or Public Agency <span class="mx-contact__arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="{b}quote?for=development">Development Organization <span class="mx-contact__arrow" aria-hidden="true">→</span></a></li>
       </ul>
       <p class="mx-contact__or">Prefer to talk first? <a href="{b}talk">Talk to Solertic</a></p>
     </div>
@@ -366,4 +377,5 @@ def run():
 
 if __name__ == '__main__':
     version_data()
+    for p in pages(): version_pictures(ROOT / p)
     run()

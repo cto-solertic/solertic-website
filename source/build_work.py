@@ -32,10 +32,11 @@ ALT = {
   'cei-brand': {'cover': 'The CEI Impact identity', 'ch02_01': 'The CEI brand guidelines book', 'ch03_01': 'A CEI office poster', 'ch03_02': 'The CEI company profile', 'ch03_03': 'CEI business cards', 'ch03_04': 'CEI staff ID badges', 'ch04_01': 'The CEI website on desktop', 'ch04_02': 'The CEI website on a phone beside social posts'},
   'adroit-templates': {'cover': 'Adroit Associates stationery', 'ch01_01': 'Adroit document templates', 'ch01_02': 'An Adroit certificate template', 'ch02_01': 'An Adroit proposal with visuals', 'ch02_02': 'Proposal pages with workflow diagrams', 'ch03_01': 'An Adroit roll-up banner', 'ch03_02': 'An Adroit table tent for a conference', 'ch03_03': 'An Adroit flyer held in hand', 'ch04_01': 'Adroit social media posts'},
   'kebabco-brand': {'cover': 'Kebab & Co posters on a street wall', 'ch01_01': 'The Kebab & Co sign', 'ch02_01': 'The Kebab & Co tri-fold menu', 'ch02_02': 'Kebab & Co menu boards', 'ch02_03': 'Two Kebab & Co flyers', 'ch02_04': 'A Kebab & Co activity placemat for children', 'ch03_01': 'A Kebab & Co roll-up banner', 'ch03_02': 'A Kebab & Co mug', 'ch03_03': 'Kebab & Co staff ID badges', 'ch03_04': 'Kebab & Co cups', 'ch03_05': 'A Kebab & Co cap', 'ch03_06': 'A Kebab & Co hexagon takeaway box', 'ch03_07': 'Kebab & Co business cards', 'ch03_12': 'The Kebab & Co catering van wrap', 'ch03_09': 'A Kebab & Co poster in a subway station', 'ch03_10': 'A Kebab & Co poster on a train platform', 'ch03_11': 'Kebab & Co hexagon takeaway boxes in red, orange, teal and white',
-    'ch04_02': 'The Kebab & Co home page', 'ch04_03': 'Popular dishes on the Kebab & Co website', 'ch04_04': 'The menu page of the Kebab & Co website', 'ch04_05': 'The Kebab & Co website on two phones', 'ch04_06': 'The Kebab & Co website on a laptop, unrolled'},
+    'ch04_02': 'The Kebab & Co home page', 'ch04_03': 'Popular dishes on the Kebab & Co website', 'ch04_04': 'The menu page of the Kebab & Co website', 'ch04_05': 'The Kebab & Co website on two phones', 'ch04_06': 'The Kebab & Co website on a laptop, unrolled',
+    'ch04_07': 'Kaka Kebab, the AI assistant on the Kebab & Co website, on a laptop', 'ch04_08': 'Kaka Kebab suggesting dishes on a phone', 'ch04_09': 'The Kaka Kebab chat with dishes and an order button'},
   'zaytoun-brand': {'cover': 'Zaytoun store signage', 'ch01_01': 'Zaytoun business cards', 'ch01_02': 'Zaytoun letterhead and cards', 'ch01_03': 'Zaytoun staff badges', 'ch01_04': 'A Zaytoun staff name badge', 'ch01_05': 'A Zaytoun name badge with the wordmark', 'ch01_06': 'A Zaytoun mug', 'ch01_07': 'A Zaytoun pen', 'ch02_01': 'The Zaytoun storefront', 'ch02_02': 'A Zaytoun bus shelter poster', 'ch02_03': 'A Zaytoun staff cap', 'ch02_04': 'A Zaytoun staff polo', 'ch02_05': 'The Zaytoun sign on the building', 'ch03_01': 'A Zaytoun almonds pouch', 'ch03_02': 'A Zaytoun chickpeas pouch', 'ch03_03': 'A Zaytoun black mulberries pouch', 'ch03_04': 'A Zaytoun dried apricot pouch', 'ch03_05': 'A Zaytoun dried figs pouch', 'ch03_06': 'A Zaytoun green raisins pouch', 'ch03_07': 'A Zaytoun pistachio pouch', 'ch03_08': 'Zaytoun thank-you stickers', 'ch03_09': 'A Zaytoun tote bag', 'ch04_01': 'A Zaytoun social media post', 'ch04_02': 'The Zaytoun online store on a laptop', 'ch04_03': 'The Zaytoun online store on a phone'},
   'ohw-dashboard': {'cover': 'The dashboard branding settings on a laptop', 'ch02_01': 'User management on a laptop', 'ch03_01': 'The Monitoring and Evaluation home screen', 'ch03_02': 'Adding a user, on a laptop', 'ch03_03': 'Multi-select analysis with a chart and table', 'ch04_01': 'The dashboard sign-in screen on a tablet', 'ch04_03': 'Creating a user with a role', 'ch04_04': 'User management on a laptop, side view'},
-  'purplebird-brand': {'cover': 'The PurpleBird website on a tablet', 'ch01_01': 'The PurpleBird logo on a purple tile', 'ch02_01': 'PurpleBird stationery', 'ch02_02': 'PurpleBird letterhead and cards', 'ch02_03': 'PurpleBird business cards', 'ch03_01': 'The PurpleBird website on phones', 'ch03_02': 'The PurpleBird website on a laptop'},
+  'purplebird-brand': {'cover': 'The PurpleBird website on a tablet', 'ch01_01': 'The PurpleBird logo on a purple tile', 'ch02_01': 'PurpleBird stationery', 'ch02_02': 'PurpleBird letterhead and cards', 'ch02_03': 'PurpleBird business cards', 'ch03_03': 'The PurpleBird website on phones', 'ch03_04': 'The PurpleBird services on a laptop'},
   'ohw-brand': {'cover': 'The OHW brand guideline booklet', 'ch01_01': 'The guideline spread on mission and values', 'ch02_01': 'The guideline spread on gradient colors', 'ch03_01': 'The guideline page on photography', 'ch04_01': 'An OHW business card', 'ch04_02': 'OHW letterhead', 'ch04_03': 'An OHW pen', 'ch04_04': 'An OHW roll-up banner', 'ch04_05': 'OHW social media posts'},
   'snapsolutions-platform': {'cover': 'The SnapSolutions platform on a laptop', 'ch03_01': 'The three buying routes on phones', 'ch04_01': 'A SnapSolutions brochure', 'ch04_02': 'SnapSolutions brochures, open', 'ch04_03': 'A SnapSolutions brochure, detail', 'ch04_04': 'A SnapSolutions brochure spread', 'ch04_05': 'The SnapSolutions MEL brochure cover', 'ch04_06': 'A SnapSolutions services post'},
 }
@@ -341,17 +342,17 @@ def case_page(p, nxt):
 # The opening: the sectors of the case studies (the Sector fact of each), and one picture each (slug,
 # picture, the part of it to keep in view). Then the kinds of project, which are the filters of the list, with three pictures each.
 SECTORS = [
-    ('Food and hospitality', 'kebabco-brand', 'cover', '50% 50%'),
+    ('Food and hospitality', 'kebabco-brand', 'ch04_04', '50% 40%'),
     ('Retail and grocery', 'zaytoun-brand', 'ch02_02', '50% 50%'),
     ('Health', 'ipas-booklet', 'ch02_02', '30% 50%'),
-    ('Professional services', 'purplebird-brand', 'cover', '50% 50%'),
-    ('Humanitarian and development', 'ohw-brand', 'cover', '84% 50%'),
-    ('Development consulting', 'snapsolutions-platform', 'ch04_05', '50% 50%'),
+    ('Professional services', 'purplebird-brand', 'ch03_04', '50% 30%'),
+    ('Humanitarian and development', 'ohw-dashboard', 'ch03_03', '50% 40%'),
+    ('Development consulting', 'snapsolutions-platform', 'ch03_01', '50% 40%'),
 ]
 TYPES = [
+    ('Website', [('purplebird-brand', 'cover', '50% 40%'), ('zaytoun-brand', 'ch04_02', '50% 40%'), ('cei-brand', 'ch04_01', '50% 30%')]),
+    ('Dashboard', [('ohw-dashboard', 'ch02_01', '40% 40%'), ('ohw-dashboard', 'ch04_01', '50% 45%'), ('ohw-dashboard', 'cover', '50% 34%')]),
     ('Brand', [('kebabco-brand', 'ch01_01', '45% 50%'), ('zaytoun-brand', 'ch02_05', '60% 42%'), ('ohw-brand', 'ch04_01', '50% 58%')]),
-    ('Website', [('purplebird-brand', 'ch03_02', '50% 30%'), ('kebabco-brand', 'ch04_02', '50% 50%'), ('cei-brand', 'ch04_01', '50% 30%')]),
-    ('Dashboard', [('ohw-dashboard', 'ch03_03', '50% 40%'), ('ohw-dashboard', 'ch04_01', '50% 45%'), ('ohw-dashboard', 'cover', '50% 34%')]),
     ('Documents', [('ipas-booklet', 'ch02_04', '50% 50%'), ('adroit-templates', 'ch02_02', '50% 50%'), ('adroit-templates', 'ch03_03', '50% 40%')]),
 ]
 slugify = lambda t: re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')

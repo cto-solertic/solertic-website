@@ -600,7 +600,7 @@
   const remeasure = () => { measure(); sy = scrollY; sv = 0; prev = null; vel = { x: 0, y: 0 }; draw(sy, scrollY, 0); chrome(scrollY); };
 
   // About, the two service pages and the opening of Work move one screen at a time, like the homepage (js/paging.js).
-  if (html.matches('.pg-about, .pg-side, .pg-work') && window.SolerticPaging) pager = window.SolerticPaging({
+  if (html.matches('.pg-about, .pg-side, .pg-work, .pg-reads') && window.SolerticPaging) pager = window.SolerticPaging({
     pages: () => pages, vh: () => vh, free: () => free,
     frame: dt => { sy = scrollY; sv = 0; draw(sy, sy, dt); chrome(sy); },
     end: request,

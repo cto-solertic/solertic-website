@@ -16,7 +16,7 @@ WALL = {
     'kebabco-brand': [('21', 'web'), ('15', 'brand'), ('13', 'brand'), ('03', 'brand'), ('01', 'brand')],
     'zaytoun-brand': [('23', 'web'), ('25', 'brand'), ('08', 'brand'), ('24', 'web'), ('12', 'brand'), ('19', 'brand')],
     'snapsolutions-platform': [('08', 'web ai'), ('01', 'web ai'), ('03', 'brand'), ('06', 'brand')],
-    'purplebird-brand': [('06', 'web'), ('05', 'web'), ('07', 'web'), ('02', 'brand')],
+    'purplebird-brand': [('09', 'web'), ('08', 'web'), ('10', 'web'), ('02', 'brand')],
     'cei-brand': [('06', 'web'), ('08', 'brand web'), ('01', 'brand'), ('07', 'brand')],
     'adroit-templates': [('07', 'brand'), ('04', 'brand')],
     'ohw-brand': [('01', 'brand'), ('03', 'brand')],

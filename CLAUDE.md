@@ -62,6 +62,7 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
   the pictures sit under the list).
 - The titles in What We Do and How We Work are buttons too: pressing one goes to its step (`toStep` in `js/paging.js`).
 - About uses the homepage's sizes: the same title and text sizes, and each section fills one screen, one scroll at a time (`.pg-about` in `css/pages.css`).
+- About goes: the opening, The Team, What We Stand For, Where We Are.
 - The Team on About: the portrait chosen opens out within the row, never as a card floating over the page (`js/extras.js`).
 - Where We Are has small blue jays that circle the CN Tower (`js/birds.js`). No pause button there: removed on request.
 - What We Stand For on About has the layout of How We Work, with its own drawings (`STAND` in `js/sketches.js`).
@@ -91,8 +92,10 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
   we have published work in (`SECTORS` in `source/build_work.py`) has a picture with its name on a white tab. Then What We Make: a row for each project type
   (`TYPES`) with three pictures. Pressing one goes to Select Work and shows only those projects; from there on the page scrolls as usual (`data-free`, `js/paging.js`).
   Add a sector there when a project in a new one is published.
+  Keep the sector pictures balanced: mostly websites, dashboards and platforms, with one or two brand or print pieces.
 - The header slides away when the footer takes over the screen, on every page (`at-footer`, `js/site.js`), and comes back above it.
-- Every page but Contact, Instant Quote and Talk to Solertic ends with the same closing section (`CLOSING` in `source/seo.py`): the first question of the instant quote.
+- Every page but Contact, Instant Quote and Talk to Solertic ends with the same closing section (`CLOSING` in `source/seo.py`): the first question of the instant quote,
+  at the size of the other section titles. It says “I am with a…”, not “Who is it for?”, which was confusing; the quote uses the same words.
 - Instant Quote (`quote.html`, `source/build_quote.py`, `css/quote.css`, `js/quote.js`) is one small white sheet on the sky (on phones, the whole screen), with one question at a time
   at reading size. No drawings, no pictures and no running price there: full-screen tiles with drawings that built up beside a running price were too big and too much.
   Most answers are one tap; there are never more than five, plus "Not sure yet?". The price comes once, at the end, with what is in it, next to a form with a name and an email.
@@ -112,5 +115,7 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
 
 - Never invent facts, numbers, quotes, clients or links. Plain, direct English.
 - Write "Kebab & Co", "KoboToolbox" and "KoboCollect".
+- Insights opens like the homepage, one screen and one scroll per section: the title beside one large piece (`FIRST`), then a row per group (`GROUPS`). A group with nothing in it is not shown.
+- AI Integration and Automation shows Kaka Kebab, the chat on the Kebab & Co website (`ch04_07` to `ch04_09`): real answers on the live site, set into our device photos.
 - Insights pieces are `PIECES` in `source/build_insights.py`; the free files come from `source/build_downloads.py`. General advice only: no invented numbers or cases.
 - The Privacy and How We Use AI pages are drafts in use, not yet reviewed by a lawyer.

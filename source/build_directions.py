@@ -75,7 +75,7 @@ def pic(path, alt, sizes, cls='', lazy=True, extra=''):
             f'{" class=" + chr(34) + cls + chr(34) if cls else ""}{" loading=" + chr(34) + "lazy" + chr(34) if lazy else ""} decoding="async" draggable="false"{extra}>')
 
 WORK = [('ohw-dashboard', 'OHW', 'MEAL dashboard', '04'), ('kebabco-brand', 'Kebab & Co', 'Brand and website', '15'), ('zaytoun-brand', 'Zaytoun International Market', 'Brand and online store', '23'),
-        ('snapsolutions-platform', 'SnapSolutions', 'Consulting platform', '08'), ('purplebird-brand', 'PurpleBird', 'Brand and website', '06'), ('cei-brand', 'CEI Impact', 'Identity and website', '01'),
+        ('snapsolutions-platform', 'SnapSolutions', 'Consulting platform', '08'), ('purplebird-brand', 'PurpleBird', 'Brand and website', '09'), ('cei-brand', 'CEI Impact', 'Identity and website', '01'),
         ('adroit-templates', 'Adroit Associates', 'Document system', '04'), ('ipas-booklet', 'Ipas Ethiopia', 'Research booklet', '02')]
 
 ver = lambda p: hashlib.md5(open(p, 'rb').read()).hexdigest()[:8]
@@ -181,7 +181,7 @@ def letters():
     page('letters', 'Direction: Big Letters | Solertic', 'letters.css', 'letters.js', body, ground='#a9d9ff')
 
 # ------------------------------------------------------------------ 2. Live Quote
-PROOF = {'business': {'brand': ['kebabco-brand/15', 'zaytoun-brand/25', 'purplebird-brand/02'], 'web': ['zaytoun-brand/23', 'purplebird-brand/06', 'kebabco-brand/23'],
+PROOF = {'business': {'brand': ['kebabco-brand/15', 'zaytoun-brand/25', 'purplebird-brand/02'], 'web': ['zaytoun-brand/23', 'purplebird-brand/09', 'kebabco-brand/23'],
                       'data': ['ohw-dashboard/04', 'ohw-dashboard/08', 'ohw-dashboard/02'], 'ai': ['snapsolutions-platform/08', 'snapsolutions-platform/01', 'ohw-dashboard/04']},
          'development': {'brand': ['ipas-booklet/02', 'ohw-brand/01', 'adroit-templates/04'], 'web': ['cei-brand/06', 'snapsolutions-platform/08', 'cei-brand/08'],
                          'data': ['ohw-dashboard/02', 'ohw-dashboard/04', 'ohw-dashboard/05'], 'ai': ['snapsolutions-platform/01', 'ohw-dashboard/04', 'snapsolutions-platform/08']}}
@@ -237,7 +237,7 @@ WALL = {  # pictures on the wall, and the services each one shows
     'kebabco-brand': [('21', 'web'), ('15', 'brand'), ('13', 'brand'), ('03', 'brand'), ('01', 'brand')],
     'zaytoun-brand': [('23', 'web'), ('25', 'brand'), ('08', 'brand'), ('24', 'web'), ('12', 'brand'), ('19', 'brand')],
     'snapsolutions-platform': [('08', 'web ai'), ('01', 'web ai'), ('03', 'brand'), ('06', 'brand')],
-    'purplebird-brand': [('06', 'web'), ('05', 'web'), ('07', 'web'), ('02', 'brand')],
+    'purplebird-brand': [('09', 'web'), ('08', 'web'), ('10', 'web'), ('02', 'brand')],
     'cei-brand': [('06', 'web'), ('08', 'brand web'), ('01', 'brand'), ('07', 'brand')],
     'adroit-templates': [('03', 'brand'), ('04', 'brand')],
     'ohw-brand': [('01', 'brand'), ('03', 'brand')],
@@ -255,7 +255,7 @@ def wall():
     info = {s: {'title': projects[s]['title'], 'what': projects[s]['descriptor'], 'idea': projects[s]['idea_line'],
                 'kind': ', '.join(projects[s]['discipline'])} for s in WALL}
     svc = ''.join(f'<li><a href="../business/#{re.sub("[^a-z]+", "-", n.lower())}"><h3>{n}</h3><p>{t}</p>{pic(p, "", "(max-width: 900px) 100vw, 420px")}</a></li>'
-                  for n, t, p in zip(LINES, SHORT, ['zaytoun-brand/12', 'purplebird-brand/06', 'ohw-dashboard/02', 'snapsolutions-platform/01']))
+                  for n, t, p in zip(LINES, SHORT, ['zaytoun-brand/12', 'purplebird-brand/09', 'ohw-dashboard/02', 'snapsolutions-platform/01']))
     who = ''.join(f'<a class="half half--{s}" href="../{s}/">{letter(l)}<h3>{n}</h3><p>{t}</p><span>{g} <i aria-hidden="true">→</i></span></a>' for (s, n, t, g), l in zip(WHO, 'sr'))
     st = ''.join(f'<li><a href="{quote_link(s, n)}"><h3>{E(n)}</h3><span>{pack(s, n)["time"]}</span><b>{money(pack(s, n))}</b></a></li>' for s, n in START)
     why = ''.join(f'<li><h3>{n}</h3><p>{t}</p></li>' for n, t in WHY)

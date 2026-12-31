@@ -12,8 +12,8 @@ import offers
 # The public address of the Microsoft Bookings page (Bookings > Share > Copy link). While it is empty, talk.html offers an email instead.
 BOOKINGS_URL = ''
 
-SIDES = {'business': ('Businesses and Government', 'Companies, non-profits, municipalities and public agencies'),
-         'development': ('International Development', 'UN agencies, NGOs, foundations and donor-funded projects')}
+SIDES = {'business': ('Business or Public Agency', 'Companies, non-profits, municipalities and public agencies'),
+         'development': ('Development Organization', 'UN agencies, NGOs, foundations and donor-funded projects')}
 WHEN = ['As soon as possible', 'In the next three months', 'Later. I am planning ahead']
 slug = lambda t: re.sub(r'[^a-z0-9]+', '-', t.lower().replace('+', 'plus')).strip('-')
 
@@ -128,7 +128,7 @@ def quote_page():
     rows = lambda x: f"""
           <div class="qt-rows">{x}
           </div>"""
-    steps = step('for', 'Your Price in About a Minute', 'Who is it for? No email needed to see the price.', rows(''.join(choice('radio', 'for', k, n, t) for k, (n, t) in SIDES.items())), False)
+    steps = step('for', 'Your Price in About a Minute', 'No email needed to see it. I am with a…', rows(''.join(choice('radio', 'for', k, n, t) for k, (n, t) in SIDES.items())), False)
     for k in SIDES:
         areas = [(a, *SAY.get((k, a), (n, t))) for a, n, t, _ in AREAS] + [CARE[:3]]
         if k == 'development': areas[-1] = (areas[-1][0], areas[-1][1], 'Website hosting, dashboard or assistant')
@@ -142,7 +142,7 @@ def quote_page():
       <div class="qt-bar" role="progressbar" aria-label="Your quote" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
       <div class="qt-head">
         <h1 id="qt-title" tabindex="-1">Your Price in About a Minute</h1>
-        <p class="qt-say">Who is it for? No email needed to see the price.</p>
+        <p class="qt-say">No email needed to see it. I am with a…</p>
       </div>
       <noscript><p class="qt-no">The instant quote needs JavaScript. You can <a href="contact.html">send us a brief</a> instead, and we reply with a fixed price.</p></noscript>
       <div class="qt-steps">{steps}

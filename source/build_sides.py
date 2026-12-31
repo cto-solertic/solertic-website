@@ -43,19 +43,19 @@ LINE_PICKS = {
     'Brand and Design': [('zaytoun-brand', 'ch02_02', '50% 45%')],
     'Websites and Managed Care': [('kebabco-brand', 'ch04_04', '50% 50%')],
     'Data Systems and Dashboards': [('ohw-dashboard', 'ch03_03', '50% 50%')],
-    'AI Integration and Automation': None,
+    'AI Integration and Automation': [('kebabco-brand', 'ch04_08', '46% 50%')],
   },
   'development': {
-    'Brand and Design': [('ipas-booklet', 'ch02_02', '50% 50%')],
+    'Brand and Design': [('ohw-brand', 'cover', '80% 50%')],
     'Websites and Managed Care': [('snapsolutions-platform', 'cover', '50% 60%')],
-    'Data Systems and Dashboards': [('ohw-dashboard', 'ch04_04', '50% 40%')],
+    'Data Systems and Dashboards': [('ohw-dashboard', 'ch03_03', '50% 50%')],
     'AI Integration and Automation': None,
   },
 }
 # Under the dashboard pictures on the business page: whose dashboard it is (review B4).
 PICK_NOTE = {('business', 'Data Systems and Dashboards'): 'The MEAL dashboard we built for OHW, a non-profit.'}
 
-# Review B5: how an AI setup works, drawn instead of borrowed project photos (there is no AI case yet).
+# Review B5: how an AI setup works, drawn instead of borrowed project photos (development has no AI case yet; for businesses it is Kaka Kebab).
 AI_ART = ['M4 40 H66 L88 62 V160 H4 Z', 'M66 40 V62 H88', 'M20 84 H72', 'M20 102 H72', 'M20 120 H56', '#F M20 134 H30 V144 H20 Z',
           'M102 100 H134', 'M124 90 L134 100 L124 110',
           'M152 72 H208 V128 H152 Z', '#F M172 87 L190 100 L172 113 Z', 'M166 58 V72', 'M194 58 V72', 'M166 128 V142', 'M194 128 V142', 'M138 86 H152', 'M138 114 H152', 'M208 86 H222', 'M208 114 H222',
@@ -86,14 +86,14 @@ SIDES = {
     'other': ('development', 'Working in international development?', 'See our development services'),
     # The opening: one wide picture over two tall ones; phones show the first two side by side. Brand, website, data.
     # Review B4: business work only (the OHW dashboard is the one data case so far).
-    'hero': [('kebabco-brand', 'cover', '48% 50%'), ('zaytoun-brand', 'ch04_03', '57% 50%'), ('ohw-dashboard', 'ch03_03', '62% 50%')],
+    'hero': [('purplebird-brand', 'cover', '50% 40%'), ('kebabco-brand', 'ch03_10', '50% 50%'), ('zaytoun-brand', 'ch04_03', '57% 50%')],
   },
   'development': {
     'menu': 'International Development',
     'meta_title': 'Design, Web, Data and AI for International Development | Solertic',
     'desc': 'One team for reports, websites, MEAL dashboards and responsible AI, for NGOs, UN agencies and donor-funded projects. Fixed prices in USD.',
     'other': ('business', 'Working with a business or public body?', 'See our business services'),
-    'hero': [('ipas-booklet', 'ch02_04', '60% 60%'), ('cei-brand', 'ch04_01', '52% 50%'), ('ohw-dashboard', 'cover', '36% 50%')],
+    'hero': [('cei-brand', 'ch04_02', '50% 50%'), ('ipas-booklet', 'ch01_01', '50% 40%'), ('snapsolutions-platform', 'ch03_01', '50% 50%')],
   },
 }
 

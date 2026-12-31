@@ -154,8 +154,8 @@ html:not(.sv-live) .sv-nav { position: static; }
 @media (max-width: 760px) {
   .pg-side { --s-top: calc(var(--ed-head-h) + 12px); --nav: 42px; --s-top2: calc(var(--ed-head-h) + var(--nav) + 12px); --s-gap: clamp(10px, 2svh, 20px); }
   .pg-side .sv-hero { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
-  .sv-hero__pics { grid-row: 1; height: auto; min-height: 190px; grid-template: minmax(0, 1fr) / 1.6fr 1fr; }
-  .sv-hero__pics img { position: static; height: 0; min-height: 100%; } .sv-hero__pics img:first-child { grid-column: 1; } .sv-hero__pics img:nth-child(3) { display: none; }
+  .sv-hero__pics { grid-row: 1; height: auto; min-height: 190px; grid-template: minmax(0, 1fr) / 1fr 1fr; }
+  .sv-hero__pics img { position: static; height: 0; min-height: 100%; } .sv-hero__pics img:first-child { display: none; }  /* the two tall ones */
   .sv-hero__pics::after { background: linear-gradient(to bottom, rgb(175 220 255 / 0.97), rgb(180 222 255 / 0.9) 56px, rgb(190 227 255 / 0.4) 84px, rgb(205 233 255 / 0) 120px); }
   .sv-hero__text { padding: clamp(12px, 2.6svh, 24px) var(--edge) clamp(14px, 3svh, 28px); }
   .sv-hero .pg-title { font-size: min(8.4vw, 4.7svh); } .sv-hero__lead { margin-top: clamp(8px, 1.6svh, 16px); font-size: clamp(0.9375rem, 2.3svh, 1.125rem); }

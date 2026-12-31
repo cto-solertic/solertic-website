@@ -214,11 +214,11 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/za
 .mx-contact { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding-block: calc(var(--ed-head-h) + var(--space-9)) clamp(64px, 8vw, 128px); }
 .mx-contact__fill { position: absolute; inset: 0; background: var(--blue); }
 .mx-contact__body { position: relative; z-index: 1; }
-.mx-contact__lead { font: 500 var(--fs-h2) / 1.1 var(--font-title); letter-spacing: -0.02em; color: var(--on-blue); }
+.mx-contact__lead { font: 400 var(--fs-body) / 1.2 var(--font-title); color: var(--on-blue); }
 .mx-live .mx-contact__lead { color: rgb(11 31 69 / 0.5); }
-.mx-contact h2 { font: 500 var(--ed-fs-huge) / 1 var(--font-title); letter-spacing: -0.035em; margin-bottom: var(--space-6); }
+.mx-contact h2 { font: 500 var(--fs-page-title) / 1.04 var(--font-title); letter-spacing: -0.025em; margin-bottom: clamp(20px, 5svh, 48px); }
 /* The first step of the quote, right here: who it is for. Each answer is a wide row that turns white when pointed at. */
-.mx-contact h2 { max-width: 13ch; text-wrap: balance; }
+.mx-contact h2 { text-wrap: balance; }
 .mx-contact__who { list-style: none; margin: clamp(10px, 2svh, 20px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gutter); }
 .mx-contact__who a { box-sizing: border-box; height: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: clamp(14px, 2.8svh, 30px) 0; border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; color: inherit; font: 500 min(clamp(1.375rem, 2.35vw, 2.5rem), 5svh) / 1.1 var(--font-title); letter-spacing: -0.02em; text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease, padding 0.3s var(--ease-out); }
 .mx-contact__who a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; } .mx-contact__who a:active { background: var(--white); color: var(--navy) !important; }

@@ -16,7 +16,7 @@ PICKS = [
     ('kebabco-brand', ['ch04_06', 'cover', 'ch03_12', 'ch02_02', 'ch02_01', 'ch01_01', 'ch03_01']),
     ('zaytoun-brand', ['ch04_02', 'cover', 'ch02_01', 'ch04_03', 'ch02_02', 'ch02_05', 'ch03_07']),
     ('snapsolutions-platform', ['cover', 'ch03_01', 'ch04_02', 'ch04_04', 'ch04_05', 'ch04_06']),
-    ('purplebird-brand', ['ch03_02', 'ch03_01', 'cover', 'ch02_01', 'ch02_02', 'ch01_01']),
+    ('purplebird-brand', ['ch03_04', 'ch03_03', 'cover', 'ch02_01', 'ch02_02', 'ch01_01']),
     ('cei-brand', ['ch04_01', 'cover', 'ch02_01', 'ch04_02', 'ch03_02', 'ch03_01']),
     ('adroit-templates', ['ch02_01', 'ch01_01', 'ch02_02', 'cover', 'ch03_01', 'ch04_01']),
     ('ohw-brand', ['cover', 'ch01_01', 'ch02_01', 'ch03_01', 'ch04_04', 'ch04_05']),
