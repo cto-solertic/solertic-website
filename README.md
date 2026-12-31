@@ -32,6 +32,10 @@ on solertic.com, its sharing tags (Open Graph, Twitter) and `sitemap.xml`. Run i
 new page. The picture sets beside "What we do" and on the side pages are in `source/build_reel.py`
 (five or six strong pieces each, best first); run it, then the steps above, after changing them.
 
+New or replaced project pictures: put the .jpg (2000px wide) in `img/work/<project>/` under a file name that was
+never used, give it a number in `source/pictures.py`, run `python3 -B source/build_reel.py --project <project>`,
+then the builds above. Browsers keep pictures for a week, so an old address must not show a new picture.
+
 Insights: add a piece to `PIECES` in `source/build_insights.py` (newest first), then run it and `source/seo.py`.
 
 Quotes in SharePoint: run `node source/connect_sharepoint.mjs` once, signed in as a Microsoft 365 admin.

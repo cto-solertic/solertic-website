@@ -13,7 +13,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 WALL = {
     'ohw-dashboard': [('04', 'data ai web'), ('07', 'data ai'), ('08', 'data'), ('05', 'data')],
-    'kebabco-brand': [('14', 'web'), ('15', 'brand'), ('13', 'brand'), ('03', 'brand'), ('01', 'brand')],
+    'kebabco-brand': [('21', 'web'), ('15', 'brand'), ('13', 'brand'), ('03', 'brand'), ('01', 'brand')],
     'zaytoun-brand': [('23', 'web'), ('25', 'brand'), ('08', 'brand'), ('24', 'web'), ('12', 'brand'), ('19', 'brand')],
     'snapsolutions-platform': [('08', 'web ai'), ('01', 'web ai'), ('03', 'brand'), ('06', 'brand')],
     'purplebird-brand': [('06', 'web'), ('05', 'web'), ('07', 'web'), ('02', 'brand')],

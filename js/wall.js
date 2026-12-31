@@ -178,5 +178,5 @@
     addEventListener('resize', fit); fit();
   }
   html.classList.add('has-wall');
-  fetch('img/reel/wall.json?v=fe1f2a84').then(r => r.json()).then(d => { D = d; hang(); requestAnimationFrame(tick); });
+  fetch('img/reel/wall.json?v=1edcba53').then(r => r.json()).then(d => { D = d; hang(); requestAnimationFrame(tick); });
 })();

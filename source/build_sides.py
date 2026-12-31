@@ -15,7 +15,8 @@ The pictures use the reel's light copies (img/reel, made by source/build_reel.py
 
     python3 source/build_sides.py
 """
-import glob, json, os, re, html
+import json, os, re, html
+import pictures
 from urllib.parse import quote
 from build_work import ROOT, ALT, head, header, footer
 from offers import COPY, NOW, line_offers, monthly
@@ -40,7 +41,7 @@ SHORT = {'Brand and Design': 'Brand', 'Websites and Managed Care': 'Websites', '
 LINE_PICKS = {
   'business': {
     'Brand and Design': [('zaytoun-brand', 'ch02_02', '50% 45%')],
-    'Websites and Managed Care': [('kebabco-brand', 'ch04_01', '50% 50%')],
+    'Websites and Managed Care': [('kebabco-brand', 'ch04_04', '50% 50%')],
     'Data Systems and Dashboards': [('ohw-dashboard', 'ch03_03', '50% 50%')],
     'AI Integration and Automation': None,
   },
@@ -103,17 +104,13 @@ def reel_pick(where, what):
         f = REEL[where]['files'][what]
         w, h = REEL[where]['pics'][what]
         proj = f.split('/')[0]
-        n = int(f.split('/')[1])
+        n = pictures.numbers(proj).index(f.split('/')[1])
     else:                                                     # a project, by picture key
         proj = where
-        keys = [re.sub(rf'^{proj}_', '', os.path.splitext(os.path.basename(p))[0])
-                for p in sorted(glob.glob(os.path.join(ROOT, 'img', 'work', proj, '*.jpg'))) if not re.search(r'_(card|m)\.jpg$', p)]
-        n = keys.index(what) + 1
-        w, h = REEL[proj]['pics'][n - 1]
-        f = f'{proj}/{n:02d}'
-    keys = [re.sub(rf'^{proj}_', '', os.path.splitext(os.path.basename(p))[0])
-            for p in sorted(glob.glob(os.path.join(ROOT, 'img', 'work', proj, '*.jpg'))) if not re.search(r'_(card|m)\.jpg$', p)]
-    return f, w, h, ALT.get(proj, {}).get(keys[n - 1], '')
+        n = pictures.keys(proj).index(what)
+        w, h = REEL[proj]['pics'][n]
+        f = f'{proj}/{pictures.numbers(proj)[n]}'
+    return f, w, h, ALT.get(proj, {}).get(pictures.keys(proj)[n], '')
 
 
 def pic(pick, base, sizes, eager=False):

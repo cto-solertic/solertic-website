@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # (project, picture number, description, client, work type). Keep a project's two pictures apart.
 ROWS = [
     [('ohw-dashboard', '04', 'Charts on the OHW Monitoring and Evaluation dashboard', 'OHW', 'MEAL dashboard'),
-     ('kebabco-brand', '14', 'The Kebab & Co website', 'Kebab & Co', 'Website and brand'),
+     ('kebabco-brand', '23', 'The Kebab & Co website on a laptop, unrolled', 'Kebab & Co', 'Website and brand'),
      ('zaytoun-brand', '23', 'The Zaytoun online store on a laptop', 'Zaytoun International Market', 'Online store'),
      ('ohw-brand', '01', 'The OHW brand guidelines open on the mission page', 'OHW', 'Brand identity'),
      ('snapsolutions-platform', '08', 'The SnapSolutions platform on a laptop', 'SnapSolutions', 'Consulting platform'),

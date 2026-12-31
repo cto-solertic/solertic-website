@@ -181,7 +181,7 @@ def letters():
     page('letters', 'Direction: Big Letters | Solertic', 'letters.css', 'letters.js', body, ground='#a9d9ff')
 
 # ------------------------------------------------------------------ 2. Live Quote
-PROOF = {'business': {'brand': ['kebabco-brand/15', 'zaytoun-brand/25', 'purplebird-brand/02'], 'web': ['zaytoun-brand/23', 'purplebird-brand/06', 'kebabco-brand/14'],
+PROOF = {'business': {'brand': ['kebabco-brand/15', 'zaytoun-brand/25', 'purplebird-brand/02'], 'web': ['zaytoun-brand/23', 'purplebird-brand/06', 'kebabco-brand/23'],
                       'data': ['ohw-dashboard/04', 'ohw-dashboard/08', 'ohw-dashboard/02'], 'ai': ['snapsolutions-platform/08', 'snapsolutions-platform/01', 'ohw-dashboard/04']},
          'development': {'brand': ['ipas-booklet/02', 'ohw-brand/01', 'adroit-templates/04'], 'web': ['cei-brand/06', 'snapsolutions-platform/08', 'cei-brand/08'],
                          'data': ['ohw-dashboard/02', 'ohw-dashboard/04', 'ohw-dashboard/05'], 'ai': ['snapsolutions-platform/01', 'ohw-dashboard/04', 'snapsolutions-platform/08']}}
@@ -234,7 +234,7 @@ def quote():
 # ------------------------------------------------------------------ 3. Open Wall
 WALL = {  # pictures on the wall, and the services each one shows
     'ohw-dashboard': [('04', 'data ai web'), ('02', 'data ai'), ('08', 'data'), ('05', 'data')],
-    'kebabco-brand': [('14', 'web'), ('15', 'brand'), ('13', 'brand'), ('03', 'brand'), ('01', 'brand')],
+    'kebabco-brand': [('21', 'web'), ('15', 'brand'), ('13', 'brand'), ('03', 'brand'), ('01', 'brand')],
     'zaytoun-brand': [('23', 'web'), ('25', 'brand'), ('08', 'brand'), ('24', 'web'), ('12', 'brand'), ('19', 'brand')],
     'snapsolutions-platform': [('08', 'web ai'), ('01', 'web ai'), ('03', 'brand'), ('06', 'brand')],
     'purplebird-brand': [('06', 'web'), ('05', 'web'), ('07', 'web'), ('02', 'brand')],

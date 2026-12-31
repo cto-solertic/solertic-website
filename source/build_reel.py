@@ -9,13 +9,15 @@ screen gets the big ones.
 img/reel/reel.json           the slides in reel order (website screens first), each picture's width
                              and height, plus the picture sets for the What we do cards
 
-Run: python3 source/build_reel.py
+Run: python3 source/build_reel.py  (on a Mac: it uses sips)
+After changing one project's pictures, on any computer: python3 -B source/build_reel.py --project kebabco-brand
 """
 import glob, json, os, re, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'source'))
 from build_work import ORDER  # the site's project order
+import pictures
 
 OUT = os.path.join(ROOT, 'img', 'reel')
 
@@ -36,7 +38,7 @@ assert sorted(REEL_ORDER) == sorted(ORDER)
 #   web      the reel's first slide, and the Websites card beside "What we do"
 #   svc-*    the other cards beside "What we do", one per service line
 SETS = {
-  'web': [('purplebird-brand', 'ch03_02'), ('kebabco-brand', 'ch04_01'), ('zaytoun-brand', 'ch04_02'),
+  'web': [('purplebird-brand', 'ch03_02'), ('kebabco-brand', 'ch04_06'), ('zaytoun-brand', 'ch04_02'),
           ('cei-brand', 'ch04_01'), ('purplebird-brand', 'ch03_01'), ('purplebird-brand', 'cover')],
 }
 # The cards beside "What we do": three large pictures each, chosen for the shape of their place.
@@ -47,7 +49,7 @@ CARDS = {
   'svc-brand': {'wide': [('kebabco-brand', 'cover', '50% 50%'), ('zaytoun-brand', 'ch02_05', '68% 50%'), ('cei-brand', 'ch03_04', '42% 50%')],
                 'phone': [('kebabco-brand', 'cover', '46% 50%'), ('zaytoun-brand', 'ch02_05', '60% 40%'), ('cei-brand', 'ch02_01', '50% 50%')]},
   'web': {'wide': [('purplebird-brand', 'cover', '50% 40%'), ('zaytoun-brand', 'ch04_03', '58% 50%'), ('cei-brand', 'ch04_02', '42% 50%')],
-          'phone': [('zaytoun-brand', 'ch04_03', '56% 50%'), ('purplebird-brand', 'ch03_02', '50% 20%'), ('kebabco-brand', 'ch04_01', '50% 50%')]},
+          'phone': [('zaytoun-brand', 'ch04_03', '56% 50%'), ('purplebird-brand', 'ch03_02', '50% 20%'), ('kebabco-brand', 'ch04_05', '50% 50%')]},
   'svc-data': {'wide': [('ohw-dashboard', 'ch03_03', '50% 60%'), ('ohw-dashboard', 'cover', '36% 50%'), ('ipas-booklet', 'ch02_03', '78% 50%')],
                'phone': [('ohw-dashboard', 'cover', '40% 50%'), ('ohw-dashboard', 'ch03_03', '60% 50%'), ('ipas-booklet', 'ch02_04', '60% 50%')]},
   'svc-ai': {'wide': [('snapsolutions-platform', 'cover', '50% 70%'), ('snapsolutions-platform', 'ch04_01', '88% 50%'), ('ohw-dashboard', 'ch04_04', '42% 40%')],
@@ -59,9 +61,8 @@ def cards():
     """Only the choices above, written into reel.json: python3 -B source/build_reel.py --cards (works on any computer)."""
     p = os.path.join(OUT, 'reel.json'); slides = json.load(open(p)); by = {x['slug']: x for x in slides}
     def one(slug, key, pos):
-        keys = [re.sub(rf'^{slug}_', '', os.path.splitext(os.path.basename(f))[0]) for f in sorted(glob.glob(os.path.join(ROOT, 'img', 'work', slug, '*.jpg'))) if not re.search(r'_(card|m)\.jpg$', f)]
-        n = keys.index(key)
-        return {'file': f'{slug}/{n + 1:02d}', 'size': by[slug]['pics'][n], 'pos': pos}
+        n = pictures.keys(slug).index(key)
+        return {'file': f'{slug}/{pictures.numbers(slug)[n]}', 'size': by[slug]['pics'][n], 'pos': pos}
     slides = [x for x in slides if not x.get('card')]
     for name, plan in CARDS.items():
         made = {k: [one(*x) for x in v] for k, v in plan.items()}
@@ -70,24 +71,51 @@ def cards():
     json.dump(slides, open(p, 'w'), separators=(',', ':')); print('cards beside What We Do written')
 
 
+def project(slug):
+    """One project's copies and its place in reel.json; the other projects stay as they are. Makes only the copies
+    that are missing, removes those of deleted pictures, and makes the .webp files beside the full-size pictures."""
+    from PIL import Image
+    p = os.path.join(OUT, 'reel.json'); slides = json.load(open(p)); nn = pictures.numbers(slug); pics = []
+    for src, n in zip(pictures.files(slug), nn):
+        im = Image.open(src).convert('RGB')
+        for px, dest in ((im.width, src[:-4] + '.webp'), (1000, src[:-4] + '-1000.webp')):
+            if not os.path.exists(dest): im.resize((px, round(im.height * px / im.width)), Image.LANCZOS).save(dest, quality=82, method=6)
+        for px, q, sub in ((1600, 76, 'l'), (960, 74, ''), (480, 70, 'm')):
+            small = im.copy(); small.thumbnail((px, px), Image.LANCZOS)
+            for ext, how in (('jpg', {'quality': q, 'progressive': True}), ('webp', {'quality': q + 2, 'method': 6})):
+                dest = os.path.join(OUT, slug, sub, f'{n}.{ext}')
+                if not os.path.exists(dest): small.save(dest, **how)
+        pics.append(list(Image.open(os.path.join(OUT, slug, 'l', f'{n}.jpg')).size))
+    for f in glob.glob(os.path.join(OUT, slug, '**', '*.*'), recursive=True):
+        if os.path.splitext(os.path.basename(f))[0] not in nn: os.remove(f)
+    by = {x['slug']: x for x in slides}
+    by[slug].update(nn=nn, pics=pics)
+    for name, picks in SETS.items():
+        at = [(s, pictures.keys(s).index(k)) for s, k in picks]
+        by[name].update(files=[f'{s}/{pictures.numbers(s)[i]}' for s, i in at], pics=[by[s]['pics'][i] for s, i in at])
+    json.dump(slides, open(p, 'w'), separators=(',', ':')); print(slug, len(nn), 'pictures')
+    cards()
+
+
 if '--cards' in sys.argv:
     cards(); sys.exit()
+if '--project' in sys.argv:
+    project(sys.argv[sys.argv.index('--project') + 1]); sys.exit()
 
 shutil.rmtree(OUT, ignore_errors=True)
 slides, nn = [], {}
 for slug in ORDER:
-    srcs = [p for p in sorted(glob.glob(os.path.join(ROOT, 'img', 'work', slug, '*.jpg')))
-            if not re.search(r'_(card|m)\.jpg$', p)]
+    srcs = pictures.files(slug)
     os.makedirs(os.path.join(OUT, slug, 'm')); os.makedirs(os.path.join(OUT, slug, 'l'))
     pics = []
-    for i, src in enumerate(srcs, 1):
+    for i, src in zip(pictures.numbers(slug), srcs):
         for px, q, dest in ((1600, 76, os.path.join(OUT, slug, 'l')), (960, 74, os.path.join(OUT, slug)), (480, 70, os.path.join(OUT, slug, 'm'))):
             subprocess.run(['sips', '-Z', str(px), '-s', 'format', 'jpeg', '-s', 'formatOptions', str(q),
-                            src, '--out', os.path.join(dest, f'{i:02d}.jpg')], check=True, capture_output=True)
-        w, h = size(os.path.join(OUT, slug, 'l', f'{i:02d}.jpg'))
+                            src, '--out', os.path.join(dest, f'{i}.jpg')], check=True, capture_output=True)
+        w, h = size(os.path.join(OUT, slug, 'l', f'{i}.jpg'))
         pics.append([w, h])
-        nn[(slug, re.sub(rf'^{slug}_', '', os.path.splitext(os.path.basename(src))[0]))] = (f'{i:02d}', [w, h])
-    slides.append({'slug': slug, 'pics': pics})
+        nn[(slug, re.sub(rf'^{slug}_', '', os.path.splitext(os.path.basename(src))[0]))] = (i, [w, h])
+    slides.append({'slug': slug, 'nn': pictures.numbers(slug), 'pics': pics})
 slides.sort(key=lambda x: REEL_ORDER.index(x['slug']))
 # A set lists the copies it uses ("<project>/<NN>"); "card": true keeps it out of the reel.
 for name, picks in SETS.items():
