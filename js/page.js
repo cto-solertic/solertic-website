@@ -257,7 +257,7 @@
     note.setAttribute('aria-hidden', 'true');
     stage.append(note);
     const rows = $$('.mx-roll__track li', el);
-    // What We Stand For (About): a line drawing above each step's paragraph (js/sketches.js).
+    // A line drawing above each step's paragraph (js/sketches.js).
     const art = el.matches('.mx-process') && window.SolerticSketches ? window.SolerticSketches.attach(el, note) : null;
     return { el, stage, rows, track: $('.mx-roll__track', el), note, art, notes: rows.map(li => $('p', li)?.innerHTML || ''),
       count: $('.mx-roll__count b', el), pics: $('.mx-roll__pics', el), strip: $('.mx-roll__strip', el), on: -1, lastO: [] };

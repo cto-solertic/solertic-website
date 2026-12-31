@@ -5,7 +5,6 @@
    "pic": "09",
    "shows": [
     "data",
-    "ai",
     "web"
    ],
    "ratio": 0.6948
@@ -38,8 +37,7 @@
    "slug": "snapsolutions-platform",
    "pic": "09",
    "shows": [
-    "web",
-    "ai"
+    "web"
    ],
    "ratio": 0.6948
   },
@@ -80,15 +78,15 @@
    "slug": "ohw-dashboard",
    "pic": "12",
    "shows": [
-    "data",
-    "ai"
+    "data"
    ],
    "ratio": 0.6948
   },
   {
    "slug": "kebabco-brand",
-   "pic": "33",
+   "pic": "25",
    "shows": [
+    "ai",
     "web"
    ],
    "ratio": 0.6948
@@ -159,9 +157,9 @@
   },
   {
    "slug": "kebabco-brand",
-   "pic": "29",
+   "pic": "33",
    "shows": [
-    "brand"
+    "web"
    ],
    "ratio": 0.6948
   },
@@ -185,8 +183,7 @@
    "slug": "snapsolutions-platform",
    "pic": "01",
    "shows": [
-    "web",
-    "ai"
+    "web"
    ],
    "ratio": 0.6948
   },
@@ -233,11 +230,12 @@
   },
   {
    "slug": "kebabco-brand",
-   "pic": "15",
+   "pic": "24",
    "shows": [
-    "brand"
+    "ai",
+    "web"
    ],
-   "ratio": 0.6396
+   "ratio": 0.7781
   },
   {
    "slug": "purplebird-brand",
@@ -274,9 +272,9 @@
   },
   {
    "slug": "kebabco-brand",
-   "pic": "21",
+   "pic": "29",
    "shows": [
-    "web"
+    "brand"
    ],
    "ratio": 0.6948
   },
@@ -287,6 +285,15 @@
     "brand"
    ],
    "ratio": 0.6667
+  },
+  {
+   "slug": "kebabco-brand",
+   "pic": "26",
+   "shows": [
+    "ai",
+    "web"
+   ],
+   "ratio": 1.106
   },
   {
    "slug": "zaytoun-brand",

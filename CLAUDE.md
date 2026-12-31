@@ -16,7 +16,7 @@ README.md explains the pages and how to build them; DESIGN.md explains the desig
 
 ## Building
 
-- `work.html`, `work/*`, `business/`, `development/`, `quote.html`, `talk.html`, `insights.html`, `insights/*`, `privacy.html` and `ai-use.html` are generated.
+- `work.html`, `work/*`, `business/`, `development/`, `quote.html`, `talk.html`, `insights.html`, `insights/*`, `privacy.html`, `ai-use.html` and `accessibility.html` are generated.
   Change the text in `source/`, not the pages.
 - After changing any page, CSS or JS, run `python3 -B source/seo.py` last. It writes what every page
   shares: the header button, closing section, footer, clean links, sharing tags, structured data,
@@ -62,20 +62,21 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
   the pictures sit under the list).
 - The titles in What We Do and How We Work are buttons too: pressing one goes to its step (`toStep` in `js/paging.js`).
 - About uses the homepage's sizes: the same title and text sizes, and each section fills one screen, one scroll at a time (`.pg-about` in `css/pages.css`).
-- About goes: the opening, The Team, What We Stand For, Where We Are.
+- About goes: the opening, The Team, Where We Are. What We Stand For was removed: it repeated Why Solertic from the homepage.
 - The Team on About: the portrait chosen opens out within the row, never as a card floating over the page (`js/extras.js`).
 - Where We Are has small blue jays that circle the CN Tower (`js/birds.js`). No pause button there: removed on request.
-- What We Stand For on About has the layout of How We Work, with its own drawings (`STAND` in `js/sketches.js`).
 - The wall's columns stay about 4 to a desktop screen, so no picture is enlarged and blurry.
 - We Work With is two halves, edge to edge, both on the same sky: the words, the button under them, and a drawing across
   the whole bottom: fine navy lines, light blue tints, one solid blue. They are infographics of familiar symbols, no scenes of
   places. In each, symbols circle something in the middle, and the two must look different: a public building on a square track
   with square frames for one, a turning globe with round ones for the other. The symbols are our own, drawn in fine lines with small details (`ICONS`); no extra line outside the dotted track. They draw themselves in, then keep moving gently
   (`source/build_doors.py`, `js/doors.js`). Pointed at, a half fills with the dot's blue and its words and lines turn white.
+- The closing section shows small portraits of the CEO and the CTO beside Talk to Solertic (`CLOSING` in `source/seo.py`).
 - Why Solertic is four columns side by side on one screen, edge to edge, in our blues from pale to navy, with short text. Sheets that took four scrolls
   were too much. On phones one opens at a time and the next slides up over it (`deck` in `js/mix.js`). Each has a line drawing
   in the style of How We Work (sharp outlines, one weight, small solid marks), in the color of the words, drawn in once (`source/build_why.py`). Keep the drawings of all
   the sections one family: tinted scenes, single icons and abstract shapes were all turned down here.
+- The AI filter on the wall shows only work with AI in it, and the case study must say so. Today that is Kaka Kebab.
 - Packages, Solutions and Services (it replaced Popular Starting Points) is two rows, edge to edge, one for each side, all in the same pale blue:
   three columns with three names each, no prices, no drawings. All in view; a name turns blue when pointed at (`source/build_start.py`).
 - From Solertic is two rows that go round, the top one right and the bottom one left (`source/build_gallery.py`, `js/mix.js`).
@@ -125,4 +126,5 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
 - Insights opens like the homepage, one screen and one scroll per section: the title beside one large piece (`FIRST`), then a row per group (`GROUPS`). A group with nothing in it is not shown.
 - AI Integration and Automation shows Kaka Kebab, the chat on the Kebab & Co website (`ch04_07` to `ch04_09`): real answers on the live site, set into our device photos.
 - Insights pieces are `PIECES` in `source/build_insights.py`; the free files come from `source/build_downloads.py`. General advice only: no invented numbers or cases.
+- `accessibility.html` is the record of a real test (`ACCESS` in `source/build_legal.py`). Test again before changing it.
 - The Privacy and How We Use AI pages are drafts in use, not yet reviewed by a lawyer.

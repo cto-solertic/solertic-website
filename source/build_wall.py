@@ -12,11 +12,11 @@ from PIL import Image
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 WALL = {
-    'ohw-dashboard': [('09', 'data ai web'), ('12', 'data ai'), ('04', 'data'), ('08', 'data')],
-    'kebabco-brand': [('27', 'brand'), ('33', 'web'), ('29', 'brand'), ('15', 'brand'), ('21', 'web')],
+    'ohw-dashboard': [('09', 'data web'), ('12', 'data'), ('04', 'data'), ('08', 'data')],
+    'kebabco-brand': [('27', 'brand'), ('25', 'ai web'), ('33', 'web'), ('24', 'ai web'), ('29', 'brand'), ('26', 'ai web')],
     'purplebird-brand': [('11', 'web'), ('13', 'brand'), ('14', 'web'), ('12', 'brand')],
     'zaytoun-brand': [('26', 'brand'), ('23', 'web'), ('29', 'brand'), ('24', 'web'), ('25', 'brand'), ('08', 'brand')],
-    'snapsolutions-platform': [('09', 'web ai'), ('11', 'brand'), ('01', 'web ai'), ('10', 'brand')],
+    'snapsolutions-platform': [('09', 'web'), ('11', 'brand'), ('01', 'web'), ('10', 'brand')],
     'cei-brand': [('10', 'brand'), ('06', 'web'), ('09', 'brand'), ('08', 'brand web')],
     'adroit-templates': [('10', 'brand'), ('11', 'brand'), ('12', 'brand')],
     'ohw-brand': [('11', 'brand'), ('10', 'brand'), ('12', 'brand')],

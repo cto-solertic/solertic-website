@@ -780,3 +780,9 @@ html:is(.mx-home, .pg-about), html:is(.mx-home, .pg-about) body { overscroll-beh
 .mx-works__pause[aria-pressed="true"] .mx-wall__icon-play { display: block; }
 .mx-works__pause:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) { .mx-works__pause:hover { background: var(--tint-deep); } }
+/* Talk to Solertic in the closing section: who answers, small, beside the link. */
+div.mx-contact__or { display: flex; align-items: center; }
+.mx-contact__or img { width: 56px; height: 56px; border-radius: 4px; background: var(--tint); object-fit: cover; margin-right: 6px; }
+.mx-contact__or p { margin-left: 10px; line-height: 1.3; } .mx-contact__or p a { white-space: nowrap; }
+@media (max-width: 640px) { .mx-contact__or p a { display: table; } }
+.mx-contact__or small { display: block; font-size: var(--fs-label); margin-top: 4px; }

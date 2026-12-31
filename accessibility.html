@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" class="no-js pg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility Test of This Website | Solertic</title>
+<meta name="description" content="A dated test of the Solertic website against WCAG 2.1 Level AA: what we tested, what we found, what we fixed and what is still open.">
+<!-- seo -->
+<link rel="canonical" href="https://solertic.com/accessibility">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Solertic">
+<meta property="og:url" content="https://solertic.com/accessibility">
+<meta property="og:title" content="Accessibility Test of This Website | Solertic">
+<meta property="og:description" content="A dated test of the Solertic website against WCAG 2.1 Level AA: what we tested, what we found, what we fixed and what is still open.">
+<meta property="og:image" content="https://solertic.com/img/feature.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://solertic.com/#org", "name": "Solertic", "url": "https://solertic.com/", "logo": "https://solertic.com/img/icon-512.png", "email": "hello@solertic.com", "address": {"@type": "PostalAddress", "streetAddress": "100 King Street West, Suite 5700", "addressLocality": "Toronto", "addressRegion": "ON", "postalCode": "M5X 1C7", "addressCountry": "CA"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://solertic.com/"}, {"@type": "ListItem", "position": 2, "name": "Accessibility Test of This Website", "item": "https://solertic.com/accessibility"}]}]}</script>
+<!-- /seo -->
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/logomark.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/AlloSharp.v2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css?v=c19d66d5">
+<link rel="stylesheet" href="css/base.css?v=b6c24042">
+<link rel="stylesheet" href="css/editorial.css?v=5bd8b271">
+<link rel="stylesheet" href="css/mix.css?v=3cb37e6b">
+<link rel="stylesheet" href="css/pages.css?v=a3b7e7ff">
+<link rel="stylesheet" href="css/work.css?v=fbef65e0">
+<script src="js/site.js?v=731775a6" defer></script>
+<script src="js/page.js?v=42558b04" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="ed-header">
+  <a class="ed-mark" href="./" aria-label="Solertic, home">
+    <svg viewBox="0 0 3310 702" aria-hidden="true"><use href="img/brand.svg#wordmark"/></svg>
+  </a>
+  <nav class="ed-nav" aria-label="Main">
+    <a href="about">About</a>
+    <a href="work">Work</a>
+    <a data-side="business" href="business/">Businesses and Government</a>
+    <a data-side="development" href="development/">International Development</a>
+    <a href="insights">Insights</a>
+    <a class="ed-nav__talk" href="talk">Talk to Solertic</a>
+    <a class="ed-nav__cta" href="quote">Instant Quote</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="pg-hero" data-tone="light" aria-labelledby="page-title">
+    <div class="ed-wrap">
+      <h1 class="pg-title pg-title--spaced" id="page-title">Accessibility Test of This Website<span class="mx-stop" data-dot data-dot-at="0.42"></span></h1>
+    </div>
+  </section>
+  <section class="ed-section lg-doc" data-tone="light" aria-label="Accessibility Test of This Website">
+    <div class="ed-wrap">
+      <section class="lg-sec">
+        <h2>Result</h2>
+        <p>We tested this website on December 31, 2026, against WCAG 2.1 Level AA. We found two issues and fixed both. After the fixes, the automatic test passed on every page, apart from one warning that we checked by hand. The checks we have not made yet are listed below.</p><p>This is a test record, not a certificate or legal advice.</p>
+      </section>
+      <section class="lg-sec">
+        <h2>What We Tested</h2>
+        <p>Automatic test: all 28 pages of the site, at a computer size (1440 pixels wide) and a phone size (390 pixels wide), with axe-core 4.14.1.</p><p>Keyboard: 12 pages, one or more of each kind. We pressed Tab from the top to the end of each page and checked that every link, button and field can be reached, that the page never traps you, and that the item you are on has a visible outline.</p><p>Zoom and spacing: the same 12 pages at 320 pixels wide, which equals 400% zoom on a computer, with normal and with wider text spacing.</p><p>Words over pictures and color: on 4 pages, we measured the contrast of the words against the pixels behind them.</p>
+      </section>
+      <section class="lg-sec">
+        <h2>What We Found and Fixed</h2>
+        <p>Contrast (WCAG 1.4.3): the line “I am with a…”, near the end of most pages, had a contrast of 4.14 to 1 against the blue. The minimum is 4.5 to 1. We made it lighter, and it is now 4.71 to 1.</p><p>Text spacing (WCAG 1.4.12): on one project page, a long project name ran off a narrow screen when the text spacing was made wider. It now wraps.</p><p>Checked by hand: on the homepage at phone size, the automatic test warned about the contrast of the Menu button, because it does not see the dark shade over the pictures behind it. We measured the pixels behind the button, and the contrast is at least 9.3 to 1.</p>
+      </section>
+      <section class="lg-sec">
+        <h2>What We Have Not Tested Yet</h2>
+        <p>We have not yet tested the site with a screen reader, or with people who have disabilities. We have not checked the Word, Excel and PDF files on the Insights page. We tested with reduced motion turned on.</p>
+      </section>
+      <section class="lg-sec">
+        <h2>Tell Us About a Problem</h2>
+        <p>If something on this site does not work for you, write to <a href="mailto:hello@solertic.com">hello@solertic.com</a>.</p>
+      </section>
+    </div>
+  </section>
+
+  <section class="mx-contact" id="contact" data-tone="blue" data-pill="Contact" aria-labelledby="contact-title" data-dot="section">
+    <div class="mx-contact__fill"></div>
+    <div class="ed-wrap mx-contact__body">
+      <h2 id="contact-title">See Your Price in About a Minute</h2>
+      <p class="mx-contact__lead">I am with a…</p>
+      <ul class="mx-contact__who" role="list">
+        <li><a href="quote?for=business">Business or Public Agency <span class="mx-contact__arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="quote?for=development">Development Organization <span class="mx-contact__arrow" aria-hidden="true">→</span></a></li>
+      </ul>
+      <div class="mx-contact__or">
+        <img src="img/team/anosha-nazari-face.webp" width="144" height="144" alt="" loading="lazy" decoding="async"><img src="img/team/sami-nazari-face.webp" width="144" height="144" alt="" loading="lazy" decoding="async">
+        <p>Prefer to talk first? <a href="talk">Talk to Solertic</a><small>Anosha Nazari, CEO, or Sami Nazari, CTO</small></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="ed-footer ft" data-tone="black">
+  <div class="ft__row">
+    <div class="ft__who">
+      <p class="ft__addr">100 King Street West, Suite 5700,<br>Toronto, ON M5X 1C7, Canada.</p>
+      <p class="ft__copy">© 2026 Solertic Inc.</p>
+    </div>
+    <nav class="ft__nav" aria-label="Footer">
+      <div class="ft__col"><a href="about">About</a><a href="work">Work</a><a href="insights">Insights</a><a href="contact">Contact</a></div>
+      <div class="ft__col"><a href="business/">Businesses and Government</a><a href="development/">International Development</a><a href="./#services">Services</a></div>
+      <div class="ft__col"><a href="quote">Instant Quote</a><a href="talk">Talk to Solertic</a><a href="privacy">Privacy</a><a href="ai-use">How We Use AI</a></div>
+    </nav>
+    <div class="ft__col ft__more"><a href="mailto:hello@solertic.com">hello@solertic.com</a><a class="ft__end" href="#main">Back to top <span aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M12 5.5V19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M18 11C18 11 13.5811 5.00001 12 5C10.4188 4.99999 6 11 6 11" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span></a></div>
+  </div>
+  <div class="ed-footer__mark ft__mark" data-tone="black" data-dot="logo">
+    <svg viewBox="0 0 3310 702" role="img" aria-label="Solertic"><use href="img/brand.svg#wordmark"/></svg>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "943f53f4b0b749f0858d7ea09bc33bae"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

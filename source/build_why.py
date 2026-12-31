@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """The four drawings of Why Solertic on the homepage (index.html, .mx-why__art).
 
-The same style as How We Work and What We Stand For (js/sketches.js), and the same ideas as the four on About, with
-fewer parts: sharp outlines of one weight, flat line ends, square corners, a few small solid marks, all in the color
-of the words beside them. They draw themselves in once and then stay still (css/mix.css).
+The same style as How We Work (js/sketches.js): sharp outlines of one weight, flat line ends, square corners,
+a few small solid marks, all in the color of the words beside them. They draw themselves in once and then stay still (css/mix.css).
 Run it, then source/seo.py.
 """
 import re

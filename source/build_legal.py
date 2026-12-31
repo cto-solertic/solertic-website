@@ -1,4 +1,4 @@
-"""The Privacy Policy and How We Use AI pages (review X6), written to privacy.html and ai-use.html.
+"""The Privacy Policy, How We Use AI and Accessibility Test pages (review X6), written to privacy.html, ai-use.html and accessibility.html.
 
 Every statement describes what the site actually does (see worker/index.js, js/site.js, _headers)
 or a practice Solertic approved. Change the words here, then run:
@@ -65,6 +65,33 @@ AI = ('How We Use AI', 'How Solertic uses AI tools in client work, and the rules
 ])
 
 
+# The record of a real test: change it only after testing again, and never list a check that was not made.
+TESTED = 'December 31, 2026'
+ACCESS = ('Accessibility Test of This Website', 'A dated test of the Solertic website against WCAG 2.1 Level AA: what we tested, what we found, what we fixed and what is still open.', [
+    ('Result', [
+        f'We tested this website on {TESTED}, against WCAG 2.1 Level AA. We found two issues and fixed both. After the fixes, '
+        'the automatic test passed on every page, apart from one warning that we checked by hand. The checks we have not made yet are listed below.',
+        'This is a test record, not a certificate or legal advice.']),
+    ('What we tested', [
+        'Automatic test: all 28 pages of the site, at a computer size (1440 pixels wide) and a phone size (390 pixels wide), with axe-core 4.14.1.',
+        'Keyboard: 12 pages, one or more of each kind. We pressed Tab from the top to the end of each page and checked that every link, '
+        'button and field can be reached, that the page never traps you, and that the item you are on has a visible outline.',
+        'Zoom and spacing: the same 12 pages at 320 pixels wide, which equals 400% zoom on a computer, with normal and with wider text spacing.',
+        'Words over pictures and color: on 4 pages, we measured the contrast of the words against the pixels behind them.']),
+    ('What we found and fixed', [
+        'Contrast (WCAG 1.4.3): the line \u201cI am with a\u2026\u201d, near the end of most pages, had a contrast of 4.14 to 1 against the blue. '
+        'The minimum is 4.5 to 1. We made it lighter, and it is now 4.71 to 1.',
+        'Text spacing (WCAG 1.4.12): on one project page, a long project name ran off a narrow screen when the text spacing was made wider. It now wraps.',
+        'Checked by hand: on the homepage at phone size, the automatic test warned about the contrast of the Menu button, because it does not see '
+        'the dark shade over the pictures behind it. We measured the pixels behind the button, and the contrast is at least 9.3 to 1.']),
+    ('What we have not tested yet', [
+        'We have not yet tested the site with a screen reader, or with people who have disabilities. We have not checked the Word, Excel and PDF files '
+        'on the Insights page. We tested with reduced motion turned on.']),
+    ('Tell us about a problem', [
+        'If something on this site does not work for you, write to <a href="mailto:hello@solertic.com">hello@solertic.com</a>.']),
+])
+
+
 def page(slug, data):
     title, desc, sections = data
     body = ''.join(f'''
@@ -88,6 +115,6 @@ def page(slug, data):
 
 
 if __name__ == '__main__':
-    for slug, data in (('privacy', PRIVACY), ('ai-use', AI)):
+    for slug, data in (('privacy', PRIVACY), ('ai-use', AI), ('accessibility', ACCESS)):
         open(os.path.join(ROOT, f'{slug}.html'), 'w').write(page(slug, data))
-    print('built privacy.html and ai-use.html')
+    print('built privacy.html, ai-use.html and accessibility.html')

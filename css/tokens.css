@@ -14,7 +14,7 @@
   --tint: #edf6ff;        /* quiet panels and image grounds */
   --tint-deep: #d6eafb;   /* a panel under the pointer, a hairline on tint */
   --on-navy: #a9bad3;     /* quiet text on navy */
-  --on-blue: #c6defd;     /* quiet big text on blue */
+  --on-blue: #dcebff;     /* quiet big text on blue */
   --white: #ffffff;
 
   /* --- Roles (the default surface is white) ------------------------------ */

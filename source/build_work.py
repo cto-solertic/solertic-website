@@ -30,7 +30,7 @@ BY = {p['slug']: p for p in P}
 
 # Alt text per image, from what each picture shows.
 ALT = {
-  'ipas-booklet': {'cover2': 'A stack of printed Ipas Ethiopia booklets', 'ch02_05': 'The Ipas Ethiopia booklet open on a study page, seen up close', 'ch03_02': 'A quote from the booklet, seen up close',
+  'ipas-booklet': {'ch02_06': 'Chapter 3 of the booklet, open flat: the chapter opener beside a page with a before and after table and two quotes', 'cover2': 'A stack of printed Ipas Ethiopia booklets', 'ch02_05': 'The Ipas Ethiopia booklet open on a study page, seen up close', 'ch03_02': 'A quote from the booklet, seen up close',
     'cover': 'The Ipas Ethiopia booklet open on a spread', 'ch01_01': 'The booklet front cover', 'ch02_01': 'A study spread, one page per chapter', 'ch02_02': 'A second study spread', 'ch02_03': 'The booklet open on a study spread', 'ch02_04': 'A study spread, close up', 'ch03_01': 'A chapter divider pairing women\'s voices with the findings'},
   'cei-brand': {'ch04_03': 'The CEI website scrolling on a laptop', 'cover2': 'Printed CEI company profiles in a stack', 'ch01_01': 'The CEI symbol in raised color, seen up close', 'ch01_02': 'The figures of the CEI symbol coming together',
     'cover': 'The CEI Impact identity', 'ch02_01': 'The CEI brand guidelines book', 'ch03_01': 'A CEI office poster', 'ch03_02': 'The CEI company profile', 'ch03_03': 'CEI business cards', 'ch03_04': 'CEI staff ID badges', 'ch04_01': 'The CEI website on desktop', 'ch04_02': 'The CEI website on a phone beside social posts'},
@@ -42,7 +42,7 @@ ALT = {
     'ch04_07': 'Kaka Kebab, the AI assistant on the Kebab & Co website, on a laptop', 'ch04_08': 'Kaka Kebab suggesting dishes on a phone', 'ch04_09': 'The Kaka Kebab chat with dishes and an order button'},
   'zaytoun-brand': {'ch04_04': 'The Zaytoun online store scrolling on a laptop', 'cover2': 'The seven Zaytoun dried fruit pouches in a row', 'ch01_08': 'The Zaytoun olive icon in raised color', 'ch03_10': 'Moving along the row of Zaytoun pouches', 'ch03_11': 'A Zaytoun pistachio pouch, seen up close',
     'cover': 'Zaytoun store signage', 'ch01_01': 'Zaytoun business cards', 'ch01_02': 'Zaytoun letterhead and cards', 'ch01_03': 'Zaytoun staff badges', 'ch01_04': 'A Zaytoun staff name badge', 'ch01_05': 'A Zaytoun name badge with the wordmark', 'ch01_06': 'A Zaytoun mug', 'ch01_07': 'A Zaytoun pen', 'ch02_01': 'The Zaytoun storefront', 'ch02_02': 'A Zaytoun bus shelter poster', 'ch02_03': 'A Zaytoun staff cap', 'ch02_04': 'A Zaytoun staff polo', 'ch02_05': 'The Zaytoun sign on the building', 'ch03_01': 'A Zaytoun almonds pouch', 'ch03_02': 'A Zaytoun chickpeas pouch', 'ch03_03': 'A Zaytoun black mulberries pouch', 'ch03_04': 'A Zaytoun dried apricot pouch', 'ch03_05': 'A Zaytoun dried figs pouch', 'ch03_06': 'A Zaytoun green raisins pouch', 'ch03_07': 'A Zaytoun pistachio pouch', 'ch03_08': 'Zaytoun thank-you stickers', 'ch03_09': 'A Zaytoun tote bag', 'ch04_01': 'A Zaytoun social media post', 'ch04_02': 'The Zaytoun online store on a laptop', 'ch04_03': 'The Zaytoun online store on a phone'},
-  'ohw-dashboard': {'cover2': 'The multi-select analysis screen of the dashboard, its parts lifted into layers', 'ch01_01': 'A form in the dashboard, seen up close', 'ch03_04': 'The bars of a multi-select analysis filling in, on a laptop', 'ch03_05': 'The chart of a multi-select analysis, seen up close',
+  'ohw-dashboard': {'ch03_06': 'The multi-select analysis screen: filters, a bar chart of responses by district and the table under it', 'cover2': 'The multi-select analysis screen of the dashboard, its parts lifted into layers', 'ch01_01': 'A form in the dashboard, seen up close', 'ch03_04': 'The bars of a multi-select analysis filling in, on a laptop', 'ch03_05': 'The chart of a multi-select analysis, seen up close',
     'cover': 'The dashboard branding settings on a laptop', 'ch02_01': 'User management on a laptop', 'ch03_01': 'The Monitoring and Evaluation home screen', 'ch03_02': 'Adding a user, on a laptop', 'ch03_03': 'Multi-select analysis with a chart and table', 'ch04_01': 'The dashboard sign-in screen on a tablet', 'ch04_03': 'Creating a user with a role', 'ch04_04': 'User management on a laptop, side view'},
   'purplebird-brand': {'cover2': 'The PurpleBird website on rows of phones', 'ch01_02': 'The bird above the i in the PurpleBird logo, seen up close', 'ch02_04': 'A stack of PurpleBird business cards', 'ch03_05': 'The PurpleBird website on a laptop', 'ch03_06': 'The PurpleBird website scrolling on a laptop',
     'cover': 'The PurpleBird website on a tablet', 'ch01_01': 'The PurpleBird logo on a purple tile', 'ch02_01': 'PurpleBird stationery', 'ch02_02': 'PurpleBird letterhead and cards', 'ch02_03': 'PurpleBird business cards', 'ch03_03': 'The PurpleBird website on phones', 'ch03_04': 'The PurpleBird services on a laptop'},
@@ -56,16 +56,18 @@ COVER = 'cover2'
 # The pictures each chapter leads with, in order: the first is the large one. The chapter's others follow. A picture with
 # a film beside it (<picture>.mp4, made with source/studio) is shown as that film.
 LEADS_WITH = {
-    'ohw-dashboard': {1: ['ch01_01'], 3: ['cover2', 'ch03_05'], 4: ['cover']},
-    'kebabco-brand': {1: ['ch01_02', 'ch01_03'], 2: ['ch02_05'], 3: ['cover2', 'cover', 'ch03_13'], 4: ['ch04_11']},
+    'ohw-dashboard': {1: ['ch01_01'], 3: ['ch03_06', 'cover2', 'ch03_05'], 4: ['cover']},
+    'kebabco-brand': {1: ['ch01_02', 'ch01_03'], 2: ['ch02_05'], 3: ['cover2', 'cover', 'ch03_13'], 4: ['ch04_11'], 5: ['ch04_07', 'ch04_08', 'ch04_09']},
     'zaytoun-brand': {1: ['ch01_08'], 2: ['cover'], 3: ['cover2', 'ch03_11'], 4: ['ch04_02']},
     'snapsolutions-platform': {1: ['ch01_01'], 2: ['cover2', 'cover'], 4: ['ch04_07']},
     'purplebird-brand': {1: ['ch01_02'], 2: ['ch02_04'], 3: ['cover2', 'ch03_05', 'cover']},
     'cei-brand': {1: ['ch01_01'], 3: ['cover2', 'cover']},
     'adroit-templates': {3: ['ch03_04', 'cover'], 4: ['ch04_02']},
     'ohw-brand': {1: ['ch01_02'], 4: ['ch04_06', 'cover']},
-    'ipas-booklet': {1: ['ch01_01', 'cover'], 2: ['ch02_05'], 3: ['ch03_02']},
+    'ipas-booklet': {1: ['ch01_01', 'cover'], 2: ['ch02_06', 'ch02_05'], 3: ['ch03_02']},
 }
+# A picture that another one on the page replaces: ch02_06 is the same spread, seen close enough to read.
+LEAVE_OUT = {'ipas-booklet': ['ch02_02']}
 # A project with films opens with them, in place of COVER (which then leads a chapter above): one full width, two side by side.
 OPENS_WITH = {
     'ohw-dashboard': ['ch03_04'], 'kebabco-brand': ['ch04_10'], 'zaytoun-brand': ['ch03_10', 'ch04_04'],
@@ -74,7 +76,7 @@ OPENS_WITH = {
 # Review W1: case-study titles as "Client: Work Type | Solertic".
 CASE_TITLE = {
     'ipas-booklet': 'Ipas Ethiopia: Research Booklet', 'cei-brand': 'CEI Impact: Brand and Website',
-    'adroit-templates': 'Adroit Associates: Brand and Document Templates', 'kebabco-brand': 'Kebab & Co: Brand and Website',
+    'adroit-templates': 'Adroit Associates: Brand and Document Templates', 'kebabco-brand': 'Kebab & Co: Brand, Website and AI Assistant',
     'zaytoun-brand': 'Zaytoun International Market: Brand and Website', 'ohw-dashboard': 'OHW: MEAL Dashboard',
     'purplebird-brand': 'PurpleBird: Brand and Website', 'ohw-brand': 'OHW: Brand Identity',
     'snapsolutions-platform': 'SnapSolutions: Brand and Website',
@@ -92,7 +94,7 @@ def case_desc(p):
 
 # Review W6: the services a case study used, on the page for its audience, with a quote prefilled.
 SERVICE_LINE = {'Brand': 'Brand and Design', 'Documents': 'Brand and Design', 'Website': 'Websites and Managed Care',
-                'Dashboard': 'Data Systems and Dashboards'}
+                'Dashboard': 'Data Systems and Dashboards', 'AI': 'AI Integration and Automation'}
 
 
 def services_used(base, p):
@@ -139,6 +141,10 @@ def short_year(y):
     ys = re.findall(r'(20\d\d)', y)
     if 'present' in y: return f'{ys[0]} to now'
     return ys[0] if len(set(ys)) == 1 else f'{ys[0]} to {ys[-1]}'
+
+def kinds(p):
+    *most, last = p['discipline']
+    return f"{', '.join(most)} and {last}" if most else last
 
 def sector(p):
     s = dict(p['facts']).get('Sector', '')
@@ -271,7 +277,8 @@ def case_page(p, nxt):
     chapters = []
     for c in p['chapters']:
         lead = LEADS_WITH.get(slug, {}).get(c['n'], [])
-        ck = lead + [k for k in keys if k.startswith(f"ch0{c['n']}_") and k not in lead and k not in opens]
+        used = sum(LEADS_WITH.get(slug, {}).values(), []) + LEAVE_OUT.get(slug, [])  # a picture that leads a chapter is shown only there
+        ck = lead + [k for k in keys if k.startswith(f"ch0{c['n']}_") and k not in used and k not in opens]
         media = chapter_media(base, slug, ck)
         chapters.append(f'''
       <article class="cs-chapter" aria-labelledby="ch{c['n']}-title">
@@ -283,7 +290,7 @@ def case_page(p, nxt):
       </article>''')
     credits = lead_credits(p) + [(l, v) for l, v in p['credits'] if not DROP_CREDIT.search(v)]
     credits_html = ''.join(f'<div><dt>{E(l)}</dt><dd>{E(v)}</dd></div>' for l, v in credits)
-    labels = ' · '.join([sector(p), ' and '.join(p['discipline']), short_year(dict(p['facts'])['Year'])])
+    labels = ' · '.join([sector(p), kinds(p), short_year(dict(p['facts'])['Year'])])
     nk = f'img/work/{nxt["slug"]}/{nxt["slug"]}_card2.jpg'
     nw, nh = dims(os.path.join(ROOT, nk))
     title = f"{p['title']}: {p['descriptor'].rstrip('.')}"
@@ -428,7 +435,7 @@ def card(p, kind, base=''):
     key = COVER  # review Q5: the full picture fills every tile (the card copies sat inset in white)
     tag, _, _ = img(base, slug, key, sizes='(max-width: 760px) 100vw, 50vw')
     disc = ' '.join(d.lower().replace(' ', '-') for d in p['discipline'])
-    labels = [sector(p), ' and '.join(p['discipline']), short_year(dict(p['facts'])['Year'])]
+    labels = [sector(p), kinds(p), short_year(dict(p['facts'])['Year'])]
     return f'''
         <li class="wk-card wk-card--{kind}" data-disc="{disc}" data-sector="{slugify(sector(p))}">
           <a href="work/{slug}.html">

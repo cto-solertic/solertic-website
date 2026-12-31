@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIXED = {
     # Every picture up to December 2026. A new one gets the next free number.
     'ohw-dashboard': {'ch02_01': 1, 'ch03_01': 2, 'ch03_02': 3, 'ch03_03': 4, 'ch04_01': 5, 'ch04_03': 6,
-        'ch04_04': 7, 'cover': 8, 'cover2': 9, 'ch01_01': 10, 'ch03_04': 11, 'ch03_05': 12},
+        'ch04_04': 7, 'cover': 8, 'cover2': 9, 'ch01_01': 10, 'ch03_04': 11, 'ch03_05': 12, 'ch03_06': 13},
     # 14 was the website before December 2026.
     'kebabco-brand': {'ch01_01': 1, 'ch02_01': 2, 'ch02_02': 3, 'ch02_03': 4, 'ch02_04': 5, 'ch03_01': 6,
         'ch03_02': 7, 'ch03_03': 8, 'ch03_04': 9, 'ch03_05': 10, 'ch03_06': 11, 'ch03_07': 12,
@@ -35,7 +35,7 @@ FIXED = {
     'ohw-brand': {'ch01_01': 1, 'ch02_01': 2, 'ch03_01': 3, 'ch04_01': 4, 'ch04_02': 5, 'ch04_03': 6,
         'ch04_04': 7, 'ch04_05': 8, 'cover': 9, 'cover2': 10, 'ch01_02': 11, 'ch04_06': 12},
     'ipas-booklet': {'ch01_01': 1, 'ch02_01': 2, 'ch02_02': 3, 'ch02_03': 4, 'ch02_04': 5, 'ch03_01': 6,
-        'cover': 7, 'cover2': 8, 'ch02_05': 9, 'ch03_02': 10},
+        'cover': 7, 'cover2': 8, 'ch02_05': 9, 'ch03_02': 10, 'ch02_06': 11},
 }
 
 

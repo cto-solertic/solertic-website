@@ -415,24 +415,6 @@ ul.pg-card-social {
 @media (max-width: 900px) { .ab-split > h2, .ab-list { grid-column: 1 / -1; } }
 
 
-/* What We Stand For: the layout of How We Work on the homepage. The dot fills the screen, the four values are on
-   the left (each a button), and the one in view has its drawing (js/sketches.js) and its paragraph on the right. */
-.pg-principles { --n: 4; }
-.mx-live .pg-principles { --roll-fs: min(var(--fs-page-title), 3.9vw); --roll-line: max(50%, calc(172px + 3.5 * var(--roll-row))); }
-.mx-live .pg-principles .mx-roll__window { -webkit-mask-image: none; mask-image: none; }
-.mx-live .pg-principles .mx-roll__side { width: min(36%, 520px); }
-.mx-live .pg-principles .mx-roll__side .mx-roll__note { max-width: none; }
-.mx-live .pg-principles .mx-roll__art { width: min(100%, 400px, calc((100svh - 420px) * 1.5)); }
-@media (max-height: 760px) and (min-width: 761px) { .mx-live .pg-principles .mx-roll__side .mx-roll__note { font-size: var(--fs-small); } }
-@media (max-width: 760px) {
-  .mx-live .pg-principles { --roll-fs: min(1.55rem, 6.4vw); }
-  /* Phones: the list stays still under the heading, so the drawing and the longer text have room. */
-  .mx-live .pg-principles .mx-roll__track { top: 142px; transform: none !important; }
-  .mx-live .pg-principles .mx-roll__side { width: auto; }
-  .mx-live .pg-principles .mx-roll__side .mx-roll__note { font-size: var(--fs-small); }
-  .mx-live .pg-principles .mx-roll__art { width: min(82%, 300px, calc((100svh - 544px) * 1.5)); }
-}
-
 /* --- About at the homepage's sizes: every title is --fs-page-title, the text under it --fs-body (phones: --fs-small),
    and each section fills one screen with the homepage's room at the top and bottom (css/screens.css). --- */
 html.pg-about { scroll-padding-top: 0; }
