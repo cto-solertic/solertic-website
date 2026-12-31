@@ -2,19 +2,102 @@
  "tiles": [
   {
    "slug": "ohw-dashboard",
-   "pic": "04",
+   "pic": "09",
    "shows": [
     "data",
     "ai",
     "web"
    ],
-   "ratio": 0.5687
+   "ratio": 0.6948
   },
   {
    "slug": "kebabco-brand",
-   "pic": "21",
+   "pic": "27",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "purplebird-brand",
+   "pic": "11",
    "shows": [
     "web"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "zaytoun-brand",
+   "pic": "26",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "snapsolutions-platform",
+   "pic": "09",
+   "shows": [
+    "web",
+    "ai"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "cei-brand",
+   "pic": "10",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "adroit-templates",
+   "pic": "10",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "ohw-brand",
+   "pic": "11",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "ipas-booklet",
+   "pic": "09",
+   "shows": [
+    "brand",
+    "data"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "ohw-dashboard",
+   "pic": "12",
+   "shows": [
+    "data",
+    "ai"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "kebabco-brand",
+   "pic": "33",
+   "shows": [
+    "web"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "purplebird-brand",
+   "pic": "13",
+   "shows": [
+    "brand"
    ],
    "ratio": 0.6948
   },
@@ -28,20 +111,11 @@
   },
   {
    "slug": "snapsolutions-platform",
-   "pic": "08",
+   "pic": "11",
    "shows": [
-    "web",
-    "ai"
+    "brand"
    ],
-   "ratio": 0.75
-  },
-  {
-   "slug": "purplebird-brand",
-   "pic": "09",
-   "shows": [
-    "web"
-   ],
-   "ratio": 0.6521
+   "ratio": 0.6948
   },
   {
    "slug": "cei-brand",
@@ -53,7 +127,7 @@
   },
   {
    "slug": "adroit-templates",
-   "pic": "07",
+   "pic": "11",
    "shows": [
     "brand"
    ],
@@ -61,29 +135,101 @@
   },
   {
    "slug": "ohw-brand",
-   "pic": "01",
+   "pic": "10",
    "shows": [
     "brand"
    ],
-   "ratio": 0.7146
+   "ratio": 0.6948
   },
   {
    "slug": "ipas-booklet",
-   "pic": "02",
+   "pic": "08",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "ohw-dashboard",
+   "pic": "04",
+   "shows": [
+    "data"
+   ],
+   "ratio": 0.5687
+  },
+  {
+   "slug": "kebabco-brand",
+   "pic": "29",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "purplebird-brand",
+   "pic": "14",
+   "shows": [
+    "web"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "zaytoun-brand",
+   "pic": "29",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "snapsolutions-platform",
+   "pic": "01",
+   "shows": [
+    "web",
+    "ai"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "cei-brand",
+   "pic": "09",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "adroit-templates",
+   "pic": "12",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "ohw-brand",
+   "pic": "12",
+   "shows": [
+    "brand"
+   ],
+   "ratio": 0.6948
+  },
+  {
+   "slug": "ipas-booklet",
+   "pic": "10",
    "shows": [
     "brand",
     "data"
    ],
-   "ratio": 0.8
+   "ratio": 0.6948
   },
   {
    "slug": "ohw-dashboard",
-   "pic": "07",
+   "pic": "08",
    "shows": [
-    "data",
-    "ai"
+    "data"
    ],
-   "ratio": 0.6667
+   "ratio": 0.8
   },
   {
    "slug": "kebabco-brand",
@@ -94,131 +240,8 @@
    "ratio": 0.6396
   },
   {
-   "slug": "zaytoun-brand",
-   "pic": "25",
-   "shows": [
-    "brand"
-   ],
-   "ratio": 0.6667
-  },
-  {
-   "slug": "snapsolutions-platform",
-   "pic": "01",
-   "shows": [
-    "web",
-    "ai"
-   ],
-   "ratio": 0.6948
-  },
-  {
    "slug": "purplebird-brand",
-   "pic": "08",
-   "shows": [
-    "web"
-   ],
-   "ratio": 0.6948
-  },
-  {
-   "slug": "cei-brand",
-   "pic": "08",
-   "shows": [
-    "brand",
-    "web"
-   ],
-   "ratio": 0.5625
-  },
-  {
-   "slug": "adroit-templates",
-   "pic": "04",
-   "shows": [
-    "brand"
-   ],
-   "ratio": 0.75
-  },
-  {
-   "slug": "ohw-brand",
-   "pic": "03",
-   "shows": [
-    "brand"
-   ],
-   "ratio": 0.7063
-  },
-  {
-   "slug": "ipas-booklet",
-   "pic": "01",
-   "shows": [
-    "brand"
-   ],
-   "ratio": 1.4035
-  },
-  {
-   "slug": "ohw-dashboard",
-   "pic": "08",
-   "shows": [
-    "data"
-   ],
-   "ratio": 0.8
-  },
-  {
-   "slug": "kebabco-brand",
-   "pic": "13",
-   "shows": [
-    "brand"
-   ],
-   "ratio": 0.5
-  },
-  {
-   "slug": "zaytoun-brand",
-   "pic": "08",
-   "shows": [
-    "brand"
-   ],
-   "ratio": 0.75
-  },
-  {
-   "slug": "snapsolutions-platform",
-   "pic": "03",
-   "shows": [
-    "brand"
-   ],
-   "ratio": 0.75
-  },
-  {
-   "slug": "purplebird-brand",
-   "pic": "10",
-   "shows": [
-    "web"
-   ],
-   "ratio": 0.6948
-  },
-  {
-   "slug": "cei-brand",
-   "pic": "01",
-   "shows": [
-    "brand"
-   ],
-   "ratio": 0.6719
-  },
-  {
-   "slug": "ipas-booklet",
-   "pic": "06",
-   "shows": [
-    "brand",
-    "data"
-   ],
-   "ratio": 0.75
-  },
-  {
-   "slug": "ohw-dashboard",
-   "pic": "05",
-   "shows": [
-    "data"
-   ],
-   "ratio": 0.6667
-  },
-  {
-   "slug": "kebabco-brand",
-   "pic": "03",
+   "pic": "12",
    "shows": [
     "brand"
    ],
@@ -234,15 +257,7 @@
   },
   {
    "slug": "snapsolutions-platform",
-   "pic": "06",
-   "shows": [
-    "brand"
-   ],
-   "ratio": 0.6885
-  },
-  {
-   "slug": "purplebird-brand",
-   "pic": "02",
+   "pic": "10",
    "shows": [
     "brand"
    ],
@@ -250,31 +265,32 @@
   },
   {
    "slug": "cei-brand",
-   "pic": "07",
+   "pic": "08",
    "shows": [
-    "brand"
+    "brand",
+    "web"
+   ],
+   "ratio": 0.5625
+  },
+  {
+   "slug": "kebabco-brand",
+   "pic": "21",
+   "shows": [
+    "web"
    ],
    "ratio": 0.6948
   },
   {
-   "slug": "kebabco-brand",
-   "pic": "01",
+   "slug": "zaytoun-brand",
+   "pic": "25",
    "shows": [
     "brand"
    ],
-   "ratio": 0.7208
+   "ratio": 0.6667
   },
   {
    "slug": "zaytoun-brand",
-   "pic": "12",
-   "shows": [
-    "brand"
-   ],
-   "ratio": 0.75
-  },
-  {
-   "slug": "zaytoun-brand",
-   "pic": "19",
+   "pic": "08",
    "shows": [
     "brand"
    ],
@@ -292,6 +308,11 @@
    "what": "A kebab brand built from logo to apron to van.",
    "idea": "The kebab is in the name, and in the letters."
   },
+  "purplebird-brand": {
+   "title": "PurpleBird",
+   "what": "A restaurant accounting brand that stands apart from navy and grey.",
+   "idea": "Purple stands out. The bird sees everything."
+  },
   "zaytoun-brand": {
    "title": "Zaytoun International Market",
    "what": "An Afghan grocery's brand, from olive logo to pistachio pouch.",
@@ -301,11 +322,6 @@
    "title": "SnapSolutions",
    "what": "Consulting services you can browse, compare and book online.",
    "idea": "Make expert services as easy to order as a product."
-  },
-  "purplebird-brand": {
-   "title": "PurpleBird",
-   "what": "A restaurant accounting brand that stands apart from navy and grey.",
-   "idea": "Purple stands out. The bird sees everything."
   },
   "cei-brand": {
    "title": "CEI Impact",

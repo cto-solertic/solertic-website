@@ -50,6 +50,28 @@
     return ((ay * u + by) * u + cy) * u;
   };
 
+  // --- Films on the case studies: load near the screen, play only in view, stop with their button -------------
+  // With reduced motion (or data saving) nothing starts by itself: the picture stays and the button plays the film.
+  for (const film of $$('video[data-film]')) {
+    const button = film.nextElementSibling;
+    let held = matchMedia('(prefers-reduced-motion: reduce)').matches || !!navigator.connection?.saveData, seen = false;
+    const set = () => {
+      button.classList.toggle('is-paused', held);
+      button.setAttribute('aria-label', held ? 'Play the film' : 'Pause the film');
+      if (seen && !held) {
+        if (!film.src) film.src = film.dataset.film;
+        film.play().catch(() => {});
+      } else film.pause();
+    };
+    film.muted = true;
+    film.addEventListener('playing', () => film.classList.add('is-on'));
+    film.addEventListener('error', () => { button.hidden = true; });
+    button.hidden = false;
+    button.addEventListener('click', () => { held = !held; seen = true; set(); });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; set(); }, { threshold: 0.25 }).observe(film.parentElement);
+    set();
+  }
+
   // --- Contact form: compose the brief as an email (works with or without motion) ----
   const form = $('[data-mailto]');
   if (form) {

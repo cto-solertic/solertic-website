@@ -12,15 +12,15 @@ from PIL import Image
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 WALL = {
-    'ohw-dashboard': [('04', 'data ai web'), ('07', 'data ai'), ('08', 'data'), ('05', 'data')],
-    'kebabco-brand': [('21', 'web'), ('15', 'brand'), ('13', 'brand'), ('03', 'brand'), ('01', 'brand')],
-    'zaytoun-brand': [('23', 'web'), ('25', 'brand'), ('08', 'brand'), ('24', 'web'), ('12', 'brand'), ('19', 'brand')],
-    'snapsolutions-platform': [('08', 'web ai'), ('01', 'web ai'), ('03', 'brand'), ('06', 'brand')],
-    'purplebird-brand': [('09', 'web'), ('08', 'web'), ('10', 'web'), ('02', 'brand')],
-    'cei-brand': [('06', 'web'), ('08', 'brand web'), ('01', 'brand'), ('07', 'brand')],
-    'adroit-templates': [('07', 'brand'), ('04', 'brand')],
-    'ohw-brand': [('01', 'brand'), ('03', 'brand')],
-    'ipas-booklet': [('02', 'brand data'), ('01', 'brand'), ('06', 'brand data')],
+    'ohw-dashboard': [('09', 'data ai web'), ('12', 'data ai'), ('04', 'data'), ('08', 'data')],
+    'kebabco-brand': [('27', 'brand'), ('33', 'web'), ('29', 'brand'), ('15', 'brand'), ('21', 'web')],
+    'purplebird-brand': [('11', 'web'), ('13', 'brand'), ('14', 'web'), ('12', 'brand')],
+    'zaytoun-brand': [('26', 'brand'), ('23', 'web'), ('29', 'brand'), ('24', 'web'), ('25', 'brand'), ('08', 'brand')],
+    'snapsolutions-platform': [('09', 'web ai'), ('11', 'brand'), ('01', 'web ai'), ('10', 'brand')],
+    'cei-brand': [('10', 'brand'), ('06', 'web'), ('09', 'brand'), ('08', 'brand web')],
+    'adroit-templates': [('10', 'brand'), ('11', 'brand'), ('12', 'brand')],
+    'ohw-brand': [('11', 'brand'), ('10', 'brand'), ('12', 'brand')],
+    'ipas-booklet': [('09', 'brand data'), ('08', 'brand'), ('10', 'brand data')],
 }
 projects = {p['slug']: p for p in json.load(open('source/projects.json'))}
 tiles = []

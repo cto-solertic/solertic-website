@@ -107,6 +107,10 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
 - The header menu is `NAV` in `source/seo.py`. Up to 1160px wide it is the quote button and Menu.
 - Project photos are chosen for the shape of each place, computers and phones apart: `CARDS` in `source/build_reel.py` (write them with `--cards`), `hero` and `LINE_PICKS`
   in `source/build_sides.py`, `TYPES` and `SECTORS` in `source/build_work.py`. Give the part to keep in view. Do not use the nearly empty screen (`ohw-dashboard` `ch03_01`).
+- The nine projects open with pictures made in our own 3D studio (`source/studio`): close-ups, stacks, rows of screens. They show real work only:
+  every surface is the client's own artwork or their live website, never invented. `COVER` and `LEADS_WITH` in `source/build_work.py` say what each page opens and each chapter leads with.
+  An `.mp4` beside a picture of the same name is shown as a film: silent, in view only, with a pause button, and only the picture under reduced motion.
+  Never sharpen or redraw faces.
 - The footer has the address with the copyright under it on the left, and the links in columns (`FOOT_LINKS` in `source/seo.py`), between the menu and the big wordmark, a little nearer the wordmark.
 - The footer fills the whole screen on every page, so at the end there is nothing but navy.
 - Change only the section that was asked about; ask before redesigning anything else.

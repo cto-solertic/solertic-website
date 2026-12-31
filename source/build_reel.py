@@ -10,7 +10,7 @@ img/reel/reel.json           the slides in reel order (website screens first), e
                              and height, plus the picture sets for the What we do cards
 
 Run: python3 source/build_reel.py  (on a Mac: it uses sips)
-After changing one project's pictures, on any computer: python3 -B source/build_reel.py --project kebabco-brand
+After changing the pictures of one or more projects, on any computer: python3 -B source/build_reel.py --project kebabco-brand [cei-brand ...]
 """
 import glob, json, os, re, shutil, subprocess, sys
 
@@ -38,20 +38,20 @@ assert sorted(REEL_ORDER) == sorted(ORDER)
 #   web      the reel's first slide, and the Websites card beside "What we do"
 #   svc-*    the other cards beside "What we do", one per service line
 SETS = {
-  'web': [('purplebird-brand', 'ch03_04'), ('kebabco-brand', 'ch04_06'), ('zaytoun-brand', 'ch04_02'),
-          ('cei-brand', 'ch04_01'), ('purplebird-brand', 'ch03_03'), ('purplebird-brand', 'cover')],
+  'web': [('purplebird-brand', 'ch03_05'), ('kebabco-brand', 'ch04_06'), ('zaytoun-brand', 'ch04_02'),
+          ('cei-brand', 'ch04_01'), ('purplebird-brand', 'cover2'), ('snapsolutions-platform', 'cover2')],
 }
 # The cards beside "What we do": three large pictures each, chosen for the shape of their place.
 #   wide   computers: the first is wide, across the top; the two under it are tall, so their subject is tall or stands alone
 #   phone  the first is about square, on the left; the two beside it are small, so each shows one clear thing
 # The last value is the part of the picture to keep in view. No screen that is nearly empty (ohw-dashboard ch03_01).
 CARDS = {
-  'svc-brand': {'wide': [('kebabco-brand', 'cover', '50% 50%'), ('zaytoun-brand', 'ch02_05', '68% 50%'), ('cei-brand', 'ch03_04', '42% 50%')],
-                'phone': [('kebabco-brand', 'cover', '46% 50%'), ('zaytoun-brand', 'ch02_05', '60% 40%'), ('cei-brand', 'ch02_01', '50% 50%')]},
-  'web': {'wide': [('purplebird-brand', 'cover', '50% 40%'), ('zaytoun-brand', 'ch04_03', '58% 50%'), ('cei-brand', 'ch04_02', '42% 50%')],
-          'phone': [('zaytoun-brand', 'ch04_03', '56% 50%'), ('purplebird-brand', 'ch03_04', '50% 20%'), ('kebabco-brand', 'ch04_05', '50% 50%')]},
-  'svc-data': {'wide': [('ohw-dashboard', 'ch03_03', '50% 60%'), ('ohw-dashboard', 'cover', '36% 50%'), ('ipas-booklet', 'ch02_03', '78% 50%')],
-               'phone': [('ohw-dashboard', 'cover', '40% 50%'), ('ohw-dashboard', 'ch03_03', '60% 50%'), ('ipas-booklet', 'ch02_04', '60% 50%')]},
+  'svc-brand': {'wide': [('zaytoun-brand', 'cover2', '50% 55%'), ('kebabco-brand', 'ch01_03', '66% 50%'), ('cei-brand', 'ch01_01', '40% 50%')],
+                'phone': [('kebabco-brand', 'ch01_03', '74% 50%'), ('cei-brand', 'ch01_01', '50% 50%'), ('zaytoun-brand', 'ch03_11', '50% 50%')]},
+  'web': {'wide': [('purplebird-brand', 'ch03_05', '50% 50%'), ('kebabco-brand', 'ch04_11', '50% 50%'), ('zaytoun-brand', 'ch04_03', '58% 50%')],
+          'phone': [('purplebird-brand', 'cover2', '50% 50%'), ('snapsolutions-platform', 'cover2', '50% 50%'), ('kebabco-brand', 'ch04_05', '50% 50%')]},
+  'svc-data': {'wide': [('ohw-dashboard', 'cover2', '50% 50%'), ('ohw-dashboard', 'ch03_05', '55% 50%'), ('ipas-booklet', 'ch02_05', '50% 50%')],
+               'phone': [('ohw-dashboard', 'cover2', '50% 50%'), ('ohw-dashboard', 'ch03_05', '55% 50%'), ('ipas-booklet', 'ch02_05', '50% 50%')]},
   'svc-ai': {'wide': [('kebabco-brand', 'ch04_07', '50% 12%'), ('kebabco-brand', 'ch04_08', '44% 50%'), ('kebabco-brand', 'ch04_09', '62% 50%')],
              'phone': [('kebabco-brand', 'ch04_08', '46% 50%'), ('kebabco-brand', 'ch04_09', '50% 50%'), ('kebabco-brand', 'ch04_07', '56% 50%')]},
 }
@@ -71,11 +71,11 @@ def cards():
     json.dump(slides, open(p, 'w'), separators=(',', ':')); print('cards beside What We Do written')
 
 
-def project(slug):
+def project(slug, slides):
     """One project's copies and its place in reel.json; the other projects stay as they are. Makes only the copies
     that are missing, removes those of deleted pictures, and makes the .webp files beside the full-size pictures."""
     from PIL import Image
-    p = os.path.join(OUT, 'reel.json'); slides = json.load(open(p)); nn = pictures.numbers(slug); pics = []
+    nn = pictures.numbers(slug); pics = []
     for src, n in zip(pictures.files(slug), nn):
         im = Image.open(src).convert('RGB')
         for px, dest in ((im.width, src[:-4] + '.webp'), (1000, src[:-4] + '-1000.webp')):
@@ -88,19 +88,24 @@ def project(slug):
         pics.append(list(Image.open(os.path.join(OUT, slug, 'l', f'{n}.jpg')).size))
     for f in glob.glob(os.path.join(OUT, slug, '**', '*.*'), recursive=True):
         if os.path.splitext(os.path.basename(f))[0] not in nn: os.remove(f)
+    next(x for x in slides if x['slug'] == slug).update(nn=nn, pics=pics); print(slug, len(nn), 'pictures')
+
+
+def projects(slugs):
+    p = os.path.join(OUT, 'reel.json'); slides = json.load(open(p))
+    for slug in slugs: project(slug, slides)
     by = {x['slug']: x for x in slides}
-    by[slug].update(nn=nn, pics=pics)
     for name, picks in SETS.items():
         at = [(s, pictures.keys(s).index(k)) for s, k in picks]
         by[name].update(files=[f'{s}/{pictures.numbers(s)[i]}' for s, i in at], pics=[by[s]['pics'][i] for s, i in at])
-    json.dump(slides, open(p, 'w'), separators=(',', ':')); print(slug, len(nn), 'pictures')
+    json.dump(slides, open(p, 'w'), separators=(',', ':'))
     cards()
 
 
 if '--cards' in sys.argv:
     cards(); sys.exit()
 if '--project' in sys.argv:
-    project(sys.argv[sys.argv.index('--project') + 1]); sys.exit()
+    projects(sys.argv[sys.argv.index('--project') + 1:]); sys.exit()
 
 shutil.rmtree(OUT, ignore_errors=True)
 slides, nn = [], {}

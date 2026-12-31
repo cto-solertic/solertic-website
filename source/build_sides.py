@@ -40,15 +40,15 @@ SHORT = {'Brand and Design': 'Brand', 'Websites and Managed Care': 'Websites', '
 # None = the AI diagram instead of project photos, until there is an AI case (review B5).
 LINE_PICKS = {
   'business': {
-    'Brand and Design': [('zaytoun-brand', 'ch02_02', '50% 45%')],
-    'Websites and Managed Care': [('kebabco-brand', 'ch04_04', '50% 50%')],
-    'Data Systems and Dashboards': [('ohw-dashboard', 'ch03_03', '50% 50%')],
+    'Brand and Design': [('zaytoun-brand', 'ch03_11', '50% 50%')],
+    'Websites and Managed Care': [('kebabco-brand', 'ch04_11', '50% 50%')],
+    'Data Systems and Dashboards': [('ohw-dashboard', 'cover2', '50% 50%')],
     'AI Integration and Automation': [('kebabco-brand', 'ch04_08', '46% 50%')],
   },
   'development': {
-    'Brand and Design': [('ohw-brand', 'cover', '80% 50%')],
-    'Websites and Managed Care': [('snapsolutions-platform', 'cover', '50% 60%')],
-    'Data Systems and Dashboards': [('ohw-dashboard', 'ch03_03', '50% 50%')],
+    'Brand and Design': [('ohw-brand', 'cover2', '50% 50%')],
+    'Websites and Managed Care': [('snapsolutions-platform', 'cover2', '50% 50%')],
+    'Data Systems and Dashboards': [('ohw-dashboard', 'ch03_05', '50% 50%')],
     'AI Integration and Automation': None,
   },
 }
@@ -86,14 +86,14 @@ SIDES = {
     'other': ('development', 'Working in international development?', 'See our development services'),
     # The opening: one wide picture over two tall ones; phones show the first two side by side. Brand, website, data.
     # Review B4: business work only (the OHW dashboard is the one data case so far).
-    'hero': [('purplebird-brand', 'cover', '50% 40%'), ('kebabco-brand', 'ch03_10', '50% 50%'), ('zaytoun-brand', 'ch04_03', '57% 50%')],
+    'hero': [('zaytoun-brand', 'cover2', '50% 58%'), ('purplebird-brand', 'cover2', '50% 50%'), ('kebabco-brand', 'cover2', '86% 50%')],
   },
   'development': {
     'menu': 'International Development',
     'meta_title': 'Design, Web, Data and AI for International Development | Solertic',
     'desc': 'One team for reports, websites, MEAL dashboards and responsible AI, for NGOs, UN agencies and donor-funded projects. Fixed prices in USD.',
     'other': ('business', 'Working with a business or public body?', 'See our business services'),
-    'hero': [('cei-brand', 'ch04_02', '50% 50%'), ('ipas-booklet', 'ch01_01', '50% 40%'), ('snapsolutions-platform', 'ch03_01', '50% 50%')],
+    'hero': [('ohw-dashboard', 'cover2', '50% 50%'), ('ipas-booklet', 'cover2', '50% 60%'), ('cei-brand', 'ch01_01', '40% 50%')],
   },
 }
 
@@ -256,7 +256,7 @@ def page(key):
         <details class="mx-faq"><summary>{E(f['q'])}</summary><p>{E(f['a'])}</p></details>""" for f in c['faq'])
 
     extra = f'\n<link rel="stylesheet" href="{base}css/sides.css">\n<script src="{base}js/extras.js" defer></script>\n<script src="{base}js/sides.js" defer></script>'
-    top = head(base, d['meta_title'], d['desc'], 'img/work/cei-brand/cei-brand_card.jpg', extra)
+    top = head(base, d['meta_title'], d['desc'], 'img/work/cei-brand/cei-brand_card2.jpg', extra)
     top = top.replace(f'<script src="{base}js/page.js" defer>', f'<script src="{base}js/paging.js" defer></script>\n<script src="{base}js/page.js" defer>')
     out = top + header(base, d['menu']) + f"""
 
