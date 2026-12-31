@@ -65,7 +65,12 @@
     };
     film.muted = true;
     film.addEventListener('playing', () => film.classList.add('is-on'));
-    film.addEventListener('error', () => { button.hidden = true; });
+    // Safari needs a server that sends films in parts. If this one does not, fetch the whole film once and play that.
+    film.addEventListener('error', () => {
+      if (film.src.startsWith('blob:')) { button.hidden = true; return; }
+      fetch(film.dataset.film).then(r => r.ok ? r.blob() : Promise.reject()).then(b => { film.src = URL.createObjectURL(new Blob([b], { type: 'video/mp4' })); set(); })
+        .catch(() => { button.hidden = true; });
+    });
     button.hidden = false;
     button.addEventListener('click', () => { held = !held; seen = true; set(); });
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; set(); }, { threshold: 0.25 }).observe(film.parentElement);

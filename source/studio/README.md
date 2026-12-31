@@ -11,7 +11,7 @@ Needs `pip install bpy opencv-python scikit-image scipy pillow`, `ffmpeg` and Pl
 - `shots.py`: one function per picture (set `REPO` to the website folder). `DRAFT=1 python3 shots.py k_boxes` for a quick look, without `DRAFT` for the final one.
 - `scroll.js`: films a live page as it scrolls. `dash.js`: draws the OHW analysis screen sharply, with the same words and numbers, and its bars filling in.
 - `logos_exact.py`: two client marks redrawn cleanly from their artwork.
-- `film.py`: sets a filmed page into a laptop's screen. `motion.py`: films with a moving camera or moving parts.
+- `film.py`: sets a filmed page into a laptop's screen. `motion.py`: films with a moving camera or moving parts. `join.py`: turns their frames into a loop.
 - `export.py <repo>`: writes the pictures and films into `img/work`. Then number new ones in `source/pictures.py` and run the builds (see the main README).
 
 Do not run the sharpening model on faces: it redraws them.
