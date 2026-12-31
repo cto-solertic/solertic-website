@@ -246,10 +246,7 @@ CLOSING = """  <section class="mx-contact" id="contact" data-tone="blue" data-pi
         <li><a href="{b}quote?for=business">Business or Public Agency <span class="mx-contact__arrow" aria-hidden="true">→</span></a></li>
         <li><a href="{b}quote?for=development">Development Organization <span class="mx-contact__arrow" aria-hidden="true">→</span></a></li>
       </ul>
-      <div class="mx-contact__or">
-        <img src="{b}img/team/anosha-nazari-face.webp" width="144" height="144" alt="" loading="lazy" decoding="async"><img src="{b}img/team/sami-nazari-face.webp" width="144" height="144" alt="" loading="lazy" decoding="async">
-        <p>Prefer to talk first? <a href="{b}talk">Talk to Solertic</a><small>Anosha Nazari, CEO, or Sami Nazari, CTO</small></p>
-      </div>
+      <p class="mx-contact__or">Prefer to talk first? <a href="{b}talk">Talk to Solertic</a></p>
     </div>
   </section>
 """

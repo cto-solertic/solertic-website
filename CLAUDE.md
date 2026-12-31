@@ -71,7 +71,7 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
   places. In each, symbols circle something in the middle, and the two must look different: a public building on a square track
   with square frames for one, a turning globe with round ones for the other. The symbols are our own, drawn in fine lines with small details (`ICONS`); no extra line outside the dotted track. They draw themselves in, then keep moving gently
   (`source/build_doors.py`, `js/doors.js`). Pointed at, a half fills with the dot's blue and its words and lines turn white.
-- The closing section shows small portraits of the CEO and the CTO beside Talk to Solertic (`CLOSING` in `source/seo.py`).
+- No portraits beside Talk to Solertic in the closing section (`CLOSING` in `source/seo.py`): removed on request.
 - Why Solertic is four columns side by side on one screen, edge to edge, in our blues from pale to navy, with short text. Sheets that took four scrolls
   were too much. On phones one opens at a time and the next slides up over it (`deck` in `js/mix.js`). Each has a line drawing
   in the style of How We Work (sharp outlines, one weight, small solid marks), in the color of the words, drawn in once (`source/build_why.py`). Keep the drawings of all
