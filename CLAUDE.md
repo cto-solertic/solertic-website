@@ -109,6 +109,7 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
   in `source/build_sides.py`, `TYPES` and `SECTORS` in `source/build_work.py`. Give the part to keep in view. Do not use the nearly empty screen (`ohw-dashboard` `ch03_01`).
 - The nine projects open with pictures made in our own 3D studio (`source/studio`): close-ups, stacks, rows of screens. They show real work only:
   every surface is the client's own artwork or their live website, never invented. `COVER` and `LEADS_WITH` in `source/build_work.py` say what each page opens and each chapter leads with.
+  Films come first: a project that has them opens with them (`OPENS_WITH`), full width, or side by side when there are two.
   An `.mp4` beside a picture of the same name is shown as a film: silent, in view only, with a pause button, and only the picture under reduced motion.
   Never sharpen or redraw faces.
 - The footer has the address with the copyright under it on the left, and the links in columns (`FOOT_LINKS` in `source/seo.py`), between the menu and the big wordmark, a little nearer the wordmark.

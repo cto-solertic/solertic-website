@@ -56,18 +56,21 @@ COVER = 'cover2'
 # The pictures each chapter leads with, in order: the first is the large one. The chapter's others follow. A picture with
 # a film beside it (<picture>.mp4, made with source/studio) is shown as that film.
 LEADS_WITH = {
-    'ohw-dashboard': {1: ['ch01_01'], 3: ['ch03_04', 'ch03_05'], 4: ['cover']},
-    'kebabco-brand': {1: ['ch01_02', 'ch01_03'], 2: ['ch02_05'], 3: ['cover', 'ch03_13'], 4: ['ch04_10', 'ch04_11']},
-    'zaytoun-brand': {1: ['ch01_08'], 2: ['cover'], 3: ['ch03_10', 'ch03_11'], 4: ['ch04_04']},
-    'snapsolutions-platform': {1: ['ch01_01'], 2: ['ch02_01', 'cover'], 4: ['ch04_07']},
-    'purplebird-brand': {1: ['ch01_02'], 2: ['ch02_04'], 3: ['ch03_06', 'ch03_05', 'cover']},
-    'cei-brand': {1: ['ch01_02'], 3: ['cover'], 4: ['ch04_03']},
+    'ohw-dashboard': {1: ['ch01_01'], 3: ['cover2', 'ch03_05'], 4: ['cover']},
+    'kebabco-brand': {1: ['ch01_02', 'ch01_03'], 2: ['ch02_05'], 3: ['cover2', 'cover', 'ch03_13'], 4: ['ch04_11']},
+    'zaytoun-brand': {1: ['ch01_08'], 2: ['cover'], 3: ['cover2', 'ch03_11'], 4: ['ch04_02']},
+    'snapsolutions-platform': {1: ['ch01_01'], 2: ['cover2', 'cover'], 4: ['ch04_07']},
+    'purplebird-brand': {1: ['ch01_02'], 2: ['ch02_04'], 3: ['cover2', 'ch03_05', 'cover']},
+    'cei-brand': {1: ['ch01_01'], 3: ['cover2', 'cover']},
     'adroit-templates': {3: ['ch03_04', 'cover'], 4: ['ch04_02']},
     'ohw-brand': {1: ['ch01_02'], 4: ['ch04_06', 'cover']},
     'ipas-booklet': {1: ['ch01_01', 'cover'], 2: ['ch02_05'], 3: ['ch03_02']},
 }
-# Pictures used on other pages only, because the project's page has a film of the same thing.
-ELSEWHERE = {('cei-brand', 'ch01_01')}
+# A project with films opens with them, in place of COVER (which then leads a chapter above): one full width, two side by side.
+OPENS_WITH = {
+    'ohw-dashboard': ['ch03_04'], 'kebabco-brand': ['ch04_10'], 'zaytoun-brand': ['ch03_10', 'ch04_04'],
+    'snapsolutions-platform': ['ch02_01'], 'purplebird-brand': ['ch03_06'], 'cei-brand': ['ch01_02', 'ch04_03'],
+}
 # Review W1: case-study titles as "Client: Work Type | Solertic".
 CASE_TITLE = {
     'ipas-booklet': 'Ipas Ethiopia: Research Booklet', 'cei-brand': 'CEI Impact: Brand and Website',
@@ -217,9 +220,9 @@ def img(base, slug, key, cls='', sizes='100vw', eager=False):
     return f'<img src="{base}{webp}"{srcset} alt="{E(alt)}" width="{w}" height="{h}" loading="{load}"{prio} decoding="async"{(' class="' + cls + '"') if cls else ""}>', w, h
 
 # ---------------------------------------------------------------------------------- case pages
-def show(base, slug, key, sizes='100vw'):
+def show(base, slug, key, sizes='100vw', eager=False):
     """A picture, or the film beside it: silent, in a loop, playing only while in view, with a pause button (js/page.js)."""
-    tag, w, h = img(base, slug, key, sizes=sizes)
+    tag, w, h = img(base, slug, key, sizes=sizes, eager=eager)
     film = f'img/work/{slug}/{slug}_{key}.mp4'
     if not os.path.exists(os.path.join(ROOT, film)): return tag, w, h
     return (f'{tag}<video data-film="{base}{film}" width="{w}" height="{h}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>'
@@ -261,11 +264,14 @@ def case_page(p, nxt):
     base = '../'
     slug = p['slug']
     keys = [os.path.splitext(f)[0].split('_', 1)[1] for f in sorted(os.listdir(os.path.join(ROOT, 'img/work', slug))) if f.endswith('.jpg')]
-    hero, _, _ = img(base, slug, COVER, sizes='100vw', eager=True)
+    opens = OPENS_WITH.get(slug, [COVER])
+    kind, sizes = ('cs-fig--hero', '100vw') if len(opens) == 1 else ('', '(max-width: 760px) 100vw, 50vw')
+    hero = ''.join(f'<figure class="cs-fig {kind}" data-reveal>{show(base, slug, k, sizes=sizes, eager=True)[0]}</figure>' for k in opens)
+    if len(opens) > 1: hero = f'<div class="cs-pair">{hero}</div>'
     chapters = []
     for c in p['chapters']:
         lead = LEADS_WITH.get(slug, {}).get(c['n'], [])
-        ck = lead + [k for k in keys if k.startswith(f"ch0{c['n']}_") and k not in lead and (slug, k) not in ELSEWHERE]
+        ck = lead + [k for k in keys if k.startswith(f"ch0{c['n']}_") and k not in lead and k not in opens]
         media = chapter_media(base, slug, ck)
         chapters.append(f'''
       <article class="cs-chapter" aria-labelledby="ch{c['n']}-title">
@@ -295,7 +301,7 @@ def case_page(p, nxt):
   </section>
 
   <section class="cs-cover" data-tone="light" aria-label="Cover">
-    <div class="ed-wrap"><figure class="cs-fig cs-fig--hero" data-reveal>{hero}</figure></div>
+    <div class="ed-wrap">{hero}</div>
   </section>
 
   <section class="ed-section cs-facts-sec" data-tone="light" aria-labelledby="facts-title">

@@ -117,6 +117,9 @@ html.pg-work { scroll-padding-top: 0; }
    ========================================================================== */
 .cs-title { max-width: 16ch; }
 .cs-cover { padding-bottom: var(--ed-section); }
+.cs-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
+.cs-pair .cs-fig { aspect-ratio: 4 / 3; }
+@media (max-width: 760px) { .cs-pair { grid-template-columns: 1fr; } }
 
 /* Pictures: open from the middle as they come up (js: data-reveal). */
 .cs-fig { margin: 0; overflow: hidden; border-radius: 4px; background: var(--tint); }
