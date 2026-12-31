@@ -2,7 +2,7 @@
  "business": {
   "hero": {
    "headline": "Your brand, website, data and AI. Built by one team for businesses and government.",
-   "supporting_text": "For small and mid-sized businesses and non-profits, municipalities and public agencies in Canada and the United States. Clear scope and fixed prices in CAD and USD, before tax.",
+   "supporting_text": "For small and mid-sized businesses and non-profits, municipalities and public agencies in Canada and the United States. Prices in CAD and USD, before tax. We agree the scope, price and dates in writing before we start.",
    "buttons": "Get an instant quote | View packages"
   },
   "who": [
@@ -110,7 +110,7 @@
        "Website"
       ],
       "one_line": "Look established from day one with a complete identity for a new business, program or name. CAD 2,720 / USD 1,920, 3 weeks.",
-      "description": "For new businesses, new programs and organizations changing their name. One team designs your logo, colors, type and first templates and documents them in a brand guide, so you look consistent from day one. Scope and price are fixed before we start.",
+      "description": "For new businesses, new programs and organizations changing their name. One team designs your logo, colors, type and first templates and documents them in a brand guide, so you look consistent from day one.",
       "timeline": "3 weeks.",
       "price": "CAD 2,720 / USD 1,920, before tax.",
       "good_next_steps": "Refresh and Templates; Starter Website + Care.",
@@ -130,7 +130,7 @@
        "Printing"
       ],
       "one_line": "Your brand, sharpened and built into ten templates your staff use every day. CAD 3,120 / USD 2,200, 3 weeks.",
-      "description": "For brands that look dated or inconsistent. We refine what people already recognize, check color contrast and build ten templates, from letterhead to slides, plus a short guide to using them. Your staff stop starting from scratch, and everything they send looks on-brand. Scope and price are fixed before we start.",
+      "description": "For brands that look dated or inconsistent. We refine what people already recognize, check color contrast and build ten templates, from letterhead to slides, plus a short guide to using them. Your staff stop starting from scratch, and everything they send looks on-brand.",
       "timeline": "3 weeks.",
       "price": "CAD 3,120 / USD 2,200, before tax.",
       "good_next_steps": "Design Hours plan; Reports and Accessible Documents.",
@@ -230,7 +230,7 @@
        "Paid plugins"
       ],
       "one_line": "A clear website your staff can update, with 3 months of care included. CAD 3,920 / USD 2,760, 4 weeks.",
-      "description": "For small businesses, non-profits and small public sector organizations with no website, or one nobody can update. We build on a tested template, load your content, train your team and look after the site for three months. Scope and price are fixed before we start.",
+      "description": "For small businesses, non-profits and small public sector organizations with no website, or one nobody can update. We build on a tested template, load your content, train your team and look after the site for three months.",
       "timeline": "4 weeks.",
       "price": "CAD 3,920 / USD 2,760, before tax.",
       "good_next_steps": "Website Care: Essential; Online Stores; Accessibility Check and Fix.",
@@ -345,7 +345,7 @@
        "Software licenses"
       ],
       "one_line": "Your key numbers on one screen, updated automatically. CAD 3,920 / USD 2,760, 3 weeks.",
-      "description": "For owner-led firms, non-profits and departments that decide from old spreadsheets. We clean your data, build one dashboard with up to eight measures and train your team to use it. Scope and price are fixed before we start.",
+      "description": "For owner-led firms, non-profits and departments that decide from old spreadsheets. We clean your data, build one dashboard with up to eight measures and train your team to use it.",
       "timeline": "3 weeks.",
       "price": "CAD 3,920 / USD 2,760, before tax.",
       "good_next_steps": "Dashboard Care; Automated Reporting; a second dashboard.",
@@ -365,7 +365,7 @@
        "Licenses"
       ],
       "one_line": "Your monthly report, built and sent automatically. CAD 2,880 / USD 2,000, 3 weeks.",
-      "description": "For finance, operations and department leads who rebuild the same report by hand. We automate one recurring report from up to two sources, schedule its delivery and add alerts if anything fails. Scope and price are fixed before we start.",
+      "description": "For finance, operations and department leads who rebuild the same report by hand. We automate one recurring report from up to two sources, schedule its delivery and add alerts if anything fails.",
       "timeline": "3 weeks.",
       "price": "CAD 2,880 / USD 2,000, before tax.",
       "good_next_steps": "Dashboard Starter; Dashboard Care.",
@@ -457,7 +457,7 @@
        "Phone voice agents"
       ],
       "one_line": "An assistant that answers visitors from your own content after hours and hands off to your team. CAD 1,520 / USD 1,080 plus platform fees, 2 weeks.",
-      "description": "For service businesses, clinics, non-profits and municipal service desks whose inquiries go unanswered after hours. Unlike an off-the-shelf chatbot, it is set up on your own content, tested against 30 questions before launch and given clear rules for handing off to a person. Scope and price are fixed before we start.",
+      "description": "For service businesses, clinics, non-profits and municipal service desks whose inquiries go unanswered after hours. Unlike an off-the-shelf chatbot, it is set up on your own content, tested against 30 questions before launch and given clear rules for handing off to a person.",
       "timeline": "2 weeks.",
       "price": "CAD 1,520 / USD 1,080 plus platform fees, before tax.",
       "good_next_steps": "AI Assistant Care; Workflow Automation.",
@@ -478,7 +478,7 @@
        "Legal review of the policy"
       ],
       "one_line": "A trained team, a written AI policy and prompts for ten real tasks. CAD 3,120 / USD 2,200, 3 weeks.",
-      "description": "For teams of 5 to 15 people who want AI to save time without adding risk. Your team gets hands-on training, a written AI use policy, an approved-tools list and prompts for ten of its real tasks, followed by a check-in call after 30 days to make the habits stick. Scope and price are fixed before we start.",
+      "description": "For teams of 5 to 15 people who want AI to save time without adding risk. Your team gets hands-on training, a written AI use policy, an approved-tools list and prompts for ten of its real tasks, followed by a check-in call after 30 days to make the habits stick.",
       "timeline": "3 weeks.",
       "price": "CAD 3,120 / USD 2,200, before tax.",
       "good_next_steps": "Workflow Automation; AI Front Desk; AI Training for Teams as a refresher.",
@@ -583,7 +583,7 @@
   "faq": [
    {
     "q": "Are prices final?",
-    "a": "Prices are starting prices before tax. You get a fixed written quote before work starts."
+    "a": "Packages have a fixed price for the listed scope. Services marked “From” start at the price shown, and we confirm the final price in writing before work starts. All prices are before tax."
    },
    {
     "q": "Do you add tax?",
@@ -760,7 +760,7 @@
  "development": {
   "hero": {
    "headline": "Your reports, website, data and AI. Built by one team for development and humanitarian work.",
-   "supporting_text": "For UN agencies, international and local NGOs, foundations and donor-funded projects. Small fixed scopes, proven work and a full handover. Prices in USD, before tax.",
+   "supporting_text": "For UN agencies, international and local NGOs, foundations and donor-funded projects. Small fixed scopes, proven work and a full handover. Prices in USD, before tax. We agree the scope, price and dates in writing before we start.",
    "buttons": "Get an instant quote | View packages"
   },
   "who": [
@@ -871,7 +871,7 @@
        "Printing"
       ],
       "one_line": "Your final text, designed, accessible and ready to publish. USD 2,800, 10 working days.",
-      "description": "For NGOs, UN project teams and foundations with a report due. We lay out up to 32 pages, redraw up to ten charts and deliver both a print PDF and an accessible PDF. Scope and price are fixed before we start.",
+      "description": "For NGOs, UN project teams and foundations with a report due. We lay out up to 32 pages, redraw up to ten charts and deliver both a print PDF and an accessible PDF.",
       "timeline": "10 working days.",
       "price": "USD 2,800, before tax.",
       "good_next_steps": "Multilingual Layout; Infographics and Factsheets; Visibility Kit.",
@@ -987,7 +987,7 @@
        "Custom databases"
       ],
       "one_line": "A credible, lightweight project website, live in 30 days. USD 3,600, 30 days.",
-      "description": "For projects and local NGOs with no website, or only a page on a partner's site. We build up to eight pages in two languages on a tested, lightweight template, add a donor visibility block, train your team and look after the site for three months. Scope and price are fixed before we start.",
+      "description": "For projects and local NGOs with no website, or only a page on a partner's site. We build up to eight pages in two languages on a tested, lightweight template, add a donor visibility block, train your team and look after the site for three months.",
       "timeline": "30 days.",
       "price": "USD 3,600, before tax.",
       "good_next_steps": "Managed Hosting and Care; Resource Portal.",
@@ -1009,7 +1009,7 @@
        "Single sign-on"
       ],
       "one_line": "A searchable library for your reports, tools and guidance. USD 7,200, 8 weeks.",
-      "description": "For networks, clusters and programs with many publications. We build a searchable library with tags and filters, load up to 200 documents in two languages and train your editors to add more. Scope and price are fixed before we start.",
+      "description": "For networks, clusters and programs with many publications. We build a searchable library with tags and filters, load up to 200 documents in two languages and train your editors to add more.",
       "timeline": "8 weeks.",
       "price": "USD 7,200, before tax.",
       "good_next_steps": "Knowledge Assistant Pilot; Managed Hosting and Care.",
@@ -1103,7 +1103,7 @@
        "Licenses"
       ],
       "one_line": "Your indicators on one screen, ready for managers and donors. USD 3,200, 15 working days.",
-      "description": "For projects with indicator data in Excel or KoboToolbox that reaches managers late. We clean one dataset, build one dashboard with up to ten indicators, train your team and hand over the files and admin rights. Scope and price are fixed before we start.",
+      "description": "For projects with indicator data in Excel or KoboToolbox that reaches managers late. We clean one dataset, build one dashboard with up to ten indicators, train your team and hand over the files and admin rights.",
       "timeline": "15 working days.",
       "price": "USD 3,200, before tax.",
       "good_next_steps": "Dashboard Training and Handover; Data System Setup; Dashboard Care.",
@@ -1125,7 +1125,7 @@
        "Server hosting"
       ],
       "one_line": "Digital forms and a clean data flow, owned by your organization. USD 6,400, 6 weeks.",
-      "description": "For projects starting data collection on paper or ad hoc forms. We build up to five forms in KoboToolbox or ODK under your account, add validation rules and a flow to a dashboard, and train your enumerator leads. Scope and price are fixed before we start.",
+      "description": "For projects starting data collection on paper or ad hoc forms. We build up to five forms in KoboToolbox or ODK under your account, add validation rules and a flow to a dashboard, and train your enumerator leads.",
       "timeline": "6 weeks.",
       "price": "USD 6,400, before tax.",
       "good_next_steps": "Dashboard in 15 Days; Dashboard Care.",
@@ -1217,7 +1217,7 @@
        "Custom software"
       ],
       "one_line": "A practical AI policy and staff trained to apply it. USD 2,400, 3 weeks.",
-      "description": "For NGOs and project offices where staff already use AI without written rules. We turn that hidden risk into a managed one: an AI use policy with a risk register and an approved-tools list, then two remote sessions so staff know how to apply it. Scope and price are fixed before we start.",
+      "description": "For NGOs and project offices where staff already use AI without written rules. We turn that hidden risk into a managed one: an AI use policy with a risk register and an approved-tools list, then two remote sessions so staff know how to apply it.",
       "timeline": "3 weeks.",
       "price": "USD 2,400, before tax.",
       "good_next_steps": "AI Training for Program Teams; Knowledge Assistant Pilot.",
@@ -1238,7 +1238,7 @@
        "More than 2 languages"
       ],
       "one_line": "Ask your own guidance and reports a question and get a sourced answer. USD 5,200, 8 weeks.",
-      "description": "For organizations with a large body of guidance and reports that staff cannot find. We set up an assistant on up to 100 of your documents, test it against 50 questions, report its accuracy and review the pilot with you after 8 weeks, so you decide whether to scale up based on evidence. Scope and price are fixed before we start.",
+      "description": "For organizations with a large body of guidance and reports that staff cannot find. We set up an assistant on up to 100 of your documents, test it against 50 questions, report its accuracy and review the pilot with you after 8 weeks, so you decide whether to scale up based on evidence.",
       "timeline": "8 weeks.",
       "price": "USD 5,200, before tax.",
       "good_next_steps": "Knowledge Assistant Care; Resource Portal.",
@@ -1327,6 +1327,10 @@
    ]
   },
   "faq": [
+   {
+    "q": "Are prices final?",
+    "a": "Packages have a fixed price for the listed scope. Services marked “From” start at the price shown, and we confirm the final price in writing before work starts. All prices are before tax."
+   },
    {
     "q": "What currency are prices in?",
     "a": "USD, before any tax. We confirm tax treatment for your country and organization type in the quote."
