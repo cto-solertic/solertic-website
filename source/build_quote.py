@@ -8,7 +8,6 @@ import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_work import E, ICONS, ROOT, footer, head, header
 import offers
-from quote_art import svg
 
 # The public address of the Microsoft Bookings page (Bookings > Share > Copy link). While it is empty, talk.html offers an email instead.
 BOOKINGS_URL = ''
@@ -43,44 +42,44 @@ def page(title, desc, css, js, cls, body, current=''):
 
 
 # --- The instant quote -------------------------------------------------------------------------
-# What people can say they need, in their words. Each line: the offer (source/offers.py), its drawing (source/quote_art.py),
-# the need, one short line, and the monthly plan worth offering with it. Names, prices, times and contents come from the offer.
+# What people can say they need, in their words. Each line: the offer (source/offers.py), the need, one short line, and
+# the monthly plan worth offering with it. Names, prices, times and contents come from the offer.
 AREAS = [('brand', 'Our Brand', 'Logo, templates, reports', 'What Does Your Brand Need?'), ('web', 'Our Website', 'New sites, stores, accessibility', 'What Do You Need Online?'),
          ('data', 'Our Data', 'Dashboards and automatic reports', 'What Should Your Data Do?'), ('ai', 'AI at Work', 'Assistants, automation, training', 'Where Could AI Help?')]
-CARE = ('care', 'Monthly care or design', '', 'What Should We Look After?')
+CARE = ('care', 'Monthly Care', 'Website, dashboard or everyday design', 'What Should We Look After?')
 SAY = {('development', 'brand'): ('Our Reports and Materials', 'Publications, factsheets, visibility'), ('development', 'web'): ('Our Website', 'Project sites, resource libraries'),
        ('development', 'data'): ('Our Data', 'Field forms, dashboards, charts'), ('development', 'ai'): ('AI at Work', 'Policies, assistants, automation')}
 ASK = {('development', 'brand'): 'What Do You Need Designed?', ('development', 'data'): 'What Does Your Data Need?'}
 NEEDS = {
     'business': {
-        'brand': [('launch-kit', 'brand', 'A new brand', 'Logo, colors, type and your first templates', ''),
-                  ('refresh-and-templates', 'templates', 'A fresher version of our brand', 'A sharper logo and ten templates your staff can use', 'monthly-design'),
-                  ('reports-and-accessible-documents', 'report', 'A report or public document', 'Designed, and checked for accessibility', '')],
-        'web': [('starter-website-plus-care', 'web', 'A new website', 'Up to 6 pages your staff can update themselves', 'website-care'),
-                ('online-stores', 'store', 'An online store', 'Products, payments and shipping, ready for orders', 'website-care'),
-                ('accessibility-check-and-fix', 'access', 'An accessible website', 'We test your site, fix issues and test it again', 'website-care')],
-        'data': [('dashboard-starter', 'data', 'Our key numbers on one screen', 'A dashboard that updates by itself', 'dashboard-and-ai-care'),
-                 ('reporting-autopilot', 'autopilot', 'A report that makes itself', 'Built and sent on schedule', ''),
-                 ('public-dashboards', 'public', 'A dashboard for the public', 'Accessible, and on your own website', 'dashboard-and-ai-care')],
-        'ai': [('ai-front-desk', 'ai', 'Answers for visitors after hours', 'An assistant that knows your own content', 'dashboard-and-ai-care'),
-               ('ai-team-kickstart', 'team', 'A team that uses AI well', 'A workshop, a written policy and ready prompts', ''),
-               ('workflow-automation', 'flow', 'One less repetitive task', 'Automated, tested, with alerts if it stops', '')],
-        'care': [('website-care', 'web', 'Our website', 'Updates, backups and fixes', ''), ('dashboard-and-ai-care', 'data', 'Our dashboard or AI assistant', 'Regular checks and changes', ''),
-                 ('monthly-design', 'templates', 'Our everyday design', 'Social graphics, documents and more', '')]},
+        'brand': [('launch-kit', 'A new brand', 'Logo, colors, type and your first templates', ''),
+                  ('refresh-and-templates', 'A fresher version of our brand', 'A sharper logo and ten templates your staff can use', 'monthly-design'),
+                  ('reports-and-accessible-documents', 'A report or public document', 'Designed, and checked for accessibility', '')],
+        'web': [('starter-website-plus-care', 'A new website', 'Up to 6 pages your staff can update themselves', 'website-care'),
+                ('online-stores', 'An online store', 'Products, payments and shipping, ready for orders', 'website-care'),
+                ('accessibility-check-and-fix', 'An accessible website', 'We test your site, fix issues and test it again', 'website-care')],
+        'data': [('dashboard-starter', 'Our key numbers on one screen', 'A dashboard that updates by itself', 'dashboard-and-ai-care'),
+                 ('reporting-autopilot', 'A report that makes itself', 'Built and sent on schedule', ''),
+                 ('public-dashboards', 'A dashboard for the public', 'Accessible, and on your own website', 'dashboard-and-ai-care')],
+        'ai': [('ai-front-desk', 'Answers for visitors after hours', 'An assistant that knows your own content', 'dashboard-and-ai-care'),
+               ('ai-team-kickstart', 'A team that uses AI well', 'A workshop, a written policy and ready prompts', ''),
+               ('workflow-automation', 'One less repetitive task', 'Automated, tested, with alerts if it stops', '')],
+        'care': [('website-care', 'Our website', 'Updates, backups and fixes', ''), ('dashboard-and-ai-care', 'Our dashboard or AI assistant', 'Regular checks and changes', ''),
+                 ('monthly-design', 'Our everyday design', 'Social graphics, documents and more', '')]},
     'development': {
-        'brand': [('report-design-sprint', 'report', 'A report, designed', 'Up to 32 pages, for print and accessible PDF', ''),
-                  ('visibility-kit', 'templates', 'Materials that follow donor rules', 'Logo lockups, banner, slides and a short guide', ''),
-                  ('infographics-and-factsheets', 'infographic', 'An infographic or factsheet', 'One result on one clear page', '')],
-        'web': [('project-website-in-30-days', 'web', 'A project website', 'Up to 8 pages in two languages', 'hosting-and-care'),
-                ('multilingual-low-bandwidth-sites', 'multi', 'A site for slow connections', 'Light pages in up to three languages', 'hosting-and-care'),
-                ('resource-portal', 'portal', 'A library of our publications', 'Searchable, with up to 200 documents loaded', 'hosting-and-care')],
-        'data': [('dashboard-in-15-days', 'data', 'Our indicators on one screen', 'A dashboard for managers and donors', 'dashboard-and-assistant-care'),
-                 ('data-system-setup', 'system', 'Digital data collection', 'KoboToolbox or ODK forms that feed a dashboard', 'dashboard-and-assistant-care'),
-                 ('data-visualization-for-reports', 'viz', 'Charts and maps for a report', 'Up to ten, in your style', '')],
-        'ai': [('responsible-ai-starter', 'policy', 'Clear rules for using AI', 'A policy, a risk register and staff sessions', ''),
-               ('knowledge-assistant-pilot', 'know', 'Answers from our own documents', 'An assistant that shows its sources', 'dashboard-and-assistant-care'),
-               ('reporting-automation', 'draft', 'Routine reports, drafted for us', 'From your data, approved by a person', '')],
-        'care': [('hosting-and-care', 'web', 'Our website', 'Hosting, updates and backups', ''), ('dashboard-and-assistant-care', 'data', 'Our dashboard or assistant', 'Regular checks and changes', '')]},
+        'brand': [('report-design-sprint', 'A report, designed', 'Up to 32 pages, for print and accessible PDF', ''),
+                  ('visibility-kit', 'Materials that follow donor rules', 'Logo lockups, banner, slides and a short guide', ''),
+                  ('infographics-and-factsheets', 'An infographic or factsheet', 'One result on one clear page', '')],
+        'web': [('project-website-in-30-days', 'A project website', 'Up to 8 pages in two languages', 'hosting-and-care'),
+                ('multilingual-low-bandwidth-sites', 'A site for slow connections', 'Light pages in up to three languages', 'hosting-and-care'),
+                ('resource-portal', 'A library of our publications', 'Searchable, with up to 200 documents loaded', 'hosting-and-care')],
+        'data': [('dashboard-in-15-days', 'Our indicators on one screen', 'A dashboard for managers and donors', 'dashboard-and-assistant-care'),
+                 ('data-system-setup', 'Digital data collection', 'KoboToolbox or ODK forms that feed a dashboard', 'dashboard-and-assistant-care'),
+                 ('data-visualization-for-reports', 'Charts and maps for a report', 'Up to ten, in your style', '')],
+        'ai': [('responsible-ai-starter', 'Clear rules for using AI', 'A policy, a risk register and staff sessions', ''),
+               ('knowledge-assistant-pilot', 'Answers from our own documents', 'An assistant that shows its sources', 'dashboard-and-assistant-care'),
+               ('reporting-automation', 'Routine reports, drafted for us', 'From your data, approved by a person', '')],
+        'care': [('hosting-and-care', 'Our website', 'Hosting, updates and backups', ''), ('dashboard-and-assistant-care', 'Our dashboard or assistant', 'Regular checks and changes', '')]},
 }
 # The one lighter version of an offer that can take its place in the quote.
 LIGHTER = {'launch-kit': 'Logo and Brand Identity', 'refresh-and-templates': 'Brand Refresh and Templates', 'starter-website-plus-care': 'Website Design and Build', 'accessibility-check-and-fix': 'Accessibility Audit and Fixes',
@@ -98,15 +97,15 @@ def quote_items():
         missing = (set(full) | {s for s, m in plans.items() if 'a month' in m['price']}) ^ set(used)
         assert not missing, f'{k}: the quote and source/offers.py do not have the same offers: {missing}'
         for area, needs in NEEDS[k].items():
-            for sid, art, _, _, care in needs:
+            for sid, _, _, care in needs:
                 if area == 'care':
                     m = plans[sid]
-                    items[f'{k}:{sid}'] = dict(area=area, art=art, name=m['name'], time='', has=m['lead'], month=True, **price(m['price']))
+                    items[f'{k}:{sid}'] = dict(area=area, name=m['name'], time='', has=m['lead'], month=True, **price(m['price']))
                     for show, _, _, name in m['rows']: alias[f'{k}:{slug(name)}'] = [f'{k}:{sid}', 0]
                     continue
                 x, opts = full[sid]
                 has = x.get('included') or x['get']
-                it = dict(area=area, art=art, name=x['name'], time=x['timeline'].rstrip('.'), has=', '.join([has[0]] + [h if re.match(r'[A-Z]{2}|[A-Z][a-z]+[A-Z]|Shopify|Website Care', h) else h[0].lower() + h[1:] for h in has[1:]]) + '.', month=False, care=care, **price(x['price']))
+                it = dict(area=area, name=x['name'], time=x['timeline'].rstrip('.'), has=', '.join([has[0]] + [h if re.match(r'[A-Z]{2}|[A-Z][a-z]+[A-Z]|Shopify|Website Care', h) else h[0].lower() + h[1:] for h in has[1:]]) + '.', month=False, care=care, **price(x['price']))
                 it['after'] = any('3 months of' in h for h in has)
                 for o, say in opts:
                     light = o['name'] == LIGHTER.get(sid)
@@ -118,86 +117,69 @@ def quote_items():
 
 def quote_page():
     items, alias = quote_items()
-    tick = '<svg class="qt-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>'
-    tile = lambda kind, name, value, art, big, small='', cls='': f"""
-            <label class="qt-tile {cls}" data-art="{art}"><input type="{kind}" name="{name}" value="{E(value)}"><span class="qt-tile__words"><b>{E(big)}</b>{f'<small>{E(small)}</small>' if small else ''}</span>{svg(art) if art else ''}{tick if kind == 'checkbox' else ''}</label>"""
-    who = ''.join(tile('radio', 'for', k, k, n, s) for k, (n, s) in SIDES.items())
-    steps, asks = '', {}
+    tick = '<svg class="qt-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19.5 7"/></svg>'
+    def choice(kind, name, value, big, small=''):
+        return f"""
+            <label class="qt-row"><input type="{kind}" name="{name}" value="{E(value)}"><span><b>{E(big)}</b>{f'<small>{E(small)}</small>' if small else ''}</span><i>{tick if kind == 'checkbox' else '<span aria-hidden="true">→</span>'}</i></label>"""
+    def step(sid, title, say, body, hidden=True):
+        return f"""
+        <fieldset class="qt-step" data-step="{sid}" data-title="{E(title)}" data-say="{E(say)}"{' hidden' if hidden else ''}><legend class="qt-hide">{E(title)}</legend>{body}
+        </fieldset>"""
+    rows = lambda x: f"""
+          <div class="qt-rows">{x}
+          </div>"""
+    steps = step('for', 'Your Price in About a Minute', 'Who is it for? No email needed to see the price.', rows(''.join(choice('radio', 'for', k, n, t) for k, (n, t) in SIDES.items())), False)
     for k in SIDES:
-        areas = [(a, *SAY.get((k, a), (n, s))) for a, n, s, _ in AREAS]
-        steps += f"""
-        <fieldset class="qt-step" data-step="{k}:what" hidden><legend class="qt-legend">What are you working on?</legend>
-          <div class="qt-tiles qt-tiles--four">{''.join(tile('checkbox', f'area-{k}', a, {'brand': 'report' if k == 'development' else 'brand'}.get(a, a), n, s) for a, n, s in areas)}{tile('checkbox', f'area-{k}', 'care', 'care', CARE[1], cls='qt-tile--slim')}{tile('checkbox', f'area-{k}', 'help', 'help', 'Not sure yet', cls='qt-tile--slim')}
-          </div>
-        </fieldset>"""
+        areas = [(a, *SAY.get((k, a), (n, t))) for a, n, t, _ in AREAS] + [CARE[:3]]
+        if k == 'development': areas[-1] = (areas[-1][0], areas[-1][1], 'Website hosting, dashboard or assistant')
+        steps += step(f'{k}:what', 'What Do You Need Help With?', 'Pick one or more.', rows(''.join(choice('checkbox', f'area-{k}', *a) for a in areas)) + """
+          <button type="button" class="qt-link qt-unsure">Not sure yet? Let us suggest something</button>""")
         for a, _, _, ask in AREAS + [CARE]:
-            ask = asks[f'{k}:{a}'] = ASK.get((k, a), ask)
-            steps += f"""
-        <fieldset class="qt-step" data-step="{k}:{a}" hidden><legend class="qt-legend">{E(ask)}</legend>
-          <div class="qt-tiles qt-tiles--rows">{''.join(tile('radio', f'item-{k}-{a}', f'{k}:{sid}', art, need, say) for sid, art, need, say, _ in NEEDS[k][a])}
-          </div>
-        </fieldset>"""
-    when = ''.join(tile('radio', 'when', w, art, w) for w, art in zip(WHEN, ('now', 'soon', 'later')))
-    arts = {a: svg(a) for a in ['business', 'development', 'care', 'help', *{i['art'] for i in items.values()}, 'ai']}
+            steps += step(f'{k}:{a}', ASK.get((k, a), ask), 'Pick the closest one.', rows(''.join(choice('radio', f'item-{k}-{a}', f'{k}:{sid}', need, say) for sid, need, say, _ in NEEDS[k][a])))
+    steps += step('when', 'When Do You Need It?', 'Last question.', rows(''.join(choice('radio', 'when', w, w) for w in WHEN)))
     body = f"""  <section class="qt" data-tone="light" aria-labelledby="qt-title">
-    <div class="qt-side">
-      <div class="qt-fill" aria-hidden="true"></div>
-      <div class="qt-bar" role="progressbar" aria-label="Your quote" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><b></b></div>
+    <form class="qt-sheet" action="/api/quote" method="post" novalidate data-mailto="hello@solertic.com">
+      <div class="qt-bar" role="progressbar" aria-label="Your quote" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
       <div class="qt-head">
         <h1 id="qt-title" tabindex="-1">Your Price in About a Minute</h1>
-        <p class="qt-say">A few quick taps. No email needed to see it.</p>
+        <p class="qt-say">Who is it for? No email needed to see the price.</p>
       </div>
-      <div class="qt-board" aria-hidden="true"></div>
-      <div class="qt-sum" hidden>
-        <p class="qt-total"><span class="qt-from"></span><span class="qt-num"></span></p>
-        <p class="qt-month"></p>
-        <div class="qt-cur" role="group" aria-label="Currency"><button type="button" data-cur="cad" aria-pressed="true">CAD</button><button type="button" data-cur="usd" aria-pressed="false">USD</button></div>
-      </div>
-      <p class="qt-live" role="status" aria-live="polite"></p>
-    </div>
-
-    <form class="qt-main" action="/api/quote" method="post" novalidate data-mailto="hello@solertic.com">
       <noscript><p class="qt-no">The instant quote needs JavaScript. You can <a href="contact.html">send us a brief</a> instead, and we reply with a fixed price.</p></noscript>
-      <div class="qt-steps">
-        <fieldset class="qt-step" data-step="for"><legend class="qt-legend">Who is it for?</legend>
-          <div class="qt-tiles qt-tiles--two">{who}
-          </div>
-        </fieldset>{steps}
-        <fieldset class="qt-step" data-step="when" hidden><legend class="qt-legend">When do you need it?</legend>
-          <div class="qt-tiles qt-tiles--rows">{when}
-          </div>
-        </fieldset>
-        <fieldset class="qt-step qt-price" data-step="price" hidden><legend class="qt-legend">Your quote, and where to send it</legend>
-          <ul class="qt-lines" role="list"></ul>
-          <div class="qt-fields">
-            <div class="pg-field"><label for="q-name">Your name</label><input id="q-name" name="name" type="text" autocomplete="name" required></div>
-            <div class="pg-field"><label for="q-email">Work email</label><input id="q-email" name="email" type="email" autocomplete="email" required></div>
-            <button type="button" class="qt-more" aria-expanded="false" aria-controls="q-more">Add your organization or a note</button>
-            <div class="qt-extra" id="q-more" hidden>
-              <div class="pg-field"><label for="q-org">Organization</label><input id="q-org" name="org" type="text" autocomplete="organization"></div>
-              <div class="pg-field"><label for="q-note">Anything we should know?</label><input id="q-note" name="note" type="text" maxlength="1000"></div>
+      <div class="qt-steps">{steps}
+        <fieldset class="qt-step" data-step="price" data-title="Here Is Your Price" data-say="" hidden><legend class="qt-hide">Your price, and where to send the quote</legend>
+          <div class="qt-price">
+            <div class="qt-sum">
+              <p class="qt-total"><span class="qt-from"></span><span class="qt-num"></span></p>
+              <p class="qt-month"></p>
+              <button type="button" class="qt-link qt-cur"></button>
+              <ul class="qt-lines" role="list"></ul>
+            </div>
+            <div class="qt-ask">
+              <h2>Want It in Writing?</h2>
+              <p class="qt-ask__say">We reply with a fixed quote in less than 24 hours.</p>
+              <div class="pg-field"><label for="q-name">Your name</label><input id="q-name" name="name" type="text" autocomplete="name" required></div>
+              <div class="pg-field"><label for="q-email">Work email</label><input id="q-email" name="email" type="email" autocomplete="email" required></div>
+              <button type="button" class="qt-link qt-more" aria-expanded="false" aria-controls="q-more">Add a note</button>
+              <div class="pg-field" id="q-more" hidden><label for="q-note">Anything we should know?</label><input id="q-note" name="note" type="text" maxlength="1000"></div>
+              <div class="qt-hide" aria-hidden="true"><label for="q-website">Leave this empty</label><input id="q-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+              <div class="qt-check" data-turnstile="0x4AAAAAAG06BEKjRWaPKVYo"></div>
+              <button type="button" class="pg-btn qt-send">Send me the quote</button>
+              <p class="qt-error" role="alert"></p>
+              <p class="qt-note"><span>Prices are before tax. </span>Please leave out passwords and confidential details. <a href="privacy.html">Privacy Policy</a></p>
             </div>
           </div>
-          <div class="qt-trap" aria-hidden="true"><label for="q-website">Leave this empty</label><input id="q-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-          <div class="qt-check" data-turnstile="0x4AAAAAAG06BEKjRWaPKVYo"></div>
-          <p class="qt-note">Starting prices, before tax. Please leave out passwords and confidential details. <a href="privacy.html">Privacy Policy</a></p>
         </fieldset>
-        <div class="qt-step qt-done" data-step="done" hidden>
-          <p class="qt-done__text"></p>
-          <ol class="qt-next3" role="list"><li>{tick}<span>Your request, sent</span></li><li><i></i><span>A fixed written quote by email, in less than 24 hours</span></li><li><i></i><span>You say yes, and we start</span></li></ol>
-          <div class="qt-done__acts"><a class="pg-btn" href="talk.html">Talk to Solertic <span aria-hidden="true">→</span></a><a class="sv-link" href="work.html">See our work</a></div>
+        <div class="qt-step" data-step="done" data-title="Thank You" data-say="" hidden>
+          <ol class="qt-after" role="list"><li>{tick}<span>Your request is with us</span></li><li><i></i><span>A fixed written quote by email, in less than 24 hours</span></li><li><i></i><span>You say yes, and we start</span></li></ol>
+          <p class="qt-done"><a class="pg-btn" href="talk.html">Talk to Solertic <span aria-hidden="true">→</span></a><a class="qt-link" href="work.html">See our work</a></p>
         </div>
       </div>
-      <div class="qt-foot" hidden>
-        <button type="button" class="qt-back"><span aria-hidden="true">←</span> <span class="qt-back__word">Back</span></button>
-        <p class="qt-strip" aria-hidden="true"><span class="qt-minis"></span><span class="qt-strip__num"></span></p>
-        <p class="qt-error" role="alert"></p>
-        <button type="button" class="pg-btn qt-next" hidden>Next</button>
-      </div>
+      <div class="qt-foot" hidden><button type="button" class="qt-back"><span aria-hidden="true">←</span> Back</button><button type="button" class="pg-btn qt-next" hidden>Continue</button></div>
+      <p class="qt-hide qt-live" role="status" aria-live="polite"></p>
     </form>
-    <script type="application/json" id="qt-data">{json.dumps({'items': items, 'alias': alias, 'asks': asks, 'arts': arts}, separators=(',', ':')).replace('</', '<' + chr(92) + '/')}</script>
+    <script type="application/json" id="qt-data">{json.dumps({'items': items, 'alias': alias}, separators=(',', ':')).replace('</', '<' + chr(92) + '/')}</script>
   </section>"""
-    return page('Instant Quote | Solertic', 'Pick what you need and see a starting price in about a minute. We confirm it with a fixed written quote.', 'quote.css',
+    return page('Instant Quote | Solertic', 'Answer a few quick questions and see a starting price in about a minute. We confirm it with a fixed written quote.', 'quote.css',
                 '\n<script src="js/quote.js" defer></script>', 'pg-quote', body).replace('\n<script src="js/page.js" defer></script>', '')
 
 
