@@ -4,6 +4,9 @@ import sys;sys.path.insert(0,'/tmp/studio')
 import json,glob,subprocess,numpy as np,cv2
 F={'k-film':dict(frames='/tmp/web/f-kebab',bg='#e7cf9c',body='#8f8f94',rot=20,sunrot=(50,0,52)),
    'p-film':dict(frames='/tmp/web/f-purple',bg='#dccffd',body='#c9cbcf',rot=-20,sunrot=(50,0,-48)),
+   'z-site':dict(frames='/tmp/web/f-zay',bg='#a9c47a',body='#c9cbcf',rot=20,sunrot=(50,0,52)),
+   'c-site':dict(frames='/tmp/web/f-cei',bg='#9fd0e6',body='#c9cbcf',rot=-20,sunrot=(50,0,-48)),
+   's-site':dict(frames='/tmp/web/f-snap',bg='#b9e2c6',body='#8f8f94',rot=18,sunrot=(50,0,52)),
    'd-film':dict(frames='/tmp/art/df',bg='#c9dfe0',body='#c9cbcf',rot=18,sunrot=(50,0,52),ref=-1,hold=45)}
 def fr(n):return sorted(glob.glob(F[n]['frames']+'/*.jpg'))
 def plate(n):
@@ -23,8 +26,9 @@ def cut(n,loop=14):
     for x in(r,w-r):
         for y in(r,h-r):cv2.circle(m,(x,y),r-2,255,-1,cv2.LINE_AA)
     mk=warp(m)[...,None]/255;first=warp(cv2.imread(fs[c.get('ref',0)]))
+    ring=cv2.dilate(mk,np.ones((7,7)));ring=(ring if ring.ndim==3 else ring[...,None]);plate=base;base=base*(1-ring)+10*ring   # no light edge of the first page around a dark one
     # how the studio light changes the page's colors, learned from the one rendered frame
-    core=cv2.erode(mk,np.ones((9,9)))>.99;X,Y=first[core]/255,base[core]/255;T=lambda a:np.concatenate([a,a**2,a**3,np.ones_like(a[...,:1])],-1);C,*_=np.linalg.lstsq(T(X)[::7],Y[::7],rcond=None);tone=lambda a:(T(a/255)@C.astype('float32'))*255
+    core=cv2.erode(mk,np.ones((9,9)))>.99;X,Y=first[core]/255,plate[core]/255;T=lambda a:np.concatenate([a,a**2,a**3,np.ones_like(a[...,:1])],-1);C,*_=np.linalg.lstsq(T(X)[::7],Y[::7],rcond=None);tone=lambda a:(T(a/255)@C.astype('float32'))*255
     ff=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{size[0]}x{size[1]}','-r','25','-i','-','-vf','scale=1440:1000:flags=lanczos','-c:v','libx264','-preset','slow','-crf','25','-pix_fmt','yuv420p','-movflags','+faststart','-an',f'out/{n}.mp4'],stdin=subprocess.PIPE)
     for i,p in enumerate(fs):
         a=cv2.imread(p)

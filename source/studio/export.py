@@ -1,6 +1,7 @@
 """Studio pictures and films into img/work of the site: python3 export.py <site folder> [names...]"""
 import sys,os,shutil;from PIL import Image
-MAP={'k-boxes':('kebabco-brand','cover2'),'k-logo-e':('kebabco-brand','ch01_02'),'k-logo-o':('kebabco-brand','ch01_03'),'k-menu':('kebabco-brand','ch02_05'),'k-box-macro':('kebabco-brand','ch03_13'),'k-film':('kebabco-brand','ch04_10'),'k-phones':('kebabco-brand','ch04_11'),
+MAP={'z-site':('zaytoun-brand','ch04_04'),'c-site':('cei-brand','ch04_03'),'s-site':('snapsolutions-platform','ch02_01'),
+'k-boxes':('kebabco-brand','cover2'),'k-logo-e':('kebabco-brand','ch01_02'),'k-logo-o':('kebabco-brand','ch01_03'),'k-menu':('kebabco-brand','ch02_05'),'k-box-macro':('kebabco-brand','ch03_13'),'k-film':('kebabco-brand','ch04_10'),'k-phones':('kebabco-brand','ch04_11'),
 'z-line':('zaytoun-brand','cover2'),'z-olive':('zaytoun-brand','ch01_08'),'z-film':('zaytoun-brand','ch03_10'),'z-macro':('zaytoun-brand','ch03_11'),
 'p-phones':('purplebird-brand','cover2'),'p-logo':('purplebird-brand','ch01_02'),'p-cards':('purplebird-brand','ch02_04'),'p-laptop':('purplebird-brand','ch03_05'),'p-film':('purplebird-brand','ch03_06'),
 'c-books':('cei-brand','cover2'),'c-symbol':('cei-brand','ch01_01'),'c-film':('cei-brand','ch01_02'),
