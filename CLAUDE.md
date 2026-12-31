@@ -104,8 +104,8 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
   stops if an offer is missing. Quote links go there: `quote?for=business&service=Launch%20Kit` has that one picked and asks when. Each question must fit its screen without scrolling.
 - Quotes go to `/api/quote`, which emails the team and files them in a SharePoint list (`worker/sharepoint.js`; set up once with `source/connect_sharepoint.mjs`,
   key in the `SHAREPOINT` secret on the Worker, never in the repo). Either one working is enough. Previews send nothing and say so.
-- Talk to Solertic (`talk.html`) shows the Microsoft Bookings page once its address is in `BOOKINGS_URL` (`source/build_quote.py`); until then it offers an email.
-  A visitor takes 30 minutes with the CEO or the CTO: their portraits are `HOSTS` there, and must match the staff in Bookings.
+- Talk to Solertic (`talk.html`) is only a booking page: the title and the Microsoft Bookings calendar, once its address is in `BOOKINGS_URL` (`source/build_quote.py`).
+  It books 30 minutes with the CEO or CTO. No portraits, links or forms there: removed on request. Until the address is in, it says that booking opens soon.
 - The header menu is `NAV` in `source/seo.py`. Up to 1160px wide it is the quote button and Menu.
 - Project photos are chosen for the shape of each place, computers and phones apart: `CARDS` in `source/build_reel.py` (write them with `--cards`), `hero` and `LINE_PICKS`
   in `source/build_sides.py`, `TYPES` and `SECTORS` in `source/build_work.py`. Give the part to keep in view. Do not use the nearly empty screen (`ohw-dashboard` `ch03_01`).

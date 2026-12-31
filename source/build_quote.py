@@ -9,10 +9,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_work import E, ICONS, ROOT, footer, head, header
 import offers
 
-# The public address of the Microsoft Bookings page (Bookings > Share > Copy link). While it is empty, talk.html offers an email instead.
+# The public address of the Microsoft Bookings page (Bookings > Share > Copy link). The staff there are the CEO and the CTO, 30 minutes each.
+# While it is empty, talk.html says that booking opens soon.
 BOOKINGS_URL = ''
-# Whose calendars it shows, 30 minutes at a time. The staff in Bookings must be the same people.
-HOSTS = [('anosha-nazari', 'Anosha Nazari', 'Chief Executive Officer'), ('sami-nazari', 'Sami Nazari', 'Chief Technology Officer')]
 
 SIDES = {'business': ('Business or Public Agency', 'Companies, non-profits, municipalities and public agencies'),
          'development': ('Development Organization', 'UN agencies, NGOs, foundations and donor-funded projects')}
@@ -198,28 +197,22 @@ def quote_page():
 
 
 def talk_page():
-    mail = 'mailto:hello@solertic.com?subject=Talk%20to%20Solertic&amp;body=Hello%2C%0A%0AI%20would%20like%20to%20talk%20about%3A%0A%0ATimes%20that%20suit%20me%20%28and%20my%20time%20zone%29%3A%0A'
-    who = ''.join(f'<li><img src="img/team/{s}-bw.webp" width="720" height="900" alt="" decoding="async"><p><b>{n}</b>{r}</p></li>' for s, n, r in HOSTS)
+    """Only a booking page: the title and the Microsoft Bookings calendar."""
+    tab = ''
     if BOOKINGS_URL:
         assert re.match(r'https://(outlook\.office(365)?\.com|outlook\.cloud\.microsoft|book\.ms)/', BOOKINGS_URL), 'BOOKINGS_URL is not a Microsoft Bookings address (see frame-src in _headers)'
         box = f'<iframe class="tk-book" src="{E(BOOKINGS_URL)}" title="Choose a time to talk to Solertic" loading="eager"></iframe>'
-        side = f'<a class="sv-link" href="{E(BOOKINGS_URL)}" target="_blank" rel="noopener">Open the calendar in a new tab</a>'
+        tab = f'\n      <a class="tk-tab" href="{E(BOOKINGS_URL)}" target="_blank" rel="noopener">Open in a new tab</a>'
     else:
-        box = f"""<div class="tk-mail"><h2>Send Us Two or Three Times That Suit You</h2>
-        <p>Add your time zone and a line about the project. We reply with a calendar invitation.</p>
-        <a class="pg-btn" href="{mail}">Email us your times <span aria-hidden="true">→</span></a></div>"""
-        side = ''
+        box = f'<div class="tk-soon">{ico("Calendar03")}<h2>Online Booking Opens Soon</h2><p>Until then, write to <a href="mailto:hello@solertic.com">hello@solertic.com</a>.</p></div>'
     body = f"""  <section class="tk" data-tone="light" aria-labelledby="page-title">
-    <div class="tk-side">
+    <div class="tk-head">
       <h1 id="page-title">Talk to Solertic</h1>
-      <p class="tk-say">Take 30 minutes with our CEO or our CTO. Tell us what you are working on, and ask us anything.</p>
-      <ul class="tk-who" role="list">{who}</ul>
-      <ul class="tk-links" role="list"><li><a href="quote.html">Get an instant quote</a></li><li><a href="contact.html">Send a written brief</a></li><li><a href="mailto:hello@solertic.com">hello@solertic.com</a></li></ul>
-      {side}
+      <p>Book 30 minutes with our CEO or CTO.</p>{tab}
     </div>
-    <div class="tk-main">{box}</div>
+    <div class="tk-sheet">{box}</div>
   </section>"""
-    return page('Talk to Solertic', 'Choose a time to talk with the Solertic team about your brand, website, data or AI project.', 'quote.css', '', 'pg-talk', body).replace('\n<script src="js/page.js" defer></script>', '')
+    return page('Talk to Solertic', 'Book a 30-minute call with Solertic about your brand, website, data or AI project.', 'quote.css', '', 'pg-talk', body).replace('\n<script src="js/page.js" defer></script>', '')
 
 
 if __name__ == '__main__':
