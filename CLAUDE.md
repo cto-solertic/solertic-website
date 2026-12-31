@@ -98,12 +98,14 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
   at the size of the other section titles. It says “I am with a…”, not “Who is it for?”, which was confusing; the quote uses the same words.
 - Instant Quote (`quote.html`, `source/build_quote.py`, `css/quote.css`, `js/quote.js`) is one small white sheet on the sky (on phones, the whole screen), with one question at a time
   at reading size. No drawings, no pictures and no running price there: full-screen tiles with drawings that built up beside a running price were too big and too much.
+  Each answer has one small Hugeicon on a white tile (`ICON` in `source/build_quote.py`), and the price shows the same one beside what was picked. Keep them that small.
   Most answers are one tap; there are never more than five, plus "Not sure yet?". The price comes once, at the end, with what is in it, next to a form with a name and an email.
   The answers say what people need in plain words (`NEEDS`); names, prices, times and contents come from `source/offers.py`, so a changed price needs no change there, and the build
   stops if an offer is missing. Quote links go there: `quote?for=business&service=Launch%20Kit` has that one picked and asks when. Each question must fit its screen without scrolling.
 - Quotes go to `/api/quote`, which emails the team and files them in a SharePoint list (`worker/sharepoint.js`; set up once with `source/connect_sharepoint.mjs`,
   key in the `SHAREPOINT` secret on the Worker, never in the repo). Either one working is enough. Previews send nothing and say so.
 - Talk to Solertic (`talk.html`) shows the Microsoft Bookings page once its address is in `BOOKINGS_URL` (`source/build_quote.py`); until then it offers an email.
+  A visitor takes 30 minutes with the CEO or the CTO: their portraits are `HOSTS` there, and must match the staff in Bookings.
 - The header menu is `NAV` in `source/seo.py`. Up to 1160px wide it is the quote button and Menu.
 - Project photos are chosen for the shape of each place, computers and phones apart: `CARDS` in `source/build_reel.py` (write them with `--cards`), `hero` and `LINE_PICKS`
   in `source/build_sides.py`, `TYPES` and `SECTORS` in `source/build_work.py`. Give the part to keep in view. Do not use the nearly empty screen (`ohw-dashboard` `ch03_01`).

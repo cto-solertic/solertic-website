@@ -11,6 +11,8 @@ import offers
 
 # The public address of the Microsoft Bookings page (Bookings > Share > Copy link). While it is empty, talk.html offers an email instead.
 BOOKINGS_URL = ''
+# Whose calendars it shows, 30 minutes at a time. The staff in Bookings must be the same people.
+HOSTS = [('anosha-nazari', 'Anosha Nazari', 'Chief Executive Officer'), ('sami-nazari', 'Sami Nazari', 'Chief Technology Officer')]
 
 SIDES = {'business': ('Business or Public Agency', 'Companies, non-profits, municipalities and public agencies'),
          'development': ('Development Organization', 'UN agencies, NGOs, foundations and donor-funded projects')}
@@ -81,6 +83,18 @@ NEEDS = {
                ('reporting-automation', 'Routine reports, drafted for us', 'From your data, approved by a person', '')],
         'care': [('hosting-and-care', 'Our website', 'Hosting, updates and backups', ''), ('dashboard-and-assistant-care', 'Our dashboard or assistant', 'Regular checks and changes', '')]},
 }
+# One small Hugeicon beside each answer (add new ones in source/hugeicons.py). The price screen reuses the one of what was picked.
+ICON = {'business': 'Building03', 'development': 'Globe', 'brand': 'PaintBoard', 'web': 'Browser', 'data': 'Analytics01', 'ai': 'AiMagic', 'care': 'CustomerSupport',
+        'launch-kit': 'PenTool03', 'refresh-and-templates': 'MagicWand01', 'reports-and-accessible-documents': 'File02', 'starter-website-plus-care': 'Laptop', 'online-stores': 'ShoppingBag01',
+        'accessibility-check-and-fix': 'UniversalAccess', 'dashboard-starter': 'DashboardSquare01', 'reporting-autopilot': 'FileSync', 'public-dashboards': 'PresentationBarChart01',
+        'ai-front-desk': 'AiChat02', 'ai-team-kickstart': 'Mentoring', 'workflow-automation': 'WorkflowSquare01', 'website-care': 'Browser', 'dashboard-and-ai-care': 'Analytics01', 'monthly-design': 'PaintBrush04',
+        'report-design-sprint': 'File02', 'visibility-kit': 'Megaphone01', 'infographics-and-factsheets': 'Infographic', 'project-website-in-30-days': 'Laptop', 'multilingual-low-bandwidth-sites': 'Wifi01',
+        'resource-portal': 'Library', 'dashboard-in-15-days': 'DashboardSquare01', 'data-system-setup': 'SmartPhone01', 'data-visualization-for-reports': 'PieChart', 'responsible-ai-starter': 'SecurityCheck',
+        'knowledge-assistant-pilot': 'FileSearch', 'reporting-automation': 'FilePen', 'hosting-and-care': 'Browser', 'dashboard-and-assistant-care': 'Analytics01',
+        WHEN[0]: 'Flash', WHEN[1]: 'Calendar03', WHEN[2]: 'Clock01'}
+ico = lambda name: ICONS[name + 'Icon']
+
+
 # The one lighter version of an offer that can take its place in the quote.
 LIGHTER = {'launch-kit': 'Logo and Brand Identity', 'refresh-and-templates': 'Brand Refresh and Templates', 'starter-website-plus-care': 'Website Design and Build', 'accessibility-check-and-fix': 'Accessibility Audit and Fixes',
            'dashboard-starter': 'Business Dashboards', 'ai-team-kickstart': 'AI Training for Teams', 'report-design-sprint': 'Reports and Publications', 'data-system-setup': 'Data Collection Systems (KoboToolbox, ODK)',
@@ -120,7 +134,7 @@ def quote_page():
     tick = '<svg class="qt-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19.5 7"/></svg>'
     def choice(kind, name, value, big, small=''):
         return f"""
-            <label class="qt-row"><input type="{kind}" name="{name}" value="{E(value)}"><span><b>{E(big)}</b>{f'<small>{E(small)}</small>' if small else ''}</span><i>{tick if kind == 'checkbox' else '<span aria-hidden="true">→</span>'}</i></label>"""
+            <label class="qt-row"><input type="{kind}" name="{name}" value="{E(value)}"><span class="qt-ico">{ico(ICON[value.split(":")[-1]])}</span><span><b>{E(big)}</b>{f'<small>{E(small)}</small>' if small else ''}</span><i>{tick if kind == 'checkbox' else '<span aria-hidden="true">→</span>'}</i></label>"""
     def step(sid, title, say, body, hidden=True):
         return f"""
         <fieldset class="qt-step" data-step="{sid}" data-title="{E(title)}" data-say="{E(say)}"{' hidden' if hidden else ''}><legend class="qt-hide">{E(title)}</legend>{body}
@@ -133,7 +147,7 @@ def quote_page():
         areas = [(a, *SAY.get((k, a), (n, t))) for a, n, t, _ in AREAS] + [CARE[:3]]
         if k == 'development': areas[-1] = (areas[-1][0], areas[-1][1], 'Website hosting, dashboard or assistant')
         steps += step(f'{k}:what', 'What Do You Need Help With?', 'Pick one or more.', rows(''.join(choice('checkbox', f'area-{k}', *a) for a in areas)) + """
-          <button type="button" class="qt-link qt-unsure">Not sure yet? Let us suggest something</button>""")
+          <button type="button" class="qt-link qt-unsure">""" + ico('Bulb') + """Not sure yet? Let us suggest something</button>""")
         for a, _, _, ask in AREAS + [CARE]:
             steps += step(f'{k}:{a}', ASK.get((k, a), ask), 'Pick the closest one.', rows(''.join(choice('radio', f'item-{k}-{a}', f'{k}:{sid}', need, say) for sid, need, say, _ in NEEDS[k][a])))
     steps += step('when', 'When Do You Need It?', 'Last question.', rows(''.join(choice('radio', 'when', w, w) for w in WHEN)))
@@ -157,8 +171,8 @@ def quote_page():
             <div class="qt-ask">
               <h2>Want It in Writing?</h2>
               <p class="qt-ask__say">We reply with a fixed quote in less than 24 hours.</p>
-              <div class="pg-field"><label for="q-name">Your name</label><input id="q-name" name="name" type="text" autocomplete="name" required></div>
-              <div class="pg-field"><label for="q-email">Work email</label><input id="q-email" name="email" type="email" autocomplete="email" required></div>
+              <div class="pg-field qt-field"><label for="q-name">Your name</label>{ico("User")}<input id="q-name" name="name" type="text" autocomplete="name" required></div>
+              <div class="pg-field qt-field"><label for="q-email">Work email</label>{ico("Mail01")}<input id="q-email" name="email" type="email" autocomplete="email" required></div>
               <button type="button" class="qt-link qt-more" aria-expanded="false" aria-controls="q-more">Add a note</button>
               <div class="pg-field" id="q-more" hidden><label for="q-note">Anything we should know?</label><input id="q-note" name="note" type="text" maxlength="1000"></div>
               <div class="qt-hide" aria-hidden="true"><label for="q-website">Leave this empty</label><input id="q-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
@@ -170,7 +184,7 @@ def quote_page():
           </div>
         </fieldset>
         <div class="qt-step" data-step="done" data-title="Thank You" data-say="" hidden>
-          <ol class="qt-after" role="list"><li>{tick}<span>Your request is with us</span></li><li><i></i><span>A fixed written quote by email, in less than 24 hours</span></li><li><i></i><span>You say yes, and we start</span></li></ol>
+          <ol class="qt-after" role="list"><li>{tick}<span>Your request is with us</span></li><li><i>{ico("Mail01")}</i><span>A fixed written quote by email, in less than 24 hours</span></li><li><i>{ico("Rocket01")}</i><span>You say yes, and we start</span></li></ol>
           <p class="qt-done"><a class="pg-btn" href="talk.html">Talk to Solertic <span aria-hidden="true">→</span></a><a class="qt-link" href="work.html">See our work</a></p>
         </div>
       </div>
@@ -185,7 +199,9 @@ def quote_page():
 
 def talk_page():
     mail = 'mailto:hello@solertic.com?subject=Talk%20to%20Solertic&amp;body=Hello%2C%0A%0AI%20would%20like%20to%20talk%20about%3A%0A%0ATimes%20that%20suit%20me%20%28and%20my%20time%20zone%29%3A%0A'
+    who = ''.join(f'<li><img src="img/team/{s}-bw.webp" width="720" height="900" alt="" decoding="async"><p><b>{n}</b>{r}</p></li>' for s, n, r in HOSTS)
     if BOOKINGS_URL:
+        assert re.match(r'https://(outlook\.office(365)?\.com|outlook\.cloud\.microsoft|book\.ms)/', BOOKINGS_URL), 'BOOKINGS_URL is not a Microsoft Bookings address (see frame-src in _headers)'
         box = f'<iframe class="tk-book" src="{E(BOOKINGS_URL)}" title="Choose a time to talk to Solertic" loading="eager"></iframe>'
         side = f'<a class="sv-link" href="{E(BOOKINGS_URL)}" target="_blank" rel="noopener">Open the calendar in a new tab</a>'
     else:
@@ -196,7 +212,8 @@ def talk_page():
     body = f"""  <section class="tk" data-tone="light" aria-labelledby="page-title">
     <div class="tk-side">
       <h1 id="page-title">Talk to Solertic</h1>
-      <p class="tk-say">Tell us what you are working on, and ask us anything.</p>
+      <p class="tk-say">Take 30 minutes with our CEO or our CTO. Tell us what you are working on, and ask us anything.</p>
+      <ul class="tk-who" role="list">{who}</ul>
       <ul class="tk-links" role="list"><li><a href="quote.html">Get an instant quote</a></li><li><a href="contact.html">Send a written brief</a></li><li><a href="mailto:hello@solertic.com">hello@solertic.com</a></li></ul>
       {side}
     </div>

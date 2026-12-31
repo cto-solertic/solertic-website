@@ -12,7 +12,14 @@ import json, os, re, sys
 NAMES = ['Clock01Icon', 'Tag01Icon', 'CheckmarkCircle02Icon', 'CancelCircleIcon', 'UserGroupIcon',
          'ArrowRight02Icon', 'ArrowLeft02Icon', 'Briefcase01Icon', 'Layers01Icon', 'Money03Icon',
          'Calendar03Icon', 'InformationCircleIcon', 'PackageIcon', 'Task01Icon',
-         'ArrowDown02Icon', 'ArrowUp02Icon', 'ArrowUpRight01Icon', 'PauseIcon', 'PlayIcon', 'Cancel01Icon']
+         'ArrowDown02Icon', 'ArrowUp02Icon', 'ArrowUpRight01Icon', 'PauseIcon', 'PlayIcon', 'Cancel01Icon',
+         # The instant quote (source/build_quote.py)
+         'Building03Icon', 'GlobeIcon', 'PaintBoardIcon', 'BrowserIcon', 'Analytics01Icon', 'AiMagicIcon',
+         'CustomerSupportIcon', 'PenTool03Icon', 'MagicWand01Icon', 'File02Icon', 'LaptopIcon', 'ShoppingBag01Icon',
+         'UniversalAccessIcon', 'DashboardSquare01Icon', 'FileSyncIcon', 'PresentationBarChart01Icon', 'AiChat02Icon', 'MentoringIcon',
+         'WorkflowSquare01Icon', 'PaintBrush04Icon', 'Megaphone01Icon', 'InfographicIcon', 'Wifi01Icon', 'LibraryIcon',
+         'SmartPhone01Icon', 'PieChartIcon', 'SecurityCheckIcon', 'FileSearchIcon', 'FilePenIcon', 'FlashIcon',
+         'BulbIcon', 'Mail01Icon', 'UserIcon', 'Rocket01Icon']
 ATTR = {'strokeLinecap': 'stroke-linecap', 'strokeLinejoin': 'stroke-linejoin', 'strokeWidth': 'stroke-width',
         'fillRule': 'fill-rule', 'clipRule': 'clip-rule', 'strokeMiterlimit': 'stroke-miterlimit'}
 

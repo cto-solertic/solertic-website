@@ -43,12 +43,13 @@
     num.textContent = money(a); count = requestAnimationFrame(tick);
   }
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  const icon = id => form.querySelector(`[name^="item-"][value="${id}"] + .qt-ico`).cloneNode(true);   // the one beside the answer that was picked
   function lines() {
     const ul = $('.qt-lines'), p = picked(), ids = p.filter(i => !extra.has(i.id)).map(i => i.id); ul.textContent = '';
     for (const i of p) {
       if (extra.has(i.id)) continue;
       const li = el('li'), full = items[i.id];
-      li.append(el('p', 'qt-lines__name', i.name)); if (p.length > 1) li.append(el('p', 'qt-lines__cost', priceOf(i)));
+      li.append(icon(i.id), el('p', 'qt-lines__name', i.name)); if (p.length > 1) li.append(el('p', 'qt-lines__cost', priceOf(i)));
       li.append(el('p', 'qt-lines__has', `${i.has}${i.time ? ` Ready in ${i.time}.` : ''}`));
       if (full.light) {
         const on = light.has(i.id), b = el('button', 'qt-link', on ? `Back to the full version, ${low(priceOf(full))}` : `Lighter version, ${low(priceOf(full.light))}`); b.type = 'button'; b.dataset.id = i.id;
@@ -61,7 +62,7 @@
     if (!id) return;
     const i = items[id], row = el('label', 'qt-row'), box = el('input'), words = el('span'), mark = el('i'), li = el('li'), after = ids.some(x => `${side}:${items[x].care}` === id && items[x].after && !light.has(x));
     box.type = 'checkbox'; box.checked = extra.has(id); mark.innerHTML = $('.qt-tick').outerHTML;
-    words.append(el('b', '', `Add ${i.name}`), el('small', '', `${priceOf(i)}${after ? ', after the 3 months included' : ''}`)); row.append(box, words, mark);
+    words.append(el('b', '', `Add ${i.name}`), el('small', '', `${priceOf(i)}${after ? ', after the 3 months included' : ''}`)); row.append(box, icon(id), words, mark);
     box.addEventListener('change', () => { box.checked ? extra.add(id) : extra.delete(id); price(quick); });
     li.className = 'qt-lines__add'; li.append(row); ul.append(li);
   }
@@ -87,7 +88,9 @@
     if (to === 'done') { const n = $('#q-name').value.trim().split(/\s+/)[0]; if (n && n.length < 15) h1.textContent = `Thank You, ${n}`; }
     error.textContent = ''; feet();
     if (!calm && !quick && old !== to) {
-      for (const [e, d] of [[$('.qt-head'), 0], [pane, 50]]) e.animate([{ opacity: 0, transform: `translateX(${way * 20}px)` }, { opacity: 1, transform: 'none' }], { duration: 280, delay: d, easing: EASE, fill: 'backwards' });
+      const rows = [...pane.querySelectorAll('.qt-rows > .qt-row')];
+      // The answers follow the question in, one just after the other.
+      for (const [e, d] of [[$('.qt-head'), 0], ...(rows.length ? rows.map((r, i) => [r, 40 + i * 30]) : [[pane, 50]])]) e.animate([{ opacity: 0, transform: `translateX(${way * 20}px)` }, { opacity: 1, transform: 'none' }], { duration: 280, delay: d, easing: EASE, fill: 'backwards' });
       if (form.offsetWidth === wide && innerWidth > 760) form.animate([{ height: `${tall}px` }, { height: `${form.offsetHeight}px` }], { duration: 280, easing: EASE });
     }
     if (push) history.pushState({ step: to, back: true }, '');
