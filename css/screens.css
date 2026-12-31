@@ -28,7 +28,7 @@
   .mx-home.mx-live #services { --roll-fs: min(calc(var(--fs-page-title) * 0.72), 3vw); --roll-row: clamp(40px, min(8.4svh, 20.5svh - 84px), 104px); }
   .mx-home.mx-live #services .mx-roll__pics { inset: 0 0 0 50%; width: auto; aspect-ratio: auto; transform: none; border-radius: 0; }
   .mx-home.mx-live #services .mx-roll__grid { height: 100svh; aspect-ratio: auto; }
-  .mx-home.mx-live #services .mx-roll__pics::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  .mx-home.mx-live #services .mx-roll__pics.has-pics::after { content: ""; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(to bottom, rgb(205 233 255 / 0.96), rgb(205 233 255 / 0.9) 60px, rgb(205 233 255 / 0.5) 110px, rgb(205 233 255 / 0) 190px); }
   .mx-home.mx-live #services .mx-roll__window { width: auto; right: 50%; }
   .mx-home.mx-live #services .mx-roll__intro { max-width: calc(50vw - 2 * var(--edge)); }

@@ -24,6 +24,7 @@ README.md explains the pages and how to build them; DESIGN.md explains the desig
   Commit all the pages it changes.
 - `source/build_wall.py` picks the pictures on the homepage's open wall (`js/wall.js`) and the services each one shows.
 - Links have no `.html`, so a plain file server cannot follow them. `npx wrangler dev` can.
+- Pictures and data in `img/` are cached for a week. `seo.py` puts a `?v=` tag on the `.json` files that JS fetches; a picture that changes needs a new file name.
 - A changed font needs a new file name: fonts are cached for a year.
 
 ## Checking

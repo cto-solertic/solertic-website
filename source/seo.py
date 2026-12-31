@@ -173,6 +173,16 @@ def version_assets(f):
     f.write_text(s)
 
 
+def version_data():
+    """The .json files that JS fetches are cached like pictures, so their addresses carry a hash too. Without it, a
+    returning visitor got the new page with last week's list of pictures. Runs before the pages are tagged."""
+    import hashlib
+    for f in sorted((ROOT / 'js').glob('*.js')):
+        s = f.read_text()
+        t = re.sub(r"(fetch\(')(img/[^'?]+\.json)(?:\?v=[0-9a-f]+)?'", lambda m: f"{m.group(1)}{m.group(2)}?v={hashlib.sha1((ROOT / m.group(2)).read_bytes()).hexdigest()[:8]}'", s)
+        if t != s: f.write_text(t)
+
+
 def write_llms():
     """llms.txt: a plain summary for AI engines, made only from each page's own title and description."""
     def info(p):
@@ -355,4 +365,5 @@ def run():
 
 
 if __name__ == '__main__':
+    version_data()
     run()

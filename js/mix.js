@@ -89,7 +89,7 @@
   // --- Project grids: every picture of a project, edge to edge in rows (the pictures
   // beside "What we do"). Sizes come from img/reel/reel.json, made by source/build_reel.py.
   const phone = matchMedia('(max-width: 760px)').matches;
-  const workData = fetch('img/reel/reel.json').then(r => r.json());
+  const workData = fetch('img/reel/reel.json?v=9948d236').then(r => r.json());
   // Three copies of each picture (480, 960 and 1600px on the long side): take the smallest one that
   // is still sharp at the width the picture is drawn, in device pixels. Phones stop at 960 to stay light.
   const SIZES = [[480, 'm/'], [960, ''], [1600, 'l/']];
@@ -133,6 +133,7 @@
           trio.append(im);
         });
         card.replaceChildren(trio);
+        card.closest('.mx-roll__pics')?.classList.add('has-pics'); // the sky under the menu comes with them
       }
       // Ready to show before the section arrives, so the first scroll to it does not stutter.
       for (const im of $$('img', card)) im.decode?.().catch(() => {});
