@@ -84,9 +84,12 @@ SIDES = {
     'meta_title': 'Design, Web, Data and AI for Businesses and Government | Solertic',
     'desc': 'One team for brand, websites, dashboards and AI, for businesses and government in Canada and the United States. Fixed prices in CAD and USD.',
     'other': ('development', 'Working in international development?', 'See our development services'),
-    # The opening: one wide picture over two tall ones; phones show the first two side by side. Brand, website, data.
+    # The opening: one wide picture over two tall ones; phones show the two tall ones,
+    # or only the wide one with 'phone': 'wide'.
+    # A website with its AI assistant first; the packaging is small.
     # Review B4: business work only (the OHW dashboard is the one data case so far).
-    'hero': [('zaytoun-brand', 'cover2', '50% 58%'), ('purplebird-brand', 'cover2', '50% 50%'), ('kebabco-brand', 'cover2', '86% 50%')],
+    'hero': [('kebabco-brand', 'ch04_07', '50% 40%'), ('purplebird-brand', 'cover2', '50% 50%'), ('zaytoun-brand', 'ch03_10', '48% 50%')],
+    'phone': 'wide',
   },
   'development': {
     'menu': 'International Development',
@@ -268,7 +271,7 @@ def page(key):
       <p class="sv-hero__acts"><a class="pg-btn" href="{quote_url()}">{E(btn1)} <span aria-hidden="true">{ARR_R}</span></a><a class="sv-link" href="#{slug(c['lines'][0]['name'])}">{E(btn2)} <span aria-hidden="true">{ARR_D}</span></a></p>
       <p class="sv-hero__other">{E(other_q)} <a class="sv-link" href="{base}{other_key}/" data-side-pick="{other_key}">{E(other_link)}</a></p>
     </div>
-    <div class="sv-hero__pics">{pic(d['hero'][0], base, '(max-width: 760px) 100vw, 50vw', True)}{''.join(pic(x, base, '(max-width: 760px) 50vw, 25vw') for x in d['hero'][1:3])}</div>
+    <div class="sv-hero__pics{' is-wide' if d.get('phone') == 'wide' else ''}">{pic(d['hero'][0], base, '(max-width: 760px) 100vw, 50vw', True)}{''.join(pic(x, base, '(max-width: 760px) 50vw, 25vw') for x in d['hero'][1:3])}</div>
   </section>
 
   <section class="sv-who" data-tone="light" aria-labelledby="who-title">

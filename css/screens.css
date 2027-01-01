@@ -4,13 +4,13 @@
 
    --s-top is the room under the header, --s-end the room at the bottom.
    The bar at the bottom (section name and Next) is hidden for now: to bring it back, remove
-   the one rule below that hides it and set --s-end to 84px and .mx-start's to clamp(64px, 8svh, 76px).
+   the one rule below that hides it and set --s-end to 84px.
    A section that cannot fit (large text, a very short window) grows, and the
    paging then goes through it part by part, so nothing is ever cut off.
    ========================================================================== */
 
 .mx-home { scroll-padding-top: 0; --s-top: calc(var(--ed-head-h) + clamp(12px, 3.6svh, 40px)); --s-end: clamp(32px, 5.6svh, 56px); --s-gap: clamp(16px, 3.4svh, 40px); }
-.mx-home :is(.mx-doors, .mx-works, .mx-start, .mx-faqs) { box-sizing: border-box; min-height: 100svh; padding-block: var(--s-top) var(--s-end); display: flex; flex-direction: column; }
+.mx-home :is(.mx-doors, .mx-works, .mx-voices, .mx-faqs) { box-sizing: border-box; min-height: 100svh; padding-block: var(--s-top) var(--s-end); display: flex; flex-direction: column; }
 .mx-home :is(.mx-works, .mx-faqs) > .ed-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .mx-home :is(.mx-h2, .mx-works__title, .mx-doors__title) { margin-bottom: var(--s-gap); }
 
@@ -65,9 +65,6 @@
 .mx-home .mx-faqs__list { align-self: center; max-height: calc(100svh - var(--s-top) - var(--s-end)); overflow-y: auto; scrollbar-width: thin; }
 .mx-home .mx-faq { padding-block: clamp(12px, 3.2svh, 36px); }
 @media (min-width: 1001px) { .mx-home .mx-faq summary { font-size: min(var(--fs-h2), 4svh); letter-spacing: -0.01em; } }
-
-/* Contact: a screen. The footer's own screen is in mix.css, for every page. */
-.mx-home .mx-contact { box-sizing: border-box; padding-bottom: clamp(84px, 11svh, 128px); }
 
 /* Wide screens: every section starts on the logo's left edge. */
 .mx-home main .ed-wrap { width: calc(100% - 2 * var(--edge)); }

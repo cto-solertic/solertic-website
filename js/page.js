@@ -394,7 +394,12 @@
       const roll = rolls.find(r => r.el === sec), top = docTop(sec), more = sec.offsetHeight - vh - (sec.contains(footMark) ? parseFloat(getComputedStyle(footMark).paddingBottom) : 0),  // room under the wordmark is no page of its own
         parts = more > 8 ? Math.ceil(more / (vh * 0.8)) : 0;
       if (roll) for (let k = 0; k < roll.n; k++) page(roll.pin.start + (roll.pin.end - roll.pin.start) * k / (roll.n - 1));
-      else for (let k = 0; k <= parts; k++) page(top + (parts ? more * k / parts : 0));
+      else {
+        // Parts that fill a screen each on phones (Insights): one page for each.
+        const own = $$('[data-page]', sec).filter((el, i, all) => i && docTop(el) - docTop(all[i - 1]) > vh * 0.95);
+        if (own.length) for (const y of [top, ...own.map(docTop)]) page(y);
+        else for (let k = 0; k <= parts; k++) page(top + (parts ? more * k / parts : 0));
+      }
       if (sec.matches('[data-free]')) { free = pages[pages.length - 1].y; break; } // from here on the page scrolls as usual
     }
     for (let i = 1; i < stops.length; i++) stops[i].at = Math.max(stops[i].at, stops[i - 1].at + 1);

@@ -434,7 +434,6 @@ html.pg-about { scroll-padding-top: 0; }
 .pg-about .ab-where h2 { margin-bottom: var(--s-lead); }
 .pg-about .ab-where__text p + p { margin-top: 0.4em; }
 .pg-about .ab-sky { width: min(100%, calc((100svh - 340px) * 3.52)); margin: auto auto 0; padding-top: 0; }
-.pg-about .mx-contact { box-sizing: border-box; padding-bottom: clamp(84px, 11svh, 128px); }
 /* The first sentence of the intro on one line; the rest wraps to its width. */
 @media (min-width: 761px) {
   .pg-about .pg-hero-b { width: min-content; }

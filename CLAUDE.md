@@ -77,10 +77,11 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
   in the style of How We Work (sharp outlines, one weight, small solid marks), in the color of the words, drawn in once (`source/build_why.py`). Keep the drawings of all
   the sections one family: tinted scenes, single icons and abstract shapes were all turned down here.
 - The AI filter on the wall shows only work with AI in it, and the case study must say so. Today that is Kaka Kebab.
-- Packages, Solutions and Services (it replaced Popular Starting Points) is two rows, edge to edge, one for each side, all in the same pale blue:
-  three columns with three names each, no prices, no drawings. All in view; a name turns blue when pointed at (`source/build_start.py`).
 - From Solertic is two rows that go round, the top one right and the bottom one left (`source/build_gallery.py`, `js/mix.js`).
   They keep moving under the pointer, and stop with the pause button.
+- What Our Clients Say comes right after From Solertic (`source/build_voices.py`): six clients, all in view, two rows of three on pale blue, and a blue panel that
+  goes from one to the next (a window on a white copy of the list, `js/mix.js`). Pointed at, it goes there and waits; there is a pause button. On phones it is a strip to swipe.
+  The words are the clients' own: never change them. Packages, Solutions and Services was removed from the homepage: do not bring it back.
 - The business and development pages follow the homepage too (`source/build_sides.py`, `css/sides.css`, `js/sides.js`): one screen and one scroll per
   section, edge to edge, in the same blues. Pricing stays calm: three offers per service line and three monthly ones, each a row with its name, one line
   and one small price (CAD for businesses, USD for development). What is offered is in `source/offers.py`; the words and prices are in `source/copy_sides.json`.
@@ -96,7 +97,7 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
   Keep the sector pictures balanced: mostly websites, dashboards and platforms, with one or two brand or print pieces.
 - The header slides away when the footer takes over the screen, on every page (`at-footer`, `js/site.js`), and comes back above it.
 - Every page but Contact, Instant Quote and Talk to Solertic ends with the same closing section (`CLOSING` in `source/seo.py`): the first question of the instant quote,
-  at the size of the other section titles. It says “I am with a…”, not “Who is it for?”, which was confusing; the quote uses the same words.
+  at the size of the other section titles, edge to edge and at the same height everywhere (`.mx-contact` in `css/mix.css`: no page sets its own). It says “I am with a…”, not “Who is it for?”, which was confusing; the quote uses the same words.
 - Instant Quote (`quote.html`, `source/build_quote.py`, `css/quote.css`, `js/quote.js`) is one small white sheet on the sky (on phones, the whole screen), with one question at a time
   at reading size. No drawings, no pictures and no running price there: full-screen tiles with drawings that built up beside a running price were too big and too much.
   Each answer has one small Hugeicon on a white tile (`ICON` in `source/build_quote.py`), and the price shows the same one beside what was picked. Keep them that small.
@@ -123,7 +124,8 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
 
 - Never invent facts, numbers, quotes, clients or links. Plain, direct English.
 - Write "Kebab & Co", "KoboToolbox" and "KoboCollect".
-- Insights opens like the homepage, one screen and one scroll per section: the title beside one large piece (`FIRST`), then a row per group (`GROUPS`). A group with nothing in it is not shown.
+- Insights is one screen: one line that says what it is, then two rows named by what they help with (`GROUPS`), three pieces each: title, one line, what you get and a small
+  line drawing (`ART`, in the style of Why Solertic). Large pictures of documents full of small text and a different layout per group were confusing. On phones each row is a screen.
 - AI Integration and Automation shows Kaka Kebab, the chat on the Kebab & Co website (`ch04_07` to `ch04_09`): real answers on the live site, set into our device photos.
 - Insights pieces are `PIECES` in `source/build_insights.py`; the free files come from `source/build_downloads.py`. General advice only: no invented numbers or cases.
 - `accessibility.html` is the record of a real test (`ACCESS` in `source/build_legal.py`). Test again before changing it.

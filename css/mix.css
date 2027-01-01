@@ -211,7 +211,9 @@ html:not(.mx-live) .mx-hero__panel { background: var(--white) url(../img/reel/za
 }
 
 /* --- Contact: the dot fills it ---------------------------------------------- */
-.mx-contact { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding-block: calc(var(--ed-head-h) + var(--space-9)) clamp(64px, 8vw, 128px); }
+/* The closing section is the same on every page: from the logo's left edge to the header button's right edge, at the same height. */
+.mx-contact { --page-max: none; position: relative; box-sizing: border-box; min-height: 100svh; display: flex; align-items: flex-end; padding-block: calc(var(--ed-head-h) + var(--space-9)) clamp(84px, 11svh, 128px); }
+.mx-contact > .ed-wrap { width: calc(100% - 2 * var(--edge)); }
 .mx-contact__fill { position: absolute; inset: 0; background: var(--blue); }
 .mx-contact__body { position: relative; z-index: 1; }
 .mx-contact__lead { font: 400 var(--fs-body) / 1.2 var(--font-title); color: var(--on-blue); }
@@ -583,40 +585,50 @@ html.mx-home.tone-dark:not(.mx-live) .ed-header .ed-mark, html.no-js.mx-home .ed
 .js-art .is-drawn .mx-art path:not(.fill) { stroke-dashoffset: 0; }
 .js-art .is-drawn .mx-art path.fill { opacity: 1; transform: none; }
 
-/* Packages, Solutions and Services: two rows, edge to edge, one for each side (source/build_start.py). Each has three
-   columns with three names in each, all in view and without prices. A name turns blue when pointed at. */
-.mx-start__sides { display: grid; background: var(--tint); color: var(--navy); --line: rgb(11 31 69 / 0.14); }
-.mx-start__side { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.mx-start__side + .mx-start__side { border-top: 1px solid var(--line); }
-.mx-start__side h3 { padding: clamp(16px, 3.6svh, 40px) 20px 20px var(--edge); font: 500 min(clamp(1.5rem, 0.9rem + 1.3vw, 2.25rem), 4.6svh) / 1.1 var(--font-title); letter-spacing: -0.015em; text-wrap: balance; }
-.mx-kind { --pad: clamp(16px, 1.9vw, 32px); display: grid; grid-template-rows: auto minmax(0, 1fr); border-left: 1px solid var(--line); }
-.mx-kind h4 { padding: clamp(16px, 3.6svh, 40px) var(--pad) clamp(8px, 1.8svh, 18px); font: 500 min(clamp(1.375rem, 0.9rem + 1.1vw, 2rem), 4.4svh) / 1.15 var(--font-title); letter-spacing: -0.012em; color: var(--blue); }
-.mx-kind ul { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: minmax(0, 1fr); }
-.mx-kind li { display: grid; border-top: 1px solid var(--line); }
-.mx-kind a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; box-sizing: border-box; padding: 6px var(--pad); color: inherit; font: 400 min(clamp(1rem, 0.86rem + 0.42vw, 1.375rem), 3svh) / 1.2 var(--font-title); text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease; }
-.mx-kind a b { font-weight: inherit; text-wrap: balance; } .mx-kind .is-short { display: none; }
-.mx-kind a span { transition: translate 0.3s var(--ease-out); }
-.mx-kind a:is(:focus-visible, :active) { background: var(--blue); color: var(--white); } .mx-kind a:focus-visible { outline: 2px solid var(--white); outline-offset: -5px; }
-@media (hover: hover) and (pointer: fine) { .mx-kind a:hover { background: var(--blue); color: var(--white); } .mx-kind a:hover span { translate: 5px 0; } }
-.mx-home section.mx-start { padding-bottom: 0; }
-.mx-home .mx-start__sides { flex: 1; grid-template-rows: repeat(2, minmax(0, 1fr)); }
-@media (min-width: 941px) { .mx-kind:last-child a { padding-right: var(--edge); } }
-@media (max-width: 940px) {
-  .mx-start__side { grid-template: auto minmax(0, 1fr) / repeat(3, minmax(0, 1fr)); }
-  .mx-start__side h3 { grid-column: 1 / -1; padding-bottom: clamp(8px, 1.6svh, 18px); }
-  .mx-kind { border-top: 1px solid var(--line); } .mx-kind:nth-child(2) { border-left: 0; --pad: 14px; } .mx-kind h4 { padding-top: clamp(12px, 2svh, 22px); } .mx-kind:nth-child(2) :is(h4, a) { padding-left: var(--edge); }
+/* What Our Clients Say: two rows of three, edge to edge, all in view (source/build_voices.py). The blue panel is a window
+   on a white copy of the list. It and the copy inside move by opposite amounts, so the copy stays still while the panel passes. */
+.mx-voices__stage { --pad: clamp(18px, 2.4vw, 44px); position: relative; background: #edf5ff; color: var(--navy); --line: rgb(11 31 69 / 0.14); }
+.mx-voices__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
+.mx-voice { min-height: 0; display: grid; border-left: 1px solid var(--line); border-top: 1px solid var(--line); }
+.mx-voice figure { margin: 0; padding: clamp(14px, 3svh, 36px) var(--pad); display: flex; flex-direction: column; }
+.mx-voice h3 { font: 500 min(clamp(1.125rem, 1.5vw, 1.75rem), 3.9svh) / 1.15 var(--font-title); letter-spacing: -0.018em; }
+.mx-voice h3 a { color: inherit; text-decoration: none; }
+.mx-voice blockquote { margin: clamp(8px, 1.6svh, 18px) 0 clamp(10px, 1.8svh, 20px); font: 300 min(var(--fs-small), 2.35svh) / 1.45 var(--font-text); max-width: 50ch; text-wrap: pretty; }
+.mx-voice figcaption { margin-top: auto; font: 400 min(1rem, 2.3svh) / 1.35 var(--font-title); } .mx-voice figcaption b { font-weight: 500; display: block; } .mx-voice figcaption span { display: block; }
+.mx-voice h3 a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.mx-home section.mx-voices { padding-bottom: 0; } .mx-voices > .ed-wrap { position: relative; }
+.mx-home .mx-voices__stage { flex: 1; min-height: 0; display: grid; } .mx-home.mx-live .mx-voices .mx-voices__pause { right: 0; }
+.mx-home .mx-voices:not(.has-glass) .mx-voices__pause { display: none; }
+.mx-voices__glass { position: absolute; left: 0; top: 0; overflow: hidden; background: var(--blue); color: var(--white); pointer-events: none; opacity: 0; transition: opacity 0.5s ease, transform 0.9s var(--move); }
+.mx-voices__stage { --move: cubic-bezier(0.77, 0, 0.175, 1); } .mx-voices__glass.is-by-hand { --move: cubic-bezier(0.23, 1, 0.32, 1); }
+.mx-voices__glass > ul { position: absolute; left: 0; top: 0; transition: transform 0.9s var(--move); } .mx-voices__glass .mx-voice { border-color: transparent; }
+.mx-voices__glass.is-by-hand, .mx-voices__glass.is-by-hand > ul { transition-duration: 0.5s; } .mx-voices__glass.is-set, .mx-voices__glass.is-set > ul { transition: none; }
+.is-told .mx-voices__glass { opacity: 1; }
+/* The words come in one client after another, the first time they are seen. */
+.mx-voices.is-waiting .mx-voice figure > * { opacity: 0; translate: 0 22px; }
+.mx-voices.is-told .mx-voice figure > * { transition: opacity 0.6s ease, translate 0.8s var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
+@media (min-width: 761px) { .mx-voice:nth-child(3n + 1) figure { padding-left: var(--edge); } .mx-voice:nth-child(3n + 1) { border-left: 0; } .mx-voice:nth-child(3n) figure { padding-right: var(--edge); } }
+@media (min-width: 761px) and (max-width: 1100px), (min-width: 761px) and (max-height: 780px) {
+  .mx-voice figure { padding-block: clamp(12px, 2.2svh, 20px); } .mx-voice blockquote { margin-block: 8px 10px; font-size: 0.9375rem; line-height: 1.38; max-width: 56ch; }
+  .mx-voice figcaption { font-size: 0.9375rem; line-height: 1.3; } .mx-voice figcaption :is(b, span) { display: inline; } .mx-voice figcaption b::after { content: ","; }
 }
-@media (min-width: 761px) and (max-height: 700px) { .mx-start__side :is(h3, h4) { padding-top: 12px; padding-bottom: 6px; } .mx-kind a { min-height: 0; padding-block: 3px; } }
-/* Phones: one line for each kind, with its three names beside it. */
+@media (min-width: 761px) and (max-width: 1000px) and (orientation: portrait) {
+  .mx-voices__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mx-voice:nth-child(n) figure { padding-inline: var(--pad); } .mx-voice:nth-child(odd) figure { padding-left: var(--edge); } .mx-voice:nth-child(n) { border-left: 1px solid var(--line); } .mx-voice:nth-child(odd) { border-left: 0; }
+}
+/* Phones: one at a time, with the edge of the next in view; the one in the middle is blue. */
 @media (max-width: 760px) {
-  .mx-start .mx-h2 { margin-bottom: clamp(10px, 2svh, 24px); }
-  .mx-start__side { grid-template: auto repeat(3, minmax(0, 1fr)) / minmax(0, 1fr); }
-  .mx-start__side h3 { padding: clamp(8px, 1.8svh, 20px) var(--edge) clamp(6px, 1.2svh, 14px); font-size: clamp(1.1875rem, 2.9svh, 1.6rem); }
-  .mx-kind, .mx-kind:nth-child(2) { border-left: 0; --pad: var(--edge); grid-template: minmax(0, 1fr) / 92px minmax(0, 1fr); align-items: center; padding: 2px var(--edge); }
-  .mx-kind h4, .mx-kind:nth-child(2) h4 { padding: 0; font-size: 1.0625rem; } .mx-kind ul { display: block; } .mx-kind li { display: inline-block; border: 0; }
-  .mx-kind a, .mx-kind:nth-child(2) a { display: inline; padding: 5px 0; font-size: 1rem; line-height: 1.68; white-space: nowrap; text-decoration: underline; text-decoration-color: rgb(11 31 69 / 0.3); text-underline-offset: 0.22em; text-decoration-thickness: 1px; } .mx-kind a span, .mx-kind b:has(+ .is-short) { display: none; } .mx-kind .is-short { display: inline; }
-  .mx-kind li { margin-right: 14px; } .mx-kind ul { margin-right: -14px; }
+  .mx-home section.mx-voices { padding-bottom: var(--s-end); }
+  .mx-voices__stage { background: none; } .mx-home .mx-voices__stage { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+  .mx-voices__list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc(100vw - 2 * var(--edge) - 28px); gap: 10px; padding: 0 var(--edge); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); scrollbar-width: none; }
+  .mx-voices__list::-webkit-scrollbar { display: none; }
+  .mx-voice { border: 0; scroll-snap-align: start; background: #edf5ff; transition: background-color 0.4s ease, color 0.4s ease; } .mx-voice.is-on { background: var(--blue); color: var(--white); }
+  .mx-voice figure { padding: clamp(20px, 3.6svh, 32px) 22px; } .mx-voice h3 { font-size: clamp(1.375rem, 3.6svh, 1.75rem); }
+  .mx-voice blockquote { margin-block: clamp(12px, 2.4svh, 22px); font-size: clamp(1.0625rem, 2.7svh, 1.3125rem); line-height: 1.42; }
+  .mx-voices__glass, .mx-home .mx-voices:nth-child(n) .mx-voices__pause { display: none; }
 }
+@media (prefers-reduced-motion: reduce) { .mx-voice { transition: none; } }
+
 .mx-faqs__wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-6) var(--gutter); align-items: start; }
 .mx-faqs__wrap > h2 { grid-column: 1 / span 4; margin-bottom: 0; }
 .mx-faqs__list { grid-column: 6 / -1; }

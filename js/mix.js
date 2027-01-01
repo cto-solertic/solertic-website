@@ -186,6 +186,50 @@
     });
   }
 
+  // What Our Clients Say: a blue panel goes from one client to the next. It holds a white copy of the list, which moves the
+  // other way by as much, so the words change color exactly where the panel passes. It goes to the one under the pointer
+  // or with the keyboard's focus, and waits there. On phones the list is a strip, and the one in view is blue.
+  const voices = $('.mx-voices');
+  if (voices) {
+    const stage = $('.mx-voices__stage', voices), list = $('.mx-voices__list', voices), all = [...list.children], button = $('.mx-voices__pause', voices);
+    all.forEach((li, i) => li.style.setProperty('--i', i));
+    const glass = document.createElement('div'), copy = list.cloneNode(true), held = new Set(['away']), strip = matchMedia('(max-width: 760px)');
+    glass.className = 'mx-voices__glass'; glass.setAttribute('aria-hidden', 'true');
+    for (const a of $$('a', copy)) a.removeAttribute('href');
+    glass.append(copy); stage.append(glass); voices.classList.add('has-glass', 'is-waiting');
+    let on = 0, timer = 0;
+    const place = how => {
+      if (strip.matches) return;
+      const s = stage.getBoundingClientRect(), r = all[on].getBoundingClientRect(), x = r.left - s.left, y = r.top - s.top;
+      glass.classList.toggle('is-set', how === 'set'); glass.classList.toggle('is-by-hand', how === 'hand');
+      if (how === 'set') { Object.assign(glass.style, { width: r.width + 'px', height: r.height + 'px' }); Object.assign(copy.style, { width: s.width + 'px', height: s.height + 'px' }); }
+      glass.style.transform = `translate3d(${x}px, ${y}px, 0)`; copy.style.transform = `translate3d(${-x}px, ${-y}px, 0)`;
+    };
+    // Along the first row and back along the second, so it always moves to the one beside it.
+    const path = () => { const n = getComputedStyle(list).gridTemplateColumns.split(' ').length; return all.map((_, i) => { const row = Math.floor(i / n); return row % 2 ? row * n + n - 1 - i % n : i; }); };
+    const wait = () => { clearTimeout(timer); if (!held.size && !strip.matches) timer = setTimeout(() => { const p = path(); on = p[(p.indexOf(on) + 1) % p.length]; place(); wait(); }, 4200); };
+    const hold = (why, yes) => { held[yes ? 'add' : 'delete'](why); wait(); };
+    const choose = li => { const i = all.indexOf(li); if (i >= 0 && i !== on) { on = i; place('hand'); } };
+    new ResizeObserver(() => place('set')).observe(stage);
+    new IntersectionObserver(([e]) => {
+      hold('away', !e.isIntersecting);
+      if (e.isIntersecting && voices.classList.contains('is-waiting')) { voices.classList.replace('is-waiting', 'is-told'); }
+    }, { threshold: 0.55 }).observe(stage);
+    list.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') { hold('pointer', true); choose(e.target.closest('.mx-voice')); } });
+    list.addEventListener('pointerleave', () => hold('pointer', false));
+    list.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) { hold('focus', true); choose(e.target.closest('.mx-voice')); } });
+    list.addEventListener('focusout', () => hold('focus', false));
+    button.addEventListener('click', () => {
+      const off = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(off));
+      button.setAttribute('aria-label', off ? 'Play the moving panel' : 'Pause the moving panel');
+      hold('button', off);
+    });
+    const near = new IntersectionObserver(es => { for (const e of es) e.target.classList.toggle('is-on', e.isIntersecting); }, { root: list, threshold: 0.6 });
+    const phones = () => { for (const li of all) { if (strip.matches) near.observe(li); else { near.unobserve(li); li.classList.remove('is-on'); } } place('set'); wait(); };
+    strip.addEventListener('change', phones); phones();
+  }
+
   const mark = $('.ed-mark'), nav = $('.ed-nav'), band = $('.mx-band');
   const hero = $('.mx-hero'), panel = $('.mx-hero__panel');
   const aboutMark = $('.ed-about__mark');
@@ -340,10 +384,12 @@
     } else {
       stops.push(free(worksStop, docTop(worksStop.closest('section'))));
     }
+    const voicesStop = $('.mx-voices [data-dot]');
+    if (voicesStop) stops.push(free(voicesStop, docTop(voicesStop.closest('section'))));
     const pro = rolls[1];
     stops.push(pinned(full, pro.pin.start, pro.pin), pinned(full, pro.pin.end, pro.pin));
-    // Why Solertic, Popular starting points and Questions: the dot rests as each title's full stop.
-    for (const el of stopsIn.filter(el => el !== statement && el !== worksStop)) {
+    // Why Solertic and Questions: the dot rests as each title's full stop.
+    for (const el of stopsIn.filter(el => el !== statement && el !== worksStop && el !== voicesStop)) {
       if (deck?.live && deck.el.contains(el)) {
         const r = inStage(el, deck.stage), rest = { ...r, r: r.w * 0.14 };
         stops.push(pinned(rest, deck.pin.start, deck.pin), pinned(rest, deck.pin.end, deck.pin));
