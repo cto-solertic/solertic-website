@@ -35,10 +35,10 @@ LOGO = {'purplebird': 82, 'kebabco': 92, 'ohw': 50, 'zaytoun': 76, 'snapsolution
 
 def voice(i, client, slug, words, name, role):
     t = lambda s: E(s).replace('&#x27;', '’')
-    k = slug.split('-')[0]; w, h = Image.open(os.path.join(ROOT, 'img', 'clients', k + '.webp')).size
+    k = slug.split('-')[0]; f = 'ohw-seal' if k == 'ohw' else k; w, h = Image.open(os.path.join(ROOT, 'img', 'clients', f + '.webp')).size
     at = '' if 'Adroit' in role else ', ' + E(client)
     return f"""        <figure class="mx-voice{' is-on' if i == 0 else ''}">
-          <a class="mx-voice__logo" href="work/{slug}.html" aria-label="{E(client)}: see the project"><span style="--w: {LOGO[k]}%; --r: {w} / {h}; -webkit-mask-image: url(img/clients/{k}.webp); mask-image: url(img/clients/{k}.webp)"></span></a>
+          <a class="mx-voice__logo" href="work/{slug}.html" aria-label="{E(client)}: see the project"><img src="img/clients/{f}.webp" width="{w}" height="{h}" alt="" decoding="async" style="--w: {LOGO[k]}%"></a>
           <blockquote><p>{t(words)}</p></blockquote>
           <figcaption><b>{E(name)}</b> <span>{E(role)}{at}</span></figcaption>
         </figure>

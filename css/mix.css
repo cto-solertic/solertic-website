@@ -593,8 +593,7 @@ html.mx-home.tone-dark:not(.mx-live) .ed-header .ed-mark, html.no-js.mx-home .ed
 .mx-voices__stage { --logo: 24%; --gap: clamp(24px, 5vw, 96px); position: relative; display: grid; gap: 64px; }
 .mx-voice { margin: 0; display: grid; grid-template: 1fr auto / var(--logo) minmax(0, 1fr); column-gap: var(--gap); }
 .mx-voice__logo { display: block; color: inherit; align-self: start; padding-top: 0.5em; }
-.mx-voice__logo span { display: block; width: var(--w); aspect-ratio: var(--r); background: currentColor; -webkit-mask-position: center; -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; mask-position: center; mask-size: contain; mask-repeat: no-repeat; forced-color-adjust: none; transition: background-color 0.2s ease; }
-@media (hover: hover) and (pointer: fine) { .mx-voice__logo:hover { color: var(--blue); } }
+.mx-voice__logo img { display: block; width: var(--w); height: auto; }
 .mx-voice__logo:focus-visible { outline: 2px solid currentColor; outline-offset: 8px; }
 .mx-voice blockquote { margin: 0; font: 400 min(clamp(1.375rem, 2.95vw, 3.5rem), 4.9svh) / 1.2 var(--font-title); letter-spacing: -0.02em; text-wrap: pretty; }
 .mx-voice figcaption { text-wrap: balance; grid-column: 2; justify-self: end; text-align: right; margin-top: clamp(20px, 4.6svh, 52px); min-height: 56px; display: grid; align-content: center; max-width: 42%; font: 400 var(--fs-small) / 1.35 var(--font-text); }
@@ -617,7 +616,7 @@ html.mx-home.tone-dark:not(.mx-live) .ed-header .ed-mark, html.no-js.mx-home .ed
 @media (max-width: 760px), (max-width: 1000px) and (orientation: portrait) {
   .mx-voices .mx-h2 { max-width: none; } .mx-home .mx-voices__stage { flex: 1; margin-top: 0; }
   .mx-voice { grid-template: auto 1fr auto / minmax(0, 1fr); } .mx-voice__logo { --phone: clamp(168px, 46vw, 300px); width: var(--phone); height: clamp(56px, 11svh, 120px); display: flex; align-items: center; padding: 0; margin-bottom: clamp(14px, 3svh, 40px); }
-  .mx-voice__logo span { flex: none; } .mx-voice__logo span[style*="ohw"] { width: auto; height: 100%; }
+  .mx-voice__logo img { flex: none; } .mx-voice__logo img[src*="ohw"] { width: auto; height: 100%; }
   .mx-voice blockquote { font-size: min(clamp(1.25rem, 5.4vw, 2.5rem), 3.3svh); line-height: 1.27; letter-spacing: -0.014em; }
   .mx-voice figcaption { grid-column: 1; justify-self: start; text-align: left; max-width: none; min-height: 0; margin-top: 12px; font-size: 1rem; } .is-one .mx-voice { padding-bottom: 62px; }
   .is-one .mx-voices__row { margin-left: 0; height: 48px; grid-template-columns: 1fr auto; } .mx-voices__go button { width: 48px; height: 48px; }
