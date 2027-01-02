@@ -12,7 +12,7 @@ import json, os, re, sys
 NAMES = ['Clock01Icon', 'Tag01Icon', 'CheckmarkCircle02Icon', 'CancelCircleIcon', 'UserGroupIcon',
          'ArrowRight02Icon', 'ArrowLeft02Icon', 'Briefcase01Icon', 'Layers01Icon', 'Money03Icon',
          'Calendar03Icon', 'InformationCircleIcon', 'PackageIcon', 'Task01Icon',
-         'ArrowDown02Icon', 'ArrowUp02Icon', 'ArrowUpRight01Icon', 'PauseIcon', 'PlayIcon', 'Cancel01Icon',
+         'ArrowDown01Icon', 'ArrowDown02Icon', 'ArrowUp02Icon', 'ArrowUpRight01Icon', 'PauseIcon', 'PlayIcon', 'Cancel01Icon',
          # The instant quote (source/build_quote.py)
          'Building03Icon', 'GlobeIcon', 'PaintBoardIcon', 'BrowserIcon', 'Analytics01Icon', 'AiMagicIcon',
          'CustomerSupportIcon', 'PenTool03Icon', 'MagicWand01Icon', 'File02Icon', 'LaptopIcon', 'ShoppingBag01Icon',

@@ -90,12 +90,13 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
   other currency and any smaller or larger option. Their own menu sits under the header from the first service to Questions;
   the header is solid white while that menu shows and clear before it.
   A panel grows out of its row and folds back into it, with the name traveling between the two (CSS transitions, so it can turn round half way; from the keyboard it is instant).
-- The Work page opens with two screens, one scroll each, edge to edge, with a title, names and pictures and no other text
-  (sentences there were too much, and a list beside one picture looked unfinished). First a grid of eight: the large title on the sky takes two, and every sector
-  we have published work in (`SECTORS` in `source/build_work.py`) has a picture with its name on a white tab. Then What We Make: a row for each project type
-  (`TYPES`) with three pictures. Pressing one goes to Select Work and shows only those projects; from there on the page scrolls as usual (`data-free`, `js/paging.js`).
-  Add a sector there when a project in a new one is published.
-  Keep the sector pictures balanced: mostly websites, dashboards and platforms, with one or two brand or print pieces.
+- The Work page opens with a sentence over full-screen pictures, in the layout of pentagram.com, asked for: "We [design] [Packaging] for [Everyone]" on a small
+  white bar in the middle, two menus that change it and the pictures behind, the project's name and line at the bottom left and squares for the pictures at the bottom right.
+  The verb goes with what is chosen (`MAKES`). Pictures are `SLIDES` in `source/build_work.py`: say what each shows and the part to keep in view; its industry comes from the case study.
+  Options we have no published work for together are paler, and choosing one sets the other menu back. Pictures change by themselves until someone picks one; no pause button.
+  Keep faces clear of the bar, and add an industry to `SECTORS` when a project in a new one is published. This took the place of the grid of sectors.
+- Then What We Make, one screen: a row for each project type (`TYPES`) with three pictures. Pressing one goes to Select Work and shows only those projects;
+  from there on the page scrolls as usual (`data-free`, `js/paging.js`).
 - The header slides away when the footer takes over the screen, on every page (`at-footer`, `js/site.js`), and comes back above it.
 - Every page but Contact, Instant Quote and Talk to Solertic ends with the same closing section (`CLOSING` in `source/seo.py`): the first question of the instant quote,
   at the size of the other section titles, edge to edge and at the same height everywhere (`.mx-contact` in `css/mix.css`: no page sets its own). It says “I am with a…”, not “Who is it for?”, which was confusing; the quote uses the same words.
@@ -111,7 +112,7 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
   It books 30 minutes with the CEO or CTO. No portraits, links or forms there: removed on request. Until the address is in, it says that booking opens soon.
 - The header menu is `NAV` in `source/seo.py`. Up to 1160px wide it is the quote button and Menu.
 - Project photos are chosen for the shape of each place, computers and phones apart: `CARDS` in `source/build_reel.py` (write them with `--cards`), `hero` and `LINE_PICKS`
-  in `source/build_sides.py`, `TYPES` and `SECTORS` in `source/build_work.py`. Give the part to keep in view. Do not use the nearly empty screen (`ohw-dashboard` `ch03_01`).
+  in `source/build_sides.py`, `TYPES` and `SLIDES` in `source/build_work.py`. Give the part to keep in view. Do not use the nearly empty screen (`ohw-dashboard` `ch03_01`).
 - The nine projects open with pictures made in our own 3D studio (`source/studio`): close-ups, stacks, rows of screens. They show real work only:
   every surface is the client's own artwork or their live website, never invented. `COVER` and `LEADS_WITH` in `source/build_work.py` say what each page opens and each chapter leads with.
   Films come first: a project that has them opens with them (`OPENS_WITH`), full width, or side by side when there are two.

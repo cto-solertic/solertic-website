@@ -12,7 +12,7 @@ import json, os, re, html, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ICONS = json.load(open(os.path.join(ROOT, 'source', 'icons.json')))   # Hugeicons, see source/hugeicons.py
-ARR_R, ARR_U, ARR_UR = (ICONS[n] for n in ('ArrowRight02Icon', 'ArrowUp02Icon', 'ArrowUpRight01Icon'))
+ARR_R, ARR_U, ARR_UR, CHEV = (ICONS[n] for n in ('ArrowRight02Icon', 'ArrowUp02Icon', 'ArrowUpRight01Icon', 'ArrowDown01Icon'))
 # The pause and play signs of a film (Hugeicons, as on the homepage's rows).
 PAUSE, PLAY = re.search(r'<button class="mx-works__pause".*?>(<svg.*?</svg>)(<svg.*?</svg>)</button>', open(os.path.join(ROOT, 'index.html')).read(), re.S).groups()
 P = json.load(open(os.path.join(ROOT, 'source', 'projects.json')))
@@ -390,16 +390,46 @@ def case_page(p, nxt):
 '''
 
 # ---------------------------------------------------------------------------------- work index
-# The opening: the sectors of the case studies (the Sector fact of each), and one picture each (slug,
-# picture, the part of it to keep in view). Then the kinds of project, which are the filters of the list, with three pictures each.
-SECTORS = [
-    ('Food and hospitality', 'kebabco-brand', 'ch04_11', '50% 50%'),
-    ('Retail and grocery', 'zaytoun-brand', 'cover2', '50% 60%'),
-    ('Health', 'ipas-booklet', 'ch02_05', '50% 50%'),
-    ('Professional services', 'purplebird-brand', 'ch03_05', '50% 50%'),
-    ('Humanitarian and development', 'ohw-dashboard', 'cover2', '50% 50%'),
-    ('Development consulting', 'snapsolutions-platform', 'cover2', '50% 50%'),
+# The opening is a sentence over full-screen pictures: "We [verb] [what] for [whom]". The two menus choose the pictures, and the
+# verb goes with what is chosen. Every picture is real work: what it shows, and the Sector fact of its case study, decide where it appears.
+MAKES = [  # (key, verb, name)
+    ('all', 'design and build', 'Everything'), ('brand', 'design', 'Brand Identities'), ('packaging', 'design', 'Packaging'), ('website', 'develop', 'Websites'),
+    ('dashboard', 'build', 'Dashboards'), ('ai', 'integrate', 'AI Assistants'), ('documents', 'design', 'Reports and Documents'),
 ]
+SECTORS = ['Food and hospitality', 'Retail and grocery', 'Health', 'Professional services', 'Humanitarian and development', 'Development consulting']
+SLIDES = [  # (slug, picture, what it shows, part to keep in view on computers, on phones); the first START show for everything and everyone
+    ('zaytoun-brand', 'cover2', 'packaging', '50% 55%', '49% 50%'),
+    ('kebabco-brand', 'ch04_11', 'website', '50% 50%', '45% 50%'),
+    ('ohw-dashboard', 'cover2', 'dashboard', '50% 45%', '45% 50%'),
+    ('purplebird-brand', 'cover2', 'website', '50% 50%', '50% 50%'),
+    ('ipas-booklet', 'cover2', 'documents', '50% 60%', '68% 50%'),
+    ('cei-brand', 'ch04_03', 'website', '50% 50%', '62% 50%'),
+    ('adroit-templates', 'ch03_04', 'brand', '50% 50%', '45% 50%'),
+    ('kebabco-brand', 'cover2', 'packaging', '50% 50%', '22% 50%'),
+    ('ohw-brand', 'ch01_02', 'brand', '50% 40%', '45% 50%'),
+    ('snapsolutions-platform', 'cover2', 'website', '50% 50%', '40% 50%'),
+    ('purplebird-brand', 'ch01_02', 'brand', '50% 50%', '40% 50%'),
+    ('zaytoun-brand', 'ch04_04', 'website', '50% 50%', '45% 50%'),
+    ('kebabco-brand', 'ch04_07', 'ai', '50% 50%', '52% 50%'),
+    ('kebabco-brand', 'ch04_08', 'ai', '50% 35%', '55% 50%'),
+    ('kebabco-brand', 'ch01_03', 'brand', '50% 50%', '72% 50%'),
+    ('kebabco-brand', 'ch03_13', 'packaging', '50% 50%', '36% 50%'),
+    ('zaytoun-brand', 'ch01_08', 'brand', '50% 45%', '52% 50%'),
+    ('zaytoun-brand', 'ch03_11', 'packaging', '50% 40%', '42% 50%'),
+    ('purplebird-brand', 'ch02_04', 'brand', '50% 50%', '34% 50%'),
+    ('purplebird-brand', 'ch03_05', 'website', '50% 50%', '50% 50%'),
+    ('cei-brand', 'ch01_01', 'brand', '50% 50%', '55% 50%'),
+    ('cei-brand', 'cover2', 'documents', '50% 55%', '72% 50%'),
+    ('ohw-dashboard', 'ch03_05', 'dashboard', '50% 50%', '30% 50%'),
+    ('ohw-dashboard', 'ch03_04', 'dashboard', '50% 45%', '45% 50%'),
+    ('ohw-brand', 'cover2', 'documents', '50% 50%', '72% 50%'),
+    ('snapsolutions-platform', 'ch01_01', 'brand', '50% 50%', '55% 50%'),
+    ('snapsolutions-platform', 'ch04_07', 'documents', '50% 50%', '68% 50%'),
+    ('adroit-templates', 'cover2', 'documents', '50% 50%', '75% 50%'),
+    ('ipas-booklet', 'ch02_05', 'documents', '50% 55%', '35% 50%'),
+]
+START = 12
+SAYS = {'ai': 'Kaka Kebab, the AI assistant on the Kebab & Co website, helps guests choose.'}  # a line that fits better than the project's own
 TYPES = [
     ('Website', [('purplebird-brand', 'cover2', '50% 50%'), ('zaytoun-brand', 'ch04_02', '50% 40%'), ('cei-brand', 'ch04_01', '50% 30%')]),
     ('Dashboard', [('ohw-dashboard', 'ch03_05', '50% 50%'), ('ohw-dashboard', 'ch04_01', '50% 45%'), ('ohw-dashboard', 'ch02_01', '40% 40%')]),
@@ -409,19 +439,31 @@ TYPES = [
 slugify = lambda t: re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
 
 def opening():
-    """Two screens with a title, names and pictures, and nothing else: the sectors, then the project types."""
-    assert {sector(p) for p in P} == {n for n, *_ in SECTORS}, 'a sector is missing from the opening of the Work page'
-    shot = lambda slug, key, pos, lazy='': f'<img src="img/work/{slug}/{slug}_{key}-1000.webp" alt="" style="object-position: {pos}" decoding="async"{lazy}>'
+    """A full screen of work with the sentence on it, then the project types (What We Make)."""
+    assert {sector(p) for p in P} == set(SECTORS), 'a sector is missing from the opening of the Work page'
+    assert {k for k, *_ in MAKES[1:]} == {x[2] for x in SLIDES}
+    shot = lambda slug, key, pos: f'<img src="img/work/{slug}/{slug}_{key}-1000.webp" alt="" style="object-position: {pos}" decoding="async" loading="lazy">'
     go = '<span class="wk-go" aria-hidden="true">→</span>'
     title = lambda n: E(n.title().replace(' And ', ' and '))
-    tiles = ''.join(f"""
-      <li><a class="wk-sector" href="#select-work" data-sector="{slugify(n)}">{shot(slug, key, pos)}<span class="wk-tab"><span class="wk-name">{title(n)}</span>{go}</span></a></li>""" for n, slug, key, pos in SECTORS)
+    slides = ''
+    for i, (slug, key, kind, pos, phone) in enumerate(SLIDES):
+        f = f'img/work/{slug}/{slug}_{key}'; w, h = dims(f + '.webp')
+        src = f'src="{f}-1000.webp" srcset="{f}-1000.webp 1000w, {f}.webp {w}w"' if i == 0 else f'data-src="{f}-1000.webp" data-srcset="{f}-1000.webp 1000w, {f}.webp {w}w"'
+        slides += f"""
+      <li class="wk-slide{' is-on' if i == 0 else ''}" data-kind="{kind}" data-sector="{slugify(sector(BY[slug]))}"{' data-start' if i < START else ''}><a href="work/{slug}.html" draggable="false"><img {src} sizes="(max-width: 760px) 260vw, max(100vw, 146svh)" width="{w}" height="{h}" alt="" style="--pos: {pos}; --phone: {phone}" decoding="async"{' fetchpriority="high"' if i == 0 else ''} draggable="false"><span class="wk-cap"><b>{E(BY[slug]['title'])}</b> <span>{E(SAYS.get(kind) or BY[slug]['descriptor'])}</span></span></a></li>"""
+    def menu(name, label, options):
+        opts = ''.join(f'<li role="option" id="say-{name}-{k}" data-key="{k}"{f' data-verb="{v}"' if v else ''} aria-selected="{'true' if k == 'all' else 'false'}">{t}</li>' for k, v, t in options)
+        return (f'<span class="wk-pick"><button type="button" class="wk-pick__btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="say-{name}"><span class="sr-only">{label}: </span><span class="wk-word">{options[0][2]}</span>{CHEV}</button>'
+                f'<ul class="wk-menu" role="listbox" id="say-{name}" aria-label="{label}" tabindex="-1" data-name="{name}" hidden>{opts}</ul></span>')
     rows = ''.join(f"""
-      <li><a class="wk-kind" href="#select-work" data-kind="{t.lower()}"><span class="wk-kind__name"><span class="wk-name">{t}</span>{go}</span>{''.join(f'<span class="wk-kind__pic">{shot(*x, ' loading="lazy"')}</span>' for x in pics)}</a></li>""" for t, pics in TYPES)
+      <li><a class="wk-kind" href="#select-work" data-kind="{t.lower()}"><span class="wk-kind__name"><span class="wk-name">{t}</span>{go}</span>{''.join(f'<span class="wk-kind__pic">{shot(*x)}</span>' for x in pics)}</a></li>""" for t, pics in TYPES)
     return f'''<section class="wk-open" data-tone="light" aria-labelledby="page-title">
-    <div class="wk-open__title"><h1 id="page-title">Work across six sectors<span class="mx-stop" data-dot data-dot-at="0.2"></span></h1></div>
-    <ul class="wk-sectors" role="list">{tiles}
+    <h1 class="sr-only" id="page-title">Our Work</h1>
+    <div class="wk-say"><span>We <span class="wk-word wk-verb">{MAKES[0][1]}</span></span> {menu('what', 'Type of work', MAKES)} <span class="wk-for"><span>for</span> {menu('who', 'Industry', [('all', '', 'Everyone')] + [(slugify(n), '', title(n)) for n in SECTORS])}</span></div>
+    <ul class="wk-slides" role="list">{slides}
     </ul>
+    <div class="wk-dots" role="group" aria-label="Pictures"></div>
+    <p class="sr-only" aria-live="polite" data-said></p>
   </section>
 
   <section class="wk-make" data-tone="light" aria-labelledby="make-title">
@@ -437,7 +479,7 @@ def card(p, kind, base=''):
     disc = ' '.join(d.lower().replace(' ', '-') for d in p['discipline'])
     labels = [sector(p), kinds(p), short_year(dict(p['facts'])['Year'])]
     return f'''
-        <li class="wk-card wk-card--{kind}" data-disc="{disc}" data-sector="{slugify(sector(p))}">
+        <li class="wk-card wk-card--{kind}" data-disc="{disc}">
           <a href="work/{slug}.html">
             <figure class="wk-card__img" data-reveal>{tag}</figure>
             <h3 class="wk-card__title">{E(p['title'])}<span class="wk-card__arrow" aria-hidden="true">→</span></h3>
@@ -465,7 +507,7 @@ def work_page():
       <div class="cs-hero__foot">
         <p class="cs-lead">Brand identities, websites, apps and document systems, designed and built by the same team.</p>
         <div class="wk-filters" role="group" aria-label="Filter the projects">
-          <button type="button" class="wk-filter" data-filter="all" aria-pressed="true">All</button>{chips}<button type="button" class="wk-filter wk-filter--sector" data-filter="" aria-pressed="false" hidden></button>
+          <button type="button" class="wk-filter" data-filter="all" aria-pressed="true">All</button>{chips}
         </div>
       </div>
     </div>
