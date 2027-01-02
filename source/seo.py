@@ -50,7 +50,7 @@ def meta(s, attr, name):
 
 # Review S1, S4: structured data (JSON-LD), made only from what the pages and source/*.json already say.
 ORG = {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'Solertic', 'url': SITE + '/',
-       'logo': SITE + '/img/icon-512.png', 'email': 'hello@solertic.com',
+       'logo': SITE + '/img/icon-512.png', 'email': 'hello@solertic.com', 'telephone': '+1-416-477-1811',
        'address': {'@type': 'PostalAddress', 'streetAddress': '100 King Street West, Suite 5700', 'addressLocality': 'Toronto',
                    'addressRegion': 'ON', 'postalCode': 'M5X 1C7', 'addressCountry': 'CA'}}
 
@@ -206,7 +206,7 @@ def write_llms():
               ('Case studies', [p for p in pages() if p.startswith('work/')])]
     out = ['# Solertic', '', f'> {home_d}', '',
            'Solertic is one team for brand, websites, data and AI. Every service has a published scope and a fixed price. '
-           'Contact: hello@solertic.com. Instant quotes: https://solertic.com/quote. To talk: https://solertic.com/talk', '']
+           'Contact: hello@solertic.com, 416-477-1811. Instant quotes: https://solertic.com/quote. To talk: https://solertic.com/talk', '']
     for name, ps in groups:
         out += [f'## {name}', '']
         out += [f'- [{info(p)[0]}]({url_for(p)}): {info(p)[1]}' for p in ps if p != 'index.html']
@@ -301,7 +301,7 @@ def footer(f):
     <nav class="ft__nav" aria-label="Footer">
 {cols}
     </nav>
-    <div class="ft__col ft__more"><a href="mailto:hello@solertic.com">hello@solertic.com</a>{end}</div>
+    <div class="ft__col ft__more"><a href="mailto:hello@solertic.com">hello@solertic.com</a><a href="tel:+14164771811">416-477-1811</a>{end}</div>
   </div>
   '''
     s, n = re.subn(r'<div class="ft__row">.*?(?=<div class="ed-footer__mark)', lambda _: row, s, count=1, flags=re.S)
