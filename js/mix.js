@@ -16,51 +16,25 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  // What Our Clients Say: the logo chosen turns blue and its words show beside it. The blue panel holds a white copy of the logos,
-  // which moves the other way by as much, so a logo changes color exactly where the panel passes. It goes round by itself, goes to the
-  // logo under the pointer and waits there, and stops for good once a logo is pressed or reached with the keyboard.
+  // What Our Clients Say: one client at a time. It goes to the next by itself, waits under the pointer, and stops for good
+  // once someone uses the arrows, a swipe or the keyboard. With reduced motion only the arrows move it.
   const voices = $('.mx-voices');
   if (voices) {
-    const stage = $('.mx-voices__logos', voices), all = $$('.mx-logo', stage), words = $$('.mx-voice', voices);
-    all.forEach((b, i) => b.style.setProperty('--i', i));
-    const glass = document.createElement('div'), copy = document.createElement('div'), held = new Set(['away']);
-    glass.className = 'mx-voices__glass'; copy.className = 'mx-voices__logos'; glass.setAttribute('aria-hidden', 'true');
-    for (const b of all) { const d = document.createElement('div'); d.className = 'mx-logo'; d.style.cssText = b.style.cssText; d.append(b.firstElementChild.cloneNode()); copy.append(d); }
-    glass.append(copy); voices.classList.add('has-glass', 'is-waiting');
-    stage.append(glass);
-    let on = 0, timer = 0;
-    const place = how => {
-      const s = stage.getBoundingClientRect(), r = all[on].getBoundingClientRect(), x = r.left - s.left, y = r.top - s.top;
-      glass.classList.toggle('is-set', how === 'set'); glass.classList.toggle('is-by-hand', how === 'hand');
-      if (how === 'set') { Object.assign(glass.style, { width: r.width + 'px', height: r.height + 'px' }); Object.assign(copy.style, { width: s.width + 'px', height: s.height + 'px' }); }
-      glass.style.transform = `translate3d(${x}px, ${y}px, 0)`; copy.style.transform = `translate3d(${-x}px, ${-y}px, 0)`;
-    };
-    const show = (i, how) => {
-      on = i; all.forEach((b, j) => { b.setAttribute('aria-selected', String(j === i)); b.tabIndex = j === i ? 0 : -1; });
-      words.forEach((w, j) => w.classList.toggle('is-on', j === i)); place(how);
-    };
-    // Across the first row, back along the second, so it always moves to the one beside it.
-    const path = [0, 1, 3, 2, 4, 5];
-    const wait = () => { clearTimeout(timer); if (!held.size && !calm.matches) timer = setTimeout(() => { show(path[(path.indexOf(on) + 1) % path.length]); wait(); }, 7000); };
+    const stage = $('.mx-voices__stage', voices), all = $$('.mx-voice', voices), count = $('.mx-voices__count span', voices), held = new Set(['away']);
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    let on = 0, timer = 0, x = 0, y = 0;
+    voices.classList.add('is-one');
+    const show = i => { on = (i + all.length) % all.length; all.forEach((v, j) => v.classList.toggle('is-on', j === on)); count.textContent = on + 1; };
+    const wait = () => { clearTimeout(timer); if (!held.size && !calm.matches) timer = setTimeout(() => { show(on + 1); wait(); }, 9000); };
     const hold = (why, yes) => { held[yes ? 'add' : 'delete'](why); wait(); };
-    const choose = i => { if (i >= 0 && i !== on) show(i, 'hand'); };
-    show(0, 'set');
-    new ResizeObserver(() => place('set')).observe(stage);
-    new IntersectionObserver(([e]) => {
-      hold('away', !e.isIntersecting);
-      if (e.isIntersecting && voices.classList.contains('is-waiting')) voices.classList.replace('is-waiting', 'is-told');
-    }, { threshold: 0.55 }).observe(stage);
-    const box = stage.parentElement;
-    box.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') { hold('pointer', true); choose(all.indexOf(e.target.closest('.mx-logo'))); } });
-    box.addEventListener('pointerleave', () => hold('pointer', false));
-    box.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) hold('chosen', true); });
-    stage.addEventListener('click', e => { const i = all.indexOf(e.target.closest('.mx-logo')); if (i >= 0) { hold('chosen', true); choose(i); } });
-    stage.addEventListener('keydown', e => {
-      const to = { ArrowRight: on + 1, ArrowLeft: on - 1, Home: 0, End: all.length - 1 }[e.key];
-      if (to === undefined) return;
-      e.preventDefault(); hold('chosen', true); show((to + all.length) % all.length, 'hand'); all[on].focus();
-    });
+    const go = way => { stage.setAttribute('aria-live', 'polite'); hold('chosen', true); show(on + way); };
+    $$('.mx-voices__go button', voices).forEach((b, i) => b.addEventListener('click', () => go(i ? 1 : -1)));
+    new IntersectionObserver(([e]) => { hold('away', !e.isIntersecting); if (e.isIntersecting) voices.classList.add('is-told'); }, { threshold: 0.4 }).observe(stage);
+    stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold('pointer', true); });
+    stage.addEventListener('pointerleave', () => hold('pointer', false));
+    stage.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) hold('chosen', true); });
+    stage.addEventListener('touchstart', e => { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
+    stage.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y; if (Math.abs(dx) > 44 && Math.abs(dx) > 1.6 * Math.abs(dy)) go(dx < 0 ? 1 : -1); }, { passive: true });
   }
 
   // ?static shows the page as people with reduced motion see it (for checking).
@@ -645,7 +619,7 @@
     else t = L.tones.findLast(r => y + 36 >= r.top && y + 36 < r.bottom)?.tone || 'light';
     if (t !== tone) {
       html.classList.toggle('tone-dark', t === 'dark' || t === 'black'); html.classList.toggle('tone-black', t === 'black');
-      html.classList.toggle('tone-blue', t === 'blue');
+      html.classList.toggle('tone-blue', t === 'blue'); html.classList.toggle('tone-pale', t === 'pale');
       tone = t;
     }
     // What We Do on wide screens: its pictures reach the top edge, under a little sky, so no bar there either.

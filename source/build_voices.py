@@ -3,9 +3,9 @@
 
     python3 -B source/build_voices.py   then source/seo.py
 
-The words are the clients' own, as they gave them to us: never change them. The six logos fill the left half, and the right
-half shows the words of the one chosen. A blue panel goes from logo to logo (css/mix.css, js/mix.js): it is a window on a
-second, white copy of the logos, so a logo changes color exactly where it passes. On phones the logos are above the words.
+The words are the clients' own, as they gave them to us: never change them. One client at a time on pale blue: the title
+at the top left, the client's logo under it, and the words large to the right of it, with the count, two arrows and the
+name in a row below (css/mix.css, js/mix.js).
 """
 import os, re, sys
 from PIL import Image
@@ -29,38 +29,34 @@ VOICES = [
 ]
 
 
-# Each client's logo in one color (source/build_client_logos.py): its share of the tile's width, so they all look the same size.
-LOGO = {'purplebird': 59, 'kebabco': 66, 'ohw': 34, 'zaytoun': 54, 'snapsolutions': 68, 'cei': 56}
-
-
-def logo(i, client, slug):
-    k = slug.split('-')[0]; w, h = Image.open(os.path.join(ROOT, 'img', 'clients', k + '.webp')).size
-    return f"""        <button class="mx-logo" type="button" role="tab" id="voice-tab-{i}" aria-controls="voice-{i}" aria-selected="{'true' if i == 0 else 'false'}" aria-label="{E(client)}"><span style="--w: {LOGO[k]}%; --r: {w} / {h}; -webkit-mask-image: url(img/clients/{k}.webp); mask-image: url(img/clients/{k}.webp)"></span></button>
-"""
+# Each client's logo in one color (source/build_client_logos.py): its share of the column's width, so they all look the same size.
+LOGO = {'purplebird': 82, 'kebabco': 92, 'ohw': 50, 'zaytoun': 76, 'snapsolutions': 96, 'cei': 80}
 
 
 def voice(i, client, slug, words, name, role):
     t = lambda s: E(s).replace('&#x27;', '’')
+    k = slug.split('-')[0]; w, h = Image.open(os.path.join(ROOT, 'img', 'clients', k + '.webp')).size
     at = '' if 'Adroit' in role else ', ' + E(client)
-    return f"""        <div class="mx-voice{' is-on' if i == 0 else ''}" role="tabpanel" id="voice-{i}" aria-labelledby="voice-tab-{i}">
+    return f"""        <figure class="mx-voice{' is-on' if i == 0 else ''}">
+          <a class="mx-voice__logo" href="work/{slug}.html" aria-label="{E(client)}: see the project"><span style="--w: {LOGO[k]}%; --r: {w} / {h}; -webkit-mask-image: url(img/clients/{k}.webp); mask-image: url(img/clients/{k}.webp)"></span></a>
           <blockquote><p>{t(words)}</p></blockquote>
-          <div class="mx-voice__who"><b>{E(name)}</b> <span>{E(role)}{at}</span> <a href="work/{slug}.html" aria-label="See the project: {E(client)}">See the project</a></div>
-        </div>
+          <figcaption><b>{E(name)}</b> <span>{E(role)}{at}</span></figcaption>
+        </figure>
 """
 
 
 if __name__ == '__main__':
     p = os.path.join(ROOT, 'index.html'); s = open(p).read()
     new = f"""<!-- voices:start -->
-  <section class="mx-voices ed-section" data-tone="light" data-pill="Clients" aria-labelledby="voices-title">
+  <section class="mx-voices ed-section" data-tone="pale" data-pill="Clients" aria-labelledby="voices-title">
     <div class="ed-wrap">
       <h2 class="mx-h2" id="voices-title">What Our Clients Say<span class="mx-stop" data-dot="stop"></span></h2>
-    </div>
-    <div class="mx-voices__stage">
-      <div class="mx-voices__logos" role="tablist" aria-label="Clients">
-{''.join(logo(i, *v[:2]) for i, v in enumerate(VOICES))}      </div>
-      <div class="mx-voices__words">
-{''.join(voice(i, *v) for i, v in enumerate(VOICES))}      </div>
+      <div class="mx-voices__stage">
+{''.join(voice(i, *v) for i, v in enumerate(VOICES))}        <div class="mx-voices__row">
+          <p class="mx-voices__count"><span>1</span>/{len(VOICES)}</p>
+          <div class="mx-voices__go"><button type="button" aria-label="Previous client"><span aria-hidden="true">←</span></button><button type="button" aria-label="Next client"><span aria-hidden="true">→</span></button></div>
+        </div>
+      </div>
     </div>
   </section>
   <!-- voices:end -->"""

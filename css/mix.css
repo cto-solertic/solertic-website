@@ -256,6 +256,7 @@ html:not(.mx-live) .ed-pill { display: none; }
 .mx-head-solid .ed-header { background: var(--white); }
 .mx-head-solid.tone-blue .ed-header { background: var(--blue); }
 .mx-head-solid.tone-dark .ed-header { background: var(--navy); }
+.mx-head-solid.tone-pale .ed-header { background: #edf5ff; }
 
 /* --- Without motion (reduced motion, no JavaScript) ------------------------- */
 /* Content sits above the blue layer it is drawn on. */
@@ -585,42 +586,43 @@ html.mx-home.tone-dark:not(.mx-live) .ed-header .ed-mark, html.no-js.mx-home .ed
 .js-art .is-drawn .mx-art path:not(.fill) { stroke-dashoffset: 0; }
 .js-art .is-drawn .mx-art path.fill { opacity: 1; transform: none; }
 
-/* What Our Clients Say: six logos on the left half, edge to edge, and the words of the one chosen on the right (source/build_voices.py).
-   The blue panel is a window on a white copy of the logos. It and the copy inside move by opposite amounts, so the copy stays still while the panel passes. */
-.mx-voices__stage { --line: rgb(11 31 69 / 0.14); --move: cubic-bezier(0.77, 0, 0.175, 1); color: var(--navy); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.mx-voices__logos { position: relative; background: #edf5ff; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(88px, 1fr); }
-.mx-logo { appearance: none; margin: 0; padding: 0; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; cursor: pointer; min-width: 0; min-height: 0; display: grid; place-items: center; }
-.mx-logo:nth-child(even) { border-left: 1px solid var(--line); }
-.mx-logo span { display: block; width: var(--w); aspect-ratio: var(--r); background: currentColor; -webkit-mask-position: center; -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; mask-position: center; mask-size: contain; mask-repeat: no-repeat; forced-color-adjust: none; }
-.mx-logo:focus-visible { outline: 3px solid var(--navy); outline-offset: -6px; } .mx-voices__logos:has(:focus-visible) > .mx-voices__glass { outline: 3px solid var(--white); outline-offset: -9px; }  /* the one in focus is always under the panel */
-.mx-voices__words { display: grid; border-top: 1px solid var(--line); }
-.mx-voice { margin: 0; padding: clamp(20px, 5svh, 64px) var(--edge) clamp(20px, 5svh, 56px) clamp(28px, 4.4vw, 88px); display: flex; flex-direction: column; }
-.mx-voice blockquote { margin: 0 0 clamp(16px, 3svh, 32px); font: 400 min(clamp(1.25rem, 2.3vw, 3rem), 4.3svh) / 1.3 var(--font-title); letter-spacing: -0.012em; text-wrap: pretty; }
-.mx-voice__who { margin-top: auto; display: grid; grid-template-columns: 1fr auto; gap: 2px 24px; align-items: end; font: 400 var(--fs-small) / 1.35 var(--font-text); }
-.mx-voice__who b { font-weight: 500; grid-column: 1; } .mx-voice__who span { grid-column: 1; }
-.mx-voice__who a { grid-area: 1 / 2 / span 2; color: inherit; text-underline-offset: 0.25em; text-decoration-thickness: 1px; white-space: nowrap; } .mx-voice__who a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-@media (hover: hover) and (pointer: fine) { .mx-voice__who a:hover { color: var(--blue); } }
-.mx-home section.mx-voices { padding-bottom: 0; } .mx-home .mx-voices__stage { flex: 1; min-height: 0; }
-.has-glass .mx-voice { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 0.2s ease, visibility 0s 0.2s; }
-.has-glass .mx-voice > * { translate: 0 18px; transition: translate 0s 0.2s; }
-.has-glass .mx-voice.is-on { visibility: visible; opacity: 1; transition: opacity 0.5s ease 0.18s, visibility 0s 0.18s; }
-.has-glass .mx-voice.is-on > * { translate: 0 0; transition: translate 0.7s var(--ease-out) 0.18s; }
-.mx-voices__glass { position: absolute; left: 0; top: 0; z-index: 1; overflow: hidden; background: var(--blue); color: var(--white); pointer-events: none; opacity: 0; transition: opacity 0.5s ease, transform 0.8s var(--move); }
-.mx-voices__glass > div { position: absolute; left: 0; top: 0; background: none; transition: transform 0.8s var(--move); } .mx-voices__glass .mx-logo { border-color: transparent; }
-.mx-voices__glass.is-by-hand, .mx-voices__glass.is-by-hand > div { transition-duration: 0.45s; transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1); } .mx-voices__glass.is-set, .mx-voices__glass.is-set > div { transition: none; }
-.is-told .mx-voices__glass { opacity: 1; }
-@media (min-width: 761px) { .mx-voices:not(.has-glass) .mx-voices__logos { align-self: start; grid-auto-rows: 200px; } }  /* without JavaScript all six are in view */
-/* The logos come in one after another, the first time they are seen. */
-.mx-voices.is-waiting .mx-logo span { opacity: 0; translate: 0 22px; }
-.mx-voices.is-told .mx-logo span { transition: opacity 0.6s ease, translate 0.8s var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
-/* Phones and tablets held upright: the logos, then the words under them. */
+/* What Our Clients Say: one client at a time on pale blue (source/build_voices.py). The title at the top left, the logo in the
+   left column, the words large in the right one, and under them the count, two arrows and the name. */
+.mx-voices { background: #edf5ff; color: var(--navy); }
+.mx-voices .mx-h2 { max-width: 6.2em; }
+.mx-voices__stage { --logo: 24%; --gap: clamp(24px, 5vw, 96px); position: relative; display: grid; gap: 64px; }
+.mx-voice { margin: 0; display: grid; grid-template: 1fr auto / var(--logo) minmax(0, 1fr); column-gap: var(--gap); }
+.mx-voice__logo { display: block; color: inherit; align-self: start; padding-top: 0.5em; }
+.mx-voice__logo span { display: block; width: var(--w); aspect-ratio: var(--r); background: currentColor; -webkit-mask-position: center; -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; mask-position: center; mask-size: contain; mask-repeat: no-repeat; forced-color-adjust: none; transition: background-color 0.2s ease; }
+@media (hover: hover) and (pointer: fine) { .mx-voice__logo:hover { color: var(--blue); } }
+.mx-voice__logo:focus-visible { outline: 2px solid currentColor; outline-offset: 8px; }
+.mx-voice blockquote { margin: 0; font: 400 min(clamp(1.375rem, 2.95vw, 3.5rem), 4.9svh) / 1.2 var(--font-title); letter-spacing: -0.02em; text-wrap: pretty; }
+.mx-voice figcaption { text-wrap: balance; grid-column: 2; justify-self: end; text-align: right; margin-top: clamp(20px, 4.6svh, 52px); min-height: 56px; display: grid; align-content: center; max-width: 42%; font: 400 var(--fs-small) / 1.35 var(--font-text); }
+.mx-voice figcaption b { font-weight: 500; }
+.mx-voices__row { display: none; }
+.is-one .mx-voices__row { grid-area: 1 / 1; align-self: end; margin-left: calc(var(--logo) + var(--gap)); height: 56px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; pointer-events: none; z-index: 1; }
+.mx-voices__count { font: 400 var(--fs-small) / 1 var(--font-text); font-variant-numeric: tabular-nums; }
+.mx-voices__go { display: flex; gap: 10px; pointer-events: auto; }
+.mx-voices__go button { appearance: none; width: 56px; height: 56px; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: none; color: inherit; font: 400 1.375rem / 1 var(--font-text); cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, transform 0.16s var(--ease-out); }
+.mx-voices__go button:active { transform: scale(0.96); } .mx-voices__go button:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .mx-voices__go button:hover { background: var(--blue); border-color: var(--blue); color: var(--white); } }
+.mx-home .mx-voices > .ed-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; } .mx-home .mx-voices__stage { margin-top: auto; }
+/* One goes out quickly, then the next one's logo, words and name rise in one after another. */
+.is-one .mx-voice { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 0.22s ease, visibility 0s 0.22s; }
+.is-one .mx-voice > * { opacity: 0; translate: 0 28px; transition: opacity 0s 0.22s, translate 0s 0.22s; }
+.is-one.is-told .mx-voice.is-on { visibility: visible; opacity: 1; transition: none; }
+.is-one.is-told .mx-voice.is-on > * { opacity: 1; translate: 0 0; transition: opacity 0.5s ease var(--in), translate 0.9s var(--ease-out) var(--in); --in: 0.2s; }
+.is-one.is-told .mx-voice.is-on > blockquote { --in: 0.27s; } .is-one.is-told .mx-voice.is-on > figcaption { --in: 0.36s; }
+/* Phones and tablets held upright: logo, words, name, then the count and the arrows. */
 @media (max-width: 760px), (max-width: 1000px) and (orientation: portrait) {
-  .mx-voices__stage { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); } .mx-voices__logos { grid-auto-rows: clamp(60px, 11.4svh, 150px); }
-  .mx-logo span { width: calc(var(--w) * 0.94); } .mx-logo:nth-child(3) span { width: 27%; }
-  .mx-voice { padding: clamp(16px, 3.2svh, 40px) var(--edge) clamp(18px, 3.4svh, 40px); }
-  .mx-voice blockquote { font-size: clamp(1.0625rem, 2.75svh, 2rem); line-height: 1.36; margin-bottom: 14px; } .mx-voice__who { font-size: 1rem; line-height: 1.3; }
+  .mx-voices .mx-h2 { max-width: none; } .mx-home .mx-voices__stage { flex: 1; margin-top: 0; }
+  .mx-voice { grid-template: auto 1fr auto / minmax(0, 1fr); } .mx-voice__logo { --phone: clamp(168px, 46vw, 300px); width: var(--phone); height: clamp(56px, 11svh, 120px); display: flex; align-items: center; padding: 0; margin-bottom: clamp(14px, 3svh, 40px); }
+  .mx-voice__logo span { flex: none; } .mx-voice__logo span[style*="ohw"] { width: auto; height: 100%; }
+  .mx-voice blockquote { font-size: min(clamp(1.25rem, 5.4vw, 2.5rem), 3.3svh); line-height: 1.27; letter-spacing: -0.014em; }
+  .mx-voice figcaption { grid-column: 1; justify-self: start; text-align: left; max-width: none; min-height: 0; margin-top: 12px; font-size: 1rem; } .is-one .mx-voice { padding-bottom: 62px; }
+  .is-one .mx-voices__row { margin-left: 0; height: 48px; grid-template-columns: 1fr auto; } .mx-voices__go button { width: 48px; height: 48px; }
 }
-@media (prefers-reduced-motion: reduce) { .mx-voices :is(.mx-voice, .mx-voice > *, .mx-voices__glass, .mx-voices__glass > div, .mx-logo span) { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .mx-voices :is(.mx-voice, .mx-voice > *, button) { transition: none !important; translate: none !important; } }
 
 .mx-faqs__wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-6) var(--gutter); align-items: start; }
 .mx-faqs__wrap > h2 { grid-column: 1 / span 4; margin-bottom: 0; }
