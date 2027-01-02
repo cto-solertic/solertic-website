@@ -90,11 +90,12 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
   other currency and any smaller or larger option. Their own menu sits under the header from the first service to Questions;
   the header is solid white while that menu shows and clear before it.
   A panel grows out of its row and folds back into it, with the name traveling between the two (CSS transitions, so it can turn round half way; from the keyboard it is instant).
-- The Work page opens with a sentence over full-screen pictures, in the layout of pentagram.com, asked for: "We [design] [Packaging] for [Everyone]" on a small
-  white bar in the middle, two menus that change it and the pictures behind, the project's name and line at the bottom left and squares for the pictures at the bottom right.
-  The verb goes with what is chosen (`MAKES`). Pictures are `SLIDES` in `source/build_work.py`: say what each shows and the part to keep in view; its industry comes from the case study.
+- The Work page opens in two halves, asked for: on the left, on pale blue, a large sentence with two menus, "We [design] [Packaging] for [Everyone]"; on the right a picture
+  that changes with it, edge to edge. Under the sentence are the project in the picture, the count and two round arrows, as in What Our Clients Say. On phones the picture sits under the sentence.
+  A small bar in the middle of a full-screen picture was turned down: it copied pentagram.com. The verb goes with what is chosen (`MAKES`).
+  Pictures are `SLIDES` in `source/build_work.py`: say what each shows and the part to keep in view; its industry comes from the case study.
   Options we have no published work for together are paler, and choosing one sets the other menu back. Pictures change by themselves until someone picks one; no pause button.
-  Keep faces clear of the bar, and add an industry to `SECTORS` when a project in a new one is published. This took the place of the grid of sectors.
+  Add an industry to `SECTORS` when a project in a new one is published.
 - Then What We Make, one screen: a row for each project type (`TYPES`) with three pictures. Pressing one goes to Select Work and shows only those projects;
   from there on the page scrolls as usual (`data-free`, `js/paging.js`).
 - The header slides away when the footer takes over the screen, on every page (`at-footer`, `js/site.js`), and comes back above it.

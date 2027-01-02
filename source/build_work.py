@@ -390,43 +390,43 @@ def case_page(p, nxt):
 '''
 
 # ---------------------------------------------------------------------------------- work index
-# The opening is a sentence over full-screen pictures: "We [verb] [what] for [whom]". The two menus choose the pictures, and the
+# The opening is two halves: on the left a sentence, "We [verb] [what] for [whom]", on the right a picture. The two menus choose the pictures, and the
 # verb goes with what is chosen. Every picture is real work: what it shows, and the Sector fact of its case study, decide where it appears.
 MAKES = [  # (key, verb, name)
     ('all', 'design and build', 'Everything'), ('brand', 'design', 'Brand Identities'), ('packaging', 'design', 'Packaging'), ('website', 'develop', 'Websites'),
     ('dashboard', 'build', 'Dashboards'), ('ai', 'integrate', 'AI Assistants'), ('documents', 'design', 'Reports and Documents'),
 ]
 SECTORS = ['Food and hospitality', 'Retail and grocery', 'Health', 'Professional services', 'Humanitarian and development', 'Development consulting']
-SLIDES = [  # (slug, picture, what it shows, part to keep in view on computers, on phones); the first START show for everything and everyone
-    ('zaytoun-brand', 'cover2', 'packaging', '50% 55%', '49% 50%'),
-    ('kebabco-brand', 'ch04_11', 'website', '50% 50%', '45% 50%'),
-    ('ohw-dashboard', 'cover2', 'dashboard', '50% 45%', '45% 50%'),
+SLIDES = [  # (slug, picture, what it shows, part to keep in view on computers (a tall half), on phones (a wide strip)); the first START show for everything and everyone
+    ('zaytoun-brand', 'cover2', 'packaging', '49% 50%', '50% 55%'),
+    ('kebabco-brand', 'ch04_11', 'website', '45% 50%', '50% 50%'),
+    ('ohw-dashboard', 'cover2', 'dashboard', '45% 50%', '50% 45%'),
     ('purplebird-brand', 'cover2', 'website', '50% 50%', '50% 50%'),
-    ('ipas-booklet', 'cover2', 'documents', '50% 60%', '68% 50%'),
-    ('cei-brand', 'ch04_03', 'website', '50% 50%', '62% 50%'),
-    ('adroit-templates', 'ch03_04', 'brand', '50% 50%', '45% 50%'),
-    ('kebabco-brand', 'cover2', 'packaging', '50% 50%', '22% 50%'),
-    ('ohw-brand', 'ch01_02', 'brand', '50% 40%', '45% 50%'),
-    ('snapsolutions-platform', 'cover2', 'website', '50% 50%', '40% 50%'),
-    ('purplebird-brand', 'ch01_02', 'brand', '50% 50%', '40% 50%'),
-    ('zaytoun-brand', 'ch04_04', 'website', '50% 50%', '45% 50%'),
-    ('kebabco-brand', 'ch04_07', 'ai', '50% 50%', '52% 50%'),
-    ('kebabco-brand', 'ch04_08', 'ai', '50% 35%', '55% 50%'),
-    ('kebabco-brand', 'ch01_03', 'brand', '50% 50%', '72% 50%'),
-    ('kebabco-brand', 'ch03_13', 'packaging', '50% 50%', '36% 50%'),
-    ('zaytoun-brand', 'ch01_08', 'brand', '50% 45%', '52% 50%'),
-    ('zaytoun-brand', 'ch03_11', 'packaging', '50% 40%', '42% 50%'),
-    ('purplebird-brand', 'ch02_04', 'brand', '50% 50%', '34% 50%'),
+    ('ipas-booklet', 'cover2', 'documents', '68% 50%', '50% 60%'),
+    ('cei-brand', 'ch04_03', 'website', '62% 50%', '50% 50%'),
+    ('adroit-templates', 'ch03_04', 'brand', '45% 50%', '50% 50%'),
+    ('kebabco-brand', 'cover2', 'packaging', '12% 50%', '50% 50%'),
+    ('ohw-brand', 'ch01_02', 'brand', '45% 50%', '50% 40%'),
+    ('snapsolutions-platform', 'cover2', 'website', '30% 50%', '50% 50%'),
+    ('purplebird-brand', 'ch01_02', 'brand', '40% 50%', '50% 50%'),
+    ('zaytoun-brand', 'ch04_04', 'website', '34% 50%', '50% 50%'),
+    ('kebabco-brand', 'ch04_07', 'ai', '52% 50%', '50% 50%'),
+    ('kebabco-brand', 'ch04_08', 'ai', '55% 50%', '50% 35%'),
+    ('kebabco-brand', 'ch01_03', 'brand', '72% 50%', '50% 50%'),
+    ('kebabco-brand', 'ch03_13', 'packaging', '50% 50%', '50% 50%'),
+    ('zaytoun-brand', 'ch01_08', 'brand', '52% 50%', '50% 45%'),
+    ('zaytoun-brand', 'ch03_11', 'packaging', '42% 50%', '50% 40%'),
+    ('purplebird-brand', 'ch02_04', 'brand', '34% 50%', '50% 50%'),
     ('purplebird-brand', 'ch03_05', 'website', '50% 50%', '50% 50%'),
-    ('cei-brand', 'ch01_01', 'brand', '50% 50%', '55% 50%'),
-    ('cei-brand', 'cover2', 'documents', '50% 55%', '72% 50%'),
-    ('ohw-dashboard', 'ch03_05', 'dashboard', '50% 50%', '30% 50%'),
-    ('ohw-dashboard', 'ch03_04', 'dashboard', '50% 45%', '45% 50%'),
-    ('ohw-brand', 'cover2', 'documents', '50% 50%', '72% 50%'),
-    ('snapsolutions-platform', 'ch01_01', 'brand', '50% 50%', '55% 50%'),
-    ('snapsolutions-platform', 'ch04_07', 'documents', '50% 50%', '68% 50%'),
-    ('adroit-templates', 'cover2', 'documents', '50% 50%', '75% 50%'),
-    ('ipas-booklet', 'ch02_05', 'documents', '50% 55%', '35% 50%'),
+    ('cei-brand', 'ch01_01', 'brand', '55% 50%', '50% 50%'),
+    ('cei-brand', 'cover2', 'documents', '72% 50%', '50% 55%'),
+    ('ohw-dashboard', 'ch03_05', 'dashboard', '30% 50%', '50% 50%'),
+    ('ohw-dashboard', 'ch03_04', 'dashboard', '45% 50%', '50% 45%'),
+    ('ohw-brand', 'cover2', 'documents', '72% 50%', '50% 50%'),
+    ('snapsolutions-platform', 'ch01_01', 'brand', '55% 50%', '50% 50%'),
+    ('snapsolutions-platform', 'ch04_07', 'documents', '68% 50%', '50% 50%'),
+    ('adroit-templates', 'cover2', 'documents', '75% 50%', '50% 50%'),
+    ('ipas-booklet', 'ch02_05', 'documents', '35% 50%', '50% 55%'),
 ]
 START = 12
 SAYS = {'ai': 'Kaka Kebab, the AI assistant on the Kebab & Co website, helps guests choose.'}  # a line that fits better than the project's own
@@ -439,7 +439,7 @@ TYPES = [
 slugify = lambda t: re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
 
 def opening():
-    """A full screen of work with the sentence on it, then the project types (What We Make)."""
+    """The sentence on the left and a picture on the right, then the project types (What We Make)."""
     assert {sector(p) for p in P} == set(SECTORS), 'a sector is missing from the opening of the Work page'
     assert {k for k, *_ in MAKES[1:]} == {x[2] for x in SLIDES}
     shot = lambda slug, key, pos: f'<img src="img/work/{slug}/{slug}_{key}-1000.webp" alt="" style="object-position: {pos}" decoding="async" loading="lazy">'
@@ -449,20 +449,26 @@ def opening():
     for i, (slug, key, kind, pos, phone) in enumerate(SLIDES):
         f = f'img/work/{slug}/{slug}_{key}'; w, h = dims(f + '.webp')
         src = f'src="{f}-1000.webp" srcset="{f}-1000.webp 1000w, {f}.webp {w}w"' if i == 0 else f'data-src="{f}-1000.webp" data-srcset="{f}-1000.webp 1000w, {f}.webp {w}w"'
+        line = E(SAYS.get(kind) or BY[slug]['descriptor'])
         slides += f"""
-      <li class="wk-slide{' is-on' if i == 0 else ''}" data-kind="{kind}" data-sector="{slugify(sector(BY[slug]))}"{' data-start' if i < START else ''}><a href="work/{slug}.html" draggable="false"><img {src} sizes="(max-width: 760px) 260vw, max(100vw, 146svh)" width="{w}" height="{h}" alt="" style="--pos: {pos}; --phone: {phone}" decoding="async"{' fetchpriority="high"' if i == 0 else ''} draggable="false"><span class="wk-cap"><b>{E(BY[slug]['title'])}</b> <span>{E(SAYS.get(kind) or BY[slug]['descriptor'])}</span></span></a></li>"""
+      <li class="wk-slide{' is-on' if i == 0 else ''}" data-kind="{kind}" data-sector="{slugify(sector(BY[slug]))}" data-name="{E(BY[slug]['title'])}" data-line="{line}"{' data-start' if i < START else ''}><a href="work/{slug}.html" tabindex="-1" aria-hidden="true" draggable="false"><img {src} sizes="(max-width: 760px) 100vw, max(50vw, 140svh)" width="{w}" height="{h}" alt="" style="--pos: {pos}; --phone: {phone}" decoding="async"{' fetchpriority="high"' if i == 0 else ''} draggable="false"></a></li>"""
+        if i == 0: first = f'<a class="wk-cap" href="work/{slug}.html"><b>{E(BY[slug]["title"])}</b><span>{line}</span></a>'
     def menu(name, label, options):
         opts = ''.join(f'<li role="option" id="say-{name}-{k}" data-key="{k}"{f' data-verb="{v}"' if v else ''} aria-selected="{'true' if k == 'all' else 'false'}">{t}</li>' for k, v, t in options)
-        return (f'<span class="wk-pick"><button type="button" class="wk-pick__btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="say-{name}"><span class="sr-only">{label}: </span><span class="wk-word">{options[0][2]}</span>{CHEV}</button>'
+        return (f'<span class="wk-pick"><button type="button" class="wk-pick__btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="say-{name}"><span class="sr-only">{label}: </span><span class="wk-word"><span></span><span class="wk-last"><span>{options[0][2]}</span>{CHEV}</span></span></button>'
                 f'<ul class="wk-menu" role="listbox" id="say-{name}" aria-label="{label}" tabindex="-1" data-name="{name}" hidden>{opts}</ul></span>')
     rows = ''.join(f"""
       <li><a class="wk-kind" href="#select-work" data-kind="{t.lower()}"><span class="wk-kind__name"><span class="wk-name">{t}</span>{go}</span>{''.join(f'<span class="wk-kind__pic">{shot(*x)}</span>' for x in pics)}</a></li>""" for t, pics in TYPES)
-    return f'''<section class="wk-open" data-tone="light" aria-labelledby="page-title">
+    return f'''<section class="wk-open" data-tone="pale" aria-labelledby="page-title">
     <h1 class="sr-only" id="page-title">Our Work</h1>
-    <div class="wk-say"><span>We <span class="wk-word wk-verb">{MAKES[0][1]}</span></span> {menu('what', 'Type of work', MAKES)} <span class="wk-for"><span>for</span> {menu('who', 'Industry', [('all', '', 'Everyone')] + [(slugify(n), '', title(n)) for n in SECTORS])}</span></div>
+    <div class="wk-left">
+      <div class="wk-say"><p>We <span class="wk-verb">{MAKES[0][1]}</span></p>{menu('what', 'Type of work', MAKES)}<div class="wk-for"><span>for</span>{menu('who', 'Industry', [('all', '', 'Everyone')] + [(slugify(n), '', title(n)) for n in SECTORS])}</div></div>
+      <div class="wk-foot">{first}
+        <div class="wk-go2"><p class="wk-count" hidden><span>1</span>/<span>{START}</span></p><button type="button" aria-label="Previous picture"><span aria-hidden="true">←</span></button><button type="button" aria-label="Next picture"><span aria-hidden="true">→</span></button></div>
+      </div>
+    </div>
     <ul class="wk-slides" role="list">{slides}
     </ul>
-    <div class="wk-dots" role="group" aria-label="Pictures"></div>
     <p class="sr-only" aria-live="polite" data-said></p>
   </section>
 
