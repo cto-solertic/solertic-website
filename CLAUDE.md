@@ -79,8 +79,9 @@ A grid of pictures at `height: 100%` needs a set height on the grid, or Safari s
 - The AI filter on the wall shows only work with AI in it, and the case study must say so. Today that is Kaka Kebab.
 - From Solertic is two rows that go round, the top one right and the bottom one left (`source/build_gallery.py`, `js/mix.js`).
   They keep moving under the pointer, and stop with the pause button.
-- What Our Clients Say comes right after From Solertic (`source/build_voices.py`): six clients, all in view, two rows of three on pale blue, and a blue panel that
-  goes from one to the next (a window on a white copy of the list, `js/mix.js`). Pointed at, it goes there and waits; there is a pause button. On phones it is a strip to swipe.
+- What Our Clients Say comes right after From Solertic (`source/build_voices.py`): the six logos, large, fill the left half, and the right half shows the words of the
+  one chosen (on phones, under the logos). All logos are in one color, navy, and white on the blue panel that goes to the one chosen (`source/build_client_logos.py`). It goes round by itself,
+  waits under the pointer and stops once a logo is pressed. No pause button there: removed on request.
   The words are the clients' own: never change them. Packages, Solutions and Services was removed from the homepage: do not bring it back.
 - The business and development pages follow the homepage too (`source/build_sides.py`, `css/sides.css`, `js/sides.js`): one screen and one scroll per
   section, edge to edge, in the same blues. Pricing stays calm: three offers per service line and three monthly ones, each a row with its name, one line

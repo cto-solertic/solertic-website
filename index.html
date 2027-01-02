@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="css/tokens.css?v=c19d66d5">
 <link rel="stylesheet" href="css/base.css?v=b6c24042">
 <link rel="stylesheet" href="css/editorial.css?v=5bd8b271">
-<link rel="stylesheet" href="css/mix.css?v=861c8909">
+<link rel="stylesheet" href="css/mix.css?v=d944320d">
 <link rel="stylesheet" href="css/screens.css?v=d17476ed">
 <script>
   // Decide before first paint whether the intro plays (once a session; ?intro replays it).
@@ -46,7 +46,7 @@
 <script src="js/sketches.js?v=2a9ab0e7" defer></script>
 <script src="js/wall.js?v=178c24e5" defer></script>
 <script src="js/paging.js?v=88591e08" defer></script>
-<script src="js/mix.js?v=3a13532c" defer></script>
+<script src="js/mix.js?v=9970b701" defer></script>
 <script src="js/extras.js?v=27daf376" defer></script>
 <script src="js/doors.js?v=cbf2d68b" defer></script>
 </head>
@@ -185,41 +185,42 @@
   <section class="mx-voices ed-section" data-tone="light" data-pill="Clients" aria-labelledby="voices-title">
     <div class="ed-wrap">
       <h2 class="mx-h2" id="voices-title">What Our Clients Say<span class="mx-stop" data-dot="stop"></span></h2>
-      <button class="mx-works__pause mx-voices__pause" type="button" aria-pressed="false" aria-label="Pause the moving panel"><svg class="hi mx-wall__icon-pause" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M4 7C4 5.58579 4 4.87868 4.43934 4.43934C4.87868 4 5.58579 4 7 4C8.41421 4 9.12132 4 9.56066 4.43934C10 4.87868 10 5.58579 10 7V17C10 18.4142 10 19.1213 9.56066 19.5607C9.12132 20 8.41421 20 7 20C5.58579 20 4.87868 20 4.43934 19.5607C4 19.1213 4 18.4142 4 17V7Z" stroke="currentColor" stroke-width="1.5"/><path d="M14 7C14 5.58579 14 4.87868 14.4393 4.43934C14.8787 4 15.5858 4 17 4C18.4142 4 19.1213 4 19.5607 4.43934C20 4.87868 20 5.58579 20 7V17C20 18.4142 20 19.1213 19.5607 19.5607C19.1213 20 18.4142 20 17 20C15.5858 20 14.8787 20 14.4393 19.5607C14 19.1213 14 18.4142 14 17V7Z" stroke="currentColor" stroke-width="1.5"/></svg><svg class="hi mx-wall__icon-play" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M18.8906 12.846C18.5371 14.189 16.8667 15.138 13.5257 17.0361C10.296 18.8709 8.6812 19.7884 7.37983 19.4196C6.8418 19.2671 6.35159 18.9776 5.95624 18.5787C5 17.6139 5 15.7426 5 12C5 8.2574 5 6.3861 5.95624 5.42132C6.35159 5.02245 6.8418 4.73288 7.37983 4.58042C8.6812 4.21165 10.296 5.12907 13.5257 6.96393C16.8667 8.86197 18.5371 9.811 18.8906 11.154C19.0365 11.7084 19.0365 12.2916 18.8906 12.846Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></svg></button>
     </div>
     <div class="mx-voices__stage">
-      <ul class="mx-voices__list" role="list">
-        <li class="mx-voice"><figure>
-          <h3><a href="work/purplebird-brand">PurpleBird</a></h3>
+      <div class="mx-voices__logos" role="tablist" aria-label="Clients">
+        <button class="mx-logo" type="button" role="tab" id="voice-tab-0" aria-controls="voice-0" aria-selected="true" aria-label="PurpleBird"><span style="--w: 59%; --r: 804 / 160; -webkit-mask-image: url(img/clients/purplebird.webp); mask-image: url(img/clients/purplebird.webp)"></span></button>
+        <button class="mx-logo" type="button" role="tab" id="voice-tab-1" aria-controls="voice-1" aria-selected="false" aria-label="Kebab &amp; Co"><span style="--w: 66%; --r: 1068 / 160; -webkit-mask-image: url(img/clients/kebabco.webp); mask-image: url(img/clients/kebabco.webp)"></span></button>
+        <button class="mx-logo" type="button" role="tab" id="voice-tab-2" aria-controls="voice-2" aria-selected="false" aria-label="Organization of Human Welfare (OHW)"><span style="--w: 34%; --r: 260 / 260; -webkit-mask-image: url(img/clients/ohw.webp); mask-image: url(img/clients/ohw.webp)"></span></button>
+        <button class="mx-logo" type="button" role="tab" id="voice-tab-3" aria-controls="voice-3" aria-selected="false" aria-label="Zaytoun International Market"><span style="--w: 54%; --r: 761 / 200; -webkit-mask-image: url(img/clients/zaytoun.webp); mask-image: url(img/clients/zaytoun.webp)"></span></button>
+        <button class="mx-logo" type="button" role="tab" id="voice-tab-4" aria-controls="voice-4" aria-selected="false" aria-label="SnapSolutions and Adroit"><span style="--w: 68%; --r: 1008 / 180; -webkit-mask-image: url(img/clients/snapsolutions.webp); mask-image: url(img/clients/snapsolutions.webp)"></span></button>
+        <button class="mx-logo" type="button" role="tab" id="voice-tab-5" aria-controls="voice-5" aria-selected="false" aria-label="CEI Impact"><span style="--w: 56%; --r: 561 / 260; -webkit-mask-image: url(img/clients/cei.webp); mask-image: url(img/clients/cei.webp)"></span></button>
+      </div>
+      <div class="mx-voices__words">
+        <div class="mx-voice is-on" role="tabpanel" id="voice-0" aria-labelledby="voice-tab-0">
           <blockquote><p>Solertic built our brand and website from scratch, and they’re now helping us with deploying an AI assistant. They took the time to understand how we work with our clients, and it shows. I’m happy to send people to our website - thanks to Solertic team.</p></blockquote>
-          <figcaption><b>Basit Nazari</b> <span>Managing Partner</span></figcaption>
-        </figure></li>
-        <li class="mx-voice"><figure>
-          <h3><a href="work/kebabco-brand">Kebab &amp; Co</a></h3>
+          <div class="mx-voice__who"><b>Basit Nazari</b> <span>Managing Partner, PurpleBird</span> <a href="work/purplebird-brand" aria-label="See the project: PurpleBird">See the project</a></div>
+        </div>
+        <div class="mx-voice" role="tabpanel" id="voice-1" aria-labelledby="voice-tab-1">
           <blockquote><p>We’ve worked with Solertic from brand design stage. They’ve done our menus, packaging, uniforms and website, and now they’re helping us with a Virtual Server, an AI assistant. It’s nice not having to explain who we are every time we need something new.</p></blockquote>
-          <figcaption><b>Naim Atarud</b> <span>Partner, Strategy and Growth</span></figcaption>
-        </figure></li>
-        <li class="mx-voice"><figure>
-          <h3><a href="work/ohw-dashboard">Organization of Human Welfare (OHW)</a></h3>
+          <div class="mx-voice__who"><b>Naim Atarud</b> <span>Partner, Strategy and Growth, Kebab &amp; Co</span> <a href="work/kebabco-brand" aria-label="See the project: Kebab &amp; Co">See the project</a></div>
+        </div>
+        <div class="mx-voice" role="tabpanel" id="voice-2" aria-labelledby="voice-tab-2">
           <blockquote><p>Solertic helped us move our MEAL data out of scattered Excel files and into one dashboard. Our teams can check what is coming in from the field and run the analysis themselves. Solertic also gave us a full brand guideline, so our reports finally look consistent.</p></blockquote>
-          <figcaption><b>Ghulam Sakhi Gulan</b> <span>Senior Director</span></figcaption>
-        </figure></li>
-        <li class="mx-voice"><figure>
-          <h3><a href="work/zaytoun-brand">Zaytoun International Market</a></h3>
+          <div class="mx-voice__who"><b>Ghulam Sakhi Gulan</b> <span>Senior Director, Organization of Human Welfare (OHW)</span> <a href="work/ohw-dashboard" aria-label="See the project: Organization of Human Welfare (OHW)">See the project</a></div>
+        </div>
+        <div class="mx-voice" role="tabpanel" id="voice-3" aria-labelledby="voice-tab-3">
           <blockquote><p>I needed help with pretty much everything: the logo, store signs, packaging for our dried fruits, and an online store. Solertic handled all of it. The store feels like ours, and I’m proud of how it looks.</p></blockquote>
-          <figcaption><b>Aamir Shirzad</b> <span>Owner</span></figcaption>
-        </figure></li>
-        <li class="mx-voice"><figure>
-          <h3><a href="work/snapsolutions-platform">SnapSolutions and Adroit</a></h3>
+          <div class="mx-voice__who"><b>Aamir Shirzad</b> <span>Owner, Zaytoun International Market</span> <a href="work/zaytoun-brand" aria-label="See the project: Zaytoun International Market">See the project</a></div>
+        </div>
+        <div class="mx-voice" role="tabpanel" id="voice-4" aria-labelledby="voice-tab-4">
           <blockquote><p>The Solertic team helped us turn SnapSolutions from an idea into a website where clients can choose a service and book it. They also set up our Adroit templates, which makes life much easier when a proposal is due.</p></blockquote>
-          <figcaption><b>Shakeel Ahmad Osmani</b> <span>VP Programs and Business Development, Adroit</span></figcaption>
-        </figure></li>
-        <li class="mx-voice"><figure>
-          <h3><a href="work/cei-brand">CEI Impact</a></h3>
+          <div class="mx-voice__who"><b>Shakeel Ahmad Osmani</b> <span>VP Programs and Business Development, Adroit</span> <a href="work/snapsolutions-platform" aria-label="See the project: SnapSolutions and Adroit">See the project</a></div>
+        </div>
+        <div class="mx-voice" role="tabpanel" id="voice-5" aria-labelledby="voice-tab-5">
           <blockquote><p>Solertic helped us with our logo, brand and website. They listened carefully to what we wanted and what we stand for. Working together, we came up with something we could confidently put in front of donors and communities.</p></blockquote>
-          <figcaption><b>Afzal Masood</b> <span>Director</span></figcaption>
-        </figure></li>
-      </ul>
+          <div class="mx-voice__who"><b>Afzal Masood</b> <span>Director, CEI Impact</span> <a href="work/cei-brand" aria-label="See the project: CEI Impact">See the project</a></div>
+        </div>
+      </div>
     </div>
   </section>
   <!-- voices:end -->

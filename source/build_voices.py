@@ -3,11 +3,12 @@
 
     python3 -B source/build_voices.py   then source/seo.py
 
-The words are the clients' own, as they gave them to us: never change them. Two rows of three, all in view. A blue
-panel goes from one to the next (css/mix.css, js/mix.js): it is a window on a second, white copy of the list, so the
-words change color exactly where it passes. On phones they are a strip to swipe.
+The words are the clients' own, as they gave them to us: never change them. The six logos fill the left half, and the right
+half shows the words of the one chosen. A blue panel goes from logo to logo (css/mix.css, js/mix.js): it is a window on a
+second, white copy of the logos, so a logo changes color exactly where it passes. On phones the logos are above the words.
 """
 import os, re, sys
+from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_work import E, ROOT
 
@@ -28,28 +29,38 @@ VOICES = [
 ]
 
 
-def voice(client, slug, words, name, role):
+# Each client's logo in one color (source/build_client_logos.py): its share of the tile's width, so they all look the same size.
+LOGO = {'purplebird': 59, 'kebabco': 66, 'ohw': 34, 'zaytoun': 54, 'snapsolutions': 68, 'cei': 56}
+
+
+def logo(i, client, slug):
+    k = slug.split('-')[0]; w, h = Image.open(os.path.join(ROOT, 'img', 'clients', k + '.webp')).size
+    return f"""        <button class="mx-logo" type="button" role="tab" id="voice-tab-{i}" aria-controls="voice-{i}" aria-selected="{'true' if i == 0 else 'false'}" aria-label="{E(client)}"><span style="--w: {LOGO[k]}%; --r: {w} / {h}; -webkit-mask-image: url(img/clients/{k}.webp); mask-image: url(img/clients/{k}.webp)"></span></button>
+"""
+
+
+def voice(i, client, slug, words, name, role):
     t = lambda s: E(s).replace('&#x27;', '’')
-    return f"""        <li class="mx-voice"><figure>
-          <h3><a href="work/{slug}.html">{E(client)}</a></h3>
+    at = '' if 'Adroit' in role else ', ' + E(client)
+    return f"""        <div class="mx-voice{' is-on' if i == 0 else ''}" role="tabpanel" id="voice-{i}" aria-labelledby="voice-tab-{i}">
           <blockquote><p>{t(words)}</p></blockquote>
-          <figcaption><b>{E(name)}</b> <span>{E(role)}</span></figcaption>
-        </figure></li>
+          <div class="mx-voice__who"><b>{E(name)}</b> <span>{E(role)}{at}</span> <a href="work/{slug}.html" aria-label="See the project: {E(client)}">See the project</a></div>
+        </div>
 """
 
 
 if __name__ == '__main__':
     p = os.path.join(ROOT, 'index.html'); s = open(p).read()
-    icons = re.search(r'<button class="mx-works__pause".*?>(<svg.*?)</button>', s, re.S).group(1)
     new = f"""<!-- voices:start -->
   <section class="mx-voices ed-section" data-tone="light" data-pill="Clients" aria-labelledby="voices-title">
     <div class="ed-wrap">
       <h2 class="mx-h2" id="voices-title">What Our Clients Say<span class="mx-stop" data-dot="stop"></span></h2>
-      <button class="mx-works__pause mx-voices__pause" type="button" aria-pressed="false" aria-label="Pause the moving panel">{icons}</button>
     </div>
     <div class="mx-voices__stage">
-      <ul class="mx-voices__list" role="list">
-{''.join(voice(*v) for v in VOICES)}      </ul>
+      <div class="mx-voices__logos" role="tablist" aria-label="Clients">
+{''.join(logo(i, *v[:2]) for i, v in enumerate(VOICES))}      </div>
+      <div class="mx-voices__words">
+{''.join(voice(i, *v) for i, v in enumerate(VOICES))}      </div>
     </div>
   </section>
   <!-- voices:end -->"""
